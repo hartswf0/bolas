@@ -7,6 +7,10 @@ Fifty-four animation swarms. Each is a standalone prompt that turns one artist, 
 - 1,127 to 1,250 words each, 62,531 in all; 23 name a research starting point
 - Each name is a lineage, not an endorsement; the prompts say so themselves.
 
+## Supplemental animation lineage
+
+SCION 114 — [Niu Lai: Architectural Naïvism](niu-lai.md) ([operator](https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s114)). Numbered after ALLWAYS 055–113. The 54 original paper-dog lenses and their metrics remain intact. This addition is a written swarm; its proposed proof is not yet produced.
+
 ## Anatomy
 
 Header: operator lineage, interpretation, identity, the five inputs. Then:
