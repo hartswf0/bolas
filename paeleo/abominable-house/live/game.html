@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Abominable House · the remembering game (proof)</title>
+<meta name="description" content="A playable proof: you are one tenant of the Abominable House. Hold to walk between rooms, hold to remember what you see. What you hold becomes your memory, and your memory becomes the film.">
+<style>
+:root{--ink:#e9dfc8;--mute:#9a907c;--gold:#e8b85a;--red:#c2412d;--bg:#0b0907}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 Georgia,serif;overscroll-behavior:none}
+#wrap{display:flex;flex-direction:column;height:100%;max-width:1280px;margin:0 auto;padding:8px 16px}
+#top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+#top b{font-size:17px}#top .mute{color:var(--mute);font-size:13px}
+#stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#c{max-width:100%;max-height:100%;aspect-ratio:16/9;background:#000;touch-action:none;cursor:pointer;display:block}
+#say{position:absolute;left:0;right:0;bottom:8px;text-align:center;pointer-events:none;text-shadow:0 1px 6px #000,0 0 2px #000;font-size:clamp(14px,2.2vw,22px)}
+#say small{display:block;color:var(--gold);font-size:.75em;letter-spacing:.08em;text-transform:uppercase}
+#rec{position:absolute;top:10px;right:14px;color:var(--red);font:bold 13px/1 ui-monospace,monospace;letter-spacing:.1em;opacity:0;text-shadow:0 0 4px #000}
+#rec.on{opacity:1}
+#bar{height:4px;background:#2a241c;margin:6px 0}#bar i{display:block;height:100%;width:0;background:var(--gold)}
+#strips{display:flex;gap:16px;flex-wrap:wrap}
+.strip{flex:1;min-width:240px}.strip h2{margin:0 0 4px;font:12px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.row{display:flex;gap:4px;overflow-x:auto;min-height:50px;padding-bottom:4px}
+.row canvas{height:46px;width:82px;flex:none;border:1px solid #3a3226;background:#000}
+.row .clip{position:relative;flex:none}.row .clip span{position:absolute;left:3px;bottom:5px;font:10px ui-monospace,monospace;color:var(--gold);text-shadow:0 0 3px #000}
+#gate{position:absolute;inset:0;background:rgba(8,6,4,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#gate h1{margin:0;font-size:clamp(20px,4vw,34px)}#gate p{margin:0;max-width:34em;color:var(--mute)}
+.who{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;color:var(--ink);background:#1d1812;border:1px solid #4a4032;padding:9px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--gold);outline:none}
+#end{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}#end input{flex:1;min-width:200px;font:12px ui-monospace,monospace;background:#15110c;color:var(--ink);border:1px solid #4a4032;padding:8px}
+a{color:var(--gold)}
+</style></head><body>
+<div id="wrap">
+ <div id="top"><b>The Abominable House · the remembering game</b><span class="mute" id="info">loading the house…</span><span class="mute"><a href="film.html" id="tofilm">the film this is played inside</a></span></div>
+ <div id="stage"><canvas id="c" width="1920" height="1080"></canvas><div id="rec">● REMEMBERING</div><div id="say"></div>
+  <div id="gate"><h1>Who are you in the house?</h1>
+   <p>Twelve deeds will happen in the order of the index. You cannot stop them. <b>Hold</b> (space, or press on the picture) to walk from room to room, and <b>hold</b> while a deed plays to remember that part of it. You only see clearly what your tenant was there for. What you hold becomes your memory, drawn the way your tenant remembers.</p>
+   <div class="who" id="who"></div><p id="shared"></p></div></div>
+ <div id="bar"><i></i></div>
+ <div id="strips">
+  <div class="strip"><h2>Your reel · what you held</h2><div class="row" id="reel"></div></div>
+  <div class="strip"><h2>What the deeds left behind</h2><div class="row" id="traces"></div></div>
+ </div>
+ <div id="end"><button id="again">Play again</button><button id="copy">Copy the link to this memory</button><input id="link" readonly aria-label="Link to this memory"></div>
+</div>
+<script src="kit.js"></script><script src="ledger.js"></script><script src="story.js"></script>
+<script>window.CONSEQS={};window.MEMORIES={};window.TRANS={};function CONSEQ(d){CONSEQS[d.deed]=d}function MEMORY(d){MEMORIES[d.who]=d}function TRANSITION(d){TRANS[d.k]=d}</script>
+<script>
+// The remembering game: a proof that the film's own modules can be played.
+// Every picture here is drawn by the film's existing files (deeds/, conseq/, memory/, trans/), unchanged.
+// The one new idea: LEDGER.memories() is replaced by what the player held. A held clip is {k, t0, dur}.
+const DF=['01-blackmail','02-drugging','03-incitement','04-knifing','05-prostitution','06-gun','07-tying','08-assault','09-seduction','10-slander','11-snooping','12-strangling'];
+const MODS=[...DF.map(f=>'deeds/'+f+'.js'),...DF.map(f=>'conseq/'+f+'.js'),...['R','B','I','O'].map(w=>'memory/'+w+'.js'),...Array.from({length:13},(_,k)=>'trans/'+String(k).padStart(2,'0')+'.js')];
+const NAMES=['Blackmail','Drugging','Incitement to Suicide','Knifing','Prostitution','Threatening with a Gun','Tying and Gagging','the eighth deed','Seduction','Slander','Snooping','Strangling'];
+const WHO={R:'Widow Roessler',B:'Belindo',I:'Inigo',O:'Ogiva'},HOW={R:'remembers on index cards',B:'remembers in the body',I:'remembers by dragging things out of place',O:'remembers in mirror shards'},IDS=['R','B','I','O'];
+const CURTAIN=7;                       // deed VIII is never staged: it cannot be held either
+const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d');
+const P=new URLSearchParams(location.search),H=new URLSearchParams(location.hash.slice(1));
+const N12=12**12;let n=Number(H.get('n')||P.get('n')||1541585241617);if(!(n>=0&&n<N12))n=1541585241617;
+function dec(n){const d=[];for(let k=0;k<12;k++){d.unshift(n%12);n=Math.floor(n/12)}return d}
+const off=(w=1920,h=1080)=>{const x=document.createElement('canvas');x.width=w;x.height=h;return x};
+function reset(q){q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.filter='none'}
+let film=dec(n),L=null,me='O',ac=null,master=null;
+const S={phase:'gate',k:0,lt:0,held:false,clips:[],open:null,traces:[],seen:0,unseen:0,done:false,errors:0,walked:0};
+window.__game={state:S,get film(){return n}};   // the state contract a scripted player reads
+
+// ---------- stills and clips, drawn by the deed modules ----------
+const STILLS={};function still(e,ts){const key=e.deed+e.A+e.V+(ts??'c');if(STILLS[key])return STILLS[key];const D=DEEDS[e.deed],cv=off(),q=cv.getContext('2d');q.fillStyle='#000';q.fillRect(0,0,1920,1080);try{D.draw(q,ts??D.contact+.3,e.A,e.V,K)}catch(err){S.errors++}STILLS[key]=cv;return cv}
+const SCR=off(),SMALL=off(160,90);
+function drawDeedTo(q,k,lt){const e=L.ev[k],D=DEEDS[e.deed];reset(q);q.fillStyle='#000';q.fillRect(0,0,1920,1080);q.save();try{D.draw(q,Math.max(0,Math.min(5.999,lt)),e.A,e.V,K,{carry:L.states[k].body})}catch(err){S.errors++}q.restore();reset(q)}
+// Flecks, after the jellyfish films: a picture is a cloud of points that gathers as it comes into focus.
+// focus 1 = the picture; focus 0 = mist. Used for what you were not there for, and for a clip arriving in the reel.
+function flecks(src,focus,time){const s=SMALL.getContext('2d');s.drawImage(src,0,0,160,90);const d=s.getImageData(0,0,160,90).data;
+ reset(g);g.fillStyle='#000';g.fillRect(0,0,1920,1080);g.globalCompositeOperation='lighter';const w=1-focus,sz=12+10*w;
+ for(let y=0;y<90;y++)for(let x=0;x<160;x++){const i=(y*160+x)*4,r=d[i],gg=d[i+1],b=d[i+2];if(r+gg+b<36)continue;const h=K.hash(x*.37+y*91.7),h2=K.hash(x*13.1+y*.71);
+  const dx=(Math.sin(time*1.3+h*6.3)*30+(h-.5)*520)*w,dy=(Math.cos(time*1.1+h2*6.3)*30+(h2-.5)*300)*w;
+  g.fillStyle=`rgba(${r},${gg},${b},${.35+.65*focus})`;g.fillRect(x*12+dx-sz/2+6,y*12+dy-sz/2+6,sz,sz)}reset(g)}
+
+// ---------- the player's memory: held clips stand in for LEDGER.memories ----------
+function myMems(k){const st=L.states[Math.min(k,12)];return S.clips.filter(cl=>cl.k<k).map(cl=>{const e=L.ev[cl.k],role=e.A===me?'doer':e.V===me?'victim':'witness',other=role==='doer'?e.V:e.A;
+  return{k:cl.k,deed:e.deed,A:e.A,V:e.V,role,other,ago:k-1-cl.k,weight:Math.max(.3,Math.min(1,cl.dur/2.5)),still:still(e,+(cl.t0+cl.dur/2).toFixed(2))}}).sort((a,b)=>b.weight-a.weight)}
+const present=k=>L.states[k+1].know[me].includes(k);     // the ledger decides who was there: the room, the light, the witness
+
+// ---------- phases: trans → (memory) → deed → conseq, twelve times; then the last join and the reel ----------
+const DUR={memory:2.5,deed:6};
+function durOf(){if(S.phase==='trans')return (TRANS[S.k]&&TRANS[S.k].dur)||2;if(S.phase==='conseq'){const C=CONSEQS[L.ev[S.k].deed];return (C&&C.dur)||3}if(S.phase==='reel')return reelDur();return DUR[S.phase]||1}
+function enter(ph){S.phase=ph;S.lt=0;closeClip();say();sound()}
+function next(){
+ if(S.phase==='trans'){if(S.k>=12)return enter('reel');const e=L.ev[S.k];if((e.A===me||e.V===me)&&myMems(S.k).length&&MEMORIES[me])return enter('memory');return enter('deed')}
+ if(S.phase==='memory')return enter('deed');
+ if(S.phase==='deed'){if(present(S.k))S.seen++;else S.unseen++;return enter('conseq')}
+ if(S.phase==='conseq'){addTrace(S.k);S.k++;return enter('trans')}
+ if(S.phase==='reel'){S.phase='end';S.done=true;finish()}}
+function say(){const el=$('say'),e=L.ev[Math.min(S.k,11)];let a='',b='';
+ if(S.phase==='trans'){a=S.k===0?'the house':S.k>=12?'the last door':'to the next room';b='hold to walk · let go to stop'}
+ if(S.phase==='memory'){a=WHO[me]+' remembers';b='made from what you held'}
+ if(S.phase==='deed'){const here=present(S.k);a=(S.k+1)+' · '+NAMES[S.k]+(S.k===CURTAIN?'':' · '+WHO[e.A]+' to '+WHO[e.V]);b=S.k===CURTAIN?'behind the curtain · nothing to hold':here?'you were there · hold to remember':'you were not there · it stays mist'}
+ if(S.phase==='conseq'){a='what it leaves';b=''}
+ if(S.phase==='reel'){a='your memory of the house';b=S.clips.length?'':'you held nothing'}
+ if(S.phase==='end'){a='the house burns · the memory is yours';b=''}
+ el.innerHTML=(b?'<small>'+b+'</small>':'')+a}
+function sound(){if(!ac)return;const t0=ac.currentTime+.05;try{
+ if(S.phase==='deed'){const e=L.ev[S.k],D=DEEDS[e.deed];D.sound&&D.sound(ac,master,t0,e.A,e.V,K)}
+ if(S.phase==='conseq'){const e=L.ev[S.k],C=CONSEQS[e.deed];C&&C.sound&&C.sound(ac,master,t0,e,L.states[S.k+1],K)}
+ if(S.phase==='memory'){const M=MEMORIES[me];M.sound&&M.sound(ac,master,t0,'beat',myMems(S.k),K)}}catch(err){S.errors++}}
+
+// ---------- holding: one verb, two meanings ----------
+function closeClip(){if(!S.open)return;const cl=S.open;S.open=null;cl.dur=+Math.max(.2,S.lastLt-cl.t0).toFixed(2);if(cl.dur>=.25){S.clips.push(cl);addClipThumb(cl)}$('rec').classList.remove('on')}
+function setHeld(v){if(S.phase==='gate'||S.phase==='end')return;S.held=v;
+ if(v&&S.phase==='deed'&&S.k!==CURTAIN&&present(S.k)&&!S.open){S.open={k:S.k,t0:+S.lt.toFixed(2),dur:0};$('rec').classList.add('on')}
+ if(!v)closeClip()}
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowRight'||e.code==='KeyD'){e.preventDefault();if(!e.repeat)setHeld(true)}});
+addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='ArrowRight'||e.code==='KeyD')setHeld(false)});
+c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);setHeld(true)});
+for(const ev of['pointerup','pointercancel'])c.addEventListener(ev,()=>setHeld(false));
+addEventListener('blur',()=>setHeld(false));
+
+// ---------- the reel: each clip plays for as long as it was held, arriving as flecks ----------
+const reelDur=()=>Math.max(2,S.clips.reduce((a,cl)=>a+cl.dur+.5,0));
+function drawReel(lt){if(!S.clips.length){reset(g);g.fillStyle='#000';g.fillRect(0,0,1920,1080);return}let at=0;for(const cl of S.clips){const d=cl.dur+.5;if(lt<at+d||cl===S.clips[S.clips.length-1]){const u=Math.min(d,lt-at);drawDeedTo(SCR.getContext('2d'),cl.k,cl.t0+Math.max(0,Math.min(cl.dur,u-.5)));
+  if(u<.5)flecks(SCR,K.sm(0,.5,u),lt);else{reset(g);g.drawImage(SCR,0,0)}
+  g.fillStyle='rgba(0,0,0,.55)';g.fillRect(40,40,560,54);g.fillStyle='#e8b85a';g.font='26px ui-monospace,monospace';g.fillText((cl.k+1)+' · '+NAMES[cl.k]+' · '+cl.t0.toFixed(1)+' s, held '+cl.dur.toFixed(1)+' s',56,76);return}at+=d}}
+
+// ---------- drawing the current phase with the film's own modules ----------
+function draw(){const k=S.k,lt=S.lt;reset(g);
+ if(S.phase==='trans'){g.fillStyle='#000';g.fillRect(0,0,1920,1080);g.save();try{TRANS[k]&&TRANS[k].draw(g,lt,{film,ledger:L,k,still,DEEDS,CONSEQS,MEMORIES},K)}catch(err){S.errors++}g.restore()}
+ else if(S.phase==='memory'){g.fillStyle='#000';g.fillRect(0,0,1920,1080);g.save();try{MEMORIES[me].beat(g,lt,myMems(k),L.states[k],K,{still,ledger:L,who:me})}catch(err){S.errors++}g.restore()}
+ else if(S.phase==='deed'){if(present(k)){drawDeedTo(g,k,lt);if(S.open){g.strokeStyle='#c2412d';g.lineWidth=10;g.strokeRect(5,5,1910,1070)}}else{drawDeedTo(SCR.getContext('2d'),k,lt);flecks(SCR,.42,lt)}}
+ else if(S.phase==='conseq'){const e=L.ev[k];g.fillStyle='#000';g.fillRect(0,0,1920,1080);g.save();try{CONSEQS[e.deed].beat(g,lt,e,L.states[k+1],K,{still,ledger:L})}catch(err){S.errors++}g.restore()}
+ else if(S.phase==='reel'||S.phase==='end')drawReel(S.phase==='end'?reelDur():lt);
+ reset(g)}
+let last=performance.now();
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+ if(S.phase!=='gate'&&S.phase!=='end'){
+  // you are the projector's motor between rooms: the join runs only while you hold (it creeps if you never do)
+  const rate=S.phase==='trans'?(S.held?1.6:.35):1;if(S.phase==='trans'&&S.held)S.walked+=dt;
+  S.lt+=dt*rate;S.lastLt=S.lt;const d=durOf();if(S.lt>=d){S.lastLt=d;next()}
+  $('bar').firstElementChild.style.width=(100*(S.k+(S.phase==='reel'?0:Math.min(1,S.lt/durOf())*.25+({trans:0,memory:.25,deed:.5,conseq:.75}[S.phase]||0)*1))/12).toFixed(1)+'%'}
+ if(S.phase!=='gate')draw();requestAnimationFrame(frame)}
+
+// ---------- the two strips ----------
+function addClipThumb(cl){const w=document.createElement('div');w.className='clip';const cv=off(164,92);cv.getContext('2d').drawImage(still(L.ev[cl.k],+(cl.t0+cl.dur/2).toFixed(2)),0,0,164,92);const s=document.createElement('span');s.textContent=(cl.k+1)+' · '+cl.dur.toFixed(1)+'s';w.append(cv,s);$('reel').append(w);w.scrollIntoView({block:'nearest',inline:'end'})}
+function addTrace(k){const e=L.ev[k],C=CONSEQS[e.deed];S.traces.push(k);if(!C||!C.trace)return;const cv=off(164,92),q=cv.getContext('2d');q.fillStyle='#17130e';q.fillRect(0,0,164,92);q.save();try{C.trace(q,{x:22,y:6,w:120,h:80},0,K)}catch(err){}q.restore();cv.title='left by '+NAMES[k];$('traces').append(cv)}
+
+// ---------- the memory lives in the link: film number, tenant, and each clip as deed.start.length ----------
+function link(){const m=S.clips.map(cl=>cl.k.toString(36)+Math.round(cl.t0*10).toString(36).padStart(2,'0')+Math.round(cl.dur*10).toString(36).padStart(2,'0')).join('');return location.origin+location.pathname+'#n='+n+'&as='+me+'&m='+m}
+function parseM(m){const out=[];for(let i=0;i+5<=m.length;i+=5){const k=parseInt(m[i],36),t0=parseInt(m.slice(i+1,i+3),36)/10,dur=parseInt(m.slice(i+3,i+5),36)/10;if(k>=0&&k<12&&k!==CURTAIN&&t0>=0&&t0<6&&dur>0&&t0+dur<=6.05)out.push({k,t0,dur})}return out}
+function finish(){say();$('end').style.display='flex';$('link').value=link();try{history.replaceState(null,'',link())}catch(e){}}
+$('copy').onclick=()=>{const v=$('link').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{$('copy').textContent='Copied'},()=>{$('link').select()})};
+$('again').onclick=()=>{location.hash='';location.reload()};
+
+function start(who,clips){me=who;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.8;master.connect(ac.destination)}catch(e){ac=null}
+ $('gate').style.display='none';$('info').textContent='film '+n.toLocaleString('en-US')+' · you are '+WHO[me]+', who '+HOW[me];
+ if(clips){S.clips=clips;clips.forEach(addClipThumb);S.k=12;enter('reel')}else{S.k=0;enter('trans')}}
+function boot(){L=LEDGER.run(film);$('tofilm').href='film.html?n='+n;$('info').textContent='film '+n.toLocaleString('en-US')+' of 8,916,100,448,256';
+ for(const id of IDS){const b=document.createElement('button');const there=L.ev.filter((e,k)=>L.states[k+1].know[id].includes(k)).length;b.innerHTML='<b>'+WHO[id]+'</b><br><small>'+HOW[id]+' · there for '+there+' of 12</small>';b.onclick=()=>start(id);$('who').append(b)}
+ const m=H.get('m'),as=H.get('as');if(m&&IDS.includes(as)){const clips=parseM(m);if(clips.length){const b=document.createElement('button');b.textContent='Watch the shared memory ('+clips.length+' clips, as '+WHO[as]+')';b.onclick=()=>start(as,clips);$('shared').append(b)}}
+ S.ready=true;if(P.has('autostart'))start(IDS.includes(P.get('as'))?P.get('as'):'O');requestAnimationFrame(frame)}
+let loaded=0;MODS.forEach(src=>{const s=document.createElement('script');s.src=src;s.onload=s.onerror=()=>{if(++loaded===MODS.length)boot()};document.head.appendChild(s)});
+</script></body></html>
