@@ -51,3 +51,43 @@ The pilot of *The Mechanical Riverfront Kingdom* (see `../SERIES.md`). It runs 9
 - **Sounds:** public-domain recordings published before 1926, CC0 or credited CC BY, and synthesis.
 - **Ashton:** never voiced or drawn as a character. The end card credits "after Clark Ashton's Mechanical Riverfront Kingdom" and separates his work from this film's proposal.
 - **Excluded:** no WSB-TV, no GPB, no BooHoo Ramblers.
+
+---
+
+## Amendment 1: the *Cyberiad* model (supersedes where it conflicts)
+
+The user's reference was their own *Cyberiad* cinema (`/home/user/2700-fa26/LAB 7 - CLASSES/cyberiad/` and the film folders beside it), not *Siberiade*. Read `../CYBERIAD.md` first. Then study one film's source whole: `/home/user/2700-fa26/LAB 7 - CLASSES/sixth-sally/film-src/` (`script.js`, `build_sound.py`, `ps.js`, `render.js`, `timing/ps.json`), and the finished `sixth-sally.mp4`. Also look at `seventh-sally/` and `kingdoms-in-a-box/`, Lem's made kingdom whose subjects are real.
+
+### What changes
+- **Length:** 3–5 minutes, not 90 s, as the Cyberiad films run.
+  - The PAE-10 scene stays inside, unchanged: 720 contiguous frames from the score.
+  - Record its start frame in `invariants.json`, and measure the invariants on that passage only.
+- **Story, told by a double act:**
+  - **The Meteorite Vulture:** the skeptic, dry and slow.
+  - **The Eelman:** the enthusiast, quick, who believes in every machine.
+
+  They watch from the hill and argue, and the dialogue carries the exposition. The narrator says little or nothing.
+- **The premise:** the machine does exactly what it was built to do, and that is where the story begins. The Psychic Unity machine manufactures unity, exactly: twelve. The thirteenth is what it did not count on.
+- **Within the 30 s scene, no dialogue:**
+  - The voice on the line (in the ekphrasis) may sound, band-limited like a telephone.
+  - Keep the 9.2 s slot and its surroundings quiet enough for I5.
+  - The double act speaks before and after the scene.
+- **Shape:** year card → dawn on the river, the double act on the hill → the new machines and what they are for (the Bearing of the Burden, the Consecration of Commuters) → the scene → the aftermath argument → Number 13's car leaves under *John Henry* → the sewn scar → an archival interlude toward Part IV.
+- **Apparatus, taken from the Cyberiad:**
+  - a `script.js`-style score of shots (`room`, `cues`, `lines` of `{who, pre, say, line}`, cue times relative to lines);
+  - a `CAST` with a voice, speed and fx for each character;
+  - `build_sound.py` synthesises the voices, writes `timing/*.json`, and makes all sound in code from the same score;
+  - the picture reads the timing;
+  - the running caption along the panel edge, as in the Sixth Sally.
+  - The picture may be drawn in Python, or in a browser canvas rendered with Playwright as in the Cyberiad, whichever serves the Ernst collage better.
+- **Voices: Kokoro, not Piper.** `pip install kokoro-onnx`; the model files are already in `/root/kokoro/` (`kokoro-v1.0.onnx`, `voices-v1.0.bin`), from the kokoro-onnx GitHub release model-files-v1.0.
+  - These voices passed the recogniser: `bm_george`, `bf_emma`, `am_puck`, `am_onyx`.
+  - The Cyberiad used `bm_lewis` (Trurl), `bm_george` (Klapaucius) and `bf_emma` (narrator). Choose voices distinct from the Cyberiad's double act, so the Kingdom has its own.
+  - Record the Kokoro licence (Apache-2.0 model) in `sources.json`.
+- **The speech gate** now covers all dialogue: at least 90 % of content words recovered in order, per character.
+- **Still held:**
+  - the real forms from `../REFERENCE.md`;
+  - the 1924 recordings and their leitmotif roles;
+  - the rights rules;
+  - Ashton is never voiced or drawn.
+- **Delivery:** frame count = duration × 24 exactly, under about 60 MB. Write `script.js` (or `script.json`) and `narration.txt` as the full dialogue, with speakers.

@@ -1,35 +1,18 @@
 # THE MECHANICAL RIVERFRONT KINGDOM
 
-*A Siberiade of Druid Hill.* An animated series for PAELEO, after Clark Ashton's forty-year work on a half-acre promontory beside North Druid Hills Road. The Kingdom, its sculptures, their names and their mythology are Ashton's; this series is an adaptation and needs his blessing before it is shown as one.
+*A Cyberiad of Druid Hill.* An animated series for PAELEO, after Clark Ashton's forty-year work on a half-acre promontory beside North Druid Hills Road. The Kingdom, its sculptures, their names and their mythology are Ashton's; this series is an adaptation and needs his blessing before it is shown as one.
 
-## Why *Siberiade*
+### The model
 
-Andrei Konchalovsky's *Siberiade* (1979, Mosfilm; Grand Prix, Cannes 1979):
-- **One place:** a single village, Yelan.
-- **Two families and three generations, about sixty years:**
-  - the first cuts a road into the taiga toward the horizon;
-  - the second goes off after the revolution;
-  - the third drills for oil and finds it, at the cost of the old cemetery and much of what the village loved, while the village itself is under threat of flooding for a dam.
-- **Between the parts:** archival newsreel marks each leap of time.
-- **Music:** Eduard Artemyev's electronic and rock score.
+The series is built on the user's own *Cyberiad* cinema (`hartswf0/2700-fa26`, Lab 7: 28 films after Lem). See `CYBERIAD.md` for what it does and how it maps here. In short:
+- every machine does exactly what it was built to do, and that is where each part begins;
+- a double act argues through every part: the Meteorite Vulture and the Eelman;
+- each part has a cast with Kokoro voices;
+- one script drives the voices, the timing, the sound and the picture.
 
-Sources: [Wikipedia](https://en.wikipedia.org/wiki/Siberiade), [Encyclopedia.com](https://www.encyclopedia.com/arts/culture-magazines/siberiade), [Slant](https://www.slantmagazine.com/film/siberiade/), [Movie'n'co](https://www.movienco.co.uk/films/siberiade/). The four-part division is widely reported but one review says two, and the newsreel credit is to be confirmed. A recurring immortal old man is remembered from the film, but no page reachable from this session confirmed him.
+An earlier draft of this file read the request as Konchalovsky's *Siberiade*. That was a misreading. Two things from it survive because they suit the Kingdom: the year card that opens each part, and the archival interlude between eras.
 
-Druid Hill already has *Siberiade*'s bones:
-
-| *Siberiade* | The Kingdom |
-|---|---|
-| one village, Yelan | one hill: Land Lot 112, from 973 ft at the curb to 997 ft at the crest |
-| the road cut into the taiga, toward the horizon | the road that became the Mechanical River (the Shallow Ford trail, then North Druid Hills Road) |
-| the oil derrick of the last generation | the Control Tower, which *is* a derrick with a tank (the Faith in Industry emblem), and the Superstructure's energy-trade broadcasts |
-| the cemetery sacrificed for the black treasure | the graveyard enclosure; the "empty shells of men" on the southern slope |
-| generations of two families | generations of sculptures, each born in a dated epoch: Adam (1989), the Eelman (1993), Boundary (1994), Faith in Industry (1996), the Superstructure (1997–2002), the Stoves (2007–), the Battle (2014), the Transmitters (latest) |
-| newsreel between the parts | archival interludes between the eras, cut in the A Movie (ALLWAYS 069) language from public-domain film |
-| Artemyev's electronic score against folk song | synthesised drones and sequences against public-domain Georgia string band and sacred song |
-
-The difference that makes it Ashton's: *Siberiade* is about people who build and are used up by history. In the Kingdom, the **iron figures are the generations**. They outlast the people who pass below them, and they remember.
-
-## The shape
+# The shape
 
 **Prologue, then eight parts, each called after the generation of figures it introduces.** Every part:
 - opens on a **year card**, as the historical markers do: raised capitals on grey metal, the emblem at the top;
@@ -54,8 +37,8 @@ All are Ashton's figures. Each has a fixed form taken from `REFERENCE.md`, a sou
 
 | Character | Form | Voice and sound | What it wants, what it refuses |
 |---|---|---|---|
-| **The Meteorite Vulture** (the witness and narrator) | a cast vulture on a pole, mossy grey-green; it never flies, but between cuts it is on a different pole | the narrator: a slow, low neural voice (Piper), close and dry; one hiss in the whole series | wants to see how it ends; refuses to hurry |
-| **The Eelman** | flat cut-steel eel, human profile with sideburns and a pointed hat, an eye cut through, a barbed tail | a gliding tone like a pedal steel, never a word until Part VIII | wants to pierce into a mind; refuses to be owned |
+| **The Meteorite Vulture** (one half of the double act; the skeptic) | a cast vulture on a pole, mossy grey-green; it never flies, but between cuts it is on a different pole | a slow, low Kokoro voice, dry; one hiss in the whole series | wants to see how it ends; refuses to hurry or to believe |
+| **The Eelman** (the other half; the enthusiast) | flat cut-steel eel, human profile with sideburns and a pointed hat, an eye cut through, a barbed tail | a quick, bright Kokoro voice over a gliding tone like a pedal steel | believes in every machine; wants to pierce into a mind; refuses to be owned |
 | **The souls** | small cut-steel eels with human profile heads, hung on hooks | each its own pitch; as a congregation, open fourths and fifths | want to rise; can be held in step |
 | **Number 13** | a small eel that has swallowed the hook and broken the line | no voice; his theme is the 1924 *John Henry* (Gid Tanner and Riley Puckett) | wants to go back to his car; refuses the hoist |
 | **Adam** | life-sized iron man, flat and riveted, facing the road | iron ringing when struck; never speaks | wants to be seen; refuses to be carried away |
@@ -69,7 +52,7 @@ All are Ashton's figures. Each has a fixed form taken from `REFERENCE.md`, a sou
 
 ## Recurring motifs
 
-These are the ones that bind the parts, as the road, the derrick and the cemetery bind *Siberiade*:
+These are the ones that bind the parts, as the double act and the machines bind the *Cyberiad*:
 - **The road and river.** Every part opens on it at a different date, and it gets wider and louder.
 - **The hole in the sky and its stitching.** The sky keeps its scars. By Part VIII it looks like a work shirt mended for thirty years.
 - **The hook:** the Redemption Chandelier's hook. Is the hook that saves you the hook you must escape?
@@ -80,7 +63,7 @@ These are the ones that bind the parts, as the road, the derrick and the cemeter
 
 ## Music and voices
 
-**The score, after Artemyev:**
+**The score, made in code from the script, as in the *Cyberiad*:**
 - synthesised drones, slow sequences and filtered noise built from the machines' own sounds;
 - set against public-domain Georgia recordings published before 1926;
 - with sacred song sung in the open, unaccompanied style of shape-note singing.
@@ -97,7 +80,7 @@ These are the ones that bind the parts, as the road, the derrick and the cemeter
 | The Dogmatizer | a single-note hymn on a line; its words are F. M. Lehman's *The Royal Telephone* (1919, public domain) | the Berge Sisters' recording is the hoped-for source, if it can be reached and dated |
 
 **Voices:**
-- **Neural speech:** Piper voices (rhasspy/piper-voices, MIT-licensed engine). In a test, an offline recogniser transcribed four of them word for word. Every voice in the series must pass the same check: a recogniser gets the words.
+- **Neural speech:** Kokoro (kokoro-onnx), the *Cyberiad*'s engine, with one voice per character. Piper is the fallback. In tests here, an offline recogniser transcribed both engines' voices word for word, and every voice in the series must pass the same check: a recogniser gets the words.
 - **Narration:** written for this series, spare and in the present tense, a witness's account. It never puts words in Ashton's mouth. Short phrases from his markers are quoted with credit.
 - **Better still:** real voices.
   - The artist reading the Vulture.
