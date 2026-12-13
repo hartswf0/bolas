@@ -120,6 +120,10 @@ def vpose(shot, t):
             toggles += [a + .45, b + 1.1]
         elif l.get('key') and 'go home' in s:        # turns its head away, looks up, and stays turned
             toggles += [a + .3]; pitch += 10 * ease((t - a - .3) / .6)
+        elif 'see how it ends' in s:                 # turns to watch the sky, and keeps watching
+            toggles += [a + 1.1]; pitch += 8 * ease((t - a - 1.1) / .8)
+        elif 'gets you' in s:                        # looks away from the Eelman, and back
+            toggles += [a + .25, b + .6]
         else:
             pitch += LOOK[k % len(LOOK)] * ease((t - a + .15) / .35) * (1 - ease((t - b - .3) / .4))
         if any(x in s for x in SHRUG): shrug += bump(t, b - .55, .75)
@@ -128,7 +132,7 @@ def vpose(shot, t):
         u = (t - a) / .32
         if u >= .5: flips += 1
         if 0 <= u <= 1: sx = min(sx, max(.14, abs(math.cos(math.pi * u))))
-    nod = -8.0 * e * math.sin(t * 4.6) - 1.4 * math.sin(t * .7) + count
+    nod = -10.0 * e * math.sin(t * 4.6) - 1.6 * math.sin(t * .7) + count
     return dict(e=e, gape=int(round(min(16.0, 20 * e) / 2)) * 2, nod=nod, pitch=pitch, flip=flips % 2 == 1, sx=sx,
                 shrug=shrug, lean=-3.5 * es)
 
@@ -147,7 +151,8 @@ def vulture(P, shot, t, x, foot, height, pole_on=True, shadow=None, up=0.0, rec=
     hx = x + dx * math.cos(th) + dy * math.sin(th); hy = foot - dx * math.sin(th) + dy * math.cos(th)
     h = K.vulture_head(height, ps['gape'], ps['flip'])
     if ps['sx'] < .995: h = F.squash(h, ps['sx'], 1)
-    rot = ps['nod'] + ps['pitch'] + up + lean
+    k = max(1.0, 250.0 / height)                                         # small in the frame: act bigger
+    rot = ps['nod'] * k + ps['pitch'] + up + lean
     hr = F.rotate(h, rot if not ps['flip'] else -rot + 2 * lean)
     if shadow:
         sdx, sdy, k = shadow

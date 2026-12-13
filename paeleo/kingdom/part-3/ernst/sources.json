@@ -1,6 +1,6 @@
 {
  "film": "film.mp4 · The Mechanical Riverfront Kingdom · Part III · Faith in Industry (1996) · pilot",
- "rights_summary": "Every outside picture is an engraving published 1789-1876 or a film published 1904-1906, public domain in the US by publication before 1931; the two recordings were published in 1924 and are public domain under the Music Modernization Act. The voices are synthesised with Kokoro (Apache-2.0). No CC-BY material is used. Nothing outside is presented as Druid Hill, Atlanta or Ashton: the archive film is labelled with its own place and year. No WSB-TV, GPB or BooHoo Ramblers material. Clark Ashton's sculptures were consulted from photographs only; none is reproduced, traced or pasted; he is never voiced or drawn.",
+ "rights_summary": "Every outside picture is an engraving published 1789-[1890?] or a film published 1904-1906, public domain in the US by publication before 1931; the two recordings were published in 1924 and are public domain under the Music Modernization Act. The voices are synthesised with Kokoro (Apache-2.0). No CC-BY material is used. Nothing outside is presented as Druid Hill (DeKalb County, Georgia), Atlanta or Ashton: the archive film is labelled with its own place and year, and no Kingdom heading or year is printed over it. No WSB-TV, GPB or BooHoo Ramblers material. Clark Ashton's sculptures were consulted from photographs only; none is reproduced, traced or pasted; he is never voiced or drawn.",
  "fragments": [
   {
    "key": "derrick",
@@ -191,7 +191,37 @@
    ],
    "kept_in": "sources/plates/eel_weir.jpg",
    "pd_basis": "Published London 1836; Yarrell died 1856: public domain in the US (before 1931) and worldwide. archive.org possible-copyright-status: NOT_IN_COPYRIGHT.",
-   "used_as": "the Burden in 'rites': the vignette of eel-bucks on a weir, cut on the polygon (170,145)-(750,88)-(752,395)-(170,395), 420 px wide, let down on drawn chains onto the cars' roofs",
+   "used_as": "the Burden in 'rites': the vignette of eel-bucks on a weir, cut on the polygon (170,145)-(750,88)-(752,395)-(170,395), 420 px wide, cropped to the polygon's box, let down on drawn chains until it lands on two cars' roofs (they sag 4 px; the river slows)",
+   "transformations": [
+    "converted to greyscale",
+    "cropped to the region given (plate pixels of the rendered page)",
+    "levels (black and white points at percentiles), gamma; unsharp mask where noted in build/lib/frag.py",
+    "resampled with Lanczos to the size used",
+    "printed in the film's one ink on its one paper, with the shared grain and vignette"
+   ]
+  },
+  {
+   "key": "ground",
+   "kind": "engraving",
+   "title": "The Doré Bible Gallery: containing one hundred superb illustrations",
+   "plate_caption": "the foreground plain of plate 59, the flight into Egypt",
+   "maker": "Gustave Doré (designer); wood engravings by his engravers (H. Pisan and others, as signed on the plates)",
+   "year": "[1890?]",
+   "publication": "Philadelphia: Henry Altemus, [1890?] (University of Toronto copy)",
+   "archive_id": "dorbiblegaller00doruoft",
+   "url": "https://archive.org/details/dorbiblegaller00doruoft",
+   "fetched_via": "https://archive.org/cors/dorbiblegaller00doruoft/dorbiblegaller00doruoft.pdf (whole PDF; page rendered with pdftoppm)",
+   "pdf_page": 251,
+   "dpi": 200,
+   "region_box_px": [
+    105,
+    1690,
+    1470,
+    1915
+   ],
+   "kept_in": "sources/plates/ground.jpg",
+   "pd_basis": "Published Philadelphia [1890?]; Doré died 1883: public domain in the US (published before 1931) and worldwide. archive.org possible-copyright-status: NOT_IN_COPYRIGHT.",
+   "used_as": "the hill (in place of the builder's ruled hill) and the far plain in the close setups: the foreground plain of plate 59, box (105,1690)-(1470,1915) of page 251, 960 px wide, lightened to 30-100 % paper",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -205,7 +235,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 1 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -221,7 +251,7 @@
    ],
    "kept_in": "sources/plates/shade_01.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -235,7 +265,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 2 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -251,7 +281,7 @@
    ],
    "kept_in": "sources/plates/shade_02.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -265,7 +295,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 3 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -281,7 +311,7 @@
    ],
    "kept_in": "sources/plates/shade_03.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -295,7 +325,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 4 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -311,7 +341,7 @@
    ],
    "kept_in": "sources/plates/shade_04.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -325,7 +355,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 5 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -341,7 +371,7 @@
    ],
    "kept_in": "sources/plates/shade_05.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -355,7 +385,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 6 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -371,7 +401,7 @@
    ],
    "kept_in": "sources/plates/shade_06.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -385,7 +415,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 7 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -401,7 +431,7 @@
    ],
    "kept_in": "sources/plates/shade_07.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -415,7 +445,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 8 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -431,7 +461,7 @@
    ],
    "kept_in": "sources/plates/shade_08.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -445,7 +475,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 9 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -461,7 +491,7 @@
    ],
    "kept_in": "sources/plates/shade_09.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -475,7 +505,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 10 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -491,7 +521,7 @@
    ],
    "kept_in": "sources/plates/shade_10.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -505,7 +535,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 11 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -521,7 +551,7 @@
    ],
    "kept_in": "sources/plates/shade_11.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -535,7 +565,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 12 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -551,7 +581,7 @@
    ],
    "kept_in": "sources/plates/shade_12.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -565,7 +595,7 @@
    "kind": "engraving",
    "title": "Essays on Physiognomy, for the promotion of the knowledge and the love of mankind, vol. 2",
    "plate_caption": "a shade (silhouette), plate 13 of the shades section, vol. 2 pp. 123 ff.",
-   "maker": "Johann Caspar Lavater; translated by Thomas Holcroft; engravings after the German edition",
+   "maker": "Johann Caspar Lavater (English edition; translator not named in the archive record)",
    "year": "1789",
    "publication": "London: G. G. J. and J. Robinson, 1789 (Wellcome Collection copy)",
    "archive_id": "b33486852_0002",
@@ -581,7 +611,7 @@
    ],
    "kept_in": "sources/plates/shade_13.png",
    "pd_basis": "Published London 1789: public domain in the US (published before 1931) and worldwide. archive.org rights field: Public Domain Mark (Wellcome Collection copy).",
-   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 32-34 px in the close shots)",
+   "used_as": "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -615,6 +645,96 @@
    ]
   },
   {
+   "key": "sky_dawn",
+   "kind": "engraving",
+   "title": "The Doré Bible Gallery: containing one hundred superb illustrations",
+   "plate_caption": "the sky of plate 59, the flight into Egypt",
+   "maker": "Gustave Doré (designer); wood engravings by his engravers (H. Pisan and others, as signed on the plates)",
+   "year": "[1890?]",
+   "publication": "Philadelphia: Henry Altemus, [1890?] (University of Toronto copy)",
+   "archive_id": "dorbiblegaller00doruoft",
+   "url": "https://archive.org/details/dorbiblegaller00doruoft",
+   "fetched_via": "https://archive.org/cors/dorbiblegaller00doruoft/dorbiblegaller00doruoft.pdf (whole PDF; page rendered with pdftoppm)",
+   "pdf_page": 251,
+   "dpi": 200,
+   "region_box_px": [
+    110,
+    205,
+    1480,
+    600
+   ],
+   "kept_in": "sources/plates/sky_dawn.jpg",
+   "pd_basis": "Published Philadelphia [1890?]; Doré died 1883: public domain in the US (published before 1931) and worldwide. archive.org possible-copyright-status: NOT_IN_COPYRIGHT.",
+   "used_as": "the dawn sky: plate 59's sky (the flight into Egypt), box (110,205)-(1480,600) of page 251, gamma .9, 960 x 380 px, ink at 85 %",
+   "transformations": [
+    "converted to greyscale",
+    "cropped to the region given (plate pixels of the rendered page)",
+    "levels (black and white points at percentiles), gamma; unsharp mask where noted in build/lib/frag.py",
+    "resampled with Lanczos to the size used",
+    "printed in the film's one ink on its one paper, with the shared grain and vignette"
+   ]
+  },
+  {
+   "key": "sky_day",
+   "kind": "engraving",
+   "title": "The Doré Bible Gallery: containing one hundred superb illustrations",
+   "plate_caption": "the sky of plate 25, Samson slaying the lion",
+   "maker": "Gustave Doré (designer); wood engravings by his engravers (H. Pisan and others, as signed on the plates)",
+   "year": "[1890?]",
+   "publication": "Philadelphia: Henry Altemus, [1890?] (University of Toronto copy)",
+   "archive_id": "dorbiblegaller00doruoft",
+   "url": "https://archive.org/details/dorbiblegaller00doruoft",
+   "fetched_via": "https://archive.org/cors/dorbiblegaller00doruoft/dorbiblegaller00doruoft.pdf (whole PDF; page rendered with pdftoppm)",
+   "pdf_page": 115,
+   "dpi": 200,
+   "region_box_px": [
+    95,
+    245,
+    1465,
+    830
+   ],
+   "kept_in": "sources/plates/sky_day.jpg",
+   "pd_basis": "Published Philadelphia [1890?]; Doré died 1883: public domain in the US (published before 1931) and worldwide. archive.org possible-copyright-status: NOT_IN_COPYRIGHT.",
+   "used_as": "the day sky of every shot and close setup: plate 25's sky (Samson slaying the lion), box (95,245)-(1465,830) of page 115 at 200 dpi, levelled 1-99.5 %, gamma .85, 960 x 410 px (stretched to 518 px deep for the machine inserts), its ink taken at 80 %",
+   "transformations": [
+    "converted to greyscale",
+    "cropped to the region given (plate pixels of the rendered page)",
+    "levels (black and white points at percentiles), gamma; unsharp mask where noted in build/lib/frag.py",
+    "resampled with Lanczos to the size used",
+    "printed in the film's one ink on its one paper, with the shared grain and vignette"
+   ]
+  },
+  {
+   "key": "sky_night",
+   "kind": "engraving",
+   "title": "The Doré Bible Gallery: containing one hundred superb illustrations",
+   "plate_caption": "the sky of plate 44, Isaiah",
+   "maker": "Gustave Doré (designer); wood engravings by his engravers (H. Pisan and others, as signed on the plates)",
+   "year": "[1890?]",
+   "publication": "Philadelphia: Henry Altemus, [1890?] (University of Toronto copy)",
+   "archive_id": "dorbiblegaller00doruoft",
+   "url": "https://archive.org/details/dorbiblegaller00doruoft",
+   "fetched_via": "https://archive.org/cors/dorbiblegaller00doruoft/dorbiblegaller00doruoft.pdf (whole PDF; page rendered with pdftoppm)",
+   "pdf_page": 191,
+   "dpi": 200,
+   "region_box_px": [
+    105,
+    230,
+    1455,
+    625
+   ],
+   "kept_in": "sources/plates/sky_night.jpg",
+   "pd_basis": "Published Philadelphia [1890?]; Doré died 1883: public domain in the US (published before 1931) and worldwide. archive.org possible-copyright-status: NOT_IN_COPYRIGHT.",
+   "used_as": "the night sky: plate 44's sky (Isaiah), box (105,230)-(1455,625) of page 191, 960 x 400 px; enlarged 4x (a 240 x 135 region) behind the scar in the close insert",
+   "transformations": [
+    "converted to greyscale",
+    "cropped to the region given (plate pixels of the rendered page)",
+    "levels (black and white points at percentiles), gamma; unsharp mask where noted in build/lib/frag.py",
+    "resampled with Lanczos to the size used",
+    "printed in the film's one ink on its one paper, with the shared grain and vignette"
+   ]
+  },
+  {
    "key": "vulture",
    "kind": "engraving",
    "title": "A History of British Birds, vol. 1",
@@ -635,7 +755,7 @@
    ],
    "kept_in": "sources/plates/vulture.jpg",
    "pd_basis": "Published London 1843; Yarrell died 1856: public domain in the US (before 1931) and worldwide. archive.org possible-copyright-status: NOT_IN_COPYRIGHT.",
-   "used_as": "the Meteorite Vulture: cut along a drawn contour polygon (kit.VULT_POLY_Q x 4.04); the head and neck cut separately above row 307 so the head can nod on a pivot; 150-210 px tall, on a drawn pole",
+   "used_as": "the Meteorite Vulture: cut along a drawn contour polygon (kit.VULT_POLY_Q x 4.04); the head and neck cut separately above row 307 so the head can nod, pitch and turn (mirrored, through edge-on) on a pivot; the lower mandible cut from the head along the line of the mouth so the bill opens on the voice; the body breathes and shrugs (scaled 1-7 % about the feet) and leans (rotated about the feet); 150-520 px tall, on drawn poles",
    "transformations": [
     "converted to greyscale",
     "cropped to the region given (plate pixels of the rendered page)",
@@ -661,11 +781,11 @@
    "kept_in": "sources/film/market_cars.mp4 (the trim made for the A Movie film, copied with its provenance: sources/market_cars.mp4 of paeleo/two-holes/a069-a-movie)",
    "source_seconds_used": [
     103.0,
-    107.0
+    106.5
    ],
    "interlude_seconds": [
     0.0,
-    4.0
+    3.5
    ],
    "label_printed": "MARKET STREET, SAN FRANCISCO · 1906",
    "transformations": [
@@ -674,7 +794,7 @@
     "levels 3-98 %, gamma 1.1; toned to the film's one ink and one paper",
     "a small gate flicker and 0-2 hairlines per frame",
     "set in a ruled frame with its place and year printed under it",
-    "the last clip draws in to a 61x46 px square hung in a ruled sky over its last 2.2 s"
+    "the last clip draws in to a 61x46 px square hung in a ruled sky (interlude 9.6-10.8 s); the film then cuts into the square, to the switchboard (own drawing); no Kingdom heading or year is printed over any archive frame"
    ]
   },
   {
@@ -694,11 +814,11 @@
    "kept_in": "sources/film/generator_hook.mp4 (the trim made for the A Movie film, copied with its provenance: sources/generator_hook.mp4 of paeleo/two-holes/a069-a-movie)",
    "source_seconds_used": [
     111.0,
-    115.0
+    114.5
    ],
    "interlude_seconds": [
-    4.0,
-    8.0
+    3.5,
+    7.0
    ],
    "label_printed": "WESTINGHOUSE WORKS, PITTSBURGH · 1904",
    "transformations": [
@@ -707,7 +827,7 @@
     "levels 3-98 %, gamma 1.1; toned to the film's one ink and one paper",
     "a small gate flicker and 0-2 hairlines per frame",
     "set in a ruled frame with its place and year printed under it",
-    "the last clip draws in to a 61x46 px square hung in a ruled sky over its last 2.2 s"
+    "the last clip draws in to a 61x46 px square hung in a ruled sky (interlude 9.6-10.8 s); the film then cuts into the square, to the switchboard (own drawing); no Kingdom heading or year is printed over any archive frame"
    ]
   },
   {
@@ -727,11 +847,11 @@
    "kept_in": "sources/film/coil_winding.mp4 (the trim made for the A Movie film, copied with its provenance: sources/coil_winding.mp4 of paeleo/two-holes/a069-a-movie)",
    "source_seconds_used": [
     37.0,
-    41.5
+    47.0
    ],
    "interlude_seconds": [
-    8.0,
-    12.5
+    7.0,
+    17.0
    ],
    "label_printed": "WESTINGHOUSE WORKS, PITTSBURGH · 1904",
    "transformations": [
@@ -740,40 +860,7 @@
     "levels 3-98 %, gamma 1.1; toned to the film's one ink and one paper",
     "a small gate flicker and 0-2 hairlines per frame",
     "set in a ruled frame with its place and year printed under it",
-    "the last clip draws in to a 61x46 px square hung in a ruled sky over its last 2.2 s"
-   ]
-  },
-  {
-   "key": "aisle",
-   "kind": "film",
-   "title": "Panorama of Machine Co. Aisle",
-   "maker": "G. W. \"Billy\" Bitzer, camera; American Mutoscope & Biograph Co. (Westinghouse Works series)",
-   "year": 1904,
-   "place": "Westinghouse Machine Co. works, Pittsburgh area, Pennsylvania",
-   "as_filmed": "a travelling view down a machine-shop aisle",
-   "archive_id": "PanoramaOfMachineCoAisle1904",
-   "url": "https://archive.org/details/PanoramaOfMachineCoAisle1904",
-   "file": "Panorama-of-Machine-Co-Aisle-1904.mp4",
-   "loc_mirror": "https://archive.org/details/loc-film-96522104-panorama-of-machine-co-aisle-westinghouse-co-works",
-   "pd_basis": "United States public domain: a film published in the United States in 1904, before 1931 (all US copyright terms for works published before 1931 have expired). Library of Congress rights statement, as carried on the archive.org mirror loc-film-96522104-panorama-of-machine-co-aisle-westinghouse-co-works: \"Public domain. American film first published before 1926. Library of Congress rights advisory: the Library is not aware of any U.S. copyright protection for this film.\"",
-   "third_party_transformation": null,
-   "kept_in": "sources/film/aisle.mp4 (the trim made for the A Movie film, copied with its provenance: sources/aisle.mp4 of paeleo/two-holes/a069-a-movie)",
-   "source_seconds_used": [
-    16.0,
-    20.5
-   ],
-   "interlude_seconds": [
-    12.5,
-    17.0
-   ],
-   "label_printed": "WESTINGHOUSE MACHINE CO., PITTSBURGH · 1904",
-   "transformations": [
-    "the A Movie trim: decoded, greyscale, scaled (see its ledger)",
-    "resampled to 24 fps and 560x420 (Lanczos)",
-    "levels 3-98 %, gamma 1.1; toned to the film's one ink and one paper",
-    "a small gate flicker and 0-2 hairlines per frame",
-    "set in a ruled frame with its place and year printed under it",
-    "the last clip draws in to a 61x46 px square hung in a ruled sky over its last 2.2 s"
+    "the last clip draws in to a 61x46 px square hung in a ruled sky (interlude 9.6-10.8 s); the film then cuts into the square, to the switchboard (own drawing); no Kingdom heading or year is printed over any archive frame"
    ]
   }
  ],
@@ -875,8 +962,8 @@
   "cast": {
    "V": {
     "name": "The Meteorite Vulture",
-    "voice": "am_onyx",
-    "speed": 0.84,
+    "voice": "am_santa",
+    "speed": 0.86,
     "fx": "dry"
    },
    "E": {
@@ -898,7 +985,7 @@
    "fx 'line' (the Dogmatizer): band 320-3300 Hz, soft clip",
    "room reverbs per shot (synthesised impulse responses)"
   ],
-  "note": "Voices chosen to differ from the Cyberiad films (bm_lewis, bm_george, bf_emma)."
+  "note": "Pilot round 1: the Vulture is am_santa, the one American male voice used in no Cyberiad film script (am_onyx, its round-0 voice, is Pugg in the Sixth Sally). am_michael (the Dogmatizer) is also heard in a Cyberiad film; it speaks only through a telephone band here."
  },
  "words": {
   "dialogue": "written for this film (build/script.json; narration.txt)",
@@ -916,7 +1003,10 @@
    "title": "The Royal Telephone",
    "maker": "F. M. Lehman",
    "year": "1919",
-   "words": "Central's never busy, always on the line",
+   "words": [
+    "Central's never busy, always on the line (the interlude)",
+    "Telephone to glory, oh what joy divine! I can feel the current moving on the line (the voice on the line in the held scene, repeated)"
+   ],
    "basis": "published 1919, before 1931: public domain in the US"
   },
   "ekphrasis": "the PAE-10 ekphrasis (paeleo/two-holes/EKPHRASIS.txt), printed sentence by sentence in the caption strip during the held scene"
@@ -934,23 +1024,25 @@
   }
  ],
  "own_drawing": [
-  "the ruled skies (day and night), the hill contours, grass ticks, stakes and chains",
-  "the low sun and its rays (dawn)",
+  "the hill crest, grass ticks, stakes and chains (the skies and the hill are found: the Doré Bible Gallery)",
   "the saw blade, poles, collars, the needle mast, cross-arm, needle and thread",
   "the rusted tank on the derrick",
   "the chandelier hook",
   "the cars (1990s sedans, hatched)",
   "the souls' hooks and eye cuts; Number 13's swallowed hook and broken line; the Eelman's hat and barbs",
   "the torn hole and its rim, the square: prick, knife line, flap, switchboard behind it, the five stitches and the scar",
-  "the switchboard jacks",
+  "the switchboard jacks, and the switchboard close in the interlude (jacks, rails, cords, a shelf)",
+  "the numerals of the count",
+  "the consecration's rays and halos",
+  "the Eelman's mouth (a wedge cut through the steel)",
   "the year-card marker and the Faith in Industry emblem",
   "the caption strip, plate rule, grain and vignette",
   "the archive plate frame and the ruled sky of the interlude"
  ],
  "own_sound": [
   "the river (filtered noise), the congregation chords, the Eelman glide, saw ring, derrick thump, needle ticks, the sequence under the machines",
-  "the held scene: strokes, rips, bell chord at 11.0 s, soul hums, knife, the voice on the line (formant glides, telephone band), chain clicks, hook clunk, ratchet, five punches, snap, fall, engine",
-  "crickets at night, the projector at 18 frames a second, the radio wow"
+  "the held scene: strokes, rips, bell chord at 11.0 s, soul hums, knife, chain clicks, hook clunk, ratchet, five punches, snap, fall, engine; the voice on the line is the Dogmatizer's Kokoro voice saying the hymn's words, band-limited 320-3000 Hz, repeated, low",
+  "crickets at night, the projector at 18 frames a second, the radio wow, the switchboard relays"
  ],
  "consulted_not_used": [
   {

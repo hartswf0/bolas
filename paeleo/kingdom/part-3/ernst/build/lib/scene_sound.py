@@ -164,7 +164,7 @@ def build(sc, line_voice=None):
     v0, v1 = ev('line_down'), ev('voice_stops')
     vl = voice_line(v1 - v0, rng, sc['voice_hz'])
     if line_voice is not None:
-        vl = line_loop(v1 - v0, line_voice, float(np.sqrt(np.mean(vl ** 2))) * .8)
+        vl = line_loop(v1 - v0, line_voice, float(np.sqrt(np.mean(vl ** 2))) * 4.5)
     add2(out, v0, pan(vl, P(S.LINE_X)), .6)
     # the hook
     h0, h1 = ev('hook_down'), ev('hook_stops')

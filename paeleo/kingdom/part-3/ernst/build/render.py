@@ -20,7 +20,7 @@ TOOLS = os.path.abspath(os.path.join(ROOT, '..', '..', '..', 'two-holes', 'tools
 sys.path[:0] = [os.path.join(HERE, 'lib'), os.path.join(HERE, 'series'), TOOLS]
 TMP = os.path.join(HERE, 'tmp'); os.makedirs(TMP, exist_ok=True)
 FPS = 24
-CRF = 20
+CRF = 21
 lab_shape = (540, 960)
 
 # the held scene's caption: the PAE-10 ekphrasis, sentence by sentence, at its events (score seconds)
@@ -191,7 +191,7 @@ def segment(args):
         if SH.LAST: boxes[f] = dict(SH.LAST)
         p.stdin.write(np.ascontiguousarray(rgb).tobytes())
         if lab is not None and sc0 <= f < sc0 + 720: meter.frame(f - sc0, lab[::2, ::2])
-        if f in sf: Image.fromarray(rgb).save(os.path.join(ROOT, 'stills', f'still_{f:05d}_{sf[f]}.jpg'), quality=90)
+        if f in sf: Image.fromarray(rgb).save(os.path.join(ROOT, 'stills', f'still_{f:05d}_{sf[f]}.jpg'), quality=84)
     p.stdin.close(); p.wait()
     return k, out, meter.rows, boxes, time.time() - t0
 

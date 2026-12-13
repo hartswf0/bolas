@@ -23,6 +23,9 @@ SC = C.score(); FR = SC['frames']
 T_CUT = C.ev(SC, 'hole2_opens'); T_LINE = C.ev(SC, 'line_down'); T_ST5 = C.ev(SC, 'stitch_5')
 T_HOOK0, T_HOOK1 = C.ev(SC, 'hook_down'), C.ev(SC, 'hook_stops'); T_REACH = C.ev(SC, 'stitcher_reaches')
 G_FALL = 2600.0
+SWAY = np.array([[fr_['souls'][i]['sway'] for i in range(13)] for fr_ in FR])
+VEL = np.gradient(SWAY, axis=0)
+VEL = VEL / np.maximum(np.abs(VEL[int(9.6 * 24):int(13.4 * 24)]).max(0), 1e-6)
 KNOT = (S.LINE_X, 150)
 
 
@@ -299,6 +302,11 @@ def line_hook(P, fr, t, souls_at):
     return out
 
 
+def _cx(c):
+    m = c.alpha > .5; xs = np.nonzero(m)[1]
+    return float(xs.mean()) - c.anchor[0] if len(xs) else 0.0
+
+
 # ------------------------------------------------------------------ one frame
 def frame(f, river_shift=None, rust=None):
     """rust: an optional H x W array; Number 13's mark (its head, and its soul in the car window) is written into it,
@@ -347,13 +355,16 @@ def frame(f, river_shift=None, rust=None):
         locked = s['state'] == 'LOCKED'
         c = K.soul(i)
         if not locked and i % 2: c = c.flip()                    # free: each its own way; held: all face the line
-        # the lean follows the swing a quarter second late, as a hanging thing does: at the unison all twelve lean
-        # the same way at once; before and after it each leans its own way (critic round 1, repair 11)
-        lag = FR[max(0, f - 6)]['souls'][i]['sway']
-        tilt = -22.0 * lag * s['out']
+        # the lean leads the swing by an eighth of its period (sway plus its own normalised speed): at the unison, when
+        # every swing passes the middle together, all twelve lean the same way at once; before and after it each leans
+        # its own way (critic round 1, repair 11)
+        tilt = -16.0 * (SWAY[f, i] + VEL[f, i]) * s['out']
         if s['state'] in ('RISING', 'DESCENDING'): tilt += 6 * math.sin(t * 7 + i)
         cr = F.rotate(c, tilt, c.anchor)
-        a = F.paste(P, cr, p[0], p[1], flat=.9 if locked else 0.0)
+        # the lean turns the figure about its hook; its mass is set back over the score's x, so the lean shows the swing
+        # without moving where the soul is (the Meter reads the souls' centres: they stay the score's)
+        dx = _cx(cr) - _cx(c)
+        a = F.paste(P, cr, p[0] - dx, p[1], flat=.9 if locked else 0.0)
         lab[a > .5] = C.SOUL + i
     p = souls_at[12]
     if p is not None:                                             # Number 13: on its side, its back to the hook

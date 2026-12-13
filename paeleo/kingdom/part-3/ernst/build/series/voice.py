@@ -6,7 +6,7 @@
   gate(lines, words)         -> per-speaker and overall recall, matching each line to the recogniser's words by time
 
 A CAST member is {name, voice, speed, fx}. Parts I-VIII keep the Kingdom's double act on the same voices:
-the Meteorite Vulture am_onyx (slow), the Eelman am_puck (quick), and the Super Dogmatizer am_michael on a line."""
+the Meteorite Vulture am_santa (slow; am_onyx until pilot round 1, but that is Pugg in the Cyberiad), the Eelman am_puck (quick), and the Super Dogmatizer am_michael on a line."""
 import os, re, hashlib, numpy as np
 from scipy.signal import butter, sosfilt, resample_poly
 

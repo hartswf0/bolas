@@ -20,6 +20,7 @@ BOOK_BASIS = {
     'yarrell_fishes2': "Published London 1836; Yarrell died 1856: public domain in the US (before 1931) and worldwide. archive.org possible-copyright-status: NOT_IN_COPYRIGHT.",
     'yarrell_birds1': "Published London 1843; Yarrell died 1856: public domain in the US (before 1931) and worldwide. archive.org possible-copyright-status: NOT_IN_COPYRIGHT.",
     'henry_petroleum': "Published Philadelphia 1873: public domain in the US (before 1931). archive.org possible-copyright-status: NOT_IN_COPYRIGHT.",
+    'dore_bible': "Published Philadelphia [1890?]; Doré died 1883: public domain in the US (published before 1931) and worldwide. archive.org possible-copyright-status: NOT_IN_COPYRIGHT.",
 }
 COMMONS = {
     'singer_1851': dict(title='The Singer Machine, August 12, 1851', maker='unsigned wood engraving, Scientific American', year='1851',
@@ -34,15 +35,26 @@ USES = {
     'shade': "a soul's head: the shade cut at the chin (silhouette threshold .35, the largest component, cropped at 70 % of its height), "
              "set on a Yarrell eel body as a hybrid (build/lib/kit.py hybrid); an eye cut through; an iron hook drawn through the crown. "
              "Shades 1-12 are the twelve souls (in the order kit.SOUL_SHADES), shade 2 is also the Eelman's head, shade 13 is Number 13's; "
-             "also printed small in the car windows (13 px; 32-34 px in the close shots)",
+             "also printed small in the car windows (13 px; 24 px in the close road shots). Shade 13 (Number 13's head) is Number 13's mark: "
+             "it is printed in the second, rust ink wherever Number 13 appears (its car window in every shot, its head on the eel in the held scene)",
     'eel_sharpnosed': "the souls' bodies (alternate souls) and the small staked eels of the field: silhouette of the levelled plate at .62, "
                       "head end (16 %) removed, turned cut-end up, inked darker (gamma 1.8) as cut steel",
     'eel_conger': "the souls' bodies (alternate souls), the field's staked eels, and the Eelman's body (horizontal, 15 % cut from the head end)",
     'eel_muraena': "Number 13's body (the spotted Muraena), with a swallowed hook and a frayed end of line drawn on",
     'eel_weir': "the Burden in 'rites': the vignette of eel-bucks on a weir, cut on the polygon (170,145)-(750,88)-(752,395)-(170,395), "
-                "420 px wide, let down on drawn chains onto the cars' roofs",
+                "420 px wide, cropped to the polygon's box, let down on drawn chains until it lands on two cars' roofs (they sag 4 px; the river slows)",
     'vulture': "the Meteorite Vulture: cut along a drawn contour polygon (kit.VULT_POLY_Q x 4.04); the head and neck cut separately above "
-               "row 307 so the head can nod on a pivot; 150-210 px tall, on a drawn pole",
+               "row 307 so the head can nod, pitch and turn (mirrored, through edge-on) on a pivot; the lower mandible cut from the head along "
+               "the line of the mouth so the bill opens on the voice; the body breathes and shrugs (scaled 1-7 % about the feet) and leans "
+               "(rotated about the feet); 150-520 px tall, on drawn poles",
+    'sky_day': "the day sky of every shot and close setup: plate 25's sky (Samson slaying the lion), box (95,245)-(1465,830) of page 115 at 200 dpi, "
+               "levelled 1-99.5 %, gamma .85, 960 x 410 px (stretched to 518 px deep for the machine inserts), its ink taken at 80 %",
+    'sky_dawn': "the dawn sky: plate 59's sky (the flight into Egypt), box (110,205)-(1480,600) of page 251, gamma .9, 960 x 380 px, ink at 85 %",
+    'sky_night': "the night sky: plate 44's sky (Isaiah), box (105,230)-(1455,625) of page 191, 960 x 400 px; enlarged 4x (a 240 x 135 region) "
+                 "behind the scar in the close insert",
+    'ground': "the hill (in place of the builder's ruled hill) and the far plain in the close setups: the foreground plain of plate 59, box "
+              "(105,1690)-(1470,1915) of page 251, 960 px wide, lightened to 30-100 % paper",
+
     'derrick': "the Control Tower's lattice: the right-hand derrick, cut as the trapezoid (150,15)-(325,15)-(391,1252)-(30,1252) so it keeps "
                "the plate's night inside the lattice; 176 px tall in the scene, 352 px in the panorama",
     'singer_1851': "the Sky Stitcher's body: the machine cut from its ground (box 0,0,500,470), its needle bar cut out (box 145,30,200,245) and "
@@ -114,7 +126,8 @@ def footage():
                         transformations=['the A Movie trim: decoded, greyscale, scaled (see its ledger)', 'resampled to 24 fps and 560x420 (Lanczos)',
                                          'levels 3-98 %, gamma 1.1; toned to the film\'s one ink and one paper', 'a small gate flicker and 0-2 hairlines per frame',
                                          'set in a ruled frame with its place and year printed under it',
-                                         'the last clip draws in to a 61x46 px square hung in a ruled sky over its last 2.2 s']))
+                                         'the last clip draws in to a 61x46 px square hung in a ruled sky (interlude 9.6-10.8 s); the film then cuts into the square, '
+                                         'to the switchboard (own drawing); no Kingdom heading or year is printed over any archive frame']))
     return out
 
 
@@ -123,10 +136,11 @@ def main():
     cast = T['cast']
     doc = dict(
         film='film.mp4 · The Mechanical Riverfront Kingdom · Part III · Faith in Industry (1996) · pilot',
-        rights_summary=('Every outside picture is an engraving published 1789-1876 or a film published 1904-1906, public domain in the US by '
+        rights_summary=('Every outside picture is an engraving published 1789-[1890?] or a film published 1904-1906, public domain in the US by '
                         'publication before 1931; the two recordings were published in 1924 and are public domain under the Music Modernization Act. '
-                        'The voices are synthesised with Kokoro (Apache-2.0). No CC-BY material is used. Nothing outside is presented as Druid Hill, '
-                        'Atlanta or Ashton: the archive film is labelled with its own place and year. No WSB-TV, GPB or BooHoo Ramblers material. '
+                        'The voices are synthesised with Kokoro (Apache-2.0). No CC-BY material is used. Nothing outside is presented as Druid Hill '
+                        '(DeKalb County, Georgia), Atlanta or Ashton: the archive film is labelled with its own place and year, and no Kingdom heading '
+                        'or year is printed over it. No WSB-TV, GPB or BooHoo Ramblers material. '
                         "Clark Ashton's sculptures were consulted from photographs only; none is reproduced, traced or pasted; he is never voiced or drawn."),
         fragments=plates() + footage(),
         sound=recordings(),
@@ -135,25 +149,32 @@ def main():
                     cast={k: dict(name=v['name'], voice=v['voice'], speed=v['speed'], fx=v['fx']) for k, v in cast.items()},
                     processing=['resampled 24 kHz -> 44.1 kHz, silence trimmed, peak-normalised', "fx 'tin' (the Eelman): a 3.1 ms comb and a 120 Hz high-pass",
                                 "fx 'line' (the Dogmatizer): band 320-3300 Hz, soft clip", 'room reverbs per shot (synthesised impulse responses)'],
-                    note='Voices chosen to differ from the Cyberiad films (bm_lewis, bm_george, bf_emma).'),
+                    note=('Pilot round 1: the Vulture is am_santa, the one American male voice used in no Cyberiad film script (am_onyx, its '
+                          'round-0 voice, is Pugg in the Sixth Sally). am_michael (the Dogmatizer) is also heard in a Cyberiad film; it speaks '
+                          'only through a telephone band here.')),
         words=dict(dialogue='written for this film (build/script.json; narration.txt)',
                    quoted_from_ashton=dict(source="Clark Ashton, the marker PSYCHIC UNITY MANUFACTURED, JULY 4, 1996, at the Mechanical Riverfront Kingdom (as transcribed in paeleo/kingdom/REFERENCE.md)",
                                            phrases=['psychic unity ... manufactured', 'the Bearing of the Burden', 'the Consecration of Commuters', 'a conduit between the known and the unknown'],
                                            basis='short quotation for commentary, credited in the end card; never voiced as Ashton'),
-                   quoted_hymn=dict(title='The Royal Telephone', maker='F. M. Lehman', year='1919', words="Central's never busy, always on the line",
+                   quoted_hymn=dict(title='The Royal Telephone', maker='F. M. Lehman', year='1919',
+                                    words=["Central's never busy, always on the line (the interlude)",
+                                           'Telephone to glory, oh what joy divine! I can feel the current moving on the line (the voice on the line in the held scene, repeated)'],
                                     basis='published 1919, before 1931: public domain in the US'),
                    ekphrasis='the PAE-10 ekphrasis (paeleo/two-holes/EKPHRASIS.txt), printed sentence by sentence in the caption strip during the held scene'),
         fonts=[dict(name='Liberation Serif / Liberation Mono', licence='SIL Open Font License 1.1', use='cards, captions, labels, credits'),
                dict(name='DejaVu Serif / DejaVu Sans Mono (fallback)', licence='Bitstream Vera licence (DejaVu changes public domain)', use='fallback only')],
-        own_drawing=['the ruled skies (day and night), the hill contours, grass ticks, stakes and chains', 'the low sun and its rays (dawn)',
+        own_drawing=['the hill crest, grass ticks, stakes and chains (the skies and the hill are found: the Doré Bible Gallery)',
                      'the saw blade, poles, collars, the needle mast, cross-arm, needle and thread', 'the rusted tank on the derrick', 'the chandelier hook',
                      "the cars (1990s sedans, hatched)", "the souls' hooks and eye cuts; Number 13's swallowed hook and broken line; the Eelman's hat and barbs",
                      'the torn hole and its rim, the square: prick, knife line, flap, switchboard behind it, the five stitches and the scar',
-                     'the switchboard jacks', 'the year-card marker and the Faith in Industry emblem', 'the caption strip, plate rule, grain and vignette',
+                     'the switchboard jacks, and the switchboard close in the interlude (jacks, rails, cords, a shelf)', 'the numerals of the count',
+                     "the consecration's rays and halos", "the Eelman's mouth (a wedge cut through the steel)",
+                     'the year-card marker and the Faith in Industry emblem', 'the caption strip, plate rule, grain and vignette',
                      'the archive plate frame and the ruled sky of the interlude'],
         own_sound=['the river (filtered noise), the congregation chords, the Eelman glide, saw ring, derrick thump, needle ticks, the sequence under the machines',
-                   'the held scene: strokes, rips, bell chord at 11.0 s, soul hums, knife, the voice on the line (formant glides, telephone band), chain clicks, '
-                   'hook clunk, ratchet, five punches, snap, fall, engine', 'crickets at night, the projector at 18 frames a second, the radio wow'],
+                   'the held scene: strokes, rips, bell chord at 11.0 s, soul hums, knife, chain clicks, hook clunk, ratchet, five punches, snap, '
+                   'fall, engine; the voice on the line is the Dogmatizer\'s Kokoro voice saying the hymn\'s words, band-limited 320-3000 Hz, repeated, low',
+                   'crickets at night, the projector at 18 frames a second, the radio wow, the switchboard relays'],
         consulted_not_used=[dict(what="photographs of Clark Ashton's sculptures (reference only)", where='scratchpad ashton-ref (not in this folder)',
                                  how='looked at to learn the forms (souls as cut-steel eels with profile heads on hooks; saw on a pole; derrick with tank; needle mast); '
                                      'never copied, traced, pasted, committed or put in the film'),

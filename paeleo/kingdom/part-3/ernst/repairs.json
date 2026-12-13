@@ -1,0 +1,563 @@
+{
+ "1_vulture_acts": {
+  "test": "moving-pixel fraction in the Vulture box >= 1% during each of its lines; key-line stills 1 s apart differ in head angle",
+  "min_over_lines": 0.013,
+  "lines_on_screen": 22,
+  "lines": 22,
+  "per_line": [
+   {
+    "t": 9.8,
+    "say": "There it runs. The Mechanical River. Every morning, nose to tail.",
+    "cam": "wide",
+    "on_screen_frames": 117,
+    "of": 117,
+    "moving_in_box": 0.015
+   },
+   {
+    "t": 18.87,
+    "say": "They want to get to work.",
+    "cam": "V",
+    "on_screen_frames": 38,
+    "of": 38,
+    "moving_in_box": 0.043
+   },
+   {
+    "t": 24.41,
+    "say": "He is always finishing new machines.",
+    "cam": "V",
+    "on_screen_frames": 55,
+    "of": 55,
+    "moving_in_box": 0.041
+   },
+   {
+    "t": 32.35,
+    "say": "The sky has done nothing to him.",
+    "cam": "V",
+    "on_screen_frames": 58,
+    "of": 58,
+    "moving_in_box": 0.043
+   },
+   {
+    "t": 39.81,
+    "say": "An oil derrick. Drilling for souls.",
+    "cam": "V",
+    "on_screen_frames": 74,
+    "of": 74,
+    "moving_in_box": 0.033
+   },
+   {
+    "t": 47.58,
+    "say": "So one machine makes the hole, and another one closes it.",
+    "cam": "stage",
+    "on_screen_frames": 93,
+    "of": 93,
+    "moving_in_box": 0.015
+   },
+   {
+    "t": 54.3,
+    "say": "And what does all of it make?",
+    "cam": "two",
+    "on_screen_frames": 47,
+    "of": 47,
+    "moving_in_box": 0.032
+   },
+   {
+    "t": 60.31,
+    "say": "Exactly how much?",
+    "cam": "V",
+    "on_screen_frames": 36,
+    "of": 36,
+    "moving_in_box": 0.041
+   },
+   {
+    "t": 65.69,
+    "say": "I count thirteen cars.",
+    "cam": "V",
+    "on_screen_frames": 48,
+    "of": 48,
+    "moving_in_box": 0.04
+   },
+   {
+    "t": 75.16,
+    "say": "That is what worries me.",
+    "cam": "V",
+    "on_screen_frames": 46,
+    "of": 46,
+    "moving_in_box": 0.044
+   },
+   {
+    "t": 84.7,
+    "say": "They were already carrying it.",
+    "cam": "V",
+    "on_screen_frames": 39,
+    "of": 39,
+    "moving_in_box": 0.04
+   },
+   {
+    "t": 92.11,
+    "say": "Nobody asked them.",
+    "cam": "road",
+    "on_screen_frames": 35,
+    "of": 35,
+    "moving_in_box": 0.03
+   },
+   {
+    "t": 131.82,
+    "say": "I saw thirteen.",
+    "cam": "V",
+    "on_screen_frames": 37,
+    "of": 37,
+    "moving_in_box": 0.058
+   },
+   {
+    "t": 138.78,
+    "say": "Number Thirteen is why the hook stopped. Why the square was sewn shut.",
+    "cam": "two",
+    "on_screen_frames": 125,
+    "of": 125,
+    "moving_in_box": 0.029
+   },
+   {
+    "t": 147.92,
+    "say": "It did. And so did Number Thirteen.",
+    "cam": "V",
+    "on_screen_frames": 71,
+    "of": 71,
+    "moving_in_box": 0.033
+   },
+   {
+    "t": 152.94,
+    "say": "To go home.",
+    "cam": "V",
+    "on_screen_frames": 25,
+    "of": 25,
+    "moving_in_box": 0.049
+   },
+   {
+    "t": 161.37,
+    "say": "Number Thirteen swallowed the hook, and broke the line.",
+    "cam": "road13",
+    "on_screen_frames": 96,
+    "of": 96,
+    "moving_in_box": 0.026
+   },
+   {
+    "t": 167.34,
+    "say": "Where he was going before.",
+    "cam": "V",
+    "on_screen_frames": 40,
+    "of": 40,
+    "moving_in_box": 0.046
+   },
+   {
+    "t": 174.08,
+    "say": "Leave it open. A conduit between the known and the unknown.",
+    "cam": "V",
+    "on_screen_frames": 109,
+    "of": 109,
+    "moving_in_box": 0.014
+   },
+   {
+    "t": 180.68,
+    "say": "It was sewn shut. The sky keeps its scars.",
+    "cam": "scar",
+    "on_screen_frames": 93,
+    "of": 93,
+    "moving_in_box": 0.071
+   },
+   {
+    "t": 189.28,
+    "say": "That is how it gets you.",
+    "cam": "V",
+    "on_screen_frames": 44,
+    "of": 44,
+    "moving_in_box": 0.031
+   },
+   {
+    "t": 194.31,
+    "say": "He will. And I will sit here, and see how it ends.",
+    "cam": "night",
+    "on_screen_frames": 89,
+    "of": 89,
+    "moving_in_box": 0.013
+   }
+  ],
+  "key_stills": [
+   {
+    "line": "I count thirteen cars.",
+    "stills_s": [
+     65.89,
+     66.89
+    ],
+    "head_angle_deg": [
+     -20.5,
+     -14.2
+    ],
+    "facing": [
+     "right",
+     "right"
+    ],
+    "head_pixels_changed": 0.087
+   },
+   {
+    "line": "I saw thirteen.",
+    "stills_s": [
+     132.02,
+     133.02
+    ],
+    "head_angle_deg": [
+     -1.5,
+     174.4
+    ],
+    "facing": [
+     "right",
+     "left"
+    ],
+    "head_pixels_changed": 0.153
+   },
+   {
+    "line": "To go home.",
+    "stills_s": [
+     153.14,
+     154.14
+    ],
+    "head_angle_deg": [
+     1.4,
+     169.3
+    ],
+    "facing": [
+     "right",
+     "left"
+    ],
+    "head_pixels_changed": 0.17
+   }
+  ],
+  "ok": true
+ },
+ "2_pacing": {
+  "test": "6.8-201 s (here 7.0-199.4 s): no stretch >= 6 s under 0.1% moving pixels; median shot <= 7 s; a close shot on each key line",
+  "longest_still_run_s": 1,
+  "starts_at": 171,
+  "quietest_second": 0.0,
+  "median_shot_s_edit_list": 3.253,
+  "mean_shot_s_edit_list": 3.773,
+  "shots_edit_list": 51,
+  "median_shot_s_detector": 3.333,
+  "cuts_detected": 46,
+  "key_lines": [
+   {
+    "line": "I count thirteen cars.",
+    "who": "V",
+    "cam": "V"
+   },
+   {
+    "line": "I saw thirteen.",
+    "who": "V",
+    "cam": "V"
+   },
+   {
+    "line": "To go home.",
+    "who": "V",
+    "cam": "V"
+   }
+  ],
+  "ok": true
+ },
+ "3_rites": {
+  "test": "burden still: it touches the roofs, the cars sag/slow; consecration still: the souls changed (halo) against before",
+  "burden_lands_at_rites_s": 5.144,
+  "burden_still_film_s": 84.027,
+  "weir_down_fraction": 1.0,
+  "sag_px": 4.0,
+  "river_speed_px_s": {
+   "before": 11.0,
+   "after": 4.0
+  },
+  "before_still_film_s": 81.397,
+  "consecrated_still_film_s": 92.108,
+  "halo_zone_mean_change": [
+   38.553,
+   48.669,
+   44.105,
+   52.404,
+   56.504
+  ],
+  "ok": true
+ },
+ "4_number13": {
+  "test": "car 13 has the same place in the line in the premise count and the scene; the same rust mark on it in premise, scene and departure",
+  "premise_count_13_on_car": 12,
+  "premise_car_rank_from_left": 13,
+  "scene_12s_car_keeping_its_soul": [
+   12
+  ],
+  "scene_car_rank_from_left": 13,
+  "rust_pixels": {
+   "premise_count": 296,
+   "scene_20_83": 724,
+   "scene_12_0": 112,
+   "departure": 440
+  },
+  "mark": "the head of Number 13 (Lavater shade 13), printed in the rust ink: in the window of the rightmost car, on the eel in the scene, in the departing car",
+  "ok": true
+ },
+ "5_scar_at_night": {
+  "test": "at 480x270, the frame where \"sewn shut\" is said shows the five-stitch square with contrast >= that of the torn hole rim",
+  "frame_s": 182.996,
+  "cam": "scar",
+  "contrast_scar_in_that_frame": 109.333,
+  "contrast_torn_rim_night_wide": 66.667,
+  "contrast_scar_in_night_wide": 88.333,
+  "units": "grey levels 0-255: 95th percentile in the feature minus the median round it",
+  "ok": true
+ },
+ "6_interlude": {
+  "test": "no frame pairs 'Kingdom' with archive footage; a switchboard/broadcast apparatus under the Dogmatizer's line",
+  "archive_s": [
+   199.417,
+   210.217
+  ],
+  "kingdom_text_from_s": 210.217,
+  "switchboard_s": [
+   210.217,
+   216.417
+  ],
+  "dogmatizer_line_s": [
+   210.417,
+   213.309
+  ],
+  "how": "series/interlude.py prints the Kingdom heading and years only in the switchboard branch (t >= switch_at); archive frames carry only their own place and year",
+  "ok": true
+ },
+ "7_recognition": {
+  "test": "faster-whisper small.en on the final audio: thirteen/13, sky saw, sewn, soul",
+  "lines": [
+   {
+    "line": "I saw thirteen.",
+    "heard": "saw 13",
+    "ok": true
+   },
+   {
+    "line": "First, the Sky Saw. It opens the sky and lets the souls out.",
+    "heard": "First, the sky saw, it opens the sky and lets the souls out. The",
+    "ok": true
+   },
+   {
+    "line": "It was sewn shut. The sky keeps its scars.",
+    "heard": "It was sewn shut. The sky keeps its scars. I",
+    "ok": true
+   },
+   {
+    "line": "Number Thirteen is why the hook stopped. Why the square was sewn shut.",
+    "heard": "number 13 is why the hook stopped why the square was sewn shut and",
+    "ok": true
+   },
+   {
+    "line": "And every car has a soul in it! Look at them. They want to rise.",
+    "heard": "And every car has a soul in it. Look at them. They want to rise.",
+    "ok": true
+   }
+  ],
+  "gate": {
+   "V": {
+    "recovered": 75,
+    "content_words": 77,
+    "recall": 0.974
+   },
+   "E": {
+    "recovered": 101,
+    "content_words": 102,
+    "recall": 0.99
+   },
+   "D": {
+    "recovered": 5,
+    "content_words": 5,
+    "recall": 1.0
+   }
+  },
+  "ok": true
+ },
+ "8_mix": {
+  "test": "-17 +/- 2 LUFS integrated; bed >= 6 dB under speech at the dawn lines and the departure lines",
+  "lufs_integrated": -17.483,
+  "speech_minus_bed_db": {
+   "dawn": 13.52,
+   "departure": 18.384
+  },
+  "scene_lufs": -20.074,
+  "peak_dbfs": -0.103,
+  "how": "speech level = RMS over the lines; bed level = RMS in the pauses between them (the bed alone); ffmpeg decode of film.mp4",
+  "ok": true
+ },
+ "9_leitmotifs": {
+  "test": "John Henry's departure phrase near the scene's 18.0 s or after 'I saw thirteen'; Georgia Railroad under the dawn river; by spectrum",
+  "john_henry_after_I_saw_thirteen": {
+   "film_s": 133.52,
+   "chroma_match_aligned": 0.354,
+   "shifted_control": 0.169
+  },
+  "john_henry_at_departure": {
+   "film_s": 158.167,
+   "chroma_match_aligned": 0.391,
+   "shifted_control": 0.178
+  },
+  "john_henry_in_scene": "one plucked note of the same recording at scene 18.0 s (unchanged)",
+  "georgia_railroad_under_dawn": {
+   "film_s": 7.0,
+   "chroma_match_aligned": 0.736,
+   "shifted_control": 0.449
+  },
+  "nine_two_slot_untouched": "the scene audio is laid alone; I5 no_thirteenth_stroke below",
+  "ok": true
+ },
+ "10_release": {
+  "test": "spread of the twelve at scene 25.33/25.83/26.33 > at 23.83; no frame 24.43-27.03 with >= 8 souls overlapping the Control Tower",
+  "spread_px": {
+   "23.83": 326.979,
+   "25.33": 527.969,
+   "25.83": 574.914,
+   "26.33": 656.402
+  },
+  "max_souls_overlapping_tower": 3,
+  "ok": true
+ },
+ "11_sway": {
+  "test": "at 480x270, scene 10.0 and 12.5 mixed leans, 11.0 all twelve the same way; sway >= 20 px at 960",
+  "lean_px_at_480": {
+   "10.0": [
+    5.1,
+    3.6,
+    2.3,
+    3.4,
+    0.9,
+    -0.2,
+    -2.2,
+    -2.4,
+    -2.4,
+    -3.5,
+    -6.9,
+    -6.9
+   ],
+   "11.0": [
+    -5.1,
+    -5.3,
+    -3.1,
+    -3.7,
+    -4.1,
+    -3.8,
+    -5.0,
+    -3.6,
+    -2.7,
+    -3.1,
+    -5.9,
+    -5.0
+   ],
+   "12.5": [
+    4.7,
+    3.2,
+    1.7,
+    1.2,
+    -1.6,
+    -3.2,
+    -5.6,
+    -4.9,
+    -4.5,
+    -4.4,
+    -7.0,
+    -5.3
+   ]
+  },
+  "lean_how": "at 480x270: the mean x of the lower half of each soul minus that of its upper half, less its own median over 9.6-13.4 s",
+  "mixed_10": true,
+  "same_11": true,
+  "mixed_12_5": true,
+  "sway_amplitude_px_960": {
+   "min": 25.857,
+   "median": 25.994
+  },
+  "ok": true
+ },
+ "12_found_engraving": {
+  "test": "3x crop at scene 5.0: no periodic ruling in sky or hill; found engraving > 50% of the frame at scene 16.0",
+  "ruling_peak_to_median": {
+   "new_sky": 1.684,
+   "new_hill": 1.605,
+   "old_sky": 16.205,
+   "old_hill": 9.529
+  },
+  "found_fraction_scene_16": 0.911,
+  "found": "sky: Dor\u00e9 Bible Gallery plate 25 (day); hill: plate 59 (the plain); river: Dor\u00e9, Ancient Mariner; hole: Paradiso 31; souls: Lavater and Yarrell",
+  "drawn_counted": "Saw, line, hook, square, all of the Control Tower and the Stitcher (conservatively), the cars, the staked field",
+  "ok": true
+ },
+ "13_voice_on_the_line": {
+  "test": "moving formant bands 300-3000 Hz in scene 14.5-24.4 s; I5 still passes",
+  "words_on_the_line": "Telephone to glory, oh what joy divine! I can feel the current moving on the line. (F. M. Lehman, 1919), said by the Dogmatizer voice, band 320-3000 Hz, repeated",
+  "mix_vs_voice_spectral_correlation": {
+   "aligned": 0.787,
+   "shifted_control": 0.474
+  },
+  "voice_centroid_300_3000_hz": {
+   "median": 830.135,
+   "p10": 616.961,
+   "p90": 1035.121
+  },
+  "how": "per 10 ms frame, the 300-3000 Hz log spectrum of the final mix correlated with that of the voice laid on the line, while the voice speaks; shifted control = the same with the voice moved 0.7-1.9 s",
+  "recogniser_words_inside_scene": "",
+  "I5_ok": true,
+  "spectrogram": "stills/spectrogram_line_voice.png",
+  "ok": true
+ },
+ "14_eelman_argues": {
+  "test": "no Eelman line names a form on screen; after the scene one Eelman line marks a changed state from 'Exactly!', with a body turn",
+  "eelman_lines_naming_forms": [],
+  "changed_state_line": "Then it was not exactly twelve.",
+  "who": "E",
+  "body_turn_cue_s": 154.904,
+  "line_s": 155.404,
+  "ok": true
+ },
+ "15_he": {
+  "test": "the lines at the critic's 150.0 and 163.7 s name Number 13",
+  "lines": [
+   "It did. And so did Number Thirteen.",
+   "Number Thirteen swallowed the hook, and broke the line."
+  ],
+  "present": [
+   true,
+   true
+  ],
+  "heard": [
+   "it did and so did number 13 built",
+   "Number 13 swallowed the hook and broke the line."
+  ],
+  "remaining_he_lines": [
+   {
+    "say": "Today they get both. The builder has finished his new machines.",
+    "shot": "dawn"
+   },
+   {
+    "say": "He is always finishing new machines.",
+    "shot": "dawn"
+   },
+   {
+    "say": "The sky has done nothing to him.",
+    "shot": "machines"
+   },
+   {
+    "say": "Where is he going?",
+    "shot": "thirteen"
+   },
+   {
+    "say": "Where he was going before.",
+    "shot": "thirteen"
+   },
+   {
+    "say": "He will. And I will sit here, and see how it ends.",
+    "shot": "scar"
+   }
+  ],
+  "ok": true
+ },
+ "all_ok": true
+}

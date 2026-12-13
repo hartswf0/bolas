@@ -1,14 +1,14 @@
 {
  "per_speaker": {
   "V": {
-   "recovered": 66,
-   "content_words": 71,
-   "recall": 0.93
+   "recovered": 75,
+   "content_words": 77,
+   "recall": 0.974
   },
   "E": {
-   "recovered": 88,
-   "content_words": 94,
-   "recall": 0.936
+   "recovered": 101,
+   "content_words": 102,
+   "recall": 0.99
   },
   "D": {
    "recovered": 5,
@@ -17,30 +17,30 @@
   }
  },
  "overall": {
-  "recovered": 159,
-  "content_words": 170,
-  "recall": 0.935
+  "recovered": 181,
+  "content_words": 184,
+  "recall": 0.984
  },
  "lines": [
   {
    "who": "V",
-   "t0": 10.2,
+   "t0": 9.8,
    "say": "There it runs. The Mechanical River. Every morning, nose to tail.",
-   "heard": "There it runs, the mechanical river, every morning knows to tail.",
+   "heard": "There it runs. The mechanical river. Every morning knows to tail. And",
    "content_words": 7,
    "recovered_in_order": 6
   },
   {
    "who": "E",
-   "t0": 15.06,
-   "say": "And in every car, a soul! Look at them. They want to rise.",
-   "heard": "And in every car is sold, look at them, they want to rise.",
-   "content_words": 6,
-   "recovered_in_order": 5
+   "t0": 15.11,
+   "say": "And every car has a soul in it! Look at them. They want to rise.",
+   "heard": "And every car has a soul in it. Look at them. They want to rise.",
+   "content_words": 7,
+   "recovered_in_order": 7
   },
   {
    "who": "V",
-   "t0": 18.77,
+   "t0": 18.87,
    "say": "They want to get to work.",
    "heard": "They want to get to work.",
    "content_words": 3,
@@ -48,31 +48,31 @@
   },
   {
    "who": "E",
-   "t0": 21.0,
-   "say": "Today they get both. He has finished the new machines.",
-   "heard": "Today they get both. He has finished the new machines.",
-   "content_words": 7,
-   "recovered_in_order": 7
+   "t0": 20.86,
+   "say": "Today they get both. The builder has finished his new machines.",
+   "heard": "Today they get both. The builder has finished his new machines.",
+   "content_words": 8,
+   "recovered_in_order": 8
   },
   {
    "who": "V",
-   "t0": 24.4,
+   "t0": 24.41,
    "say": "He is always finishing new machines.",
-   "heard": "He is always finishing the new machines.",
+   "heard": "He is always finishing new machines.",
    "content_words": 4,
    "recovered_in_order": 4
   },
   {
    "who": "E",
-   "t0": 29.51,
-   "say": "The Sky Saw. A blade on a pole. It cuts a hole in the sky.",
-   "heard": "The sky saw a blade on a pole, it cuts a hole in the sky.",
-   "content_words": 7,
-   "recovered_in_order": 7
+   "t0": 28.61,
+   "say": "First, the Sky Saw. It opens the sky and lets the souls out.",
+   "heard": "First, the sky saw, it opens the sky and lets the souls out. The",
+   "content_words": 8,
+   "recovered_in_order": 8
   },
   {
    "who": "V",
-   "t0": 33.37,
+   "t0": 32.35,
    "say": "The sky has done nothing to him.",
    "heard": "The sky has done nothing to him.",
    "content_words": 4,
@@ -80,39 +80,39 @@
   },
   {
    "who": "E",
-   "t0": 36.82,
-   "say": "The Control Tower. A derrick with a tank on top. It gathers whatever comes up through the hole.",
-   "heard": "A control tower, a derrick with a tank on top. It gathers whatever comes up through the hole.",
-   "content_words": 10,
-   "recovered_in_order": 10
+   "t0": 35.64,
+   "say": "The Control Tower takes in whatever comes up. Nothing is wasted.",
+   "heard": "The control tower takes in whatever comes up. Nothing is wasted.",
+   "content_words": 7,
+   "recovered_in_order": 7
   },
   {
    "who": "V",
-   "t0": 42.49,
+   "t0": 39.81,
    "say": "An oil derrick. Drilling for souls.",
-   "heard": "An oil derrick drilling for soles.",
+   "heard": "An oil derrick, drilling for souls.",
    "content_words": 4,
-   "recovered_in_order": 3
+   "recovered_in_order": 4
   },
   {
    "who": "E",
-   "t0": 46.1,
-   "say": "And the Sky Stitcher. A needle on a mast. It sews shut any opening that should not stay open.",
-   "heard": "And the sky stitcher, a needle on a mast. It sows shut any opening that should not stay open.",
-   "content_words": 10,
-   "recovered_in_order": 9
+   "t0": 43.79,
+   "say": "And the Sky Stitcher closes anything that should not stay open.",
+   "heard": "And the sky stitcher closes anything that should not stay open.",
+   "content_words": 7,
+   "recovered_in_order": 7
   },
   {
    "who": "V",
-   "t0": 52.04,
+   "t0": 47.58,
    "say": "So one machine makes the hole, and another one closes it.",
-   "heard": "So one machine makes the hole and another one closes it.",
+   "heard": "So one machine makes the hole, and another one closes it?",
    "content_words": 5,
    "recovered_in_order": 5
   },
   {
    "who": "E",
-   "t0": 56.02,
+   "t0": 51.75,
    "say": "Exactly!",
    "heard": "Exactly.",
    "content_words": 1,
@@ -120,71 +120,71 @@
   },
   {
    "who": "V",
-   "t0": 59.03,
+   "t0": 54.3,
    "say": "And what does all of it make?",
-   "heard": "And what does all of it make?",
+   "heard": "does all of it make",
    "content_words": 1,
    "recovered_in_order": 1
   },
   {
    "who": "E",
-   "t0": 61.35,
+   "t0": 56.66,
    "say": "Psychic unity. It is manufactured here, today. Exactly.",
-   "heard": "Psychic Unity, it is manufactured here today, exactly.",
+   "heard": "psychic unity it is manufactured here today exactly",
    "content_words": 5,
    "recovered_in_order": 5
   },
   {
    "who": "V",
-   "t0": 65.47,
+   "t0": 60.31,
    "say": "Exactly how much?",
-   "heard": "Exactly how much?",
+   "heard": "how much",
    "content_words": 2,
-   "recovered_in_order": 2
+   "recovered_in_order": 1
   },
   {
    "who": "E",
-   "t0": 67.61,
-   "say": "Twelve souls. Twelve hooks. Twelve strokes of the saw.",
-   "heard": "12 soles, 12 hooks, 12 strokes in the saw.",
+   "t0": 62.24,
+   "say": "Twelve souls. Twelve hooks. Twelve strokes of the Saw.",
+   "heard": "12 souls 12 hooks 12 strokes of the saw",
    "content_words": 7,
-   "recovered_in_order": 6
+   "recovered_in_order": 7
   },
   {
    "who": "V",
-   "t0": 71.57,
+   "t0": 65.69,
    "say": "I count thirteen cars.",
-   "heard": "I count 13 cars.",
+   "heard": "count 13 cars",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "E",
-   "t0": 74.22,
+   "t0": 70.69,
    "say": "The machine counts twelve. A machine does exactly what it was built to do.",
-   "heard": "The machine counts 12. A machine does exactly what it was built to do.",
+   "heard": "machine counts 12 a machine does exactly what it was built to do",
    "content_words": 6,
    "recovered_in_order": 6
   },
   {
    "who": "V",
-   "t0": 79.26,
+   "t0": 75.16,
    "say": "That is what worries me.",
-   "heard": "That is what worries me.",
+   "heard": "that That is what worries me.",
    "content_words": 1,
    "recovered_in_order": 1
   },
   {
    "who": "E",
-   "t0": 83.29,
+   "t0": 79.68,
    "say": "First, the Bearing of the Burden.",
-   "heard": "First, the bearing of the burden.",
+   "heard": "First the bearing of the burden.",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 87.51,
+   "t0": 84.7,
    "say": "They were already carrying it.",
    "heard": "They were already carrying it.",
    "content_words": 2,
@@ -192,15 +192,15 @@
   },
   {
    "who": "E",
-   "t0": 90.28,
+   "t0": 86.85,
    "say": "Then the Consecration of Commuters.",
-   "heard": "And the consecration of commuters.",
+   "heard": "Then the consecration of commuters.",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 94.74,
+   "t0": 92.11,
    "say": "Nobody asked them.",
    "heard": "Nobody asked them.",
    "content_words": 2,
@@ -208,7 +208,7 @@
   },
   {
    "who": "E",
-   "t0": 97.26,
+   "t0": 94.19,
    "say": "Nobody ever asks. Hush. Here it comes.",
    "heard": "Nobody ever asks, hush, here it comes.",
    "content_words": 5,
@@ -216,7 +216,7 @@
   },
   {
    "who": "E",
-   "t0": 132.77,
+   "t0": 128.78,
    "say": "Twelve! Did you see them? Twelve souls, all in step!",
    "heard": "12 did you see them, 12 souls all in step.",
    "content_words": 5,
@@ -224,137 +224,161 @@
   },
   {
    "who": "V",
-   "t0": 136.21,
+   "t0": 131.82,
    "say": "I saw thirteen.",
-   "heard": "I saw a third.",
+   "heard": "saw 13",
    "content_words": 2,
-   "recovered_in_order": 1
+   "recovered_in_order": 2
   },
   {
    "who": "E",
-   "t0": 138.56,
-   "say": "The thirteenth was a fault. A loose part.",
-   "heard": "The 13th was a fault, a loose part.",
-   "content_words": 4,
+   "t0": 136.17,
+   "say": "Number Thirteen was a fault. A loose part.",
+   "heard": "13 was a fault a loose part",
+   "content_words": 5,
    "recovered_in_order": 4
   },
   {
    "who": "V",
-   "t0": 141.43,
-   "say": "The thirteenth is why the hook stopped. Why the square was sewn shut.",
-   "heard": "The 13th is why the hook stopped, why the square was sewn shut.",
-   "content_words": 8,
-   "recovered_in_order": 8
+   "t0": 138.78,
+   "say": "Number Thirteen is why the hook stopped. Why the square was sewn shut.",
+   "heard": "number 13 is why the hook stopped why the square was sewn shut and",
+   "content_words": 9,
+   "recovered_in_order": 9
   },
   {
    "who": "E",
-   "t0": 146.27,
+   "t0": 144.45,
    "say": "Then the machine worked. It did exactly what it was built to do.",
-   "heard": "When the machine worked, it did exactly what it was built to do.",
+   "heard": "and the machine worked it did exactly what it was built to do",
    "content_words": 4,
    "recovered_in_order": 4
   },
   {
    "who": "V",
-   "t0": 150.04,
-   "say": "It did. And so did he.",
-   "heard": "It did, and so did he.",
-   "content_words": 0,
-   "recovered_in_order": 0
+   "t0": 147.92,
+   "say": "It did. And so did Number Thirteen.",
+   "heard": "it did and so did number 13 built",
+   "content_words": 2,
+   "recovered_in_order": 2
   },
   {
    "who": "E",
-   "t0": 152.6,
+   "t0": 151.26,
    "say": "Built to do what?",
-   "heard": "Built to do what?",
+   "heard": "built to do what",
    "content_words": 1,
    "recovered_in_order": 1
   },
   {
    "who": "V",
-   "t0": 154.68,
+   "t0": 152.94,
    "say": "To go home.",
-   "heard": "To go home.",
+   "heard": "go home",
+   "content_words": 2,
+   "recovered_in_order": 2
+  },
+  {
+   "who": "E",
+   "t0": 155.4,
+   "say": "Then it was not exactly twelve.",
+   "heard": "it Not exactly 12.",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 163.67,
-   "say": "He swallowed the hook, and he broke the line.",
-   "heard": "He swallowed the hook and he broke the line",
-   "content_words": 4,
-   "recovered_in_order": 4
+   "t0": 161.37,
+   "say": "Number Thirteen swallowed the hook, and broke the line.",
+   "heard": "Number 13 swallowed the hook and broke the line.",
+   "content_words": 6,
+   "recovered_in_order": 6
   },
   {
    "who": "E",
-   "t0": 167.35,
+   "t0": 165.87,
    "say": "Where is he going?",
-   "heard": "is he going?",
+   "heard": "Where is he going?",
    "content_words": 2,
-   "recovered_in_order": 1
+   "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 169.22,
+   "t0": 167.34,
    "say": "Where he was going before.",
-   "heard": "Where he was going before",
+   "heard": "Where he was going before.",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "E",
-   "t0": 179.03,
+   "t0": 172.22,
    "say": "The first hole is still open.",
-   "heard": "hole is still open",
+   "heard": "The first hole is still open.",
    "content_words": 4,
-   "recovered_in_order": 3
+   "recovered_in_order": 4
   },
   {
    "who": "V",
-   "t0": 181.18,
+   "t0": 174.08,
    "say": "Leave it open. A conduit between the known and the unknown.",
-   "heard": "it open a conduit between the known and the unknown",
+   "heard": "Leave it open. A conduit between the known and the unknown.",
    "content_words": 6,
-   "recovered_in_order": 5
+   "recovered_in_order": 6
   },
   {
    "who": "E",
-   "t0": 185.81,
+   "t0": 179.13,
    "say": "And the square one?",
-   "heard": "the square one",
+   "heard": "And the square one.",
    "content_words": 1,
    "recovered_in_order": 1
   },
   {
    "who": "V",
-   "t0": 187.65,
-   "say": "Sewn shut. The sky keeps its scars.",
-   "heard": "zone shut the sky keeps its scars",
+   "t0": 180.68,
+   "say": "It was sewn shut. The sky keeps its scars.",
+   "heard": "It was sewn shut. The sky keeps its scars. I",
    "content_words": 5,
-   "recovered_in_order": 4
+   "recovered_in_order": 5
   },
   {
    "who": "E",
-   "t0": 191.84,
-   "say": "Tomorrow he will build a bigger machine.",
-   "heard": "he will build a bigger machine",
-   "content_words": 4,
-   "recovered_in_order": 3
+   "t0": 185.14,
+   "say": "I wanted to go up the line, just once. To hear the voice in the square.",
+   "heard": "wanted to go up the line just once to hear the voice in the square",
+   "content_words": 7,
+   "recovered_in_order": 7
   },
   {
    "who": "V",
-   "t0": 194.69,
+   "t0": 189.28,
+   "say": "That is how it gets you.",
+   "heard": "is how it gets you",
+   "content_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "E",
+   "t0": 191.73,
+   "say": "Tomorrow the builder will make a bigger machine.",
+   "heard": "Tomorrow the builder will make a bigger machine",
+   "content_words": 5,
+   "recovered_in_order": 5
+  },
+  {
+   "who": "V",
+   "t0": 194.31,
    "say": "He will. And I will sit here, and see how it ends.",
-   "heard": "he will and I will sit here and see how it ends",
+   "heard": "will and I will sit here and see how it ends",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "D",
-   "t0": 212.04,
+   "t0": 210.42,
    "say": "Central's never busy. Always on the line.",
-   "heard": "Central's never busy, always on the line.",
+   "heard": "Central's never busy always on the line",
    "content_words": 5,
    "recovered_in_order": 5
   }
@@ -365,6 +389,6 @@
  },
  "recogniser": "faster-whisper small.en, int8, CPU, word timestamps; content words = words minus a fixed stop list; digits read as words",
  "audio": "film.mp4",
- "transcript": "There it runs, the mechanical river, every morning knows to tail. And in every car is sold, look at them, they want to rise. They want to get to work. Today they get both. He has finished the new machines. He is always finishing the new machines. The sky saw a blade on a pole, it cuts a hole in the sky. The sky has done nothing to him. A control tower, a derrick with a tank on top. It gathers whatever comes up through the hole. An oil derrick drilling for soles. And the sky stitcher, a needle on a mast. It sows shut any opening that should not stay open. So one machine makes the hole and another one closes it. Exactly. And what does all of it make? Psychic Unity, it is manufactured here today, exactly. Exactly how much? 12 soles, 12 hooks, 12 strokes in the saw. I count 13 cars. The machine counts 12. A machine does exactly what it was built to do. That is what worries me. First, the bearing of the burden. They were already carrying it. And the consecration of commuters. Nobody asked them. Nobody ever asks, hush, here it comes. 12 did you see them, 12 souls all in step. I saw a third. The 13th was a fault, a loose part. The 13th is why the hook stopped, why the square was sewn shut. When the machine worked, it did exactly what it was built to do. It did, and so did he. Built to do what? To go home. He swallowed the hook and he broke the line Where is he going? Where he was going before The first hole is still open leave it open a conduit between the known and the unknown in the square one the zone shut the sky keeps its scars tomorrow he will build a bigger machine he will and I will sit here and see how it ends Central's never busy, always on the line.",
+ "transcript": "There it runs. The mechanical river. Every morning knows to tail. And every car has a soul in it. Look at them. They want to rise. They want to get to work. Today they get both. The builder has finished his new machines. He is always finishing new machines. First, the sky saw, it opens the sky and lets the souls out. The sky has done nothing to him. The control tower takes in whatever comes up. Nothing is wasted. An oil derrick, drilling for souls. And the sky stitcher closes anything that should not stay open. So one machine makes the hole, and another one closes it? Exactly. and what does all of it make psychic unity it is manufactured here today exactly exactly how much 12 souls 12 hooks 12 strokes of the saw I count 13 cars the machine counts 12 a machine does exactly what it was built to do that That is what worries me. First the bearing of the burden. They were already carrying it. Then the consecration of commuters. Nobody asked them. Nobody ever asks, hush, here it comes. 12 did you see them, 12 souls all in step. I saw 13 number 13 was a fault a loose part number 13 is why the hook stopped why the square was sewn shut and the machine worked it did exactly what it was built to do it did and so did number 13 built to do what to go home then it Not exactly 12. Number 13 swallowed the hook and broke the line. Where is he going? Where he was going before. The first hole is still open. Leave it open. A conduit between the known and the unknown. And the square one. It was sewn shut. The sky keeps its scars. I wanted to go up the line just once to hear the voice in the square that is how it gets you Tomorrow the builder will make a bigger machine He will and I will sit here and see how it ends Central's never busy always on the line I'll see you in the next video.",
  "words_heard_inside_held_scene": []
 }
