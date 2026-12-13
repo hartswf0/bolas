@@ -12,7 +12,7 @@ A film of *The Mechanical Riverfront Kingdom* (`../SERIES.md`), on the model of 
   - Last, a lot line is ruled across the hill and staked. The hill is property now, and what the road left of it is a found earthwork, ready for Part I.
   - **The law:** the road takes the foot of the hill, never the top. What it leaves is the ground the Kingdom is built on.
 - **The numbers are the film's own.** The contour heights (976–996) and the crest's 997 are the survey sheet's, drawn for this film. They are not a claim about the real hill's elevations, lot or road history. State no historical date, road name, owner or event beyond the bible's span (1845–1984) unless you verify it from a public source and cite it in `sources.json`. When in doubt, leave the year off the sheet.
-- **Who tells it.** As in Part I, the **Meteorite Vulture narrates from the sky, as a star, before it fell**. Use the series Vulture voice (`am_onyx` at 0.8, as Part IV recast it), under the casting rule, and use it sparingly: at most about a dozen short lines in the whole film. The star has watched the hill since before the road; it does not yet know it will fall. There is no other speaker.
+- **Who tells it.** As in Part I, the **Meteorite Vulture narrates from the sky, as a star, before it fell**. Use the series Vulture voice as Part IV recast it (`am_liam` at speed 0.8; never `am_onyx`, which is Pugg in the Sixth Sally, nor `bm_lewis`, which is Trurl), under the casting rule, and use it sparingly: at most about a dozen short lines in the whole film. The star has watched the hill since before the road; it does not yet know it will fall. There is no other speaker.
 - **Ashton** is not in this film at all. It ends the night before his first figure.
 
 ## The shape (2–3 min)
