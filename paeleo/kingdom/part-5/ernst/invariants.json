@@ -25,12 +25,12 @@
   "channels": 2,
   "duration": "241.625011"
  },
- "size_bytes": 23324853,
+ "size_bytes": 23389162,
  "size_ok": true,
  "loudness": {
-  "integrated_lufs": -17.4,
-  "true_peak_dbtp": -0.7,
-  "ok": false,
+  "integrated_lufs": -17.3,
+  "true_peak_dbtp": -2.4,
+  "ok": true,
   "how": "ffmpeg ebur128=peak=true on film.mp4"
  },
  "how": "Meter.frame(f - scene_start_frame, lab[::2, ::2]) for the 720 scene frames only (part-5/tools/meter.py), label rows under the running caption zeroed; sound_report on ffmpeg -ss scene_start_s -t 30 cut from the final film.mp4",
@@ -353,195 +353,195 @@
      "what": "pump_1",
      "t": 1.0,
      "onset_at": 0.987,
-     "ratio_to_local_median": 12.15,
+     "ratio_to_local_median": 11.4,
      "ok": true
     },
     {
      "what": "pump_2",
      "t": 2.0,
      "onset_at": 1.991,
-     "ratio_to_local_median": 14.89,
+     "ratio_to_local_median": 14.6,
      "ok": true
     },
     {
      "what": "pump_3",
      "t": 3.0,
      "onset_at": 2.99,
-     "ratio_to_local_median": 17.43,
+     "ratio_to_local_median": 16.75,
      "ok": true
     },
     {
      "what": "pump_4",
      "t": 4.0,
      "onset_at": 3.988,
-     "ratio_to_local_median": 13.43,
+     "ratio_to_local_median": 12.69,
      "ok": true
     },
     {
      "what": "pump_5",
      "t": 5.0,
      "onset_at": 4.992,
-     "ratio_to_local_median": 12.15,
+     "ratio_to_local_median": 11.25,
      "ok": true
     },
     {
      "what": "pump_6",
      "t": 6.0,
      "onset_at": 5.991,
-     "ratio_to_local_median": 16.07,
+     "ratio_to_local_median": 15.56,
      "ok": true
     },
     {
      "what": "pump_7",
      "t": 7.0,
      "onset_at": 6.989,
-     "ratio_to_local_median": 16.19,
+     "ratio_to_local_median": 15.58,
      "ok": true
     },
     {
      "what": "pump_8",
      "t": 8.0,
      "onset_at": 7.988,
-     "ratio_to_local_median": 13.0,
+     "ratio_to_local_median": 12.43,
      "ok": true
     },
     {
      "what": "pump_9",
      "t": 9.0,
      "onset_at": 8.992,
-     "ratio_to_local_median": 11.18,
+     "ratio_to_local_median": 11.31,
      "ok": true
     },
     {
      "what": "pump_10",
      "t": 10.0,
      "onset_at": 9.99,
-     "ratio_to_local_median": 17.76,
+     "ratio_to_local_median": 17.31,
      "ok": true
     },
     {
      "what": "pump_11",
      "t": 11.0,
      "onset_at": 10.989,
-     "ratio_to_local_median": 15.22,
+     "ratio_to_local_median": 14.49,
      "ok": true
     },
     {
      "what": "pump_12",
      "t": 12.0,
      "onset_at": 11.987,
-     "ratio_to_local_median": 12.58,
+     "ratio_to_local_median": 11.89,
      "ok": true
     },
     {
      "what": "pump_13",
      "t": 13.0,
      "onset_at": 12.992,
-     "ratio_to_local_median": 11.78,
+     "ratio_to_local_median": 11.42,
      "ok": true
     },
     {
      "what": "pump_14",
      "t": 14.0,
      "onset_at": 13.99,
-     "ratio_to_local_median": 18.13,
+     "ratio_to_local_median": 17.35,
      "ok": true
     },
     {
      "what": "ram_1",
      "t": 15.2,
      "onset_at": 15.192,
-     "ratio_to_local_median": 13.21,
+     "ratio_to_local_median": 12.9,
      "ok": true
     },
     {
      "what": "ram_2",
      "t": 15.8,
      "onset_at": 15.79,
-     "ratio_to_local_median": 19.6,
+     "ratio_to_local_median": 18.9,
      "ok": true
     },
     {
      "what": "ram_3",
      "t": 16.4,
      "onset_at": 16.387,
-     "ratio_to_local_median": 14.51,
+     "ratio_to_local_median": 13.93,
      "ok": true
     },
     {
      "what": "ram_4",
      "t": 17.0,
      "onset_at": 16.991,
-     "ratio_to_local_median": 15.52,
+     "ratio_to_local_median": 15.1,
      "ok": true
     },
     {
      "what": "ram_5",
      "t": 17.6,
      "onset_at": 17.589,
-     "ratio_to_local_median": 18.61,
+     "ratio_to_local_median": 18.08,
      "ok": true
     },
     {
      "what": "stick_1",
      "t": 3.5,
      "onset_at": 3.448,
-     "ratio_to_local_median": 15.81,
+     "ratio_to_local_median": 16.02,
      "ok": true
     },
     {
      "what": "stick_2",
      "t": 8.5,
      "onset_at": 8.446,
-     "ratio_to_local_median": 15.6,
+     "ratio_to_local_median": 14.84,
      "ok": true
     },
     {
      "what": "stick_3",
      "t": 14.5,
      "onset_at": 14.449,
-     "ratio_to_local_median": 17.37,
+     "ratio_to_local_median": 16.59,
      "ok": true
     },
     {
      "what": "stick_4",
      "t": 20.3,
      "onset_at": 20.248,
-     "ratio_to_local_median": 24.27,
+     "ratio_to_local_median": 23.37,
      "ok": true
     },
     {
      "what": "stick_5",
      "t": 25.5,
      "onset_at": 25.449,
-     "ratio_to_local_median": 21.68,
+     "ratio_to_local_median": 21.11,
      "ok": true
     }
    ],
    "pump_never_again": [
     {
      "t": 18.0,
-     "peak_vs_median_stroke": 0.079,
+     "peak_vs_median_stroke": 0.085,
      "ok": true
     },
     {
      "t": 19.0,
-     "peak_vs_median_stroke": 0.077,
+     "peak_vs_median_stroke": 0.084,
      "ok": true
     },
     {
      "t": 20.0,
-     "peak_vs_median_stroke": 0.067,
-     "ok": true
-    },
-    {
-     "t": 21.0,
      "peak_vs_median_stroke": 0.071,
      "ok": true
     },
     {
+     "t": 21.0,
+     "peak_vs_median_stroke": 0.073,
+     "ok": true
+    },
+    {
      "t": 22.0,
-     "peak_vs_median_stroke": 0.06,
+     "peak_vs_median_stroke": 0.068,
      "ok": true
     },
     {
@@ -551,7 +551,7 @@
     },
     {
      "t": 24.0,
-     "peak_vs_median_stroke": 0.07,
+     "peak_vs_median_stroke": 0.075,
      "ok": true
     },
     {
@@ -561,7 +561,7 @@
     },
     {
      "t": 26.0,
-     "peak_vs_median_stroke": 0.081,
+     "peak_vs_median_stroke": 0.084,
      "ok": true
     },
     {
@@ -571,12 +571,12 @@
     },
     {
      "t": 28.0,
-     "peak_vs_median_stroke": 0.068,
+     "peak_vs_median_stroke": 0.071,
      "ok": true
     },
     {
      "t": 29.0,
-     "peak_vs_median_stroke": 0.069,
+     "peak_vs_median_stroke": 0.073,
      "ok": true
     }
    ]
