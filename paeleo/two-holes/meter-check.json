@@ -1,0 +1,42 @@
+{
+ "faithful": {
+  "all_ok": true,
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true
+ },
+ "never_lock": {
+  "all_ok": false,
+  "I1": false,
+  "I2": false,
+  "I3": true,
+  "I4": false,
+  "I5": true
+ },
+ "thirteenth_locks": {
+  "all_ok": false,
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": false,
+  "I5": true
+ },
+ "hole2_stays": {
+  "all_ok": false,
+  "I1": false,
+  "I2": true,
+  "I3": false,
+  "I4": true,
+  "I5": true
+ },
+ "thirteenth_stroke": {
+  "all_ok": false,
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": false
+ }
+}
