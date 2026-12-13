@@ -1,89 +1,543 @@
 {
  "title": "The Mechanical Riverfront Kingdom · Part III · Faith in Industry",
- "note": "The score of the film, after the Cyberiad apparatus (sixth-sally/film-src/script.js). Each shot: a room (sets the reverb), cues (sound and motion events; times are seconds, or 'L2.t1+0.5', 'L0.t0', 'end', relative to the shot's own lines), lines {who, pre (silence before) or at, say, line (key line)}. build_sound.py speaks every line, measures it, and writes timing/kingdom.json; the picture reads that timing, so shots last as long as their speech. The 'scene' shot is the held PAE-10 scene: exactly 720 frames, no dialogue. The dialogue is written for this film. Ashton is never voiced: 'he' in the lines is the builder, offstage. Quoted from Ashton's marker PSYCHIC UNITY MANUFACTURED (credited in the end card): 'Bearing of the Burden', 'Consecration of Commuters', 'a conduit between the known and the unknown', and 'psychic unity' as 'manufactured'. The Dogmatizer's line is from F. M. Lehman's hymn The Royal Telephone (1919, public domain).",
+ "note": "The score of the film, after the Cyberiad apparatus (sixth-sally/film-src/script.js). Each shot: a room (sets the reverb), cues (sound and motion events; times are seconds, or 'L2.t1+0.5', 'L0.t0', 'end', relative to the shot's own lines), lines {who, pre (silence before) or at, say, line (key line)}. build_sound.py speaks every line, measures it, and writes timing/kingdom.json; the picture reads that timing, so shots last as long as their speech. The 'scene' shot is the held PAE-10 scene: exactly 720 frames, no dialogue. The dialogue is written for this film. Ashton is never voiced: 'the builder' in the lines is offstage; Number 13 is always named.  Quoted from Ashton's marker PSYCHIC UNITY MANUFACTURED (credited in the end card): 'Bearing of the Burden', 'Consecration of Commuters', 'a conduit between the known and the unknown', and 'psychic unity' as 'manufactured'. The Dogmatizer's line is from F. M. Lehman's hymn The Royal Telephone (1919, public domain). Each line may carry 'cam' (the setup the picture cuts to just before it: wide, V, E, two, saw, tower, stitcher, stage, count, road, road13, night, scar); a shot carries 'cam0'; cues {k:'cut', at, cam} cut without a line.",
  "CAST": {
-  "V": {"name": "The Meteorite Vulture", "voice": "am_onyx", "speed": 0.84, "fx": "dry", "pan": -0.35, "role": "the skeptic, the witness; wants to see how it ends; refuses to hurry"},
-  "E": {"name": "The Eelman", "voice": "am_puck", "speed": 1.06, "fx": "tin", "pan": 0.35, "role": "the enthusiast; believes in every machine; wants to pierce into a mind"},
-  "D": {"name": "The Super Dogmatizer", "voice": "am_michael", "speed": 0.92, "fx": "line", "pan": 0.0, "role": "one voice on a line; cannot hear a refusal (Part IV)"}
+  "V": {
+   "name": "The Meteorite Vulture",
+   "voice": "am_santa",
+   "speed": 0.86,
+   "fx": "dry",
+   "pan": -0.35,
+   "role": "the skeptic, the witness; wants to see how it ends; refuses to hurry"
+  },
+  "E": {
+   "name": "The Eelman",
+   "voice": "am_puck",
+   "speed": 1.06,
+   "fx": "tin",
+   "pan": 0.35,
+   "role": "the enthusiast; believes in every machine; wants to pierce into a mind"
+  },
+  "D": {
+   "name": "The Super Dogmatizer",
+   "voice": "am_michael",
+   "speed": 0.92,
+   "fx": "line",
+   "pan": 0.0,
+   "role": "one voice on a line; cannot hear a refusal (Part IV)"
+  }
  },
  "SCRIPT": [
-  {"shot": "card3", "d": 7.0, "room": "card", "cues": [{"k": "ring", "at": 0.7}]},
-  {"shot": "dawn", "room": "hill", "tail": 1.4,
-   "cues": [{"k": "radio", "at": 0.0, "to": "end"}, {"k": "glide", "at": "L1.t0-0.6"}],
+  {
+   "shot": "card3",
+   "d": 7.0,
+   "room": "card",
+   "cues": [
+    {
+     "k": "ring",
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "shot": "dawn",
+   "room": "hill",
+   "tail": 1.0,
+   "cam0": "wide",
+   "cues": [
+    {
+     "k": "radio",
+     "at": 0.0,
+     "to": "end"
+    },
+    {
+     "k": "glide",
+     "at": "L1.t0-0.6"
+    },
+    {
+     "k": "cut",
+     "at": "L4.t1+0.1",
+     "cam": "wide"
+    }
+   ],
    "lines": [
-    {"who": "V", "pre": 3.2, "say": "There it runs. The Mechanical River. Every morning, nose to tail."},
-    {"who": "E", "pre": 0.7, "say": "And in every car, a soul! Look at them. They want to rise."},
-    {"who": "V", "pre": 0.9, "say": "They want to get to work."},
-    {"who": "E", "pre": 0.6, "say": "Today they get both. He has finished the new machines."},
-    {"who": "V", "pre": 0.9, "say": "He is always finishing new machines."}
-   ]},
-  {"shot": "machines", "room": "hill", "tail": 1.0,
-   "cues": [{"k": "saw", "at": "L0.t0-0.4"}, {"k": "tower", "at": "L2.t0-0.4"}, {"k": "stitcher", "at": "L4.t0-0.4"}, {"k": "seq", "at": 0.0, "to": "end"}],
+    {
+     "who": "V",
+     "pre": 2.8,
+     "say": "There it runs. The Mechanical River. Every morning, nose to tail.",
+     "cam": "wide"
+    },
+    {
+     "who": "E",
+     "pre": 0.45,
+     "say": "And every car has a soul in it! Look at them. They want to rise.",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 0.5,
+     "say": "They want to get to work.",
+     "cam": "V"
+    },
+    {
+     "who": "E",
+     "pre": 0.4,
+     "say": "Today they get both. The builder has finished his new machines.",
+     "cam": "two"
+    },
+    {
+     "who": "V",
+     "pre": 0.55,
+     "say": "He is always finishing new machines.",
+     "cam": "V"
+    }
+   ]
+  },
+  {
+   "shot": "machines",
+   "room": "hill",
+   "tail": 1.0,
+   "cam0": "saw",
+   "cues": [
+    {
+     "k": "saw",
+     "at": "L0.t0-0.4"
+    },
+    {
+     "k": "tower",
+     "at": "L2.t0-0.4"
+    },
+    {
+     "k": "stitcher",
+     "at": "L4.t0-0.4"
+    },
+    {
+     "k": "seq",
+     "at": 0.0,
+     "to": "end"
+    },
+    {
+     "k": "cut",
+     "at": "L1.t1+0.05",
+     "cam": "saw"
+    },
+    {
+     "k": "cut",
+     "at": "L3.t1+0.05",
+     "cam": "tower"
+    }
+   ],
    "lines": [
-    {"who": "E", "pre": 1.3, "say": "The Sky Saw. A blade on a pole. It cuts a hole in the sky."},
-    {"who": "V", "pre": 0.7, "say": "The sky has done nothing to him."},
-    {"who": "E", "pre": 1.0, "say": "The Control Tower. A derrick with a tank on top. It gathers whatever comes up through the hole."},
-    {"who": "V", "pre": 0.7, "say": "An oil derrick. Drilling for souls."},
-    {"who": "E", "pre": 1.0, "say": "And the Sky Stitcher. A needle on a mast. It sews shut any opening that should not stay open."},
-    {"who": "V", "pre": 0.7, "say": "So one machine makes the hole, and another one closes it."},
-    {"who": "E", "pre": 0.5, "say": "Exactly!", "line": true}
-   ]},
-  {"shot": "premise", "room": "hill", "tail": 1.2,
-   "cues": [{"k": "congregation", "at": 0.0, "to": "end"}, {"k": "count", "at": "L4.t0"}],
+    {
+     "who": "E",
+     "pre": 0.9,
+     "say": "First, the Sky Saw. It opens the sky and lets the souls out.",
+     "cam": "saw"
+    },
+    {
+     "who": "V",
+     "pre": 0.45,
+     "say": "The sky has done nothing to him.",
+     "cam": "V"
+    },
+    {
+     "who": "E",
+     "pre": 0.9,
+     "say": "The Control Tower takes in whatever comes up. Nothing is wasted.",
+     "cam": "tower"
+    },
+    {
+     "who": "V",
+     "pre": 0.45,
+     "say": "An oil derrick. Drilling for souls.",
+     "cam": "V"
+    },
+    {
+     "who": "E",
+     "pre": 0.9,
+     "say": "And the Sky Stitcher closes anything that should not stay open.",
+     "cam": "stitcher"
+    },
+    {
+     "who": "V",
+     "pre": 0.5,
+     "say": "So one machine makes the hole, and another one closes it.",
+     "cam": "stage"
+    },
+    {
+     "who": "E",
+     "pre": 0.3,
+     "say": "Exactly!",
+     "cam": "E"
+    }
+   ]
+  },
+  {
+   "shot": "premise",
+   "room": "hill",
+   "tail": 1.0,
+   "cam0": "two",
+   "cues": [
+    {
+     "k": "congregation",
+     "at": 0.0,
+     "to": "end"
+    },
+    {
+     "k": "count",
+     "at": "L4.t1+0.15"
+    },
+    {
+     "k": "cut",
+     "at": "L4.t1+0.1",
+     "cam": "count"
+    }
+   ],
    "lines": [
-    {"who": "V", "pre": 1.2, "say": "And what does all of it make?"},
-    {"who": "E", "pre": 0.6, "say": "Psychic unity. It is manufactured here, today. Exactly.", "line": true},
-    {"who": "V", "pre": 0.8, "say": "Exactly how much?"},
-    {"who": "E", "pre": 0.5, "say": "Twelve souls. Twelve hooks. Twelve strokes of the saw."},
-    {"who": "V", "pre": 1.3, "say": "I count thirteen cars."},
-    {"who": "E", "pre": 0.6, "say": "The machine counts twelve. A machine does exactly what it was built to do.", "line": true},
-    {"who": "V", "pre": 1.0, "say": "That is what worries me."}
-   ]},
-  {"shot": "rites", "room": "road", "tail": 1.8,
-   "cues": [{"k": "burden", "at": "L0.t1+0.1", "to": "L1.t0+0.4"}, {"k": "consecrate", "at": "L2.t1+0.1", "to": "L3.t0+0.4"}, {"k": "hush", "at": "L4.t1+0.2"}],
+    {
+     "who": "V",
+     "pre": 0.8,
+     "say": "And what does all of it make?",
+     "cam": "two"
+    },
+    {
+     "who": "E",
+     "pre": 0.4,
+     "say": "Psychic unity. It is manufactured here, today. Exactly.",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 0.45,
+     "say": "Exactly how much?",
+     "cam": "V"
+    },
+    {
+     "who": "E",
+     "pre": 0.4,
+     "say": "Twelve souls. Twelve hooks. Twelve strokes of the Saw.",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 0.8,
+     "say": "I count thirteen cars.",
+     "cam": "V",
+     "key": true
+    },
+    {
+     "who": "E",
+     "pre": 3.0,
+     "say": "The machine counts twelve. A machine does exactly what it was built to do."
+    },
+    {
+     "who": "V",
+     "pre": 0.55,
+     "say": "That is what worries me.",
+     "cam": "V"
+    }
+   ]
+  },
+  {
+   "shot": "rites",
+   "room": "road",
+   "tail": 1.6,
+   "cam0": "road",
+   "cues": [
+    {
+     "k": "burden",
+     "at": "L0.t1+0.1",
+     "to": "L0.t1+3.0"
+    },
+    {
+     "k": "cut",
+     "at": "L0.t1+0.05",
+     "cam": "road"
+    },
+    {
+     "k": "consecrate",
+     "at": "L2.t1+0.1",
+     "to": "L2.t1+3.0"
+    },
+    {
+     "k": "cut",
+     "at": "L2.t1+0.05",
+     "cam": "road"
+    },
+    {
+     "k": "hush",
+     "at": "L4.t1+0.2"
+    }
+   ],
    "lines": [
-    {"who": "E", "pre": 1.0, "say": "First, the Bearing of the Burden."},
-    {"who": "V", "pre": 2.8, "say": "They were already carrying it."},
-    {"who": "E", "pre": 0.9, "say": "Then the Consecration of Commuters."},
-    {"who": "V", "pre": 2.8, "say": "Nobody asked them."},
-    {"who": "E", "pre": 0.8, "say": "Nobody ever asks. Hush. Here it comes."}
-   ]},
-  {"shot": "scene", "d": 30.0, "room": "hill", "held": true},
-  {"shot": "aftermath", "room": "hill", "tail": 1.2,
-   "cues": [{"k": "congregation", "at": 0.0, "to": "end"}],
+    {
+     "who": "E",
+     "pre": 0.7,
+     "say": "First, the Bearing of the Burden.",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 3.6,
+     "say": "They were already carrying it.",
+     "cam": "V"
+    },
+    {
+     "who": "E",
+     "pre": 0.5,
+     "say": "Then the Consecration of Commuters.",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 3.6,
+     "say": "Nobody asked them.",
+     "cam": "road"
+    },
+    {
+     "who": "E",
+     "pre": 0.6,
+     "say": "Nobody ever asks. Hush. Here it comes.",
+     "cam": "E"
+    }
+   ]
+  },
+  {
+   "shot": "scene",
+   "d": 30.0,
+   "room": "hill",
+   "held": true
+  },
+  {
+   "shot": "aftermath",
+   "room": "hill",
+   "tail": 1.2,
+   "cam0": "two",
+   "cues": [
+    {
+     "k": "congregation",
+     "at": 0.0,
+     "to": "end"
+    },
+    {
+     "k": "jh_echo",
+     "at": "L1.t1+0.15"
+    },
+    {
+     "k": "turn",
+     "at": "L8.t0-0.5"
+    }
+   ],
    "lines": [
-    {"who": "E", "pre": 1.6, "say": "Twelve! Did you see them? Twelve souls, all in step!"},
-    {"who": "V", "pre": 0.9, "say": "I saw thirteen."},
-    {"who": "E", "pre": 0.6, "say": "The thirteenth was a fault. A loose part."},
-    {"who": "V", "pre": 0.9, "say": "The thirteenth is why the hook stopped. Why the square was sewn shut."},
-    {"who": "E", "pre": 0.8, "say": "Then the machine worked. It did exactly what it was built to do."},
-    {"who": "V", "pre": 0.8, "say": "It did. And so did he."},
-    {"who": "E", "pre": 0.7, "say": "Built to do what?"},
-    {"who": "V", "pre": 1.1, "say": "To go home.", "line": true}
-   ]},
-  {"shot": "thirteen", "room": "road", "tail": 5.5,
-   "cues": [{"k": "john_henry", "at": 0.0, "to": "end"}, {"k": "depart", "at": 1.2, "to": "L2.t1+3.0"}],
+    {
+     "who": "E",
+     "pre": 0.9,
+     "say": "Twelve! Did you see them? Twelve souls, all in step!",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 0.5,
+     "say": "I saw thirteen.",
+     "cam": "V",
+     "key": true
+    },
+    {
+     "who": "E",
+     "pre": 1.6,
+     "say": "Number Thirteen was a fault. A loose part.",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 0.5,
+     "say": "Number Thirteen is why the hook stopped. Why the square was sewn shut.",
+     "cam": "two"
+    },
+    {
+     "who": "E",
+     "pre": 0.45,
+     "say": "Then the machine worked. It did exactly what it was built to do.",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 0.5,
+     "say": "It did. And so did Number Thirteen.",
+     "cam": "V"
+    },
+    {
+     "who": "E",
+     "pre": 0.4,
+     "say": "Built to do what?",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 0.7,
+     "say": "To go home.",
+     "cam": "V",
+     "key": true
+    },
+    {
+     "who": "E",
+     "pre": 1.4,
+     "say": "Then it was not exactly twelve.",
+     "cam": "E",
+     "line": true
+    }
+   ]
+  },
+  {
+   "shot": "thirteen",
+   "room": "road",
+   "tail": 1.6,
+   "cam0": "road13",
+   "cues": [
+    {
+     "k": "john_henry",
+     "at": 0.0,
+     "to": "end"
+    },
+    {
+     "k": "depart",
+     "at": 1.0,
+     "to": "L0.t1+0.5"
+    },
+    {
+     "k": "cut",
+     "at": "L2.t1+0.1",
+     "cam": "road"
+    }
+   ],
    "lines": [
-    {"who": "V", "pre": 6.5, "say": "He swallowed the hook, and he broke the line."},
-    {"who": "E", "pre": 1.0, "say": "Where is he going?"},
-    {"who": "V", "pre": 1.0, "say": "Where he was going before."}
-   ]},
-  {"shot": "scar", "room": "night", "tail": 3.0,
-   "cues": [{"k": "night", "at": 0.0, "to": "end"}],
+    {
+     "who": "V",
+     "pre": 3.2,
+     "say": "Number Thirteen swallowed the hook, and broke the line.",
+     "cam": "V"
+    },
+    {
+     "who": "E",
+     "pre": 0.5,
+     "say": "Where is he going?",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 0.6,
+     "say": "Where he was going before.",
+     "cam": "V"
+    }
+   ]
+  },
+  {
+   "shot": "scar",
+   "room": "night",
+   "tail": 1.4,
+   "cam0": "night",
+   "cues": [
+    {
+     "k": "night",
+     "at": 0.0,
+     "to": "end"
+    }
+   ],
    "lines": [
-    {"who": "E", "pre": 2.4, "say": "The first hole is still open."},
-    {"who": "V", "pre": 0.8, "say": "Leave it open. A conduit between the known and the unknown."},
-    {"who": "E", "pre": 0.8, "say": "And the square one?"},
-    {"who": "V", "pre": 0.9, "say": "Sewn shut. The sky keeps its scars.", "line": true},
-    {"who": "E", "pre": 1.0, "say": "Tomorrow he will build a bigger machine."},
-    {"who": "V", "pre": 1.0, "say": "He will. And I will sit here, and see how it ends.", "line": true}
-   ]},
-  {"shot": "interlude", "d": 17.0, "room": "line",
-   "cues": [{"k": "road", "at": 0.0, "to": "end"}, {"k": "years", "at": 0.5, "to": 15.5}],
+    {
+     "who": "E",
+     "pre": 1.6,
+     "say": "The first hole is still open.",
+     "cam": "night"
+    },
+    {
+     "who": "V",
+     "pre": 0.5,
+     "say": "Leave it open. A conduit between the known and the unknown.",
+     "cam": "V"
+    },
+    {
+     "who": "E",
+     "pre": 0.5,
+     "say": "And the square one?",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 0.6,
+     "say": "It was sewn shut. The sky keeps its scars.",
+     "cam": "scar"
+    },
+    {
+     "who": "E",
+     "pre": 0.6,
+     "say": "I wanted to go up the line, just once. To hear the voice in the square.",
+     "cam": "E"
+    },
+    {
+     "who": "V",
+     "pre": 0.5,
+     "say": "That is how it gets you.",
+     "cam": "V"
+    },
+    {
+     "who": "E",
+     "pre": 0.6,
+     "say": "Tomorrow the builder will make a bigger machine.",
+     "cam": "two"
+    },
+    {
+     "who": "V",
+     "pre": 0.5,
+     "say": "He will. And I will sit here, and see how it ends.",
+     "cam": "night"
+    }
+   ]
+  },
+  {
+   "shot": "interlude",
+   "d": 17.0,
+   "room": "line",
+   "cues": [
+    {
+     "k": "road",
+     "at": 0.0,
+     "to": "end"
+    },
+    {
+     "k": "switchboard",
+     "at": 9.6,
+     "to": "end"
+    },
+    {
+     "k": "years",
+     "at": 10.8,
+     "to": 16.0
+    }
+   ],
    "lines": [
-    {"who": "D", "at": 11.0, "say": "Central's never busy. Always on the line."}
-   ]},
-  {"shot": "card4", "d": 6.0, "room": "card", "cues": [{"k": "ring", "at": 0.5}]},
-  {"shot": "end", "d": 11.0, "room": "card"}
+    {
+     "who": "D",
+     "at": 11.0,
+     "say": "Central's never busy. Always on the line."
+    }
+   ]
+  },
+  {
+   "shot": "card4",
+   "d": 6.0,
+   "room": "card",
+   "cues": [
+    {
+     "k": "ring",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "end",
+   "d": 11.0,
+   "room": "card"
+  }
  ]
 }

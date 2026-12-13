@@ -24,6 +24,10 @@ BOOKS = {
     'yarrell_birds1': dict(id='historyofbritish01yarr_0', file='historyofbritish01yarr_0.pdf',
                            title='A History of British Birds, vol. 1', maker='William Yarrell; wood engravings (engravers not named on the plates)',
                            year='1843', publisher='London: John Van Voorst, 1843'),
+    'dore_bible': dict(id='dorbiblegaller00doruoft', file='dorbiblegaller00doruoft.pdf',
+                       title='The Doré Bible Gallery: containing one hundred superb illustrations',
+                       maker='Gustave Doré (designer); wood engravings by his engravers (H. Pisan and others, as signed on the plates)',
+                       year='[1890?]', publisher='Philadelphia: Henry Altemus, [1890?] (University of Toronto copy)'),
     'henry_petroleum': dict(id='earlylaterhistor00henrrich', file='earlylaterhistor00henrrich.pdf',
                             title='The Early and Later History of Petroleum', maker='J. T. Henry; unsigned wood engraving',
                             year='1873', publisher='Philadelphia: Jas. B. Rodgers Co., 1873'),
@@ -44,6 +48,11 @@ PLATES.update({
     'eel_muraena': dict(book='yarrell_fishes2', page=316, dpi=300, box=(225, 420, 1190, 925), caption='THE MURÆNA (vol. 2 p. 308)'),
     'eel_weir': dict(book='yarrell_fishes2', page=296, dpi=300, box=(225, 1440, 1180, 1985), caption='vignette: eel-bucks hung on a weir (vol. 2 p. 288)'),
     'vulture': dict(book='yarrell_birds1', page=7, dpi=300, box=(290, 1166, 2045, 2703), caption='EGYPTIAN VULTURE (vol. 1 p. 1)'),
+    # found skies and ground for the stage (critic round 1, repair 12): Doré's own ruled skies and a plain
+    'sky_day': dict(book='dore_bible', page=115, dpi=200, box=(95, 245, 1465, 830), caption='the sky of plate 25, Samson slaying the lion'),
+    'sky_dawn': dict(book='dore_bible', page=251, dpi=200, box=(110, 205, 1480, 600), caption='the sky of plate 59, the flight into Egypt'),
+    'sky_night': dict(book='dore_bible', page=191, dpi=200, box=(105, 230, 1455, 625), caption='the sky of plate 44, Isaiah'),
+    'ground': dict(book='dore_bible', page=251, dpi=200, box=(105, 1690, 1470, 1915), caption='the foreground plain of plate 59, the flight into Egypt'),
     'derrick': dict(book='henry_petroleum', page=306, dpi=300, box=(1060, 380, 1451, 1660), caption='OPERATING WELLS BY GAS-LIGHT. A Scene in the Lower Oil Field.'),
 })
 

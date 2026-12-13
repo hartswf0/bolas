@@ -35,19 +35,34 @@ def to_rgb(P, night=0.0, rust=None):
     return np.clip(rgb * VIGNETTE[..., None], 0, 255).astype(np.uint8)
 
 
-# ------------------------------------------------------------------ sky: ruled by hand, not by a screen
+# ------------------------------------------------------------------ sky: found, not drawn (critic round 1, repair 12)
+def plate_v(key, w, h, lo=1.0, hi=99.5, gamma=1.0):
+    """a found plate as paper brightness v (1 = paper), levelled and resampled to w x h"""
+    a = np.asarray(F.plate(key), np.float32) / 255
+    l, h_ = np.percentile(a, lo), np.percentile(a, hi)
+    v = np.clip((a - l) / max(1e-3, h_ - l), 0, 1) ** gamma
+    return np.asarray(Image.fromarray((v * 255).astype(np.uint8)).resize((int(w), int(h)), Image.LANCZOS), np.float32) / 255
+
+
 @functools.lru_cache(None)
 def sky(dark=0.0):
-    """ruled lines that wander (each line's height drifts with a slow noise), swell and break off; heavy at the zenith,
-    thinning to bare paper at the horizon, with cloud banks left as paper. dark: 0 day .. 1 night (denser lines)"""
-    rng = np.random.default_rng(3)
-    wob = E.smooth_noise((H, W), 90, rng, 2) * .8
-    n = ndimage.gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), (8, 55)); n = (n - n.mean()) / (n.std() + 1e-6)
-    base = 1.7 * np.clip(1 - YY / 330.0, 0, 1) ** 1.2 + .3 + dark * 1.4
-    bank = np.clip((n - .2) * 2.2, 0, 1) * np.clip(YY / 110.0, 0, 1) * (1 - .7 * dark)
-    w = base * (1 - .85 * bank)
-    ink = E.ruled(np.clip(w, 0, 2.7), 3.0, yy=YY + wob)
-    return ink.astype(np.float32)
+    """the sky as ink (1 = black): Doré's own ruled skies, cut from the Bible Gallery plates (sky_day: plate 25; at night
+    sky_night: plate 44), resampled to the page's width. dark >= .5 gives the night sky. Rows below the plate (always
+    under the hill) repeat its last row."""
+    night = dark >= .5
+    key, hh = ('sky_night', 400) if night else ('sky_day', 410)
+    v = plate_v(key, W, hh, 1.0, 99.5, 1.0 if night else .85)
+    full = np.empty((H, W), np.float32); full[:hh] = v; full[hh:] = v[-1:]
+    ink = (1 - full) * (1.0 if night else .8)
+    return np.clip(ink, 0, 1).astype(np.float32)
+
+
+@functools.lru_cache(None)
+def sky_dawn():
+    """the dawn sky: Doré's plate 59 (the flight into Egypt), its light low on the horizon"""
+    v = plate_v('sky_dawn', W, 380, 1.0, 99.5, .9)
+    full = np.empty((H, W), np.float32); full[:380] = v; full[380:] = v[-1:]
+    return np.clip((1 - full) * .85, 0, 1).astype(np.float32)
 
 
 # ------------------------------------------------------------------ hill
@@ -61,25 +76,30 @@ HILL = YY >= TOP[None, :]
 
 
 @functools.lru_cache(None)
+def ground_v():
+    """Doré's foreground plain (plate 59), as paper brightness, laid from the hill's highest point to below the seam"""
+    g = plate_v('ground', W, int(225 * W / 1365) + 1, 1.0, 99.5, 1.0)
+    full = np.ones((H, W), np.float32); y0 = int(TOP.min()) - 2
+    n = min(H - y0, g.shape[0]); full[y0:y0 + n] = g[:n]
+    if y0 + n < H: full[y0 + n:] = g[-1:]
+    return full
+
+
+@functools.lru_cache(None)
 def hill_ink():
-    """the hill: contour lines laid by hand (each wanders, breaks, thickens toward the river), with grass ticks"""
+    """the hill: Doré's plain, found (no ruling of the builder's own), lightened so the iron stands on it, under a
+    hand-drawn crest with grass ticks"""
     rng = np.random.default_rng(11)
     top = TOP
     inside = (YY >= top[None, :]) & (YY < S.RIVER_TOP)
-    depth = np.clip((YY - top[None, :]) / (S.RIVER_TOP - top[None, :] + 1), 0, 1)
-    wob = E.smooth_noise((H, W), 50, rng, 2) * .25
-    u = depth * 26.0 + wob
-    ph = u % 1.0; d = np.minimum(ph, 1 - ph) * (S.RIVER_TOP - top[None, :]) / 26.0
-    light = np.clip(.5 + .5 * np.sin(XX / 170.0 + .6), 0, 1) * (1 - depth)
-    tone = np.clip(.10 + .8 * depth ** 1.5 - .2 * light + .05 * E.smooth_noise((H, W), 40, rng, 2), .03, 1)
-    ink = np.clip(tone + .5 - d, 0, 1)
+    ink = (1 - (.30 + .70 * ground_v())) * inside
     ticks = np.zeros((H, W), np.float32)
     for x in range(0, W, 3):
         if rng.random() < .45:
             y = top[x] + rng.uniform(-1, 4); L = rng.uniform(3, 8)
             ticks = np.maximum(ticks, E.polyline([(x, y), (x + rng.uniform(-3, 3), y - L)], .9))
     crest = E.polyline(np.stack([np.arange(W), top], 1)[::4], 1.4)
-    out = np.maximum(ink * inside, np.maximum(ticks, crest))
+    out = np.maximum(ink, np.maximum(ticks, crest))
     return out.astype(np.float32), inside | (crest > .3) | (ticks > .3)
 
 

@@ -141,3 +141,44 @@ def radio(x, lo=280, hi=3200, wow=.002):
     pos = np.clip(pos, 0, n - 2); i = pos.astype(int); fr = pos - i
     y = x[i] * (1 - fr) + x[i + 1] * fr
     return filt(filt(y.astype(np.float32), 'highpass', lo, 3), 'lowpass', hi, 3)
+
+
+# ---------------------------------------------------------------- loudness (ITU-R BS.1770-4) and a peak limiter
+def _kweight(x):
+    from scipy.signal import lfilter
+    fs = SR
+    G, Q, fc = 3.99984385397, 0.7071752369554193, 1681.9744509555319
+    A = 10 ** (G / 40); w0 = 2 * math.pi * fc / fs; al = math.sin(w0) / (2 * Q); c = math.cos(w0); sA = math.sqrt(A)
+    b = [A * ((A + 1) + (A - 1) * c + 2 * sA * al), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - 2 * sA * al)]
+    a = [(A + 1) - (A - 1) * c + 2 * sA * al, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - 2 * sA * al]
+    y = lfilter(b, a, x, axis=0)
+    Q2, fc2 = 0.5003270373253953, 38.13547087613982
+    w0 = 2 * math.pi * fc2 / fs; al = math.sin(w0) / (2 * Q2); c = math.cos(w0)
+    b = [(1 + c) / 2, -(1 + c), (1 + c) / 2]; a = [1 + al, -2 * c, 1 - al]
+    return lfilter(b, a, y, axis=0)
+
+
+def lufs(x):
+    """integrated loudness (LUFS) of a mono or stereo float signal at SR, gated as in BS.1770-4"""
+    x = x if x.ndim == 2 else x[:, None]
+    y = _kweight(x.astype(np.float64)); n = int(.4 * SR); h = int(.1 * SR)
+    if len(y) < n: return -70.0
+    cs = np.cumsum(np.concatenate([np.zeros((1, y.shape[1])), y ** 2]), axis=0)
+    st = np.arange(0, len(y) - n + 1, h)
+    z = (cs[st + n] - cs[st]) / n
+    zs = z.sum(1); l = -0.691 + 10 * np.log10(zs + 1e-12)
+    g1 = l > -70
+    if not g1.any(): return -70.0
+    rel = -0.691 + 10 * np.log10(zs[g1].mean()) - 10
+    g2 = g1 & (l > rel)
+    return float(-0.691 + 10 * np.log10(zs[g2].mean()))
+
+
+def limit(x, ceiling=.89, look=.005):
+    """lookahead peak limiter: the gain is the running minimum of ceiling/|x| over 2*look, smoothed over look"""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    pk = np.abs(x).max(1) if x.ndim == 2 else np.abs(x)
+    g = np.minimum(1.0, ceiling / np.maximum(pk, 1e-9))
+    L = max(1, int(look * SR))
+    g = minimum_filter1d(g, 2 * L + 1); g = uniform_filter1d(g, L)
+    return (x * (g[:, None] if x.ndim == 2 else g)).astype(np.float32)

@@ -42,7 +42,7 @@ def frames(d): return int(round(d * FPS))
 def timing():
     shots = []; f = 0
     for s in SCRIPT:
-        sh = dict(shot=s['shot'], f0=f, t0=round(f / FPS, 4), room=s.get('room'), lines=[], held=bool(s.get('held')))
+        sh = dict(shot=s['shot'], f0=f, t0=round(f / FPS, 4), room=s.get('room'), lines=[], held=bool(s.get('held')), cam0=s.get('cam0'))
         cur = 0.0
         for ln in s.get('lines', []):
             a = V.render_line(ln['say'], CAST[ln['who']], ln.get('line', False))
@@ -50,6 +50,7 @@ def timing():
             hop = SR // FPS; envl = [float(np.sqrt(np.mean(a[i:i + hop] ** 2))) for i in range(0, len(a), hop)]
             emax = max(envl) or 1
             sh['lines'].append(dict(who=ln['who'], say=ln['say'], t0=round(st, 3), t1=round(st + d, 3), line=bool(ln.get('line')),
+                                    cam=ln.get('cam'), key=bool(ln.get('key')),
                                     env=[round(min(1, (v / emax) ** .7), 2) for v in envl], _a=a))
             cur = st + d
         d = s['d'] if 'd' in s else cur + s.get('tail', 1.5)
@@ -63,17 +64,19 @@ def timing():
 def main():
     shots, NF = timing()
     TOTAL = NF / FPS
-    n = int(TOTAL * SR); L = np.zeros((n + SR * 4, 2), np.float32)
+    n = int(TOTAL * SR); L = np.zeros((n + SR * 4, 2), np.float32)      # beds, effects, music
+    VB = np.zeros_like(L); SB = np.zeros_like(L)                          # voices; the held scene
     rng = np.random.default_rng(1996)
 
-    def put(t, x, g=1.0, p=0.0):
+    def put(t, x, g=1.0, p=0.0, buf=None):
         """x mono or stereo; p in -1..1"""
+        B = L if buf is None else buf
         i = int(round(t * SR))
         if i < 0: x = x[-i:]; i = 0
-        if i >= len(L): return
+        if i >= len(B): return
         if x.ndim == 1:
             a = (p + 1) * math.pi / 4; x = np.stack([x * math.cos(a), x * math.sin(a)], 1) * 1.414
-        k = min(len(x), len(L) - i); L[i:i + k] += g * x[:k]
+        k = min(len(x), len(B) - i); B[i:i + k] += g * x[:k]
 
     duck = np.ones(len(L), np.float32)
     for sh in shots:
@@ -88,7 +91,7 @@ def main():
     for sh in shots:
         t0, d, name = sh['t0'], sh['d'], sh['shot']; cue = {c['k']: c for c in sh['cues']}
         if name == 'scene':
-            put(t0, scene_sound.build(C.score()), 1.0); continue
+            put(t0, scene_sound.build(C.score()), 1.0, buf=SB); continue
         fadebed = lambda x: LM.fade(x, .6, .8)
         if name in ('card3', 'card4'):
             put(t0 + cue['ring']['at'], LM.saw_ring(196.0, 4.0), .5); put(t0 + cue['ring']['at'], LM.derrick_thump(41.0, 1.5), .5)
@@ -100,7 +103,8 @@ def main():
                 hu = cue['hush']['at']; tt = np.arange(len(x)) / SR; x = x * np.clip(1 - (tt - hu) / 1.0, 0, 1)
             bed(t0, fadebed(x), .55 if name in ('dawn', 'rites', 'thirteen') else .35, ducked=False)
         if name == 'dawn':
-            r = LM.radio(LM.recording('georgia_railroad', 22.0, d)); bed(t0, fadebed(r), .22, .5)
+            # Georgia Railroad (the road's tune) on a car radio, up under the river before the first line, then under the talk
+            r = LM.radio(LM.recording('georgia_railroad', 22.0, d)); bed(t0, LM.fade(r, .05, .8), .7, .5)
             g = cue['glide']['at']; put(t0 + g, LM.eelman_glide(2.4, 220, 330), .18, .4)
         if name == 'machines':
             bed(t0, fadebed(LM.sequence(d, 66, (0, 7, 12, 7, 3, 7), 196.0, rng)), .22)
@@ -109,6 +113,9 @@ def main():
             for k in range(5): put(t0 + cue['stitcher']['at'] + .18 * k, LM.needle_tick(rng), .6, .3)
         if name in ('premise', 'aftermath'):
             bed(t0, fadebed(LM.congregation(d, 110.0, rng=np.random.default_rng(5 if name == 'premise' else 9))), .3)
+        if name == 'aftermath':   # Number 13's theme returns after 'I saw thirteen': the departure's own phrase (recording s 3.0-7.5)
+            jh = LM.filt(LM.recording('john_henry', 3.0, 4.5), 'highpass', 120)
+            put(t0 + cue['jh_echo']['at'], LM.fade(jh, .3, 1.5), .5, .2)
         if name == 'premise':
             for k in range(13):   # the count: thirteen soft ticks, one for each car as it is counted
                 put(t0 + cue['count']['at'] + .1 + k * .12, LM.needle_tick(rng) * (.4 if k < 12 else .9), .35, -.6 + k * .1)
@@ -158,11 +165,36 @@ def main():
         rt, wet = ROOM.get(sh['room'] or 'card', (0, 0))
         for ln in sh['lines']:
             a = ln.pop('_a'); c = CAST[ln['who']]
-            put(sh['t0'] + ln['t0'], LM.reverb(a, rt, wet), .9, c.get('pan', 0.0))
-    mix = L[:n]
-    # peak-normalise only (no dynamic loudness processing: the scene's onsets are measured on this mix)
-    mix = mix / (np.abs(mix).max() + 1e-9) * .89
-    C.write_wav(os.path.join(TMP, 'kingdom.wav'), mix)
+            put(sh['t0'] + ln['t0'], LM.reverb(a, rt, wet), .9, c.get('pan', 0.0), buf=VB)
+    L_, VB_, SB_ = L[:n], VB[:n], SB[:n]
+    # the bed sits at least 10 dB under the speech of its own shot, in the gaps as well as under the lines
+    rms = lambda x: float(np.sqrt(np.mean(x ** 2)) + 1e-12)
+    for sh in shots:
+        if not sh['lines'] or sh['shot'] == 'scene': continue
+        i0, i1 = int(sh['t0'] * SR), int((sh['t0'] + sh['d']) * SR)
+        sp = np.median([rms(VB_[int((sh['t0'] + l['t0']) * SR):int((sh['t0'] + l['t1']) * SR)]) for l in sh['lines']])
+        on = np.zeros(i1 - i0, bool)
+        for l in sh['lines']: on[max(0, int(l['t0'] * SR) - SR // 4):int(l['t1'] * SR) + SR // 4] = True
+        win = int(.4 * SR); seg = L_[i0:i1]
+        # the loudest 400 ms of bed anywhere in the shot sets the gain
+        e = np.sqrt(np.convolve((seg ** 2).mean(1), np.ones(win) / win, 'same'))
+        g = min(1.0, sp * 10 ** (-10 / 20) / max(float(e.max()), 1e-9))
+        L_[i0:i1] *= g
+    # level: dialogue and beds to -17 LUFS integrated with a lookahead limiter at -1 dBFS; the held scene keeps its own
+    # dynamics (no limiter touches it) and sits at the loudness of the talk around it
+    talk = L_ + VB_
+    g = 1.0
+    for _ in range(4):
+        y = LM.limit(talk * g, .89); lt = LM.lufs(y); g *= 10 ** ((-17.0 - lt) / 20)
+    talk = LM.limit(talk * g, .89)
+    sc0 = next(s for s in shots if s['shot'] == 'scene'); i0 = int(sc0['t0'] * SR); i1 = i0 + int(30 * SR)
+    gs = min(.89 / (np.abs(SB_[i0:i1]).max() + 1e-9), 10 ** ((-18.0 - LM.lufs(SB_[i0:i1])) / 20))
+    mix = talk + SB_ * gs
+    print(f'  mix: {LM.lufs(mix):.1f} LUFS integrated, peak {20 * np.log10(np.abs(mix).max()):.1f} dBFS; scene {LM.lufs(mix[i0:i1]):.1f} LUFS')
+    mix = np.clip(mix, -1, 1)
+    import wave
+    with wave.open(os.path.join(TMP, 'kingdom.wav'), 'wb') as w:      # written as is: C.write_wav would peak-normalise
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
     scene = next(s for s in shots if s['shot'] == 'scene')
     assert scene['nf'] == 720
     out = dict(fps=FPS, frames=NF, duration=TOTAL, scene_start_frame=scene['f0'], scene_start_s=scene['t0'], cast=CAST, shots=shots)
