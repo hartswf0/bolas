@@ -1,0 +1,42 @@
+{
+ "faithful": {
+  "all_ok": true,
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "K4": true,
+  "K5": true
+ },
+ "torch_strays": {
+  "all_ok": false,
+  "K1": false,
+  "K2": false,
+  "K3": true,
+  "K4": true,
+  "K5": true
+ },
+ "follows_its_drawing": {
+  "all_ok": false,
+  "K1": false,
+  "K2": true,
+  "K3": false,
+  "K4": false,
+  "K5": true
+ },
+ "carried_off": {
+  "all_ok": false,
+  "K1": false,
+  "K2": true,
+  "K3": false,
+  "K4": true,
+  "K5": true
+ },
+ "noisy_thought": {
+  "all_ok": false,
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "K4": true,
+  "K5": false
+ }
+}
