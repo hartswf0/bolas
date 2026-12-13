@@ -20,7 +20,7 @@ PAPER = np.array([241, 233, 214], np.float32); INK = np.array([22, 17, 15], np.f
 RUST = np.array([120, 62, 34], np.float32)
 
 
-def to_rgb(P, night=0.0, rust=None):
+def to_rgb(P, night=0.0, rust=None, tints=()):
     """one paper, one ink. night darkens the paper toward a blue-black (the engraver's night is denser ink, and the
     printer's paper is the same: night here is a tint laid over the whole page). rust: optional mask (0..1) where the
     ink is printed in a second, rust-brown ink (cut steel)"""
@@ -32,6 +32,8 @@ def to_rgb(P, night=0.0, rust=None):
         rgb = ink + (paper - ink) * v[..., None]
     else:
         rgb = ink + (paper - ink) * v[..., None]
+    for m, col in tints:          # Part IV: a second printing over the first (the alarm's red; the Vulture's patina)
+        rgb = rgb * (1 - m[..., None]) + (np.asarray(col, np.float32) * (.35 + .65 * v[..., None])) * m[..., None]
     return np.clip(rgb * VIGNETTE[..., None], 0, 255).astype(np.uint8)
 
 

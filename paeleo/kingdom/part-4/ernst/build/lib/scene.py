@@ -1,391 +1,325 @@
-"""Kingdom III · Ernst. The held scene: PAE-10, The two holes in the sky, frame for frame from the score
-(paeleo/two-holes/score/two-holes-score.json), drawn with Ashton's forms. frame(f) -> (P paper, lab label mask, rust).
-Labels follow paeleo/two-holes/tools/common.py. Nothing here speaks: the scene carries no dialogue.
+"""Kingdom IV · Ernst. The held scene: 'The idea with no serial number' (part-4/score/kingdom-iv-score.json, made by
+SCION 48), frame for frame from the score, drawn with Ashton's forms. frame(f) -> (P paper, lab label mask, rust,
+tints). Labels follow part-4/tools/meter.py. Nothing here speaks.
 
-The motif (the hole) in changed function: torn by the Saw (an opening onto Doré's Empyrean: rescue); cut square by the
-Superstructure (a switchboard: broadcast); sewn by the Stitcher (a scar); and, after the scene, kept as a scar in every
-later sky. One hybrid image causes the next: the blade bites the torn edge -> the hole widens -> a soul leaves its car
-through the derrick's tank; the unison flares the Empyrean -> the square is pricked out where the flare struck; the
-lock flattens the twelve to cut steel and greys the Empyrean -> Number 13 turns its back -> the hook stalls -> the
-Stitcher looks at Number 13, then reaches -> the fifth stitch severs the line -> the twelve get their engraving back."""
-import math, functools, numpy as np
-from PIL import Image
+Every state is read from the score's own frame record (press depth, lamps, Number 13's x and state, the idea's
+state, spray, gate, alarm); the picture decides only how each looks and the few places stage.py lists.
+One image causes the next: the die strikes a numbered bulb -> the bulb climbs the Terminus -> the faces in the column
+flare -> every lamp on the river lights together. The moth goes under the die -> the die stops short and hangs -> the
+spray dies, the lamps go dark, the beacon turns red. Number 13 takes it back, walks out, hands it down into car 7 ->
+car 7's lamp lights on its own time, and the other eleven go back to the press's."""
+import math, functools, json, os, numpy as np
+from PIL import Image, ImageDraw
 import engrave as E
 import frag as F
 import kit as K
+import iron as I_
 import stage as S
 import world as Wd
-import common as C
 
 W, H = 960, 540
 XX, YY = E.XX, E.YY
-SC = C.score(); FR = SC['frames']
-T_CUT = C.ev(SC, 'hole2_opens'); T_LINE = C.ev(SC, 'line_down'); T_ST5 = C.ev(SC, 'stitch_5')
-T_HOOK0, T_HOOK1 = C.ev(SC, 'hook_down'), C.ev(SC, 'hook_stops'); T_REACH = C.ev(SC, 'stitcher_reaches')
-G_FALL = 2600.0
-SWAY = np.array([[fr_['souls'][i]['sway'] for i in range(13)] for fr_ in FR])
-VEL = np.gradient(SWAY, axis=0)
-VEL = VEL / np.maximum(np.abs(VEL[int(9.6 * 24):int(13.4 * 24)]).max(0), 1e-6)
-KNOT = (S.LINE_X, 150)
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+SC = json.load(open(os.path.join(ROOT, 'score', 'kingdom-iv-score.json')))
+FR = SC['frames']; STAMPS = SC['stamps']; STEPS = SC['steps']; G7 = SC['given_to']
+SUPER, TERMINUS, HOSER, SPRAY, GATE, PRESS, IDEA, ALARM, N13 = 1, 2, 3, 4, 5, 6, 7, 8, 9
+COVER, CAR, LAMP = 20, 30, 50
+COVER_YEARS = list(range(1996, 2003))
+RED = np.array([168, 36, 28], np.float32)        # the alarm's red: the only red in the film
 
 
-# ------------------------------------------------------------------ fixed layers
-@functools.lru_cache(None)
-def beyond1():
-    c = F.cut('dore_paradiso31', (110, 190, 690, 650), height=300, mode='rect', lo=6, hi=99.0, gamma=.9, sharpen=False)
-    P = np.ones((H, W), np.float32); F.paste(P, c, S.HOLE1['cx'], S.HOLE1['cy'] + 8); return P
+def smooth(a, b, t):
+    if t <= a: return 0.0
+    if t >= b: return 1.0
+    u = (t - a) / (b - a); return u * u * (3 - 2 * u)
 
 
-@functools.lru_cache(None)
-def beyond2():
-    """what the square shows: the Superstructure's works, a wall of switchboard jacks with cords (own drawing)"""
-    x0, y0 = S.HOLE2['cx'] - S.HOLE2['half'], S.HOLE2['cy'] - S.HOLE2['half']
-    lx, ly = XX - x0, YY - y0
-    dark = np.maximum(E.hatch(np.full((H, W), .75), 0, 2.6), E.hatch(np.full((H, W), .6), 90, 2.8))
-    jx, jy = (lx % 10) - 5, (ly % 11) - 5.5
-    P = 1 - dark
-    P[np.hypot(jx, jy) < 2.6] = .95; P[np.abs(np.hypot(jx, jy) - 2.6) < .7] = .1
-    for k in range(9):
-        ax, ay = x0 + 5 + 10 * ((k * 3) % 6), y0 + 5 + 11 * (k % 5)
-        bx, by = x0 + 5 + 10 * ((k * 5 + 2) % 6), y0 + 5 + 11 * ((k + 3) % 6)
-        P = np.minimum(P, 1 - E.polyline(E.bezier((ax, ay), (ax, ay + 22), (bx, by + 22), (bx, by), 16), 1.3) * .9)
-    return P.astype(np.float32)
+def lerp(p, q, u): return (p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u)
 
 
-JACKS = None
+def cover_xy(k):
+    x, y = SC['stage']['covers'][k]; return x * W, y * H
 
 
-TH = E.torn_radius(np.linspace(0, 2 * np.pi, 720, endpoint=False))
-_theta = np.arctan2((YY - S.HOLE1['cy']) / S.HOLE1['ry'], (XX - S.HOLE1['cx']) / S.HOLE1['rx'])
-RN = np.hypot((XX - S.HOLE1['cx']) / S.HOLE1['rx'], (YY - S.HOLE1['cy']) / S.HOLE1['ry'])
-TR = TH[((_theta % (2 * np.pi)) / (2 * np.pi) * 720).astype(int) % 720]
-FIB = E.smooth_noise((H, W), 3, np.random.default_rng(5), 2)
+def car_px(i, t): return (0.04 + 0.08 * i + 0.0015 * t) * W
 
 
-def hole1_masks(o):
-    if o <= 0: z = np.zeros((H, W), bool); return z, z
-    r = RN / (o * TR); hole = r < 1.0
-    rim = (r >= 1.0) & (r < 1.0 + np.clip((5.0 + 3.0 * FIB) / (S.HOLE1['rx'] * o), .01, None)) & ~hole
-    return hole, rim
-
-
-def sq_rect():
-    h = S.HOLE2; return h['cx'] - h['half'], h['cy'] - h['half'], h['cx'] + h['half'], h['cy'] + h['half']
+# ------------------------------------------------------------------ the still parts
+def road_line(x):
+    pts = [(-10, 404)] + [cover_xy(k) for k in range(7)] + [(S.GATE_X, S.GATE_Y1), (S.GATE_X + 40, S.GATE_Y1)]
+    xs, ys = zip(*pts); return np.interp(x, xs, ys)
 
 
 @functools.lru_cache(None)
-def static_back():
-    """(P, alpha, labels) of what stands still: the hill, the field, the derrick and its tank, the Singer"""
-    P = np.ones((H, W), np.float32); A = np.zeros((H, W), np.float32); L = np.zeros((H, W), np.uint8)
-    hk, hm = Wd.hill_ink(); P[hm] = 1 - hk[hm]; A[hm] = 1
-    fP, fA = Wd.field(); m = fA > .02; P[m] = P[m] * (1 - fA[m]) + fP[m] * fA[m]; A = np.maximum(A, fA)
-    return P, A, L
+def scars():
+    """Part III's two holes, far off and small, top left: the torn hole, and the square sewn shut (five stitches)"""
+    I, A = I_.layer(); cx, cy = 92, 58
+    th = np.arctan2((YY - cy) / 12.0, (XX - cx) / 30.0); r = np.hypot((XX - cx) / 30.0, (YY - cy) / 12.0)
+    edge = E.torn_radius(th)
+    hole = r < edge
+    I[hole] = 0.0; A[hole] = 1.0
+    rim = np.abs(r - edge) < .09; I[rim] = 1; A[rim] = 1
+    sx, sy, h = 150, 22, 9
+    sq = (np.abs(XX - sx) <= h) & (np.abs(YY - sy) <= h)
+    sqe = sq & ~((np.abs(XX - sx) <= h - 1.2) & (np.abs(YY - sy) <= h - 1.2)); I[sqe] = .9; A[sqe] = 1
+    for k in range(5):
+        x = sx - h + 2 + k * (2 * h - 4) / 4
+        I_.stroke(I, A, [(x - 1.5, sy - h - 2), (x + 1.5, sy + h + 2)], 1.0)
+    return I, A
 
 
-def tower(P, lab, jolt=0.0):
-    d = K.derrick(S.TOWER['h']); a = F.paste(P, d, S.TOWER['x'] + jolt, S.TOWER['base']); lab[a > .5] = C.TOWER
-    tk = K.tank(); a2 = F.paste(P, tk, S.TANK[0] + jolt, S.TANK[1]); lab[a2 > .5] = C.TOWER
-    # chains hanging from the tank's rim
-    for dx, L_ in ((-20, 30), (21, 22)):
-        x = S.TANK[0] + dx + jolt; y = S.TANK[1] - 8
-        ch = np.zeros((H, W), np.float32)
-        for k in range(0, L_, 3): ch = np.maximum(ch, E.polyline([(x, y + k), (x + .5, y + k + 2)], 1.2))
-        P[:] = np.minimum(P, 1 - ch); lab[ch > .4] = C.TOWER
+@functools.lru_cache(None)
+def background():
+    """(P, lab, rust) of everything that does not move: sky, scars, ground, road and covers, the Superstructure, the
+    Terminus, the gallows and its engine, the nozzle"""
+    P = 1 - Wd.sky(0.0)
+    sI, sA = scars(); P = P * (1 - sA) + (1 - sI) * sA
+    hi, hm = Wd.hill_ink(); P = np.where(hm, 1 - hi, P)
+    lab = np.zeros((H, W), np.uint8); rust = np.zeros((H, W), np.float32)
+    # the Sewer Brick Road: a band of brick hatching from the left edge to the gate
+    yc = road_line(XX[0])
+    band = np.abs(YY - yc[None, :]) < 11
+    bricks = np.maximum(E.ruled(np.full((H, W), .9, np.float32), 5.0, YY - yc[None, :] + 100),
+                        ((((XX + 6 * (((YY - yc[None, :] + 100) // 5) % 2)) % 12) < 1.1)).astype(np.float32))
+    P[band] = np.minimum(1 - .55 * bricks[band], .97)
+    edge = np.abs(np.abs(YY - yc[None, :]) - 11) < .8; P[edge] = .2
+    # the gallows, the hose and the fire engine at its foot
+    gI, gA = I_.gallows(); P = P * (1 - gA) + (1 - gI) * gA
+    F.paste(P, I_.fire_engine(74), 532, 352)
+    # the Superstructure and its Terminus
+    sI, sA, sR = I_.superstructure()
+    P = P * (1 - sA) + (1 - sI) * sA; rust = np.maximum(rust, sR * (sA > .3))
+    lab[sA > .5] = SUPER
+    tI, tA, tR = I_.terminus()
+    P = P * (1 - tA) + (1 - tI) * tA; rust = np.maximum(rust, tR); lab[tA > .5] = TERMINUS
+    nz = I_.nozzle(); a = F.paste(P, nz, S.HOSER[0], S.HOSER[1] - 10); lab[a > .5] = HOSER
+    # the covers, each cast with its year (legible only close; here the ribs and rim)
+    for k in range(7):
+        x, y = cover_xy(k); a = F.paste(P, I_.cover_cut(S.COVER_RX, S.COVER_RY, None, k), x, y)
+        rust = np.maximum(rust, a * .5)
+    return P.astype(np.float32), lab, rust
 
 
-# ------------------------------------------------------------------ the Saw
-def saw_state(t, fr):
-    """(b, spin): b in 0..1 how far the pole has swung toward the torn edge; spin the blade's angle in degrees.
-    At 9.2 s the thirteenth stroke is withheld: the pole starts its swing, stops dead half way, the blade stops
-    turning, and the pole sinks back only after 10.3 s."""
-    b = fr['saw_blade']; spin = t * 260.0 + 90 * sum(1 for s_ in SC['strokes'] if s_ <= t)
-    tm = SC['missing_stroke']
-    if tm - .32 <= t < tm: b = max(b, .55 * S.ease((t - (tm - .32)) / .32))
-    elif tm <= t < 10.3: b = .55; spin = tm * 260.0 + 90 * 12
-    elif 10.3 <= t < 11.0: b = .55 * (1 - S.ease((t - 10.3) / .7)); spin = tm * 260.0 + 90 * 12 + (t - 10.3) * 80
-    elif t >= 11.0: spin = tm * 260.0 + 90 * 12 + 56 + (t - 11.0) * 60
-    return b, spin
-
-
-def saw(P, lab, fr, t):
-    b, spin = saw_state(t, fr)
-    o = max(fr['hole1_open'], .3)
-    tx = S.HOLE1['cx'] - S.HOLE1['rx'] * .86 * o; ty = S.HOLE1['cy'] + S.HOLE1['ry'] * .3 * o
-    px, py = S.SAW['x'], S.SAW['base']
-    rest = (px, py - S.SAW['len'])
-    bx = rest[0] + (tx - rest[0]) * b; by = rest[1] + (ty - rest[1]) * b
-    pole = E.polyline([(px, py), (bx, by)], 4.2)
-    inner = E.polyline([(px, py), (bx, by)], 1.4)
-    collars = np.zeros((H, W), np.float32)
-    for u in (.2, .45, .7):
-        cx, cy = px + (bx - px) * u, py + (by - py) * u
-        collars = np.maximum(collars, (np.hypot(XX - cx, YY - cy) < 4.4).astype(np.float32))
-    m = (pole > .4) | (collars > .4)
-    P[m] = np.minimum(P[m], 1 - np.maximum(pole, collars)[m])
-    P[inner > .5] = np.maximum(P[inner > .5], .55)
-    lab[m] = C.SAW
-    blade = F.rotate(K.saw_blade(), spin % 360)
-    a = F.paste(P, blade, bx, by); lab[a > .5] = C.SAW
-    # the stroke throws scraps of the sky
-    for k, ts in enumerate(SC['strokes']):
-        dt = t - ts
-        if 0 <= dt < .35:
-            r = np.random.default_rng(100 + k)
-            for j in range(12):
-                ang = r.uniform(-2.6, .4); sp = r.uniform(60, 190)
-                fx = tx + math.cos(ang) * sp * dt; fy = ty + math.sin(ang) * sp * dt + 220 * dt * dt
-                mm = np.hypot(XX - fx, YY - fy) < r.uniform(1.2, 2.6); P[mm] = 1.0 if j % 2 else .1
-
-
-# ------------------------------------------------------------------ the Stitcher
-def stitcher(P, lab, fr, t):
-    base, bar, (bx0, by0), sc = K.singer(120)
-    gx, gy = S.STITCHER['x'], S.STITCHER['base']
-    a = F.paste(P, base, gx, gy); lab[a > .5] = C.STITCHER
-    left, top = gx - base.w / 2, gy - base.h
-    jab = 0.0
-    for ts in SC['stitches']:
-        dt = t - ts
-        if -.10 < dt < .14: jab = max(jab, 1 - abs(dt - .02) / .12)
-    a = F.paste(P, bar, left + bx0, top + by0 + 6 * jab, anchor=(0, 0)); lab[a > .5] = C.STITCHER
-    mx = left + bx0 + bar.w * .45; my = top + by0 + 6 * jab
-    x0, y0, x1, y1 = sq_rect(); side = y1 - y0
-    reach = fr['stitcher_reach']; e = 1 - (1 - reach) ** 4
-    seam = y0 + side * fr['hole2_open'] if fr['hole2_open'] > 0 else y0 + 6
-    rest_top = 150.0; reach_top = seam - 14
-    mtop = rest_top + (reach_top - rest_top) * e
-    # attention: before it reaches, the cross-arm dips toward Number 13 (20.3-21.3 s) and comes back up
-    look = S.ease((t - 20.3) / .5) * (1 - S.ease((t - 21.2) / .3)) if t < 21.6 else 0.0
-    arm_len = 46 + e * (mx - x1 - 2 - 46)
-    ang = math.radians(28 * look)
-    ax, ay = mx - arm_len * math.cos(ang), mtop + arm_len * math.sin(ang)
-    mast = E.polyline([(mx, my), (mx, mtop)], 3.2)
-    eye = np.abs(np.hypot((XX - mx) / 1.0, (YY - (mtop + 9)) / 2.4) - 2.0) < .8
-    arm = E.polyline([(mx + 6, mtop + 2), (ax, ay)], 2.4)
-    brace = E.polyline([(mx, mtop + 22), (mx - min(arm_len, 30) * math.cos(ang), mtop + min(arm_len, 30) * math.sin(ang) + 1)], 1.2)
-    nd = 14 + 8 * jab
-    needle = E.polyline([(ax, ay), (ax, ay + nd)], 1.6)
-    ink = np.maximum.reduce([mast, arm, brace, needle])
-    m = ink > .35
-    P[m] = np.minimum(P[m], 1 - ink[m]); P[eye & (mast > .5)] = 1.0
-    lab[m] = C.STITCHER
-    # thread from the Singer's spool up the mast and out along the arm to the needle
-    sp = (left + 88 * sc, top + 20 * sc)
-    th = E.polyline([sp, (mx - 3, my - 10), (mx - 3, mtop + 4), (ax + 2, ay + 2), (ax, ay + nd)], .7)
-    P[:] = np.minimum(P, 1 - th * .8)
-    return (ax, ay + nd)
-
-
-# ------------------------------------------------------------------ the square: prick, knife, flap, scar
-def prick(P, t, rect, t0, t1):
-    x0, y0, x1, y1 = rect; per = 4 * (x1 - x0); u = np.clip((t - t0) / (t1 - t0), 0, 1)
-    for k in range(int(u * per / 5)):
-        d = k * 5; side_ = d // (x1 - x0); r = d % (x1 - x0)
-        x, y = [(x0 + r, y0), (x1, y0 + r), (x1 - r, y1), (x0, y1 - r)][min(side_, 3)]
-        m = np.hypot(XX[y - 3:y + 4, x - 3:x + 4] - x, YY[y - 3:y + 4, x - 3:x + 4] - y) < 1.1
-        P[y - 3:y + 4, x - 3:x + 4][m] = .1
-
-
-def knife_line(P, dt, rect):
-    x0, y0, x1, y1 = rect; per = 4 * (x1 - x0)
-    pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
-    prog = np.clip(dt / .3, 0, 1) * per; acc = 0
-    for (ax, ay), (bx, by) in zip(pts[:-1], pts[1:]):
-        L = math.hypot(bx - ax, by - ay)
-        if acc + L <= prog: P[:] = np.minimum(P, 1 - E.polyline([(ax, ay), (bx, by)], 1.4) * .95)
-        elif acc < prog:
-            u = (prog - acc) / L; P[:] = np.minimum(P, 1 - E.polyline([(ax, ay), (ax + u * (bx - ax), ay + u * (by - ay))], 1.4) * .95)
-        acc += L
-
-
-def flap(P, rect, sky_patch):
-    x0, y0, x1, y1 = rect; h = y1 - y0
-    if h <= 0: return
-    full = sky_patch.shape[0]; rows = np.clip((np.arange(h) * full / max(h, 1)).astype(int), 0, full - 1)
-    P[y0:y1, x0:x1] = (1 - np.clip(sky_patch[rows][:, :x1 - x0] * 1.3 + .25, 0, 1)) * .8
-    P[y0:y0 + 1, x0:x1] = .05
-
-
-def scar(P, rect, stitches):
-    """the sewn square: the cut hairline stays, and each stitch stays as a suture with its two punctures"""
-    x0, y0, x1, y1 = rect; side = x1 - x0
-    for a_, b_ in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
-        P[:] = np.minimum(P, 1 - E.polyline([a_, b_], 1.1) * .9)
-    for k in range(stitches):
-        yb = y1 - side * (k + 1) / 5 + side / 10
-        P[:] = np.minimum(P, 1 - E.polyline([(x0 - 6, yb + 3), (x1 + 6, yb - 3)], 2.2))
-        for xe, ye in ((x0 - 6, yb + 3), (x1 + 6, yb - 3)):
-            P[:] = np.minimum(P, 1 - (np.hypot(XX - xe, YY - ye) < 2.3).astype(np.float32))
-            P[:] = np.minimum(P, 1 - E.polyline([(xe - 3, ye - 4), (xe + 3, ye + 4)], 1.0))
-
-
-def scar_only(P, rect=None, lit=False, k=1.0):
-    """the scar as it stays in every later sky (used by the other shots). lit: at night the thread catches the light of
-    the torn hole, so the five stitches and the cut are printed as paper on the dark sky, with a faint glow (critic
-    round 1, repair 5: the scar must read at night when it is named). k scales line widths (for the close insert)."""
-    if not lit: scar(P, rect or sq_rect(), 5); return
-    x0, y0, x1, y1 = rect or sq_rect(); side = x1 - x0
-    d = np.maximum(np.maximum(x0 - XX, XX - x1), np.maximum(y0 - YY, YY - y1))
-    P[:] = P + (1 - P) * .22 * np.exp(-np.clip(d, 0, None) / (14 * k)) * (d > -side * .2)
-    light = np.zeros((H, W), np.float32)
-    for a_, b_ in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
-        light = np.maximum(light, E.polyline([a_, b_], 1.6 * k) * .8)
-    for j in range(5):
-        yb = y1 - side * (j + 1) / 5 + side / 10; e = 6 * k
-        P[:] = np.minimum(P, 1 - E.polyline([(x0 - e, yb + 3 * k), (x1 + e, yb - 3 * k)], 5.0 * k) * .9)
-        light = np.maximum(light, E.polyline([(x0 - e, yb + 3 * k), (x1 + e, yb - 3 * k)], 3.0 * k))
-        for xe, ye in ((x0 - e, yb + 3 * k), (x1 + e, yb - 3 * k)):
-            light = np.maximum(light, (np.hypot(XX - xe, YY - ye) < 3.0 * k).astype(np.float32))
-    P[:] = np.maximum(P, light)
-
-
-# ------------------------------------------------------------------ the line, the voice, the threads, the hook
-LINE_TOP = S.HOLE2['cy'] + S.HOLE2['half'] - 2
-HOOK_H = 38
-LINE_END = S.HOOK_STOP_BOT - HOOK_H + 4
-
-
-def line_hook(P, fr, t, souls_at):
-    out = {}
-    if fr['line'] <= 0 and not fr['hook_present']: return out
-    drop = slack = 0.0
-    if t > T_ST5:
-        slack = min(1, (t - T_ST5) / .12); tf = max(0, t - T_ST5 - .08); drop = .5 * G_FALL * tf * tf
-    full_len = LINE_END - LINE_TOP
-    y_end = LINE_TOP + full_len * (fr['line'] if t < T_ST5 else 1.0)
-    ys = np.linspace(LINE_TOP, y_end, 60)
-    xs = S.LINE_X + slack * 9 * np.sin((ys - LINE_TOP) / 23 + t * 9) * ((ys - LINE_TOP) / full_len)
-    pts = np.stack([xs, ys + drop], 1)
-    ink = E.polyline(pts, 2.0)
-    for y in range(int(LINE_TOP), int(y_end), 6):
-        x = S.LINE_X + slack * 9 * math.sin((y - LINE_TOP) / 23 + t * 9) * ((y - LINE_TOP) / full_len)
-        ink = np.maximum(ink, E.polyline([(x - 2, y + drop - 1.5), (x + 2, y + drop + 1.5)], .9))
-    lab_line = E.polyline(pts, 4.0) > .3
-    if fr['voice']:   # the voice travels down the line as knots, one every 2 s, four on the line at once
-        for k in range(4):
-            u = ((t - T_LINE) * SC['voice_hz'] - k * .25) % 1.0
-            yk = LINE_TOP + u * (y_end - LINE_TOP)
-            if LINE_TOP + 4 < yk < y_end - 4:
-                r_ = 3.2 + 1.2 * math.sin(2 * math.pi * u)
-                ink = np.maximum(ink, (np.abs(np.hypot(XX - S.LINE_X, (YY - yk) / 1.6) - r_) < .8).astype(np.float32))
-    # the voice is passed through the Control Tower: a cable from a knot on the line to the tank, and from the tank
-    # one thread to each of the twelve while they are held
-    if t >= T_LINE + .3 and t < T_ST5 + .02:
-        g0 = np.clip((t - (T_LINE + .3)) / .3, 0, 1)
-        tk = (S.TANK[0] + 8, S.TANK[1] - 30)
-        ex = KNOT[0] + (tk[0] - KNOT[0]) * g0
-        cab = E.polyline(E.bezier(KNOT, (KNOT[0] - 20, KNOT[1] + 6), (ex + 20, KNOT[1] + 6), (ex, KNOT[1] + (tk[1] - KNOT[1]) * g0), 16), 1.1)
-        ink = np.maximum(ink, cab); lab_line |= cab > .3
-        for i in range(12):
-            s = fr['souls'][i]
-            if not s['visible'] or s['state'] not in ('LOCKED', 'RELEASED') or souls_at[i] is None: continue
-            g = np.clip((t - (T_LINE + .6 + .08 * i)) / .35, 0, 1)
-            if g <= 0: continue
-            hx, hy = souls_at[i]
-            ex, ey = tk[0] + (hx - tk[0]) * g, tk[1] + (hy - tk[1]) * g
-            sag = 12 * (1 - g)
-            bz = E.bezier(tk, (tk[0] + (ex - tk[0]) * .3, tk[1] + sag), (tk[0] + (ex - tk[0]) * .7, ey + sag), (ex, ey), 12)
-            ink = np.maximum(ink, E.polyline(bz, .7) * .8)
-            lab_line |= E.polyline(bz, 2.4) > .3
-        if any(fr['souls'][i]['state'] == 'LOCKED' for i in range(12)):
-            ink = np.maximum(ink, (np.hypot(XX - KNOT[0], YY - KNOT[1]) < 3.5).astype(np.float32))
-    vis = ~Wd.HILL
-    P[:] = np.minimum(P, 1 - ink * vis)
-    out[C.LINE] = lab_line & vis
-    if fr['hook_present']:
-        u = np.clip((t - T_HOOK0) / (T_HOOK1 - T_HOOK0), 0, 1); depth = u ** 1.3
-        top = LINE_TOP + 4 + depth * (S.HOOK_STOP_BOT - HOOK_H - LINE_TOP - 4)
-        hx = S.LINE_X + slack * 9 * math.sin((top - LINE_TOP) / 23 + t * 9) * ((top - LINE_TOP) / full_len)
-        Ph = np.ones((H, W), np.float32); a = F.paste(Ph, K.hook(HOOK_H), hx, top + drop) * vis
-        P[:] = P * (1 - a) + Ph * a
-        out[C.HOOK] = a > .4
+@functools.lru_cache(None)
+def cover_masks():
+    out = []
+    for k in range(7):
+        P = np.ones((H, W), np.float32); x, y = cover_xy(k)
+        out.append(F.paste(P, I_.cover_cut(S.COVER_RX, S.COVER_RY, None, k), x, y) > .5)
     return out
 
 
-def _cx(c):
-    m = c.alpha > .5; xs = np.nonzero(m)[1]
-    return float(xs.mean()) - c.anchor[0] if len(xs) else 0.0
+# ------------------------------------------------------------------ the moving parts
+def number13_at(fr):
+    """feet (x, y) and the limp's lift"""
+    t = fr['t']; n = fr['n13']; x = n['x'] * W; y = n['y'] * H
+    if t >= 18.0: y = min(y, S.BANK_Y)
+    lift = 0.0
+    for k in range(len(STEPS) - 1):
+        if STEPS[k] + .1 <= t < STEPS[k + 1]:
+            u = (t - STEPS[k] - .1) / (STEPS[k + 1] - STEPS[k] - .1); lift = (3.0 if k % 2 == 0 else 1.4) * math.sin(math.pi * u)
+    if t < STEPS[0]: lift = 2.0 * abs(math.sin(math.pi * t / 1.3))
+    if 9.0 <= t < 9.5 or 17.0 <= t < 21.0 or t >= 21.2: lift = 1.6 * abs(math.sin(math.pi * t / .62))
+    return x, y, lift
 
 
-# ------------------------------------------------------------------ one frame
-def frame(f, river_shift=None, rust=None):
-    """rust: an optional H x W array; Number 13's mark (its head, and its soul in the car window) is written into it,
-    so it is printed in the second, rust ink in every passage (critic round 1, repair 4)"""
-    fr = FR[f]; t = fr['t']
-    P = np.ones((H, W), np.float32); lab = np.zeros((H, W), np.uint8)
-    lock = fr['locked'] / 12.0
-    P -= Wd.sky()
-    # 1 · the torn hole: the Empyrean behind it greys under the lock and comes back after
-    o1 = fr['hole1_open']; hole, rim = hole1_masks(o1)
-    if hole.any():
-        shade = np.clip(RN / (max(o1, 1e-3) * TR), 0, 1) ** 6
-        flare = math.exp(-((t - SC['together_t']) / .45) ** 2)
-        b1 = beyond1() * (1 - .35 * shade); b1 = b1 + (1 - b1) * .55 * flare
-        grey = 1 - E.ruled(np.full((H, W), 2.2, np.float32), 3.0)
-        b1 = b1 * (1 - .75 * lock) + grey * .75 * lock
-        P[hole] = b1[hole]; P[rim] = 1.0 - .15 * np.clip(FIB[rim], 0, 1); lab[hole] = C.HOLE1
-    # 2 · the square
-    x0, y0, x1, y1 = sq_rect(); side = x1 - x0; o2 = fr['hole2_open']; st = fr['stitches']
-    if SC['together_t'] + .6 <= t < T_CUT: prick(P, t, (x0, y0, x1, y1), SC['together_t'] + .6, T_CUT - .2)
-    if t >= T_CUT - .02 and (o2 > 0 or st < 5): knife_line(P, t - T_CUT, (x0, y0, x1, y1))
-    if o2 > 0:
-        rev = int(round(side * o2))
-        b2 = beyond2()[y0:y0 + rev, x0:x1].copy()
-        if fr['voice']:   # the switchboard lights with the voice, a row at a time
-            row = int(((t - T_LINE) * 4) % 6)
-            yy = np.arange(rev)[:, None]; on = ((yy // 11) == row) & (b2 > .9)
-            b2[on] = 1.0; b2[((yy // 11) == row) & (b2 <= .9)] *= .6
-        P[y0:y0 + rev, x0:x1] = b2; lab[y0:y0 + rev, x0:x1] = C.HOLE2
-        flap(P, (x0, y0 + rev, x1, y1), Wd.sky()[y0:y1, x0:x1])
-    if st > 0 or (o2 == 0 and t > T_ST5): scar(P, (x0, y0, x1, y1), st)
-    # 3 · the hill, the field, the derrick
-    sP, sA, _ = static_back(); m = sA > .01; P[m] = P[m] * (1 - sA[m]) + sP[m] * sA[m]
-    passing = [i for i in range(12) if fr['souls'][i]['state'] in ('RISING', 'DESCENDING') and abs(fr['souls'][i]['out'] - .5) < .12]
-    tower(P, lab, jolt=1.5 if passing else 0.0)
-    # 4 · the souls (computed before the line so the threads reach their hooks)
-    souls_at = [S.soul_xy(fr, i) for i in range(13)]
-    lab_line = line_hook(P, fr, t, souls_at)
-    saw(P, lab, fr, t)
-    stitcher(P, lab, fr, t)
-    for k, mk in lab_line.items(): lab[mk] = k
+def idea_xy(fr):
+    """where the moth is (centre), or None: the score's states, staged on the pulpit's plate and bed (stage.py)"""
+    t = fr['t']; x, y, lift = number13_at(fr)
+    up = (x + .012 * W, y - S.N13_H - 8 - lift)
+    feed, bed = (S.FEED_X, S.BED_Y - 6), (S.PRESS_X, S.BED_Y - 6)
+    hand = (x + .012 * W, y - .6 * S.N13_H - lift)
+    if t < 9.5: return None
+    if t < 10.0: return up
+    if t < 10.5: return lerp(up, feed, smooth(10.0, 10.5, t))
+    if t < 11.25: return feed
+    if t < 11.7: return lerp(feed, bed, smooth(11.25, 11.7, t))
+    if t < 16.8: return bed
+    if t < 17.1: return lerp(bed, hand, smooth(16.8, 17.1, t))
+    if t < 20.0: return hand
+    if t < 20.5: return lerp(hand, (car_px(G7, t), S.ROAD_Y - .035 * H), smooth(20.0, 20.4, t))
+    return None
+
+
+def plate_pos(t):
+    """the collection plate on its pole: lowered from the pulpit to Number 13's hand and lifted to the bed (9.6-10.6),
+    and again to give the moth back (16.6-17.3). Returns the plate's centre or None"""
+    rest = (S.PRESS_X + 52, S.BED_Y - 4)
+    if 9.6 <= t < 10.7:
+        hand = (0.68 * W + .012 * W, 378 - S.N13_H - 6)
+        if t < 10.0: return lerp(rest, hand, smooth(9.6, 10.0, t))
+        if t < 10.5: return lerp(hand, (S.FEED_X, S.BED_Y - 3), smooth(10.0, 10.5, t))
+        return lerp((S.FEED_X, S.BED_Y - 3), rest, smooth(10.5, 10.7, t))
+    if 16.55 <= t < 17.4:
+        hand = (0.68 * W + .012 * W, 378 - .6 * S.N13_H)
+        if t < 16.8: return lerp(rest, (S.PRESS_X + 4, S.BED_Y - 3), smooth(16.55, 16.8, t))
+        if t < 17.1: return lerp((S.PRESS_X + 4, S.BED_Y - 3), hand, smooth(16.8, 17.1, t))
+        return lerp(hand, rest, smooth(17.1, 17.4, t))
+    return None
+
+
+def die_bottom(fr): return S.PRESS_UP + (S.PRESS_DOWN - S.PRESS_UP) * fr['press']
+
+
+def bulbs(t):
+    """the stamped ideas: (x, y_bottom, scale, number) for each bulb in sight at t. Each is fed in from the right
+    along the bed, struck, then climbs the Terminus and is gone into it by stamp + 0.4 (when the lamps light)"""
+    out = []
+    for k, s in enumerate(STAMPS):
+        n = k + 1
+        if s - 1.0 <= t < s + .05:
+            u = smooth(s - 1.0, s - .55, t); x = S.PRESS_X + 70 * (1 - u)
+            if s == 11.0: x = S.PRESS_X + 70 * (1 - smooth(s - 1.4, s - .95, t))
+            out.append((x, S.BED_Y, 1.0, n))
+        elif s + .05 <= t < s + .42:
+            u = smooth(s + .05, s + .42, t)
+            p0 = (S.PRESS_X, S.BED_Y - 4); p1 = (S.TERMINUS_X, S.TERMINUS_BASE + 4); p2 = (S.TERMINUS_X, S.TERMINUS_TOP + 6)
+            if u < .45: x, y = lerp(p0, p1, u / .45)
+            else: x, y = lerp(p1, p2, (u - .45) / .55)
+            out.append((x, y, .7, n))
+    return out
+
+
+@functools.lru_cache(None)
+def spray_fan():
+    x0, y0, x1, y1 = S.SPRAY
+    poly = [(S.HOSER[0] - 6, S.HOSER[1] + 26), (S.HOSER[0] + 2, S.HOSER[1] + 30), (x1 - 30, y1 - 22), (x1 - 34, y1),
+            (x0 + 2, y1), (x0 + 2, y1 - 30)]
+    im = Image.new('L', (W, H), 0); ImageDraw.Draw(im).polygon(poly, 255)
+    return np.asarray(im, np.float32) / 255 > .5
+
+
+def spray(t, P, lab):
+    """the water: streaks from the nozzle fanning down onto the road, dashes running along them"""
+    hx, hy = S.HOSER[0] - 2, S.HOSER[1] + 26
+    rng = np.random.default_rng(7)
+    m = np.zeros((H, W), np.float32)
+    for k in range(15):
+        ex = S.SPRAY[0] + 8 + k * (S.SPRAY[2] - S.SPRAY[0] - 50) / 14; ey = S.SPRAY[3] - 4 - rng.uniform(0, 26)
+        c1 = (hx - 30 - 8 * k, hy + 10)
+        pts = [(hx + (c1[0] - hx) * 2 * u * (1 - u) + (ex - hx) * u * u, hy + (c1[1] - hy) * 2 * u * (1 - u) + (ey - hy) * u * u)
+               for u in np.linspace(0, 1, 18)]
+        ph = (t * 3.1 + k * .37) % 1.0
+        for j in range(17):
+            if ((j / 17 - ph) % 1.0) < .55: m = np.maximum(m, E.polyline(pts[j:j + 2], .9 + .5 * (j / 17)))
+    fan = spray_fan()
+    P[:] = np.minimum(P, 1 - m * .75)
+    drops = fan & (((XX * 7 + YY * 13 + int(t * 24) * 29) % 97) < 2); P[drops] = np.minimum(P[drops], .35)
+    lab[fan] = SPRAY
+
+
+@functools.lru_cache(None)
+def beacon(lit):
+    s = 3; R = 16; im = Image.new('L', (2 * R * s, 2 * R * s), 0); d = ImageDraw.Draw(im)
+    c = R * s
+    d.rectangle([c - 5 * s, c + 2 * s, c + 5 * s, c + 7 * s], 255)
+    d.pieslice([c - 6 * s, c - 7 * s, c + 6 * s, c + 5 * s], 180, 360, 255)
+    m = np.asarray(im, np.float32) / 255
+    ink = m * .85
+    glow = np.zeros_like(m)
+    if lit:
+        yy, xx = np.mgrid[0:2 * R * s, 0:2 * R * s].astype(np.float32)
+        r = np.hypot(xx - c, yy - (c - 2 * s)); glow = np.clip(1.2 - r / (7.5 * s), 0, 1)
+        for k in range(8):
+            a = k * math.pi / 4; d.line([(c + 8 * s * math.cos(a), c - 2 * s + 8 * s * math.sin(a)), (c + 14 * s * math.cos(a), c - 2 * s + 14 * s * math.sin(a))], 255, s)
+        m2 = np.asarray(im, np.float32) / 255; ink = np.where(glow > .3, 0, np.maximum(ink, m2))
+        m = np.maximum(m2, glow)
+    c_ = F.Cut(ink, m).scaled(1 / s); g = F.Cut(glow, glow).scaled(1 / s)
+    return c_, g
+
+
+@functools.lru_cache(None)
+def lamp_cut(lit):
+    s = 4; R = 9; im = Image.new('L', (2 * R * s, 2 * R * s), 0); d = ImageDraw.Draw(im); c = R * s
+    if lit:
+        d.ellipse([c - 4.2 * s, c - 4.2 * s, c + 4.2 * s, c + 4.2 * s], 255)
+        m = np.asarray(im, np.float32) / 255
+        ray = Image.new('L', im.size, 0); dr = ImageDraw.Draw(ray)
+        for k in range(8):
+            a = k * math.pi / 4; dr.line([(c + 5.5 * s * math.cos(a), c + 5.5 * s * math.sin(a)), (c + 8.5 * s * math.cos(a), c + 8.5 * s * math.sin(a))], 255, s)
+        rr = np.asarray(ray, np.float32) / 255
+        return F.Cut(rr, np.maximum(m, rr)).scaled(1 / s), F.Cut(m, m).scaled(1 / s)
+    d.pieslice([c - 3 * s, c - 3 * s, c + 3 * s, c + 3 * s], 180, 360, 255); d.rectangle([c - 3 * s, c, c + 3 * s, c + 1 * s], 255)
+    m = np.asarray(im, np.float32) / 255
+    return F.Cut(m * .9, m).scaled(1 / s), None
+
+
+def cars(P, lab, t, lamps, moth_in7=False, rust=None, w=60):
     for i in range(12):
-        p = souls_at[i]
-        if p is None: continue
-        s = fr['souls'][i]
-        locked = s['state'] == 'LOCKED'
-        c = K.soul(i)
-        if not locked and i % 2: c = c.flip()                    # free: each its own way; held: all face the line
-        # the lean leads the swing by an eighth of its period (sway plus its own normalised speed): at the unison, when
-        # every swing passes the middle together, all twelve lean the same way at once; before and after it each leans
-        # its own way (critic round 1, repair 11)
-        tilt = -16.0 * (SWAY[f, i] + VEL[f, i]) * s['out']
-        if s['state'] in ('RISING', 'DESCENDING'): tilt += 6 * math.sin(t * 7 + i)
-        cr = F.rotate(c, tilt, c.anchor)
-        # the lean turns the figure about its hook; its mass is set back over the score's x, so the lean shows the swing
-        # without moving where the soul is (the Meter reads the souls' centres: they stay the score's)
-        dx = _cx(cr) - _cx(c)
-        a = F.paste(P, cr, p[0] - dx, p[1], flat=.9 if locked else 0.0)
-        lab[a > .5] = C.SOUL + i
-    p = souls_at[12]
-    if p is not None:                                             # Number 13: on its side, its back to the hook
-        s = fr['souls'][12]
-        tilt = -90 + 22 * s['sway'] * s['out'] + (1 - s['out']) * 40
-        c = F.rotate(K.number13(), tilt)
-        a = F.paste(P, c, p[0], p[1]); lab[a > .5] = C.SOUL + 12
-        if rust is not None:
-            hd = F.rotate(K.number13_head(), tilt); Z = np.ones((H, W), np.float32)
-            rust[:] = np.maximum(rust, F.paste(Z, hd, p[0], p[1]))
-    # 5 · the river and the cars (in front: a soul leaves its car through the roof)
-    sh = 9 * t if t < 28 else 9 * 28 + 9 * (t - 28) + 90 * (t - 28) ** 2
-    Wd.river(P, sh if river_shift is None else river_shift)
-    for i in range(13):
-        cx = S.car_x(fr, i)
-        if cx < -60 or cx > W + 60: continue
-        bob = .6 * math.sin(t * 2.1 + i * 1.7)
-        cc = K.car(i)
-        a = F.paste(P, cc, cx, S.ROAD_Y + bob); lab[a > .5] = C.CAR + i
-        if fr['souls'][i]['state'] in ('IN_CAR', 'HOME'):
-            wx = cx - cc.anchor[0] + cc.window[0]; wy = S.ROAD_Y + bob - cc.anchor[1] + cc.window[1]
-            a = F.paste(P, K.soul_in_window(i), wx, wy)
-            if i == 12 and rust is not None: rust[:] = np.maximum(rust, a)
-    return P, lab
+        cx = car_px(i, t); cc = K.car(i, w)
+        a = F.paste(P, cc, cx, S.ROAD_Y); lab[a > .5] = CAR + i
+        wx = cx - cc.anchor[0] + cc.window[0]; wy = S.ROAD_Y - cc.anchor[1] + cc.window[1]
+        F.paste(P, K.soul_in_window(i, 13), wx, wy)
+        if i == G7 and moth_in7:
+            F.paste(P, I_.moth(11), wx + 11, wy - 1)
+    for i in range(12):
+        cx = car_px(i, t); lx, ly = cx + 2, S.ROAD_Y - 29
+        c, glow = lamp_cut(bool(lamps[i]))
+        F.paste(P, c, lx, ly)
+        if glow is not None:
+            a = F.paste(P, glow, lx, ly); P[a > .2] = np.maximum(P[a > .2], .97 * a[a > .2]); lab[a > .5] = LAMP + i
+
+
+def frame(f):
+    """score frame f -> (P, lab, rust, tints)"""
+    fr = FR[f]; t = fr['t']
+    P0, lab0, rust0 = background(); P = P0.copy(); lab = lab0.copy(); rust = rust0.copy()
+    Wd.river(P, 1.44 * t + 6 * t)
+    # the gate: two iron leaves, opening to each side; the open part is labelled
+    op = fr['portal_open']; g0, g1 = S.GATE_Y0, S.GATE_Y1; half = S.GATE_HALF
+    gap = half * op
+    leaf = I_.gate_leaf(max(1, half - gap), g1 - g0)
+    if half - gap >= 1:
+        F.paste(P, leaf, S.GATE_X - half + leaf.w / 2, (g0 + g1) / 2); F.paste(P, leaf, S.GATE_X + half - leaf.w / 2, (g0 + g1) / 2)
+    if gap * 2 >= 1:
+        m = (np.abs(XX - S.GATE_X) <= gap) & (YY >= g0) & (YY <= g1)
+        P[m] = np.maximum(P[m], .78); lab[m] = GATE
+    # the press: the screw, the die on it, the bulbs fed under it and climbing the Terminus
+    yb = die_bottom(fr); d = I_.die()
+    I_m = E.polyline([(S.PRESS_X - 1, 172), (S.PRESS_X - 1, yb - d.h + 2)], 3); P[:] = np.minimum(P, 1 - I_m)
+    a = F.paste(P, d, S.PRESS_X, yb); lab[a > .5] = PRESS
+    for x, y, s, n in bulbs(t):
+        F.paste(P, I_.bulb(int(round(23 * s)), n), x, y)
+    # the faces in the Terminus flare when the broadcast goes up it
+    if any(s + .4 <= t < s + .7 for s in STAMPS):
+        for k in range(6):
+            a_ = k * math.pi / 3 + .3
+            P[:] = np.minimum(P, 1 - E.polyline([(S.TERMINUS_X + 16 * math.cos(a_), S.TERMINUS_TOP + 6 + 9 * math.sin(a_)),
+                                                  (S.TERMINUS_X + 30 * math.cos(a_), S.TERMINUS_TOP + 6 + 17 * math.sin(a_))], 1.2))
+    # the collection plate on its pole
+    pp = plate_pos(t)
+    if pp is not None:
+        piv = (S.PRESS_X + 44, S.BED_Y + 2)
+        P[:] = np.minimum(P, 1 - E.polyline([piv, pp], 1.6))
+        P[:] = np.minimum(P, 1 - E.polyline([(pp[0] - 7, pp[1] + 2), (pp[0] + 7, pp[1] + 2)], 2.4))
+    # the spray (while the broadcast runs), then the covers over it in the label, so each cover is whole
+    if fr['spray']: spray(t, P, lab)
+    for k, m in enumerate(cover_masks()): lab[m] = COVER + k
+    # Number 13
+    vis = fr['n13']['visible']
+    if vis:
+        x, y, lift = number13_at(fr)
+        n13, nr = I_.number13(S.N13_H)
+        x0, y0 = int(round(x - n13.anchor[0])), int(round(y - lift - n13.anchor[1]))
+        a = F.paste(P, n13, x, y - lift); lab[a > .5] = N13
+        hs = (slice(max(0, y0), max(0, y0) + nr.shape[0]), slice(max(0, x0), max(0, x0) + nr.shape[1]))
+        if 0 <= x0 < W - nr.shape[1] and 0 <= y0:
+            rust[hs] = np.maximum(rust[hs], nr[:rust[hs].shape[0], :rust[hs].shape[1]])
+    # the idea
+    ip = idea_xy(fr)
+    if ip is not None:
+        flap = 1 + .06 * math.sin(2 * math.pi * .7 * t)
+        mc = F.squash(I_.moth(26), flap, 1)
+        a = F.paste(P, mc, ip[0], ip[1]); P[a > .2] = np.maximum(P[a > .2], .55 + .45 * P[a > .2]); lab[a > .5] = IDEA
+    # the alarm
+    tints = []
+    bc, glow = beacon(bool(fr['alarm']))
+    F.paste(P, bc, S.ALARM[0], S.ALARM[1])
+    if fr['alarm']:
+        g = np.zeros((H, W), np.float32); P1 = np.ones((H, W), np.float32)
+        ga = F.paste(P1, glow, S.ALARM[0], S.ALARM[1]); lab[ga > .5] = ALARM; tints.append((ga, RED))
+        P[ga > .3] = np.maximum(P[ga > .3], .9)
+    # the river's cars and their lamps
+    cars(P, lab, t, fr['lamps'], moth_in7=t >= 20.5, rust=rust)
+    lab[YY >= H - 18] = 0
+    return P, lab, rust, tints
