@@ -1,0 +1,3 @@
+# Run lead's note beside critic round 1
+
+The review says the swarm "passed over the public-domain Berge Sisters recording the brief suggested". It did not choose to: every audio download from archive.org was refused by this session's network (archive.org's data-node hosts are blocked), so the recording could not be fetched. Only the label photograph came through, and the label carries no date, so the catalogue's 1922 could not be confirmed either. The critic's repair 1 (use the recording, or resynthesise the voice with consonants and a spoken contour) stands; with the recording reachable, the first half of it is the obvious repair.
