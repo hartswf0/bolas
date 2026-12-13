@@ -166,14 +166,14 @@ def master(f, fr, sc, clips, hill, used):
     def P(b): return S.px(b)
     # the sky: Manhatta's sunset clouds
     sky_h = int(0.655 * H)
-    img, ss = clips['manhatta_clouds'].crop(t * 0.8, SKY_BOX, (W, sky_h), 'pingpong'); used['manhatta_clouds'].append(ss)
+    img, ss = clips['manhatta_clouds'].crop(t * 0.8, SKY_BOX, (W, sky_h), 'pingpong'); used['sky'] = ('manhatta_clouds', ss, 'pingpong x0.8')
     L.paste(c, L.tone(img, 'ny', lo=0.04, hi=0.9, gamma=1.1) * flick('sky', f, .03), 0, 0)
     L.slate(c, 6, 6, 'SKY: MANHATTA · NEW YORK 1921 · STRAND/SHEELER', 9)
     # the first hole: an opening into the travelling aisle
     if g['hole1']:
         cx, cy, rx, ry = g['hole1']; R = (S.HOLE1['rx'], S.HOLE1['ry'])
         bx0, by0 = int((S.HOLE1['cx'] - R[0]) * W), int((S.HOLE1['cy'] - R[1]) * H); bw, bh = int(2 * R[0] * W), int(2 * R[1] * H)
-        img, ss = clips['aisle'].crop(t, AISLE_BOX, (bw, bh), 'pingpong'); used['aisle'].append(ss)
+        img, ss = clips['aisle'].crop(t, AISLE_BOX, (bw, bh), 'pingpong'); used['hole1'] = ('aisle', ss, 'pingpong')
         yy, xx = np.mgrid[0:bh, 0:bw]; xn = (bx0 + xx + .5) / W; yn = (by0 + yy + .5) / H
         m = (((xn - cx) / rx) ** 2 + ((yn - cy) / ry) ** 2 <= 1).astype(np.float32)
         L.paste(c, L.tone(img, 'pgh') * flick('aisle', f), bx0, by0, m)
@@ -185,7 +185,7 @@ def master(f, fr, sc, clips, hill, used):
         full = (S.HOLE2['cx'] - S.HOLE2['hx'], S.HOLE2['cy'] - S.HOLE2['hy'], S.HOLE2['cx'] + S.HOLE2['hx'], S.HOLE2['cy'] + S.HOLE2['hy'])
         if g['hole2']:
             x0, y0, x1, y1 = P(g['hole2']); X0, Y0, X1, Y1 = P(full)
-            img, ss = clips['guide_box'].crop(t - 13.5, H2_BOX, (X1 - X0, Y1 - Y0), 'wrap'); used['guide_box'].append(ss)
+            img, ss = clips['guide_box'].crop(t - 13.5, H2_BOX, (X1 - X0, Y1 - Y0), 'wrap'); used['hole2'] = ('guide_box', ss, 'loop')
             img = img[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] if fr['stitches'] > 0 else np.asarray(Image.fromarray((img * 255).astype(np.uint8)).resize((x1 - x0, y1 - y0))).astype(np.float32) / 255
             L.paste(c, L.tone(img, 'pgh', hi=1.0) * flick('gb', f), x0, y0)
             L.border(c, x0 - 1, y0 - 1, x1 + 1, y1 + 1, tuple(L.RED), 2)
@@ -200,17 +200,17 @@ def master(f, fr, sc, clips, hill, used):
     L.over(c, hill)
     sl, k, splice = saw_local(t, sc)
     x0, y0, x1, y1 = P((S.SAW['x'] - S.SAW['w'] / 2, S.SAW['top'], S.SAW['x'] + S.SAW['w'] / 2, S.SAW['base']))
-    img, ss = clips['big_ring_sledge'].crop(sl, SAW_BOX, (x1 - x0, y1 - y0)); used['big_ring_sledge'].append(ss)
+    img, ss = clips['big_ring_sledge'].crop(sl, SAW_BOX, (x1 - x0, y1 - y0)); used['saw' if k is None else f'saw_stroke_{k + 1:02d}'] = ('big_ring_sledge', ss, 'spliced blow' if k is not None else ('slowed x0.5, at rest' if t < 2 else 'freeze frame'))
     L.paste(c, L.tone(img, 'pgh', gamma=0.8) * flick('saw', f) * (1.45 if splice else 1.0), x0, y0); L.border(c, x0, y0, x1, y1)
     L.vtext(c, x1 + 2, y0, 'WELDING THE BIG RING · PGH 1904', 9)
     if splice: c[y0:y1, x0:x0 + 3] = L.RED; c[y0:y1, x1 - 3:x1] = L.RED       # the splice, marked
     x0, y0, x1, y1 = P((S.TOWER['x'] - S.TOWER['w'] / 2, S.TOWER['top'], S.TOWER['x'] + S.TOWER['w'] / 2, S.TOWER['base']))
-    img, ss = clips['steam_hammer'].crop(t, TOWER_BOX, (x1 - x0, y1 - y0), 'wrap'); used['steam_hammer'].append(ss)
+    img, ss = clips['steam_hammer'].crop(t, TOWER_BOX, (x1 - x0, y1 - y0), 'wrap'); used['tower'] = ('steam_hammer', ss, 'loop')
     L.paste(c, L.tone(img, 'pgh') * flick('sh', f), x0, y0); L.border(c, x0, y0, x1, y1)
     L.vtext(c, x1 + 2, y0, 'STEAM HAMMER 1904', 9)
     x0, y0, x1, y1 = P((S.STITCHER['x'] - S.STITCHER['w'] / 2, g['stitcher_top'], S.STITCHER['x'] + S.STITCHER['w'] / 2, S.STITCHER['base']))
     scale = (STITCH_X[1] - STITCH_X[0]) / (x1 - x0)
-    img, ss = clips['coil_winding'].crop(t, (STITCH_X[0], 480 - (y1 - y0) * scale, STITCH_X[1], 480), (x1 - x0, y1 - y0), 'wrap'); used['coil_winding'].append(ss)
+    img, ss = clips['coil_winding'].crop(t, (STITCH_X[0], 480 - (y1 - y0) * scale, STITCH_X[1], 480), (x1 - x0, y1 - y0), 'wrap'); used['stitcher'] = ('coil_winding', ss, 'loop; crop grows upward with the reach')
     L.paste(c, L.tone(img, 'pgh') * flick('cw', f), x0, y0); L.border(c, x0, y0, x1, y1)
     L.vtext(c, x0 - 14, y0, 'COIL WINDING · PGH 1904', 9)
     if g['stitcher_reach'] > 0.01:
@@ -231,7 +231,7 @@ def master(f, fr, sc, clips, hill, used):
         x0, y0, x1, y1 = P(g['hook'])
         hl = 4.0 + min(1.0, max(0.0, (t - 17.5) / 2.5)) * 3.0       # the shackle's own descent, frozen once the hook stops
         hx, hy = interp(HOOK_KEYS, hl)
-        img, ss = clips['generator_hook'].crop(hl, (hx - 62, hy - 140, hx + 62, hy + 70), (x1 - x0, y1 - y0)); used['generator_hook'].append(ss)
+        img, ss = clips['generator_hook'].crop(hl, (hx - 62, hy - 140, hx + 62, hy + 70), (x1 - x0, y1 - y0)); used['hook'] = ('generator_hook', ss, 'x1.2 speed, tracked crop' if t < 20 else 'freeze frame')
         L.paste(c, L.tone(img, 'pgh') * flick('hook', f), x0, y0); L.border(c, x0, y0, x1, y1)
         if 17.9 < t < 24.4: L.slate(c, x1 + 3, y0, 'ASSEMBLING A GENERATOR · PGH 1904', 8)
     # the souls
@@ -244,12 +244,12 @@ def master(f, fr, sc, clips, hill, used):
             if together or locked: off, cx = (LOCK_OFF if locked else SOUL_OFF[0]), (LOCK_CX if locked else SOUL_CX[0])
             else: off, cx = SOUL_OFF[i], SOUL_CX[i]
             img, ss = clips['time_checks'].crop(t + off, (cx - SOUL_SRC[0] / 2, 262 - SOUL_SRC[1] / 2, cx + SOUL_SRC[0] / 2, 262 + SOUL_SRC[1] / 2), (x1 - x0, y1 - y0), 'wrap')
-            used['time_checks'].append(ss)
+            used[f'soul_{i + 1:02d}'] = ('time_checks', ss, 'common frame (in step)' if locked else ('common frame (together)' if together else 'own offset, loop'))
             L.paste(c, L.tone(img, 'pgh', hi=1.0) * flick('tc', f), x0, y0); L.border(c, x0, y0, x1, y1)
         else:
             wl = 0.2 + ((t - 18.0) * 0.5) % 3.6
             wx, = interp(WALK_KEYS, wl)
-            img, ss = clips['market_walker'].crop(wl, (wx - 58, 260, wx + 58, 464), (x1 - x0, y1 - y0)); used['market_walker'].append(ss)
+            img, ss = clips['market_walker'].crop(wl, (wx - 58, 260, wx + 58, 464), (x1 - x0, y1 - y0)); used['soul_13'] = ('market_walker', ss, 'slowed x0.5, looped, tracked crop')
             L.paste(c, L.tone(img, 'sf', hi=1.0) * flick('mw', f), x0, y0); L.border(c, x0, y0, x1, y1, (150, 200, 255))
     if fr['souls'][0]['visible'] and 9.6 < t < 14.5: L.slate(c, int(0.23 * W) - 14, int(0.56 * H) + 8, 'GIRLS TAKING TIME CHECKS · PGH 1904', 8)
     if g['souls'][12] and 19.5 < t < 26: L.slate(c, int((S.THIRTEENTH[0] + .02) * W), int((S.THIRTEENTH[1] + .02) * H), 'MARKET ST · SF 1906', 8)
@@ -261,7 +261,7 @@ def master(f, fr, sc, clips, hill, used):
     car_t = t if t < 28.0 else 28.0 + (t - 28.0) * 3.0
     for i, b in enumerate(g['cars']):
         x0, y0, x1, y1 = P(b)
-        img, ss = clips['market_cars'].crop(i * 1.83 + car_t, CAR_BOX, (x1 - x0, y1 - y0), 'wrap'); used['market_cars'].append(ss)
+        img, ss = clips['market_cars'].crop(i * 1.83 + car_t, CAR_BOX, (x1 - x0, y1 - y0), 'wrap'); used[f'car_{i + 1:02d}'] = ('market_cars', ss, 'loop' if t < 28 else 'x3 speed')
         L.paste(c, L.tone(img, 'sf') * flick('mc' + str(i), f, .03), x0, y0)
     fnt = L.font(L.MONO, 9); s = EDGE * 6; off = int(phase) % int(fnt.getlength(EDGE))
     L.over(c, L.text_layer((W, H), [(-off, ybot + 3, s, L.MONO, 9, (214, 190, 120), 'lt')]))
@@ -276,18 +276,18 @@ def main():
     film = C.Film(out)
     edl_frames = []
     for fr in sc['frames']:
-        f = fr['f']; used = {k: [] for k in keys}
+        f = fr['f']; used = {}
         if f in TITLE:
             img = card(f, sc); meter.frame(f, None, skip=True); kind = 'card'
         elif f in INSERT:
             img, ss = insert(f, clips, sc); meter.frame(f, None, skip=True); kind = 'insert'
-            if ss is not None: used['big_ring_sledge'].append(ss)
+            if ss is not None: used['insert'] = ('big_ring_sledge', ss, 'as filmed, native speed, full frame')
         elif f in REGISTER:
-            img, ss = register(f, clips); meter.frame(f, None, skip=True); kind = 'register'; used['big_ring_sledge'].append(ss)
+            img, ss = register(f, clips); meter.frame(f, None, skip=True); kind = 'register'; used['register'] = ('big_ring_sledge', ss, 'as filmed, x0.9, full frame')
         else:
             img = master(f, fr, sc, clips, hill, used); meter.frame(f, S.labels(S.geometry(fr), 2)); kind = 'master'
         film.put(np.clip(img, 0, 255).astype(np.uint8))
-        edl_frames.append(dict(f=f, kind=kind, src={k: [round(min(v), 3), round(max(v), 3)] for k, v in used.items() if v}))
+        edl_frames.append(dict(f=f, kind=kind, layers={r: [c_, round(ss_, 3), m_] for r, (c_, ss_, m_) in used.items()}))
     mix, events = SND.build(sc)
     wav = out + '.wav'; C.write_wav(wav, mix); film.close(wav); os.remove(wav)
     rep = meter.report(C.sound_report(sc, out))
@@ -299,6 +299,7 @@ def main():
                        events=events, spectra={w: SND.spectrum_bands(mix, *w2) for w, w2 in (('strokes 2-9', (2, 9)), ('empty slot 9.08-9.32', (9.08, 9.32)), ('voice 15-22', (15, 22)), ('stitches 22-24.4', (22, 24.4)), ('end 28-30', (28, 30)))}),
                   open(os.path.join(ROOT, 'counterpoint.json'), 'w'), indent=1)
         C.stills(out, os.path.join(ROOT, 'stills'))
+        import records; records.main()
     print('all_ok', rep['all_ok'], {k: rep[k]['ok'] for k in ('I1', 'I2', 'I3', 'I4', 'I5')})
     print([(e['what'], e['dt']) for e in rep['I1']['events'] if not e['ok']])
 

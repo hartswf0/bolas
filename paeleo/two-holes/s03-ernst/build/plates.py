@@ -61,8 +61,8 @@ def sky():
     """the engraver's sky: ruled lines, heavy at the zenith and thinning to bare paper at the horizon; long cloud banks
     are left as paper where the lines break off (own drawing in the manner of a wood-engraved sky; no contour)"""
     rng = np.random.default_rng(3)
-    n = ndimage.zoom(E.smooth_noise((H // 6, W // 24), 4, rng, 3), (6, 24), order=3)[:H, :W]
-    n = ndimage.gaussian_filter(n, (4, 30))
+    n = ndimage.gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), (9, 60))
+    n = (n - n.mean()) / (n.std() + 1e-6)
     base = 1.9 * np.clip(1 - YY / 290.0, 0, 1) ** 1.3 + .35
     bank = np.clip((n - .3) * 2.5, 0, 1) * np.clip(YY / 120.0, 0, 1)            # banks of cloud lower down
     w = base * (1 - .85 * bank)
@@ -76,7 +76,7 @@ def beyond1():
     cx, cy = S.HOLE1['cx'], S.HOLE1['cy'] + 10
     r = np.hypot((XX - cx) / 1.25, YY - cy); a = np.arctan2(YY - cy, XX - cx)
     if Fg.have('dore_paradiso31'):
-        c = Fg.cut('dore_paradiso31', PL_BOX['dore_paradiso31'], height=330, mode='rect', lo=8, hi=99.0, gamma=.85)
+        c = Fg.cut('dore_paradiso31', PL_BOX['dore_paradiso31'], height=300, mode='rect', lo=6, hi=99.0, gamma=.9)
         Pc = np.ones((H, W), np.float32); Fg.paste(Pc, c, cx, cy + 6); return Pc
     # the other side of the sky is night: a star-plate (drawn after the astronomical plates: ruled black, white stars)
     rng = np.random.default_rng(9)
@@ -118,7 +118,7 @@ def beyond2():
     return P.astype(np.float32)
 
 
-PL_BOX = {'dore_paradiso31': (0, 110, 800, 730)}
+PL_BOX = {'dore_paradiso31': (110, 190, 690, 650)}
 
 
 # ------------------------------------------------------------------ the square: knife, flap, scar

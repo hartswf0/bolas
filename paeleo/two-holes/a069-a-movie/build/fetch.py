@@ -22,7 +22,7 @@ ITEMS = {   # key: (archive.org identifier, file, Library of Congress mirror on 
     'generator': ('AssemblingAGenerator1904', 'Assembling a Generator 1904.mp4', 'loc-film-96521997-assembling-a-generator-westinghouse-works'),
     'big_ring': ('WeldingTheBigRing1904', 'Welding-the-Big-Ring-1904.mp4', None),
     'guide_box': ('CastingAGuideBox1904', 'Casting-a-Guide-Box-1904.mp4', 'loc-film-96521941-casting-a-guide-box-westinghouse-works'),
-    'market_street': ('sanfran_hd_h264', 'sanfran_1080p_stabilized.mp4', 'loc-film-00694416-market-street-before-parade'),
+    'market_street': ('sanfran_hd_h264', 'sanfran_1080p_stabilized.mp4', None),
     'manhatta': ('Manhatta', 'manhatta.ogv', None),
 }
 KEEP = ('title', 'creator', 'date', 'licenseurl', 'rights', 'description', 'source', 'publisher', 'subject', 'identifier')
