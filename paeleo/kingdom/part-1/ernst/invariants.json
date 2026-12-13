@@ -1,0 +1,228 @@
+{
+ "film": "film.mp4",
+ "scene": "Kingdom I \u00b7 Adam (held: score frames 0-719, part-1/score/kingdom-i-score.json)",
+ "scene_start_frame": 1796,
+ "scene_start_s": 74.8333,
+ "scene_frames": 720,
+ "scene_frames_in_film": [
+  1796,
+  2515
+ ],
+ "frames_expected": 4379,
+ "frames_counted": 4379,
+ "frame_count_ok": true,
+ "duration_s": 182.45833333333334,
+ "video": {
+  "codec_name": "h264",
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "24/1",
+  "nb_read_frames": "4379"
+ },
+ "audio": {
+  "codec_name": "aac",
+  "sample_rate": "44100",
+  "channels": 2,
+  "duration": "182.458005"
+ },
+ "size_bytes": 21446913,
+ "size_ok": true,
+ "loudness": {
+  "film": {
+   "integrated_lufs": -17.2,
+   "true_peak_dbtp": -2.3,
+   "lra_lu": 14.5
+  },
+  "held_scene": {
+   "integrated_lufs": -18.9,
+   "true_peak_dbtp": -2.3,
+   "lra_lu": 13.2
+  },
+  "ok": true,
+  "how": "ffmpeg ebur128=peak=true on the final film.mp4 (AAC), whole film and the held scene's 30 s"
+ },
+ "how": "Meter(score).frame(f - scene_start_frame, lab[::2, ::2]) for the 720 scene frames only, the label mask drawn with each frame (lib/scene1.py) with rows under the running caption and outside the printed rule zeroed; sound_report on ffmpeg -ss scene_start_s -t 30 cut from the final film.mp4",
+ "report": {
+  "measured_frames": 720,
+  "K1": {
+   "ok": true,
+   "events": [
+    {
+     "what": "sweep_1",
+     "t": 0.5,
+     "found_at": 0.5417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_2",
+     "t": 2.0,
+     "found_at": 2.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_3",
+     "t": 3.5,
+     "found_at": 3.5417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_4",
+     "t": 5.0,
+     "found_at": 5.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_5",
+     "t": 6.5,
+     "found_at": 6.5417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_6",
+     "t": 8.0,
+     "found_at": 8.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_7",
+     "t": 9.5,
+     "found_at": 9.5417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_8",
+     "t": 11.0,
+     "found_at": 11.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_9",
+     "t": 12.5,
+     "found_at": 12.5417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_10",
+     "t": 14.0,
+     "found_at": 14.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_11",
+     "t": 15.5,
+     "found_at": 15.5417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_12",
+     "t": 17.0,
+     "found_at": 17.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_13",
+     "t": 18.5,
+     "found_at": 18.5417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_14",
+     "t": 20.0,
+     "found_at": 20.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_15",
+     "t": 21.5,
+     "found_at": 21.5417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_16",
+     "t": 23.0,
+     "found_at": 23.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_17",
+     "t": 24.5,
+     "found_at": 24.5417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_18",
+     "t": 26.0,
+     "found_at": 26.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_19",
+     "t": 27.5,
+     "found_at": 27.5417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "sweep_20",
+     "t": 29.0,
+     "found_at": 29.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "truck_stops",
+     "t": 8.0,
+     "found_at": 8.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "truck_gone",
+     "t": 14.0,
+     "found_at": 13.9167,
+     "dt": -0.083,
+     "ok": true
+    },
+    {
+     "what": "lifted",
+     "t": 8.5,
+     "found_at": 8.6667,
+     "dt": 0.167,
+     "ok": true
+    },
+    {
+     "what": "into_the_truck",
+     "t": 11.8,
+     "found_at": 11.8334,
+     "dt": 0.033,
+     "ok": true
+    },
+    {
+     "what": "rises",
+     "t": 25.5,
+     "found_at": 25.5417,
+     "dt": 0.042,
+     "ok": true
+    }
+   ]
+  },
+  "K2": {
+   "ok": 

@@ -8,24 +8,24 @@
   768,
   1487
  ],
- "frames_expected": 5191,
- "frames_counted": 5191,
+ "frames_expected": 5237,
+ "frames_counted": 5237,
  "frame_count_ok": true,
- "duration_s": 216.29166666666666,
+ "duration_s": 218.20833333333334,
  "video": {
   "codec_name": "h264",
   "width": 960,
   "height": 540,
   "r_frame_rate": "24/1",
-  "nb_read_frames": "5191"
+  "nb_read_frames": "5237"
  },
  "audio": {
   "codec_name": "aac",
   "sample_rate": "44100",
   "channels": 2,
-  "duration": "216.290998"
+  "duration": "218.208005"
  },
- "size_bytes": 19491843,
+ "size_bytes": 19727562,
  "size_ok": true,
  "loudness": {
   "integrated_lufs": -17.0,
@@ -195,26 +195,26 @@
      "what": "drops_free",
      "t": 15.5,
      "onset_at": 15.494,
-     "ratio_to_local_median": 32.67,
+     "ratio_to_local_median": 33.14,
      "ok": true
     },
     {
      "what": "eye_pierced",
      "t": 16.0,
      "onset_at": 15.993,
-     "ratio_to_local_median": 50.83,
+     "ratio_to_local_median": 55.64,
      "ok": true
     },
     {
      "what": "vulture_lands",
      "t": 24.5,
      "onset_at": 24.497,
-     "ratio_to_local_median": 44.99,
+     "ratio_to_local_median": 45.24,
      "ok": true
     }
    ],
    "line_moves_in_silence": {
-    "max_onset_vs_clang": 0.217,
+    "max_onset_vs_clang": 0.218,
     "ok": true
    },
    "hiss_db_over_silence": 47.7

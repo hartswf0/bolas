@@ -1,89 +1,89 @@
 {
  "per_speaker": {
   "E": {
-   "recovered": 67,
-   "content_words": 70,
-   "recall": 0.957
+   "recovered": 71,
+   "content_words": 72,
+   "recall": 0.986
   },
   "V": {
-   "recovered": 49,
-   "content_words": 50,
+   "recovered": 50,
+   "content_words": 51,
    "recall": 0.98
   }
  },
  "overall": {
-  "recovered": 116,
-  "content_words": 120,
-  "recall": 0.967
+  "recovered": 121,
+  "content_words": 123,
+  "recall": 0.984
  },
  "lines": [
   {
    "who": "E",
    "t0": 64.6,
-   "say": "Good morning! Allow me. I am a line. Last night I was drawn on that plate, and then I was cut out of it.",
-   "heard": "Good morning. Allow me. I am aligned. Last night I was drawn on that plate and then I was cut out of it",
-   "content_words": 10,
-   "recovered_in_order": 9
+   "say": "Good morning! Allow me. I am a line, a steel line. Last night I was drawn on that plate, and then I was cut out of it.",
+   "heard": "Good morning, allow me. I am a line, a steel line. Last night I was drawn on that plate and then I was cut out of it.",
+   "content_words": 12,
+   "recovered_in_order": 12
   },
   {
    "who": "V",
-   "t0": 70.5,
+   "t0": 71.51,
    "say": "I saw.",
-   "heard": "and I saw and",
+   "heard": "And I saw. And",
    "content_words": 1,
    "recovered_in_order": 1
   },
   {
    "who": "E",
-   "t0": 71.97,
+   "t0": 72.97,
    "say": "And then I got up, all by myself. Nobody drew that part!",
-   "heard": "then I got up all by myself. Nobody drew that part.",
+   "heard": "And then I got up all by myself. Nobody drew that part.",
    "content_words": 5,
    "recovered_in_order": 5
   },
   {
    "who": "V",
-   "t0": 75.59,
+   "t0": 76.6,
    "say": "You were drawn to lie on that plate.",
-   "heard": "You were drawn to lie on that plate and",
+   "heard": "You were drawn to lie on that plate. And",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "E",
-   "t0": 78.47,
+   "t0": 79.48,
    "say": "And here I am, at the foot of your pole. Who are you?",
-   "heard": "here I am at the foot of your pole. Who are you?",
+   "heard": "And here I am at the foot of your pole. Who are you?",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 81.55,
+   "t0": 82.56,
    "say": "The Vulture. I fell out of that sky last night. Nobody drew me.",
-   "heard": "The vulture. I fell out of that sky last night. Nobody drew me",
+   "heard": "The vulture. I fell out of that sky last night. Nobody drew me.",
    "content_words": 8,
    "recovered_in_order": 8
   },
   {
    "who": "E",
-   "t0": 86.57,
+   "t0": 87.58,
    "say": "Out of the sky! What is it like up there?",
-   "heard": "out of the sky. What is it like up there?",
+   "heard": "Out of the sky. what is it like up there?",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 89.04,
-   "say": "Cold. Then hard.",
-   "heard": "then hard.",
-   "content_words": 2,
-   "recovered_in_order": 1
+   "t0": 90.05,
+   "say": "Cold, at first. Then hard.",
+   "heard": "Cold at first, then hard.",
+   "content_words": 3,
+   "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 91.79,
+   "t0": 93.18,
    "say": "You look like an eel in a hat.",
    "heard": "You look like an eel in a hat. Then",
    "content_words": 4,
@@ -91,7 +91,7 @@
   },
   {
    "who": "E",
-   "t0": 94.49,
+   "t0": 95.88,
    "say": "Then I am the Eelman!",
    "heard": "Then I am the eelman,",
    "content_words": 1,
@@ -99,7 +99,7 @@
   },
   {
    "who": "E",
-   "t0": 96.01,
+   "t0": 97.41,
    "say": "And one day I will go up there, and see.",
    "heard": "and one day I will go up there and see.",
    "content_words": 3,
@@ -107,7 +107,7 @@
   },
   {
    "who": "V",
-   "t0": 98.44,
+   "t0": 99.83,
    "say": "Nobody goes up. Things come down.",
    "heard": "Nobody goes up, things come down.",
    "content_words": 5,
@@ -115,31 +115,31 @@
   },
   {
    "who": "E",
-   "t0": 104.95,
+   "t0": 106.37,
    "say": "Look! A string, pulled tight between two stakes. He is drawing a line again.",
-   "heard": "Look a string pulled tight between two stakes. He is drawing a line again.",
+   "heard": "Look, a string pulled tight between two stakes. He is drawing a line again.",
    "content_words": 10,
    "recovered_in_order": 10
   },
   {
    "who": "V",
-   "t0": 109.47,
+   "t0": 110.89,
    "say": "That is a mason's line. He means to build a wall on it.",
-   "heard": "That is a mason's line. line. He means to build a wall on it.",
+   "heard": "That is a mason's line. He means to build a wall on it.",
    "content_words": 5,
    "recovered_in_order": 5
   },
   {
    "who": "E",
-   "t0": 119.36,
+   "t0": 120.78,
    "say": "A wall! A good, straight wall. What does it keep out?",
-   "heard": "Wall, a good straight wall. What does it keep out?",
+   "heard": "wall, a good straight wall, what does it keep out?",
    "content_words": 6,
    "recovered_in_order": 6
   },
   {
    "who": "V",
-   "t0": 122.59,
+   "t0": 124.01,
    "say": "What does it keep in?",
    "heard": "What does it keep in?",
    "content_words": 1,
@@ -147,7 +147,7 @@
   },
   {
    "who": "E",
-   "t0": 124.76,
+   "t0": 126.18,
    "say": "Us?",
    "heard": "",
    "content_words": 0,
@@ -155,7 +155,7 @@
   },
   {
    "who": "V",
-   "t0": 125.91,
+   "t0": 127.33,
    "say": "Them. Look at the faces.",
    "heard": "Them look at the faces. There",
    "content_words": 2,
@@ -163,31 +163,31 @@
   },
   {
    "who": "E",
-   "t0": 128.43,
+   "t0": 129.85,
    "say": "There are faces in the iron! And they are all looking out.",
-   "heard": "There are faces in the iron, and they are all looking out.",
+   "heard": "There are faces in the iron and they are all looking out.",
    "content_words": 4,
    "recovered_in_order": 4
   },
   {
    "who": "V",
-   "t0": 131.82,
+   "t0": 133.23,
    "say": "They were here before the wall. Now they have a window.",
-   "heard": "They were here before the wall. Now they have a window.",
+   "heard": "They were here before the wall, now they have a window.",
    "content_words": 5,
    "recovered_in_order": 5
   },
   {
    "who": "E",
-   "t0": 135.73,
-   "say": "More vultures, on every pole!",
-   "heard": "We're vultures on every pole.",
+   "t0": 137.14,
+   "say": "More vultures. One on every pole!",
+   "heard": "Where vultures went on every pole.",
    "content_words": 4,
    "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 137.9,
+   "t0": 139.57,
    "say": "Every pole gets one. That is the arrangement.",
    "heard": "Every pole gets one, that is the arrangement.",
    "content_words": 4,
@@ -195,31 +195,31 @@
   },
   {
    "who": "E",
-   "t0": 144.86,
+   "t0": 146.53,
    "say": "He has built a chair, and turned it to face the sky!",
-   "heard": "He has built a chair and turned it to face the sky.",
+   "heard": "has built a chair and turned it to face the sky,",
    "content_words": 6,
    "recovered_in_order": 6
   },
   {
    "who": "V",
-   "t0": 147.91,
+   "t0": 149.57,
    "say": "A throne. For listening.",
-   "heard": "A throne for listening. And",
+   "heard": "a throne for listening, and",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "E",
-   "t0": 150.37,
+   "t0": 152.04,
    "say": "And a pole, strung all the way up!",
-   "heard": "And a pole strung all the way up.",
+   "heard": "and a pole strung all the way up.",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 152.67,
+   "t0": 154.34,
    "say": "Kingdom Come, he calls it.",
    "heard": "A kingdom come, he calls it.",
    "content_words": 3,
@@ -227,7 +227,7 @@
   },
   {
    "who": "E",
-   "t0": 155.33,
+   "t0": 157.0,
    "say": "Then I will sit on it, and call.",
    "heard": "Then I will sit on it and call.",
    "content_words": 2,
@@ -235,7 +235,7 @@
   },
   {
    "who": "E",
-   "t0": 162.02,
+   "t0": 163.69,
    "say": "Hello? Hello, up there! This is the Eelman, down in the yard. Is anybody on the line?",
    "heard": "Hello, hello, up there. This is the eelman down in the yard. Is anybody on the line?",
    "content_words": 7,
@@ -243,35 +243,35 @@
   },
   {
    "who": "E",
-   "t0": 170.84,
+   "t0": 172.5,
    "say": "Somebody answered!",
-   "heard": "Somebody answered.",
+   "heard": "Somebody answered,",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 172.56,
+   "t0": 174.23,
    "say": "Something did.",
-   "heard": "Oh, something did.",
+   "heard": "well something did it",
    "content_words": 1,
    "recovered_in_order": 1
   },
   {
    "who": "E",
-   "t0": 174.55,
-   "say": "It said what I said.",
-   "heard": "Say what I said.",
+   "t0": 176.21,
+   "say": "It said just what I said.",
+   "heard": "said just what I said",
    "content_words": 2,
-   "recovered_in_order": 1
+   "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 176.4,
+   "t0": 178.3,
    "say": "Whatever goes up comes down. I did.",
-   "heard": "Whatever goes up comes down, I did.",
+   "heard": "goes up comes down I did",
    "content_words": 4,
-   "recovered_in_order": 4
+   "recovered_in_order": 3
   }
  ],
  "gate": {
@@ -280,67 +280,82 @@
  },
  "recogniser": "faster-whisper small.en, int8, CPU, word timestamps; content words = words minus a fixed stop list; digits read as words",
  "audio": "film.mp4",
- "transcript": "You I'll see you next time. Good morning. Allow me. I am aligned. Last night I was drawn on that plate and then I was cut out of it and I saw and then I got up all by myself. Nobody drew that part. You were drawn to lie on that plate and here I am at the foot of your pole. Who are you? The vulture. I fell out of that sky last night. Nobody drew me out of the sky. What is it like up there? Cold, then hard. You look like an eel in a hat. Then I am the eelman, and one day I will go up there and see. Nobody goes up, things come down. Look a string pulled tight between two stakes. He is drawing a line again. That is a mason's line. line. He means to build a wall on it. Wall, a good straight wall. What does it keep out? What does it keep in? Them look at the faces. There are faces in the iron, and they are all looking out. They were here before the wall. Now they have a window. We're vultures on every pole. Every pole gets one, that is the arrangement. He has built a chair and turned it to face the sky. A throne for listening. And a pole strung all the way up. A kingdom come, he calls it. Then I will sit on it and call. Hello, hello, up there. This is the eelman down in the yard. Is anybody on the line? Anybody on the line? Somebody answered. Oh, something did. Say what I said. Whatever goes up comes down, I did.",
+ "transcript": "You I'll see you in the next video, bye! Good morning, allow me. I am a line, a steel line. Last night I was drawn on that plate and then I was cut out of it. And I saw. And then I got up all by myself. Nobody drew that part. You were drawn to lie on that plate. And here I am at the foot of your pole. Who are you? The vulture. I fell out of that sky last night. Nobody drew me. Out of the sky. what is it like up there? Cold at first, then hard. You look like an eel in a hat. Then I am the eelman, and one day I will go up there and see. Nobody goes up, things come down. Look, a string pulled tight between two stakes. He is drawing a line again. That is a mason's line. He means to build a wall on it. The wall, a good straight wall, what does it keep out? What does it keep in? Them look at the faces. There are faces in the iron and they are all looking out. They were here before the wall, now they have a window. Where vultures went on every pole. Every pole gets one, that is the arrangement. He has built a chair and turned it to face the sky, a throne for listening, and a pole strung all the way up. A kingdom come, he calls it. Then I will sit on it and call. Hello, hello, up there. This is the eelman down in the yard. Is anybody on the line? Somebody answered, well something did it said just what I said whatever goes up comes down I did Thank you very much.",
  "words_heard_inside_held_scene": [
   [
    "I'll",
-   52.26,
-   53.66
+   57.160000000000004,
+   58.56
   ],
   [
    "see",
-   53.66,
-   53.66
+   58.56,
+   58.56
   ],
   [
    "you",
-   53.66,
-   53.66
+   58.56,
+   58.56
+  ],
+  [
+   "in",
+   58.56,
+   58.56
+  ],
+  [
+   "the",
+   58.56,
+   59.98
   ],
   [
    "next",
-   53.66,
-   53.66
+   59.98,
+   59.98
   ],
   [
-   "time.",
-   53.66,
-   54.48
+   "video,",
+   59.98,
+   59.98
+  ],
+  [
+   "bye!",
+   59.98,
+   59.98
   ]
  ],
  "casting": {
   "per_speaker": {
    "E": {
-    "median": 131.6,
-    "p25": 109.9,
-    "p75": 150.8,
-    "iqr": 40.9,
-    "voiced_frames": 578,
-    "words": 169,
-    "seconds": 37.92,
-    "words_per_second": 4.457,
+    "median": 131.2,
+    "p25": 110.4,
+    "p75": 151.1,
+    "iqr": 40.7,
+    "voiced_frames": 570,
+    "words": 174,
+    "seconds": 39.41,
+    "words_per_second": 4.415,
     "lines": 17
    },
    "V": {
-    "median": 119.9,
-    "p25": 109.2,
-    "p75": 144.2,
-    "iqr": 35.0,
-    "voiced_frames": 523,
-    "words": 100,
-    "seconds": 37.19,
-    "words_per_second": 2.689,
+    "median": 119.6,
+    "p25": 108.3,
+    "p75": 144.1,
+    "iqr": 35.8,
+    "voiced_frames": 532,
+    "words": 102,
+    "seconds": 37.58,
+    "words_per_second": 2.714,
     "lines": 15
    }
   },
   "gate": {
-   "vulture_median_f0": 119.9,
-   "eelman_median_f0": 131.6,
-   "vulture_iqr": 35.0,
-   "eelman_iqr": 40.9,
+   "vulture_median_f0": 119.6,
+   "eelman_median_f0": 131.2,
+   "vulture_iqr": 35.8,
+   "eelman_iqr": 40.7,
    "lower": true,
    "range_no_wider": true,
-   "rate_ratio": 1.657,
+   "rate_ratio": 1.627,
    "rate_ok": true,
    "ok": true
   },

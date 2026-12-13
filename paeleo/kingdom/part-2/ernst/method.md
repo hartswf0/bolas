@@ -2,8 +2,8 @@
 
 SCION 03, Max Ernst, after Clark Ashton's *Mechanical Riverfront Kingdom* (Druid Hill, DeKalb County, Georgia). Part II is the origin of the double act: the Eelman is cut out of a plate and the Meteorite Vulture takes its pole. It is made after the Part III pilot and alongside Parts IV and V. The pilot's kit is copied into `build/series/` and `build/lib/` and extended. Nothing in another part was edited, and nothing here depends on Parts IV or V at run time.
 
-- **Film:** `film.mp4`. 960×540, 24 fps, H.264 (CRF 27, preset slow, tune grain) with AAC stereo 160 kb/s. It runs {{DUR}} s ({{MMSS}}): exactly {{NF}} frames. The file is {{MB}} MB.
-- **Rebuild:** `python3 build/render.py` rebuilds everything from the plates in `sources/`: the voices, timing and sound (`build_sound.py`), the picture (2 worker processes, 16 segments), the measurements (`invariants.json`, `speech.json`, `checks.json`), the stills, the ledger (`sources.json`) and `narration.txt`. On this shared machine it took {{MIN}} minutes. Kokoro is needed the first time; after that the voices come from a cache in `build/tmp/`.
+- **Film:** `film.mp4`. 960×540, 24 fps, H.264 (CRF 27, preset slow, tune grain) with AAC stereo 160 kb/s. It runs 218.21 s (3 min 38 s): exactly 5237 frames. The file is 19.7 MB.
+- **Rebuild:** `python3 build/render.py` rebuilds everything from the plates in `sources/`: the voices, timing and sound (`build_sound.py`), the picture (2 worker processes, 16 segments), the measurements (`invariants.json`, `speech.json`, `checks.json`), the stills, the ledger (`sources.json`) and `narration.txt`. On this shared machine it took about 14 minutes. Kokoro is needed the first time; after that the voices come from a cache in `build/tmp/`.
 
 ## Thesis
 
@@ -96,25 +96,47 @@ Everything here was measured by `build/render.py` on the final `film.mp4`, excep
 
 | measure | result |
 |---|---|
-| frame count | {{NF}} counted by `ffprobe -count_frames`; {{NF}} expected ({{DUR}} s × 24). **ok** |
+| frame count | 5237 counted by `ffprobe -count_frames`; 5237 expected (218.21 s × 24). **ok** |
 | held scene | film frames 768–1487 = score frames 0–719, 720 contiguous frames, start 32.000 s (`invariants.json` → `scene_start_frame` 768) |
-{{KTABLE}}
-| **all_ok** (K1–K5) | **{{ALLOK}}** |
-| loudness | {{LUFS}} LUFS integrated; true peak {{TP}} dBTP (ffmpeg `ebur128=peak=true` on the AAC as delivered) |
-| size | {{MB}} MB (< 45 MB) |
+| **K1** (events, ±0.25 s) | ok: 18 of 18. Drawn −0.125 s; torch on 0; the torch at the nine waypoints +0.167, +0.083, +0.083, +0.042, 0, −0.042, −0.042, −0.042 (and 0 at the first); torch off 0; drops free 0; eye pierced 0; hand gone −0.125; first move +0.125; off the plate 0; the Vulture lands 0 |
+| **K2** (the torch follows the drawing) | ok: torch on the drawing 1.00 of cutting frames; the cut only grows 1.00 |
+| **K3** (the line leaves its drawing) | ok: no hand after 16.6 s; still before it moves (movement 0.0 before 18.0 s); moved by itself 0.597 of the path by 24.0 s; off the plate 1.00 after 21.5 s; away from its drawing 1.00 |
+| **K4** (the eye and the meeting) | ok: the eye after the pierce 1.00 and inside the eel 1.00; the Vulture on its pole 1.00 from 24.6 s, absent before 23.0 s; the eel at the foot of the pole at the end |
+| **K5** (heard; `ffmpeg -ss 32.0 -t 30` from film.mp4) | ok: onsets at the clang 15.494 s (33.1× the local median), the pierce 15.993 s (55.6×), the landing 24.497 s (45.2×); **the line moves in silence**: largest onset 17.6–23.8 s is 0.218 of the clang (< 0.4); the hiss is 47.7 dB over the silence (2–8 kHz) |
+| **all_ok** (K1–K5) | **True** |
+| loudness | −17.0 LUFS integrated; true peak −1.6 dBTP (ffmpeg `ebur128=peak=true` on the AAC as delivered) |
+| size | 19.7 MB (< 45 MB) |
 
 The Meter was fed `lab[::2, ::2]` for the 720 scene frames, the label mask of exactly what is drawn in each frame, with the rows under the caption strip zeroed. `sound_report` was given `ffmpeg -ss 32.0 -t 30` cut from `film.mp4`.
 
 **Speech gate** (faster-whisper small.en on the film's own audio, each line cut out with its timing, ≥ 0.90 of words per speaker; `speech.json`):
-{{SPEECH}}
+| speaker | content words recovered | recall |
+|---|---|---|
+| the Vulture | 50 / 51 | **0.980** |
+| the Eelman | 71 / 72 | **0.986** |
+| overall | 121 / 123 | 0.984 |
+
+**Passes** (≥ 0.90 each). The two misses: "More vultures. One on every pole!" is heard as "Where vultures went on every pole" (under the road and the clanks of Boundary; heard right on dry test lines), and "Whatever goes up comes down. I did." loses "Whatever". Inside the held scene (57–60 s, under the Eelman's glide and the air of the fall) the recogniser hallucinates "I'll see you in the next video, bye!": there is no voice there; it is Whisper's known hallucination on tonal non-speech, and it is recorded in `speech.json` → `words_heard_inside_held_scene`.
 
 **Casting gate** (`series/casting.py`: YIN pitch on each speaker's voiced frames in the film's audio, and words per second of speech; `speech.json` → `casting`):
-{{CASTING}}
+| speaker | median F0 | F0 IQR | words per second |
+|---|---|---|---|
+| the Vulture (am_liam 0.80) | 119.6 Hz | 35.8 Hz | 2.71 |
+| the Eelman (am_puck 1.08) | 131.2 Hz | 40.7 Hz | 4.42 |
+
+**Passes:** the Vulture is lower (119.6 < 131.2 Hz), no wider (35.8 ≤ 40.7 Hz) and slower (the Eelman speaks 1.63× as many words per second; ≥ 1.3 asked).
 
 **Series rules** (`build/check.py` → `checks.json`):
-{{CHECKS}}
+| rule | result |
+|---|---|
+| listeners react (in the two-shots, during each line, ≥ 1 % of the other's box moves) | ok, 13 lines: the Vulture listening 2.0–4.9 %, the Eelman listening 11.4–15.4 % |
+| reactions (each key line followed within 1.5 s by a cut to the listener's close-up) | ok, 4 key lines: cuts at 0.35, 0.50, 0.40, 0.50 s |
+| the Eelman shares the frame with what he names (plate, pole, string, wall, faces, iron, vultures, chair, sky) | ok, 9 lines, the Eelman in frame 1.00 of each |
+| patina (G − R on the film over the Vulture's own pixels, median > 4) | ok: meeting 23.1, Boundary 21.7, Kingdom Come 20.7 (bounding-box dark pixels, for reference: 5.8, 4.1, 5.1; ordinary ink prints −5) |
+| level | −17.0 LUFS, true peak −1.6 dBTP |
+| size | 19.7 MB |
 
-**The numeric invariant** this film protects above all is K3/K5 together: the line is still until 18.0 s and then moves by itself ({{MOVED}} of its path by 24.0 s, off the plate after 21.5 s, away from its drawing in {{AWAY}} of frames), while no onset between 17.6 and 23.8 s rises above 0.4 of the clang (largest {{ONSETMAX}}).
+**The numeric invariant** this film protects above all is K3/K5 together: the line is still until 18.0 s and then moves by itself (0.597 of its path by 24.0 s, off the plate after 21.5 s, away from its drawing in 100 % of frames), while no onset between 17.6 and 23.8 s rises above 0.4 of the clang (largest 0.218).
 
 ## Judged, not measured
 
@@ -139,11 +161,11 @@ The builder cannot judge these. An independent critic (none was run, by instruct
 - **The Eelman is a fitting, not a cut.** Its body is the Conger's back hung from the line, so in the meeting's two-shot (scale 1.0) it is a long low figure, and the human profile is small. The undulation is a travelling wave along the line, not a bend of steel.
 - **Cut-out acting.** As in the pilot: the Vulture's head turns by mirroring, the bill opens on loudness, the Eelman's mouth is a wedge. The listening bob (3.2° at 3.6 Hz) is a rule, not a performance.
 - **The brief's line vs the score's path.** `EKPHRASIS.txt` says the soapstone line is "a profile with sideburns and a pointed hat, a long body, a barbed tail". The score's drawn path traces the hat, the back and the tail, but no profile: its first corners make the hat's peak and then run straight into the back. The film keeps the path's proportions (as the brief requires) and puts the profile on as Lavater's shade, so the profile is *not* drawn by the hand. If the score is meant to carry the profile, the path needs more waypoints around the face; this film did not change it (the score is not this swarm's to edit).
-- **Recognition.** {{MISSES}}
+- **Recognition.** Two content words are missed in the film (above). Earlier, "I am a line" alone was heard as "I am aligned", the series' key phrase, so it became "I am a line, a steel line". "More vultures. One on every pole!" is still heard as "Where vultures went…" under Boundary's bed.
 - **Archive film stands in for 1995 → 1996 only thematically** (industry, shift change, the forge, clouds). Nothing is presented as Druid Hill.
 - **The wall is one plate laid again**: mirrored and feather-joined, so its repeat is visible on a long look.
 - **Stretched skies.** The close-ups enlarge Doré's skies; their ruling goes soft at the Vulture's 370 px close.
-- **The patina check** measures over the Vulture's own pixels, found by redrawing the sampled frames (the build is deterministic), and reads the colour from the film. An earlier version measured the dark pixels of the Vulture's bounding box, which mostly hold the pole, the ground and the sky; that failed although the Vulture itself printed G − R ≈ 13. The box figure is still reported for reference.
+- **The patina check** measures over the Vulture's own pixels, found by redrawing the sampled frames (the build is deterministic), and reads the colour from the film. An earlier version measured the dark pixels of the Vulture's bounding box, which mostly hold the pole, the ground and the sky; that failed although the Vulture itself printed G − R ≈ 13. The verd ink was then also made greener (ink (44, 68, 56), paper (140, 166, 142)), so the Vulture now prints G − R ≈ 21–23. The box figure is still reported for reference.
 - **The rebuild leaves derived files in `build/tmp/`** (voice cache, mix, boxes, labels); they were deleted at the end of this run. `check.py` needs `build/tmp/boxes.json`, which only a render writes.
 - **Not checked by an independent critic** (by instruction). Every judgment above is open.
 
