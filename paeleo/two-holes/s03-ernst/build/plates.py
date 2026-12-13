@@ -301,7 +301,8 @@ def saw_blade(P, lab, fr, t):
     """the blade: rests low; at each stroke the hammer drives it up into the sky's torn edge"""
     b = fr['saw_blade']
     px, py = SAW_RAM
-    tx, ty = SAW_TARGET
+    o_eff = max(fr['hole1_open'], .3)                                          # it bites the hole's edge where the edge now is
+    tx = S.HOLE1['cx'] - S.HOLE1['rx'] * .86 * o_eff; ty = S.HOLE1['cy'] + S.HOLE1['ry'] * .3 * o_eff
     d = math.hypot(tx - px, ty - py); ux, uy = (tx - px) / d, (ty - py) / d; nx, ny = -uy, ux
     L = d - 46 * (1 - b)                                                        # retracted 46 px at rest
     tipx, tipy = px + ux * L, py + uy * L
