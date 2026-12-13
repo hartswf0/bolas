@@ -24,6 +24,7 @@ SR = C.SR; FPS = 24
 TMP = os.path.join(HERE, 'tmp'); os.makedirs(TMP, exist_ok=True)
 DATA = json.load(open(os.path.join(HERE, 'script.json')))
 CAST, SCRIPT = DATA['CAST'], DATA['SCRIPT']
+LINE_WORDS = 'Telephone to glory, oh what joy divine! I can feel the current moving on the line.'   # Lehman, 1919
 ROOM = {'card': (0.0, 0.0), 'hill': (0.5, 0.08), 'road': (0.35, 0.05), 'night': (1.3, 0.14), 'line': (0.25, 0.04)}
 
 
@@ -91,7 +92,7 @@ def main():
     for sh in shots:
         t0, d, name = sh['t0'], sh['d'], sh['shot']; cue = {c['k']: c for c in sh['cues']}
         if name == 'scene':
-            put(t0, scene_sound.build(C.score()), 1.0, buf=SB); continue
+            put(t0, scene_sound.build(C.score(), line_voice=V.render_line(LINE_WORDS, CAST['D'])), 1.0, buf=SB); continue
         fadebed = lambda x: LM.fade(x, .6, .8)
         if name in ('card3', 'card4'):
             put(t0 + cue['ring']['at'], LM.saw_ring(196.0, 4.0), .5); put(t0 + cue['ring']['at'], LM.derrick_thump(41.0, 1.5), .5)
@@ -157,6 +158,9 @@ def main():
             dl = sh['lines'][0]; m = int((dl['t1'] - dl['t0'] + 1.0) * SR); tt = np.arange(m) / SR
             hymn = np.sin(2 * np.pi * 233.1 * tt) * .5 + np.sin(2 * np.pi * 466.2 * tt) * .2
             put(t0 + dl['t0'] - .5, LM.fade(LM.filt(hymn.astype(np.float32), 'bandpass', [300, 3300]), .4, .4), .07, 0)
+            sw = cue['switchboard']['at']
+            for k, tk in enumerate(np.arange(sw, d - .1, .25)):   # the switchboard: a relay closes as each row of jacks lights
+                lk = LM.needle_tick(rng, .015); put(t0 + tk, lk, .3 if k % 9 == 0 else .14, -.4 + .1 * (k % 9))
         if name == 'end':
             jh = LM.filt(LM.recording('john_henry', 18.0, d), 'highpass', 120)
             put(t0, LM.fade(jh, 1.5, 4.0), .45, 0)
@@ -188,8 +192,13 @@ def main():
         y = LM.limit(talk * g, .89); lt = LM.lufs(y); g *= 10 ** ((-17.0 - lt) / 20)
     talk = LM.limit(talk * g, .89)
     sc0 = next(s for s in shots if s['shot'] == 'scene'); i0 = int(sc0['t0'] * SR); i1 = i0 + int(30 * SR)
-    gs = min(.89 / (np.abs(SB_[i0:i1]).max() + 1e-9), 10 ** ((-18.0 - LM.lufs(SB_[i0:i1])) / 20))
-    mix = talk + SB_ * gs
+    # the scene: to -20 LUFS (a little under the talk); its few transient peaks (strokes, stitches) go through the same
+    # limiter, which costs their onsets nothing measurable (I5's ratios are 15-50x)
+    gs = 1.0
+    for _ in range(4):
+        y = LM.limit(SB_[i0:i1] * gs, .89); gs *= 10 ** ((-20.0 - LM.lufs(y)) / 20)
+    SB_[i0:i1] = LM.limit(SB_[i0:i1] * gs, .89); SB_[:i0] = 0; SB_[i1:] = 0
+    mix = talk + SB_
     print(f'  mix: {LM.lufs(mix):.1f} LUFS integrated, peak {20 * np.log10(np.abs(mix).max()):.1f} dBFS; scene {LM.lufs(mix[i0:i1]):.1f} LUFS')
     mix = np.clip(mix, -1, 1)
     import wave

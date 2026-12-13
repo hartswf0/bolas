@@ -8,7 +8,9 @@ s03-ernst/build/sound.py, with the round-1 critic's sound repairs). No dialogue.
   11.0 s       one soft consonant bell chord (a fifth and an octave): the unison, heard once
   the souls    each soul out of its car hums its own pitch (open fourths and fifths over 110 Hz), swelling with its sway
   square cut   a knife drawn round the square (13.5 s)
-  voice        one wordless voice on a line, telephone band, its vowels moving (a-o-u-e), 14.5-24.4 s
+  voice        a voice on the line, telephone band, low: the words of F. M. Lehman's hymn The Royal Telephone (1919),
+               spoken by the Super Dogmatizer's voice and repeated down the line, 14.5-24.4 s (pilot round 1: moving
+               formants, a voice, not a tone); without a voice given, the old wordless vowel glide
   hook         a chain paying out (17.5-20.0), one clunk when it stops, then a held tension while it waits
   18.0 s       one plucked note from the 1924 John Henry (Number 13's theme), off the strokes' grid: he climbs out
   stitches     the needle bar punching through paper, the thread drawn tight, five times
@@ -106,8 +108,20 @@ def jh_pluck():
     return taper(seg, .3), round(bt + 2.0, 3)
 
 
-def build(sc):
-    """stereo float32 (n, 2), 30.0 s"""
+def line_loop(dur, phrase, ref_rms):
+    """the phrase said again and again down the line for dur seconds, telephone band, at the old glide's level"""
+    n = int(dur * SR); out = np.zeros(n, np.float32); i = int(.3 * SR); gap = int(.7 * SR)
+    p = bp(phrase.astype(np.float32), 320, 3000, 3)
+    while i < n:
+        k = min(len(p), n - i); out[i:i + k] += p[:k]; i += len(p) + gap
+    t = np.arange(n) / SR
+    out *= (np.clip(t / .4, 0, 1) * np.clip((dur - t) / .05, 0, 1)).astype(np.float32)
+    r = float(np.sqrt(np.mean(out[out != 0] ** 2))) + 1e-9
+    return (out * ref_rms / r).astype(np.float32)
+
+
+def build(sc, line_voice=None):
+    """stereo float32 (n, 2), 30.0 s. line_voice: mono float32 at SR, the phrase spoken on the line"""
     rng = np.random.default_rng(1934)
     dur = sc['duration']; n = int(dur * SR); out = np.zeros((n, 2), np.float32); t = np.arange(n) / SR
     F = sc['frames']; ft = np.array([f['t'] for f in F])
@@ -148,7 +162,10 @@ def build(sc):
     add2(out, t0, pan(knife.astype(np.float32), P(S.HOLE2['cx'])), .5)
     # the voice on the line
     v0, v1 = ev('line_down'), ev('voice_stops')
-    add2(out, v0, pan(voice_line(v1 - v0, rng, sc['voice_hz']), P(S.LINE_X)), .6)
+    vl = voice_line(v1 - v0, rng, sc['voice_hz'])
+    if line_voice is not None:
+        vl = line_loop(v1 - v0, line_voice, float(np.sqrt(np.mean(vl ** 2))) * .8)
+    add2(out, v0, pan(vl, P(S.LINE_X)), .6)
     # the hook
     h0, h1 = ev('hook_down'), ev('hook_stops')
     for tk in np.arange(h0 + .05, h1 - .05, .085):

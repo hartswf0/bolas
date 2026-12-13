@@ -65,6 +65,15 @@ def sky_dawn():
     return np.clip((1 - full) * .85, 0, 1).astype(np.float32)
 
 
+@functools.lru_cache(None)
+def sky_tall(kind, rows):
+    """a found sky stretched to `rows` (for setups whose horizon is lower than the plate is deep)"""
+    key, gamma, k = {'day': ('sky_day', .85, .8), 'night': ('sky_night', 1.0, 1.0), 'dawn': ('sky_dawn', .9, .85)}[kind]
+    v = plate_v(key, W, rows, 1.0, 99.5, gamma)
+    full = np.empty((H, W), np.float32); full[:rows] = v; full[rows:] = v[-1:]
+    return np.clip((1 - full) * k, 0, 1).astype(np.float32)
+
+
 # ------------------------------------------------------------------ hill
 def hill_line():
     xs = [0, 120, 300, 520, 700, 860, 960]; ys = [364, 342, 330, 334, 338, 344, 352]

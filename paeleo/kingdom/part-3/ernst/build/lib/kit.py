@@ -144,6 +144,13 @@ def number13(height=92):
     return c2.scaled(1 / s)
 
 
+@functools.lru_cache(None)
+def number13_head(height=92):
+    """the same cut as number13(), keeping only the head (shade 13): Number 13's mark, printed in rust everywhere"""
+    c = number13(height); A = c.alpha.copy(); A[int(c.h * .36):] = 0
+    return F.Cut(c.ink * (A > 0), A, c.anchor)
+
+
 # ------------------------------------------------------------------ the double act
 @functools.lru_cache(None)
 def eelman(length=330):
@@ -161,9 +168,9 @@ def eelman(length=330):
     Hh = length * s * .30; hw = hm.shape[1] * Hh / hm.shape[0]
     head = np.clip(_resize(hm, hw, Hh), 0, 1)
     hat_h = Hh * .9
-    Wc = int(hw * .7 + bi.shape[1] + 40 * s); Hc = int(hat_h + Hh + 10 * s)
+    hx0, hy0 = 4 * s, int(max(hat_h, bi.shape[0] / 2 - Hh * .52 + 2 * s))
+    Wc = int(hw * .7 + bi.shape[1] + 40 * s); Hc = int(max(hy0 + Hh + 10 * s, hy0 + Hh * .52 + bi.shape[0] / 2 + 3 * s))
     ink = np.zeros((Hc, Wc), np.float32); al = np.zeros_like(ink)
-    hx0, hy0 = 4 * s, int(hat_h)
     bx0 = int(hx0 + hw * .62); by0 = int(hy0 + Hh * .52 - bi.shape[0] / 2)
     sl = (slice(by0, by0 + bi.shape[0]), slice(bx0, bx0 + bi.shape[1]))
     ink[sl] = np.maximum(ink[sl], bi * ba); al[sl] = np.maximum(al[sl], ba)
@@ -191,7 +198,10 @@ def eelman(length=330):
     e = np.hypot(xx - (hx0 + hw * .33), (yy - (hy0 + Hh * .40)) * 1.2) < 3.2 * s
     al[e] = 0
     anchor = (bx0 + bi.shape[1] * .35, by0 + 2 * s)
-    return F.Cut(ink, al, anchor).scaled(1 / s)
+    ym = int(hy0 + Hh * .70); row = np.nonzero(al[ym, :int(hx0 + hw)] > .5)[0]
+    lip = row.min() if len(row) else hx0
+    c = F.Cut(ink, al, anchor).scaled(1 / s); c.mouth = (lip / s, ym / s)
+    return c
 
 
 VULT_POLY_Q = [(330, 3), (352, 0), (372, 6), (398, 8), (402, 16), (388, 20), (372, 24), (356, 28), (350, 40), (348, 58), (352, 72),
@@ -224,6 +234,73 @@ def vulture(height=150):
     feet = ((206 * VULT_Q - x0) * sc, (372 * VULT_Q - y0) * sc)
     pivot = ((340 * VULT_Q - x0) * sc, (neck - y0) * sc)
     return F.Cut(bi, ba, feet), F.Cut(hi, ha, pivot), pivot, feet
+
+
+def _crop(c, pad=(0, 0, 0, 0)):
+    """crop a cut to its alpha's box (+ pad l, t, r, b), keeping the anchor; returns (cut, (x0, y0)) in old coords"""
+    ys, xs = np.nonzero(c.alpha > .01)
+    x0, y0 = max(0, xs.min() - pad[0]), max(0, ys.min() - pad[1])
+    x1, y1 = xs.max() + 1 + pad[2], ys.max() + 1 + pad[3]
+    I = np.zeros((y1 - y0, x1 - x0), np.float32); A = np.zeros_like(I)
+    h, w = min(y1, c.h) - y0, min(x1, c.w) - x0
+    I[:h, :w] = c.ink[y0:y0 + h, x0:x0 + w]; A[:h, :w] = c.alpha[y0:y0 + h, x0:x0 + w]
+    return F.Cut(I, A, (c.anchor[0] - x0, c.anchor[1] - y0)), (x0, y0)
+
+
+@functools.lru_cache(None)
+def vulture_parts(height=150):
+    """the Vulture for acting (pilot round 1): body (anchor: feet), head without its lower mandible (anchor: the neck
+    pivot), the lower mandible (anchor: the gape), and the gape's place in the head's coords. The mandible is cut from
+    Yarrell's own beak along the line of the mouth, so the bill can open on the voice."""
+    body, head, pivot, feet = vulture(height)
+    s = height / (378.0 * VULT_Q) * VULT_Q            # plate-Q units -> final px (the cut's box starts at Q (40, 0))
+    qx = lambda x: (x - 40) * s; qy = lambda y: y * s
+    yy, xx = np.mgrid[0:head.h, 0:head.w].astype(np.float32)
+    lower = (xx > qx(355)) & (yy > qy(16.5) + (xx - qx(355)) * .0) & (yy < qy(34))
+    gape = (qx(355), qy(18))
+    mand = F.Cut(head.ink * lower, head.alpha * lower, gape)
+    upper = F.Cut(head.ink, head.alpha * ~lower, head.anchor)
+    hc, (hx0, hy0) = _crop(upper, (4, 4, 14, 22))
+    mc, _ = _crop(mand, (2, 2, 2, 2))
+    return body, hc, mc, (gape[0] - hx0, gape[1] - hy0), pivot, feet
+
+
+def combine(base, part, x, y):
+    """lay cut `part` (its anchor at x, y in base's coords) over `base`; returns a new Cut with base's anchor"""
+    I, A = base.ink.copy(), base.alpha.copy()
+    x0, y0 = int(round(x - part.anchor[0])), int(round(y - part.anchor[1]))
+    sx0, sy0 = max(0, -x0), max(0, -y0); sx1, sy1 = min(part.w, base.w - x0), min(part.h, base.h - y0)
+    if sx1 > sx0 and sy1 > sy0:
+        sl = (slice(y0 + sy0, y0 + sy1), slice(x0 + sx0, x0 + sx1))
+        pa = part.alpha[sy0:sy1, sx0:sx1]; pi = part.ink[sy0:sy1, sx0:sx1]
+        A2 = A[sl] + pa * (1 - A[sl])
+        I[sl] = (I[sl] * A[sl] * (1 - pa) + pi * pa) / np.maximum(A2, 1e-4); A[sl] = A2
+    return F.Cut(I, A, base.anchor)
+
+
+@functools.lru_cache(None)
+def vulture_head(height, gape_deg=0, flip=False):
+    """the head with the bill open by gape_deg (quantised by the caller), facing right, or left if flip"""
+    body, hc, mc, g, pivot, feet = vulture_parts(height)
+    c = combine(hc, F.rotate(mc, -gape_deg), g[0], g[1]) if gape_deg else hc
+    if not flip: return c
+    d = 20 * height / 378.0                  # the pivot sits at the neck's front edge; turn about the neck's middle
+    f = c.flip(); f.anchor = (f.anchor[0] + 2 * d, f.anchor[1]); return f
+
+
+@functools.lru_cache(None)
+def eelman_mouth(length=330, level=0, flip=False):
+    """the Eelman with its mouth cut open (level 0..6): a wedge taken out of the steel at the front of the face, so the
+    paper shows through, as its eye does (pilot round 1: it has a mouth now)"""
+    c = eelman(length)
+    if level:
+        A = c.alpha.copy(); Hh = length * .30
+        hx0 = 2; ym = c.mouth[1]; lip = c.mouth[0]
+        op = level / 6 * .085 * Hh
+        im = Image.new('L', (c.w, c.h), 0)
+        ImageDraw.Draw(im).polygon([(lip + .20 * Hh * .9, ym - .01 * Hh), (lip - 6, ym - op * .55), (lip - 6, ym + op)], 255)
+        A *= 1 - _arr(im); c = F.Cut(c.ink, A, c.anchor)
+    return c.flip() if flip else c
 
 
 # ------------------------------------------------------------------ the machines

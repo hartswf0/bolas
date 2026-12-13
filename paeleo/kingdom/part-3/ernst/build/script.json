@@ -272,7 +272,7 @@
    "lines": [
     {
      "who": "E",
-     "pre": 0.7,
+     "pre": 1.6,
      "say": "First, the Bearing of the Burden.",
      "cam": "E"
     },
@@ -333,7 +333,7 @@
      "who": "E",
      "pre": 0.9,
      "say": "Twelve! Did you see them? Twelve souls, all in step!",
-     "cam": "E"
+     "cam": "two"
     },
     {
      "who": "V",
@@ -415,7 +415,7 @@
      "who": "V",
      "pre": 3.2,
      "say": "Number Thirteen swallowed the hook, and broke the line.",
-     "cam": "V"
+     "cam": "road13"
     },
     {
      "who": "E",
@@ -505,8 +505,13 @@
      "to": "end"
     },
     {
-     "k": "switchboard",
+     "k": "shrink",
      "at": 9.6,
+     "to": 10.8
+    },
+    {
+     "k": "switchboard",
+     "at": 10.8,
      "to": "end"
     },
     {

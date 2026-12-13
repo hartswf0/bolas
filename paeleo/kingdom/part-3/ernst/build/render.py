@@ -9,6 +9,7 @@
                          sound_report on the scene's audio cut from the final film (ffmpeg -ss <start> -t 30), the
                          frame count by ffprobe -> invariants.json; the speech gate (speech.py) -> speech.json
   4. paperwork           stills/ and contact sheet, narration.txt, sources.json (ledger.py)
+  5. the repairs         check.py measures the critic's fifteen acceptance tests on the final film -> repairs.json
 Options: --probe f1,f2,...  render only those frames to build/tmp/probe/ (for looking);  --no-sound  reuse the timing."""
 import os, sys, json, subprocess, time, math, shutil
 import numpy as np
@@ -20,6 +21,7 @@ sys.path[:0] = [os.path.join(HERE, 'lib'), os.path.join(HERE, 'series'), TOOLS]
 TMP = os.path.join(HERE, 'tmp'); os.makedirs(TMP, exist_ok=True)
 FPS = 24
 CRF = 20
+lab_shape = (540, 960)
 
 # the held scene's caption: the PAE-10 ekphrasis, sentence by sentence, at its events (score seconds)
 EKPHRASIS = [
@@ -42,15 +44,15 @@ EKPHRASIS = [
 
 END_PAGES = [
     [('title', 'The Mechanical Riverfront Kingdom'), ('head', 'Part III · Faith in Industry · 1996 · pilot'), ('body', ''),
-     ('body', "after Clark Ashton's Mechanical Riverfront Kingdom, Druid Hill, Atlanta, Georgia."),
+     ('body', "after Clark Ashton's Mechanical Riverfront Kingdom, Druid Hill, DeKalb County, Georgia."),
      ('body', 'The sculptures, their names and their mythology are his. This film is a proposal for an adaptation:'),
      ('body', 'it is not his work, it does not show his sculptures, and it is not endorsed by him.'), ('body', ''),
      ('head', 'Quoted from his marker Psychic Unity Manufactured'),
      ('small', "'psychic unity ... manufactured'  ·  'the Bearing of the Burden'  ·  'the Consecration of Commuters'"),
      ('small', "'a conduit between the known and the unknown'"), ('body', ''),
      ('head', 'Voices (Kokoro-82M, Apache-2.0)'),
-     ('small', 'The Meteorite Vulture: am_onyx  ·  The Eelman: am_puck  ·  The Super Dogmatizer: am_michael'),
-     ('small', "The Dogmatizer's line is from F. M. Lehman's hymn The Royal Telephone (1919)."), ('body', ''),
+     ('small', 'The Meteorite Vulture: am_santa  ·  The Eelman: am_puck  ·  The Super Dogmatizer: am_michael'),
+     ('small', "The voice on the line and the Dogmatizer's line are from F. M. Lehman's hymn The Royal Telephone (1919)."), ('body', ''),
      ('head', 'The held scene'), ('small', 'PAE-10 · The two holes in the sky · score and ekphrasis, frame for frame')],
     [('head', 'Engravings, cut and pasted'),
      ('small', 'J. C. Lavater, Essays on Physiognomy, vol. 2, London 1789: the shades'),
@@ -58,12 +60,13 @@ END_PAGES = [
      ('small', 'W. Yarrell, A History of British Birds, vol. 1, 1843: the Egyptian Vulture'),
      ('small', 'J. T. Henry, The Early and Later History of Petroleum, 1873: the derrick'),
      ('small', "Singer's sewing machine of 1851, wood engraving  ·  Gustave Doré: Paradiso, canto 31; The Rime of the Ancient Mariner"),
+     ('small', 'Gustave Doré, The Doré Bible Gallery (Philadelphia, Henry Altemus, [1890?]): the skies and the plain'),
      ('body', ''), ('head', 'Music'),
      ('small', 'John Henry  ·  Georgia Railroad  ·  Gid Tanner and Riley Puckett, Columbia, 1924'),
      ('small', 'Library of Congress National Jukebox, via the Internet Archive; public domain'),
      ('body', ''), ('head', 'Archive film'),
      ('small', 'A Trip Down Market Street, Miles Brothers, San Francisco, 1906'),
-     ('small', 'Assembling a Generator · Coil Winding Machines · Panorama of Machine Co. Aisle'),
+     ('small', 'Assembling a Generator · Coil Winding Machines'),
      ('small', 'G. W. Bitzer for American Mutoscope & Biograph, Westinghouse Works, Pittsburgh, 1904'),
      ('body', ''), ('head', 'Drawing, sound, synthesis'),
      ('small', 'SCION 03 · Max Ernst · one paper, one ink · Python, NumPy, SciPy, Pillow, ffmpeg'),
@@ -72,10 +75,9 @@ END_PAGES = [
 
 
 # the interlude's archive film: (clip in sources/film, start in the interlude s, length s or None = to the end, label, offset in clip s)
-INTERLUDE_CLIPS = [('market_cars', 0.0, 4.0, 'Market Street, San Francisco · 1906', 3.0),
-                   ('generator_hook', 4.0, 4.0, 'Westinghouse Works, Pittsburgh · 1904', 1.0),
-                   ('coil_winding', 8.0, 4.5, 'Westinghouse Works, Pittsburgh · 1904', 2.0),
-                   ('aisle', 12.5, None, 'Westinghouse Machine Co., Pittsburgh · 1904', 2.0)]
+INTERLUDE_CLIPS = [('market_cars', 0.0, 3.5, 'Market Street, San Francisco · 1906', 3.0),
+                   ('generator_hook', 3.5, 3.5, 'Westinghouse Works, Pittsburgh · 1904', 1.0),
+                   ('coil_winding', 7.0, None, 'Westinghouse Works, Pittsburgh · 1904', 2.0)]
 
 
 def timing():
@@ -95,8 +97,10 @@ def state():
             elif s['shot'] not in ('card3', 'card4', 'end') and s.get('lines'): caps[s['shot']] = CP.from_lines(s['lines'], T['cast'])
         il = [s for s in T['shots'] if s['shot'] == 'interlude'][0]
         yr = [c for c in il['cues'] if c['k'] == 'years'][0]
+        cu = {c['k']: c for c in il['cues']}
         inter = IL.Interlude([IL.Clip(k, a, (il['d'] - a) if d is None else d, lab, off) for k, a, d, lab, off in INTERLUDE_CLIPS],
-                             (1997, 2002, yr['at'], yr['to']))
+                             (1997, 2002, yr['at'], yr['to']), shrink=(cu['shrink']['at'], cu['shrink']['to']),
+                             switch_at=cu['switchboard']['at'])
         _STATE.update(T=T, caps=caps, inter=inter, SH=SH, SN=SN, Wd=Wd, CD=CD, CP=CP)
     return _STATE
 
@@ -124,8 +128,10 @@ def picture(f):
         rgb = st['inter'].frame(t, d)
     else:
         if name == 'scene':
-            P, lab = SN.frame(f - s['f0']); night, rust = 0.0, None
+            rust = np.zeros(lab_shape, np.float32)
+            P, lab = SN.frame(f - s['f0'], rust=rust); night = 0.0
         else:
+            SH.LAST.clear()
             P, night, rust = SH.SHOTS[name](s, t)
         Wd.plate_edge(P)
         rgb = Wd.to_rgb(P, night, rust)
@@ -137,19 +143,34 @@ def picture(f):
 
 
 # ------------------------------------------------------------------ parallel render
-STILLS = {'card3': [3.6], 'dawn': [4.0, 16.0], 'machines': [3.4, 11.0, 21.0, 'wide'], 'premise': [6.0, 'count'],
-          'rites': ['burden', 'consecrate'], 'scene': [1.0, 6.5, 9.4, 11.0, 14.6, 17.0, 19.0, 20.8, 23.9, 26.0, 29.2],
-          'aftermath': [5.0], 'thirteen': [1.0, 8.0], 'scar': [6.0], 'interlude': [2.0, 10.0, 16.2], 'card4': [3.0], 'end': [2.5, 8.0]}
+def still_times(s):
+    """the stills: the story beats the critic asked to see, at the times this timing gives them"""
+    L = s.get('lines', []); C = {c['k']: c for c in s.get('cues', [])}; n = s['shot']
+    mid = lambda i: (L[i]['t0'] + L[i]['t1']) / 2
+    key = lambda sub, k=.5: next((l['t0'] + k * (l['t1'] - l['t0']) for l in L if sub in l['say']), None)
+    if n == 'card3': return [3.6]
+    if n == 'dawn': return [mid(0), mid(1), mid(3)]
+    if n == 'machines': return [mid(0) + 1.0, mid(2), mid(4) + 1.0, mid(5)]
+    if n == 'premise': return [mid(0), key('I count', .2), key('I count', .8), C['count']['at'] + 3.4, mid(6)]
+    if n == 'rites':
+        b = C['burden']; land = b['at'] + .7 * (b['to'] - b['at']); c = C['consecrate']
+        return [b['at'] + .2, land + .8, c['to'] + .6]
+    if n == 'scene': return [1.0, 5.0, 6.5, 9.4, 10.0, 11.0, 12.5, 14.6, 16.0, 17.0, 19.0, 20.8, 22.0, 23.83, 25.33, 26.33, 29.2]
+    if n == 'aftermath': return [mid(0), key('I saw thirteen', .15), key('I saw thirteen', .15) + 1.0, key('To go home', .1),
+                                 key('To go home', .1) + 1.0, mid(8)]
+    if n == 'thirteen': return [2.0, key('swallowed', .7), s['d'] - .6]
+    if n == 'scar': return [mid(0), key('sewn shut', .6), mid(7)]
+    if n == 'interlude': return [2.0, 10.2, 12.5]
+    if n == 'card4': return [3.0]
+    if n == 'end': return [2.5, 8.0]
+    return []
 
 
 def still_frames(T):
     out = {}
     for s in T['shots']:
-        for x in STILLS.get(s['shot'], []):
-            if x == 'wide': tt = s['lines'][5]['t0'] + .5
-            elif x == 'count': tt = [c for c in s['cues'] if c['k'] == 'count'][0]['at'] + 3.4
-            elif isinstance(x, str): c = [c for c in s['cues'] if c['k'] == x][0]; tt = (c['at'] + c.get('to', c['at'])) / 2 + .8
-            else: tt = x
+        for tt in still_times(s):
+            if tt is None: continue
             out[s['f0'] + min(s['nf'] - 1, int(round(tt * FPS)))] = f"{s['shot']}_{tt:05.2f}s"
     return out
 
@@ -162,16 +183,17 @@ def segment(args):
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '960x540', '-r', str(FPS),
                           '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', str(CRF), '-pix_fmt', 'yuv420p', '-g', '48', out],
                          stdin=subprocess.PIPE)
-    rows = []; sf = still_frames(T); t0 = time.time()
+    rows = []; sf = still_frames(T); t0 = time.time(); boxes = {}
     import common as C
-    meter = C.Meter(None)
+    meter = C.Meter(None); SH = state()['SH']
     for f in range(a, b):
         rgb, lab = picture(f)
+        if SH.LAST: boxes[f] = dict(SH.LAST)
         p.stdin.write(np.ascontiguousarray(rgb).tobytes())
         if lab is not None and sc0 <= f < sc0 + 720: meter.frame(f - sc0, lab[::2, ::2])
         if f in sf: Image.fromarray(rgb).save(os.path.join(ROOT, 'stills', f'still_{f:05d}_{sf[f]}.jpg'), quality=90)
     p.stdin.close(); p.wait()
-    return k, out, meter.rows, time.time() - t0
+    return k, out, meter.rows, boxes, time.time() - t0
 
 
 def render_film(workers=4, nseg=12):
@@ -179,10 +201,11 @@ def render_film(workers=4, nseg=12):
     sd = os.path.join(ROOT, 'stills'); shutil.rmtree(sd, ignore_errors=True); os.makedirs(sd)
     bounds = np.linspace(0, N, nseg + 1).astype(int)
     jobs = [(k, int(bounds[k]), int(bounds[k + 1])) for k in range(nseg)]
-    rows = []; segs = {}
+    rows = []; segs = {}; boxes = {}
     with Pool(workers) as pool:
-        for k, out, r, dt in pool.imap_unordered(segment, jobs):
-            segs[k] = out; rows += r; print(f'  segment {k} done in {dt:.0f} s', flush=True)
+        for k, out, r, bx, dt in pool.imap_unordered(segment, jobs):
+            segs[k] = out; rows += r; boxes.update(bx); print(f'  segment {k} done in {dt:.0f} s', flush=True)
+    json.dump(boxes, open(os.path.join(TMP, 'boxes.json'), 'w'))
     lst = os.path.join(TMP, 'segments.txt')
     with open(lst, 'w') as fh:
         for k in range(nseg): fh.write(f"file '{segs[k]}'\n")
@@ -264,6 +287,7 @@ def main():
     narration()
     subprocess.run([sys.executable, os.path.join(HERE, 'speech.py'), film], check=True)
     subprocess.run([sys.executable, os.path.join(HERE, 'ledger.py')], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, 'check.py')], check=True)
     print(f'done in {time.time() - t0:.0f} s')
 
 

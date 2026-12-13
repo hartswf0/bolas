@@ -108,3 +108,11 @@ def from_masks(ink, alpha, anchor=None, scale=1.0):
     """a Cut from arrays drawn at some resolution, reduced by scale with Lanczos"""
     c = Cut(np.clip(ink, 0, 1), np.clip(alpha, 0, 1), anchor)
     return c.scaled(scale) if scale != 1.0 else c
+
+
+def squash(c, sx=1.0, sy=1.0):
+    """scale a cut by sx, sy about its anchor (a head turning edge-on, a body breathing or shrugging)"""
+    w, h = max(1, int(round(c.w * sx))), max(1, int(round(c.h * sy)))
+    I = np.asarray(Image.fromarray(c.ink).resize((w, h), Image.BILINEAR), np.float32)
+    A = np.asarray(Image.fromarray(c.alpha).resize((w, h), Image.BILINEAR), np.float32)
+    return Cut(np.clip(I, 0, 1), np.clip(A, 0, 1), (c.anchor[0] * w / c.w, c.anchor[1] * h / c.h))

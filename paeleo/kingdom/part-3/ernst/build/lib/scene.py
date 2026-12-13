@@ -216,9 +216,24 @@ def scar(P, rect, stitches):
             P[:] = np.minimum(P, 1 - E.polyline([(xe - 3, ye - 4), (xe + 3, ye + 4)], 1.0))
 
 
-def scar_only(P, rect=None):
-    """the scar as it stays in every later sky (used by the other shots)"""
-    scar(P, rect or sq_rect(), 5)
+def scar_only(P, rect=None, lit=False, k=1.0):
+    """the scar as it stays in every later sky (used by the other shots). lit: at night the thread catches the light of
+    the torn hole, so the five stitches and the cut are printed as paper on the dark sky, with a faint glow (critic
+    round 1, repair 5: the scar must read at night when it is named). k scales line widths (for the close insert)."""
+    if not lit: scar(P, rect or sq_rect(), 5); return
+    x0, y0, x1, y1 = rect or sq_rect(); side = x1 - x0
+    d = np.maximum(np.maximum(x0 - XX, XX - x1), np.maximum(y0 - YY, YY - y1))
+    P[:] = P + (1 - P) * .22 * np.exp(-np.clip(d, 0, None) / (14 * k)) * (d > -side * .2)
+    light = np.zeros((H, W), np.float32)
+    for a_, b_ in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
+        light = np.maximum(light, E.polyline([a_, b_], 1.6 * k) * .8)
+    for j in range(5):
+        yb = y1 - side * (j + 1) / 5 + side / 10; e = 6 * k
+        P[:] = np.minimum(P, 1 - E.polyline([(x0 - e, yb + 3 * k), (x1 + e, yb - 3 * k)], 5.0 * k) * .9)
+        light = np.maximum(light, E.polyline([(x0 - e, yb + 3 * k), (x1 + e, yb - 3 * k)], 3.0 * k))
+        for xe, ye in ((x0 - e, yb + 3 * k), (x1 + e, yb - 3 * k)):
+            light = np.maximum(light, (np.hypot(XX - xe, YY - ye) < 3.0 * k).astype(np.float32))
+    P[:] = np.maximum(P, light)
 
 
 # ------------------------------------------------------------------ the line, the voice, the threads, the hook
@@ -285,7 +300,9 @@ def line_hook(P, fr, t, souls_at):
 
 
 # ------------------------------------------------------------------ one frame
-def frame(f, river_shift=None):
+def frame(f, river_shift=None, rust=None):
+    """rust: an optional H x W array; Number 13's mark (its head, and its soul in the car window) is written into it,
+    so it is printed in the second, rust ink in every passage (critic round 1, repair 4)"""
     fr = FR[f]; t = fr['t']
     P = np.ones((H, W), np.float32); lab = np.zeros((H, W), np.uint8)
     lock = fr['locked'] / 12.0
@@ -330,7 +347,10 @@ def frame(f, river_shift=None):
         locked = s['state'] == 'LOCKED'
         c = K.soul(i)
         if not locked and i % 2: c = c.flip()                    # free: each its own way; held: all face the line
-        tilt = -12.0 * s['sway'] * s['out']
+        # the lean follows the swing a quarter second late, as a hanging thing does: at the unison all twelve lean
+        # the same way at once; before and after it each leans its own way (critic round 1, repair 11)
+        lag = FR[max(0, f - 6)]['souls'][i]['sway']
+        tilt = -22.0 * lag * s['out']
         if s['state'] in ('RISING', 'DESCENDING'): tilt += 6 * math.sin(t * 7 + i)
         cr = F.rotate(c, tilt, c.anchor)
         a = F.paste(P, cr, p[0], p[1], flat=.9 if locked else 0.0)
@@ -341,6 +361,9 @@ def frame(f, river_shift=None):
         tilt = -90 + 22 * s['sway'] * s['out'] + (1 - s['out']) * 40
         c = F.rotate(K.number13(), tilt)
         a = F.paste(P, c, p[0], p[1]); lab[a > .5] = C.SOUL + 12
+        if rust is not None:
+            hd = F.rotate(K.number13_head(), tilt); Z = np.ones((H, W), np.float32)
+            rust[:] = np.maximum(rust, F.paste(Z, hd, p[0], p[1]))
     # 5 · the river and the cars (in front: a soul leaves its car through the roof)
     sh = 9 * t if t < 28 else 9 * 28 + 9 * (t - 28) + 90 * (t - 28) ** 2
     Wd.river(P, sh if river_shift is None else river_shift)
@@ -352,5 +375,6 @@ def frame(f, river_shift=None):
         a = F.paste(P, cc, cx, S.ROAD_Y + bob); lab[a > .5] = C.CAR + i
         if fr['souls'][i]['state'] in ('IN_CAR', 'HOME'):
             wx = cx - cc.anchor[0] + cc.window[0]; wy = S.ROAD_Y + bob - cc.anchor[1] + cc.window[1]
-            F.paste(P, K.soul_in_window(i), wx, wy)
+            a = F.paste(P, K.soul_in_window(i), wx, wy)
+            if i == 12 and rust is not None: rust[:] = np.maximum(rust, a)
     return P, lab
