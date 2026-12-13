@@ -84,5 +84,5 @@ def audio(seed=3):
     put(buf, 0.0, LM.saw_ring(392.0, 1.6) * .4, .5)                 # the ring begins to draw
     T = C.title_timing(PACE)
     put(buf, T['s1'][0] - .5, whoosh(T['s1'][1] - T['s1'][0] + 1.0, rng), .45)
-    g = 10 ** ((-17.0 - LM.lufs(buf)) / 20); buf = LM.limit(buf * g, .70)
+    for _ in range(4): buf = LM.limit(buf * 10 ** ((-17.0 - LM.lufs(buf)) / 20), .70)
     return buf.astype(np.float32)

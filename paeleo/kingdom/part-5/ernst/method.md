@@ -2,9 +2,9 @@
 
 SCION 03, Max Ernst, after Clark Ashton's *Mechanical Riverfront Kingdom* (Druid Hill, DeKalb County, Georgia). This is the third film of the series. It follows the Part III pilot. Part IV is being built at the same time by another swarm; this film looked at it only for continuity (car 7 and its lamp) and copies nothing from it.
 
-- **Film:** `film.mp4`. 960×540, 24 fps, H.264 (CRF 27, `-tune grain`) with AAC stereo 160k. It runs @DUR@ s: exactly @NF@ frames. The file is @MB@ MB.
-- **The held scene** starts at film frame **@F0@** (@S0@ s) and runs 720 contiguous frames (score frames 0–719).
-- **Rebuild:** `python3 build/render.py` rebuilds everything: the voices and sound, the timing, the picture, the measurements (`invariants.json`, `speech.json`, `checks.json`), the stills, `narration.txt` and `sources.json`. It takes about @MIN@ minutes on 4 worker processes, plus Kokoro the first time. `build/forage.py` refetches every source from archive.org.
+- **Film:** `film.mp4`. 960×540, 24 fps, H.264 (CRF 27, `-tune grain`) with AAC stereo 160k. It runs 241.625 s: exactly 5799 frames. The file is 22.3 MB.
+- **The held scene** starts at film frame **2864** (119.333 s) and runs 720 contiguous frames (score frames 0–719).
+- **Rebuild:** `python3 build/render.py` rebuilds everything: the voices and sound, the timing, the picture, the measurements (`invariants.json`, `speech.json`, `checks.json`), the stills, `narration.txt` and `sources.json`. It takes about 13 minutes on 4 worker processes, plus Kokoro the first time. `build/forage.py` refetches every source from archive.org.
 
 ## Thesis
 
@@ -18,7 +18,19 @@ SCION 03, Max Ernst, after Clark Ashton's *Mechanical Riverfront Kingdom* (Druid
 
 **The shape** (`timing/kingdom.json`):
 
-@SHAPE@
+| frames | seconds | passage | what happens |
+|---|---|---|---|
+| 0–167 | 0.00–7.00 | card5 | The year card: V · THE STOVES · 2007 – 2013, an iron clank, a low draught chord. |
+| 168–624 | 7.00–26.04 | bus | 2007. The eelMobile on the bare hill, *Georgia Railroad* on its radio. The Eelman christens it (a bottle swung on its cord, shards); "Get on! We are going somewhere!" "I am not getting on." (key; Eelman close) "It has no engine. Nothing on this hill goes anywhere. Things come up the hill, and they stay." |
+| 625–1575 | 26.04–65.67 | stoves | The stoves are set down one by one, each lit as it lands except the seventh, and each says its number in its own voice; the counter runs No. 01 · 1 OF 99 to 12 OF 99. "One for every number, all the way up to ninety-nine!" Door closes: faces in the iron. "What do they burn?" "Whatever comes up the line." The pump starts; the fires flare with it. "Then it can stop feeding them, too." (key; Eelman close) |
+| 1576–2211 | 65.67–92.17 | driver | Below the hill the Mechanical River; car 7's lamp keeps its own time. "Car seven! Number Thirteen handed its driver something, and the lamp lit by itself." The driver climbs the hill with an armful of sticks (*John Henry*). "The seventh stove is not on the line." "By hand. A stick at a time." The stick goes in; the seventh lights. Stove Seven: "Seven." |
+| 2212–2863 | 92.17–119.33 | y2010 | 2010. Dusk; every fire burning; the eelMobile's radio, band-limited: the well in the Gulf, eleven workers killed, still flowing. Two seconds of nothing. The Blowout Preventer is lowered into the line in four pieces. "It is a Blowout Preventer. When the ground pushes, it shuts the line." "Then let us watch it do it." |
+| **2864–3583** | **119.33–149.33** | scene | **The held scene**, Kingdom V score frames 0–719, no dialogue, the caption carrying the ekphrasis. |
+| 3584–4422 | 149.33–184.29 | aftermath | Dark doors, one fire, the black ground spreading. "Stoves! Count off!" The count passes each dark door (a numeral over each); only the seventh answers: "Seven." "It shut the line. It did not shut the ground." (key; the Vulture looks down at the black; Eelman close) "Fed by hand. What is fed from the line dies with the line." "And what is fed by hand keeps." (the Eelman turns away; *John Henry*) "As long as somebody keeps feeding it." |
+| 4423–5022 | 184.29–209.29 | bateman | 2012. The Bateman 5000 on its gantry throws its beam onto a steel screen. "Marching. Drill. Crowds." The film cuts into the screen: the archive as a plate, each labelled with its own title or place and year. "They do not know they are in a battle." "Neither do we." |
+| 5023–5258 | 209.29–219.13 | furnaces | 55 Furnaces · 2013: furnaces appear up the hill behind the row, the count climbing 12 → 55 OF 99; the fifty-fifth's door lights as it says "Fifty-five." |
+| 5259–5414 | 219.12–225.62 | card6 | The year card: VI · THE BATTLE OF DRUID HILL · 2014. |
+| 5415–5798 | 225.62–241.62 | end | Two pages of credits: after Clark Ashton's Mechanical Riverfront Kingdom, Druid Hill, DeKalb County, Georgia; his work separated from the proposal; the Gulf fact; voices; sources. *John Henry*. |
 
 ## Made of
 
@@ -45,19 +57,44 @@ SCION 03, Max Ernst, after Clark Ashton's *Mechanical Riverfront Kingdom* (Druid
 
 **The held scene** (Kingdom V meter, `part-5/tools/meter.py`, on the 720 label masks rendered with the frames, at half size, with the caption rows zeroed; sound on the scene's 30 s cut from the final film):
 
-@KTABLE@
+| | invariant | result | measured |
+|---|---|---|---|
+| K1 | events on time (±0.25 s) | pass | 37 events; largest error 0.042 s |
+| K2 | the line's grip | pass | line-fed corr min 0.986 (≥ .6); hand-fed corr 0.080 (< .3); hand-fed alive 1.0 |
+| K3 | the shut | pass | flow after 17.8 s: 0.0; far end first: True; relit max 0.0; hand-fed after 1.0, lit at end True; ram gap 0.048 |
+| K4 | elsewhere | pass | absent before 21.5: True; present after 22.5: 1.0; growth 36.1×; away from preventer: True |
+| K5 | heard | pass | 24 onsets, weakest 11.25× local median (≥ 3); pump grid 18–29 max 0.085 of median stroke (< .5) |
+
+All K1–K5: **pass** (`invariants.json`). Start frame 2864; frames counted 5799 of 5799.
 
 **Speech gate** (faster-whisper small.en on the final film; in-order recall; chorus lines scored on all their words, since they are numbers):
 
-@SPEECH@
+| speaker | words scored | recovered | recall |
+|---|---|---|---|
+| V | 58 | 57 | 0.983 |
+| E | 87 | 81 | 0.931 |
+| R | 15 | 15 | 1.0 |
+| chorus | 16 | 16 | 1.0 |
+
+Chorus by stove: S1 1/1, S2 1/1, S3 1/1, S4 1/1, S5 1/1, S6 1/1, S7 3/3, S8 1/1, S9 1/1, S10 1/1, S11 1/1, S12 1/1, F55 2/2. Gate (≥ 0.90 per speaker): **pass**.
 
 **Casting gate** (YIN on every Vulture and Eelman line cut from the final film):
 
-@CAST@
+| | voice | median F0 | F0 IQR | words/s |
+|---|---|---|---|---|
+| Vulture | am_adam speed 0.84 shift -2 st, fx dry | 115.4 Hz | 25.4 Hz | 3.03 |
+| Eelman | am_puck speed 1.18 shift 1 st, fx tin | 140.6 Hz | 37.0 Hz | 4.3 |
+
+Vulture lower: True; range no wider: True; Eelman/Vulture rate 1.419 (≥ 1.3). Casting gate: **pass**.
 
 **Level, frames, size, carried rules** (`invariants.json`, `checks.json`):
 
-@CHECKS@
+- **Loudness and true peak** (ffmpeg ebur128 on film.mp4): -17.3 LUFS integrated, true peak -2.4 dBTP: pass (−17 ± 2 LUFS, ≤ −1 dBTP).
+- **Frames:** 5799 counted = 5799 expected (241.6250 s × 24). **Size:** 22.31 MB (< 45).
+- **Listeners react:** 5 lines in two-shots; the listener's box moves at least 0.018 (≥ 0.01): pass.
+- **Reaction close within 1.5 s after a key line:** "I am not getting on." +0.15 s; "Then it can stop feeding them, too." +0.15 s; "It shut the line. It did not shut the ground." +0.15 s: pass.
+- **The Eelman shares the frame** with the machine he talks about: 14 lines, all in a setup with it in frame.
+- By construction (stated in `checks.json`): the records keep their surface; whatever is named is wholly in frame; no engraver's signature; the Vulture grey-green; faces in iron; no Kingdom heading over archive film.
 
 ## Judged, not measured (what a critic should look at)
 

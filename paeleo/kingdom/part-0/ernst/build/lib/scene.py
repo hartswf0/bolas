@@ -349,9 +349,9 @@ LOT_PEN_DEG = -152.0                                   # for the lot line the pe
 
 def pen_at(t):
     """(nib x, y, which pen) or None: the pen's path through the scene"""
-    if t < 1.0:
-        u = smooth(0.15, .95, t); x0, y0 = ring_tip(0, 0)
-        return (1040 + (x0 - 1040) * u, 600 + (y0 - 600) * u, 'up')
+    if t < 1.0:                                        # poised where the table shot left it, over the first ring
+        x0, y0 = ring_tip(0, 0)
+        return (x0, y0 - 6 * (1 - smooth(.4, 1.0, t)), 'up')
     for k in range(6):
         a = RINGS[k]; b = a + RING_D
         if a <= t < b: return (*ring_tip(k, smooth(a, b, t)), 'up')
@@ -381,7 +381,7 @@ def pen_cut(which):
 
 
 # ------------------------------------------------------------------ one frame
-def frame(f, with_pen=True):
+def frame(f, with_pen=True, traffic=True):
     """score frame f (0..719) -> (P, label uint8 H x W, tints)"""
     fr = SC['frames'][f]; t = fr['t']
     P = sheet_base().copy()
@@ -400,7 +400,7 @@ def frame(f, with_pen=True):
         na = smooth(RINGS[k] + RING_D - .05, RINGS[k] + RING_D + .2, t)
         if na > 0: P = np.minimum(P, 1 - num * na)
     road_layer(P, t, lab)
-    traffic_layer(P, t, lab)
+    if traffic: traffic_layer(P, t, lab)
     if fr['crest']:
         dot = np.hypot(XX - CX, YY - CY)
         dink = np.clip(4.2 + .5 - dot, 0, 1)

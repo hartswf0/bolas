@@ -8,7 +8,7 @@
     "listener": "V",
     "say": "Hold still. I christen you the eelMobile!",
     "two_shot_frames": 42,
-    "listener_moving": 0.003
+    "listener_moving": 0.018
    },
    {
     "t": 18.78,
@@ -16,7 +16,7 @@
     "listener": "E",
     "say": "It has no engine. Nothing on this hill goes anywhere. Things come up the hill, and they stay.",
     "two_shot_frames": 145,
-    "listener_moving": 0.023
+    "listener_moving": 0.031
    },
    {
     "t": 67.27,
@@ -24,7 +24,7 @@
     "listener": "E",
     "say": "That car. Its lamp keeps its own time.",
     "two_shot_frames": 69,
-    "listener_moving": 0.012
+    "listener_moving": 0.021
    },
    {
     "t": 116.19,
@@ -32,7 +32,7 @@
     "listener": "E",
     "say": "Then let us watch it do it.",
     "two_shot_frames": 44,
-    "listener_moving": 0.009
+    "listener_moving": 0.021
    },
    {
     "t": 161.18,
@@ -40,11 +40,11 @@
     "listener": "E",
     "say": "The preventer did exactly what it was built to do. It shut the line.",
     "two_shot_frames": 115,
-    "listener_moving": 0.008
+    "listener_moving": 0.018
    }
   ],
-  "min": 0.003,
-  "ok": false
+  "min": 0.018,
+  "ok": true
  },
  "reaction_close": {
   "test": "the listener's close setup cuts in within 1.5 s after each key line ends",
@@ -164,14 +164,14 @@
   "ok": true
  },
  "loudness_true_peak": {
-  "integrated_lufs": -17.4,
-  "true_peak_dbtp": -0.7,
-  "ok": false,
+  "integrated_lufs": -17.3,
+  "true_peak_dbtp": -2.4,
+  "ok": true,
   "how": "ffmpeg ebur128=peak=true on film.mp4"
  },
  "size": {
-  "bytes": 23324853,
-  "mb": 22.24,
+  "bytes": 23389162,
+  "mb": 22.31,
   "ok": true
  },
  "frames": {
@@ -207,19 +207,19 @@
  "casting": {
   "stats": {
    "V": {
-    "f0_median": 115.5,
+    "f0_median": 115.4,
     "f0_iqr": 25.4,
     "words_per_s": 3.03,
-    "voiced_frames": 481,
+    "voiced_frames": 479,
     "words": 145,
     "speaking_s": 47.86,
     "voice": "am_adam speed 0.84 shift -2 st, fx dry"
    },
    "E": {
-    "f0_median": 141.5,
-    "f0_iqr": 36.0,
+    "f0_median": 140.6,
+    "f0_iqr": 37.0,
     "words_per_s": 4.3,
-    "voiced_frames": 652,
+    "voiced_frames": 650,
     "words": 156,
     "speaking_s": 36.28,
     "voice": "am_puck speed 1.18 shift 1 st, fx tin"
@@ -241,5 +241,5 @@
   "8_ashtons_look": "the Vulture printed in a grey-green wash in every passage (act.MASK verd); faces look out of iron in every stove door; the stoves printed with a rust wash, crowded twelve to a row and 55 at the end",
   "archive_without_kingdom_heading": "the archive film is printed with its own title/place and year only; the year tag '2012' is printed on the Bateman's hill, never on the archive plate (shots.screen_page)"
  },
- "all_measured_ok": false
+ "all_measured_ok": true
 }
