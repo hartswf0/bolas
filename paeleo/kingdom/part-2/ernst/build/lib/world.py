@@ -20,18 +20,30 @@ PAPER = np.array([241, 233, 214], np.float32); INK = np.array([22, 17, 15], np.f
 RUST = np.array([120, 62, 34], np.float32)
 
 
-def to_rgb(P, night=0.0, rust=None):
+LAMP = np.array([255, 236, 196], np.float32); FLAME_C = np.array([236, 244, 255], np.float32)
+VERD_INK = np.array([52, 66, 58], np.float32); VERD_PAPER = np.array([150, 164, 146], np.float32)
+
+
+def to_rgb(P, night=0.0, rust=None, light=None, verd=None, light_color=None):
     """one paper, one ink. night darkens the paper toward a blue-black (the engraver's night is denser ink, and the
     printer's paper is the same: night here is a tint laid over the whole page). rust: optional mask (0..1) where the
-    ink is printed in a second, rust-brown ink (cut steel)"""
+    ink is printed in a second, rust-brown ink (cut steel).
+    Part II adds two inks of its own. light: a mask (0..1) of lit paper, printed warm and unaffected by the night (the
+    forge, the torch, a lit eye): the engraving's lines still print through it. verd: a mask (0..1) where ink and paper
+    are printed grey-green (cast metal, weathered: the Vulture and the iron of Boundary)."""
     v = np.clip(P + GRAIN, 0, 1) ** 1.12
     paper = PAPER * (1 - night) + np.array([70, 74, 92], np.float32) * night
-    ink = INK
-    if rust is not None:
-        ink = INK[None, None, :] * (1 - rust[..., None]) + RUST[None, None, :] * rust[..., None]
-        rgb = ink + (paper - ink) * v[..., None]
-    else:
-        rgb = ink + (paper - ink) * v[..., None]
+    ink = INK[None, None, :] if rust is None else INK[None, None, :] * (1 - rust[..., None]) + RUST[None, None, :] * rust[..., None]
+    if verd is not None:
+        vm = verd[..., None]
+        ink = ink * (1 - vm) + VERD_INK * vm
+        paper = paper[None, None, :] * (1 - vm) + (VERD_PAPER * (1 - .55 * night)) * vm
+    rgb = ink + (paper - ink) * v[..., None]
+    if light is not None:
+        lc = LAMP if light_color is None else np.asarray(light_color, np.float32)
+        lm = np.clip(light, 0, 1)[..., None]
+        lit = INK + (lc - INK) * v[..., None]
+        rgb = rgb * (1 - lm) + lit * lm
     return np.clip(rgb * VIGNETTE[..., None], 0, 255).astype(np.uint8)
 
 
@@ -72,6 +84,17 @@ def sky_tall(kind, rows):
     v = plate_v(key, W, rows, 1.0, 99.5, gamma)
     full = np.empty((H, W), np.float32); full[:rows] = v; full[rows:] = v[-1:]
     return np.clip((1 - full) * k, 0, 1).astype(np.float32)
+
+
+@functools.lru_cache(None)
+def ground_clean(w, h, rows=180):
+    """Doré's plain (plate 59) as paper brightness, only its top `rows` plate rows (the engravers' signatures, G. Doré at
+    the left and Quartley at the right, are in the bottom rows of the plate and never printed: carried-over rule 7),
+    resampled to w x h"""
+    a = np.asarray(F.plate('ground'), np.float32)[:rows] / 255
+    l, h_ = np.percentile(a, 1.0), np.percentile(a, 99.5)
+    v = np.clip((a - l) / max(1e-3, h_ - l), 0, 1)
+    return np.asarray(Image.fromarray((v * 255).astype(np.uint8)).resize((int(w), int(h)), Image.LANCZOS), np.float32) / 255
 
 
 # ------------------------------------------------------------------ hill

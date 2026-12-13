@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Kingdom III · Ernst. Voices, sound and music, from the one score (script.json), after the Cyberiad's build_sound.py.
+"""Kingdom V · Ernst. Voices, sound and music, from the one score (script.json), after the Cyberiad's build_sound.py.
 
   python3 build/build_sound.py  ->  timing/kingdom.json  and  build/tmp/kingdom.wav
 
-1. Timing pass: every line is spoken by its CAST voice (Kokoro), measured, and placed after its 'pre' silence (or 'at').
-   A shot lasts as long as its speech plus its tail, rounded to whole frames; cue times written against the lines
+1. Timing pass: every line is spoken by its CAST voice (Kokoro), measured, and placed after its 'pre' silence. A shot
+   lasts as long as its speech plus its tail, rounded to whole frames; cue times written against the lines
    ('L2.t1+0.5') are resolved to seconds. The held scene is exactly 720 frames.
-2. Sound pass: rooms are reverbs; cues are synthesised effects; the leitmotifs (series/leitmotif.py) and the two 1924
-   recordings are laid under the lines and ducked beneath them; the held scene's sound (lib/scene_sound.py) is laid in
-   unchanged, with nothing else under it, so its own measurement (I5) holds.
+2. Sound pass: rooms are reverbs; cues are synthesised; the two 1924 recordings keep their roles (Georgia Railroad the
+   road's tune, on the eelMobile's radio; John Henry for the driver of car 7, who carries Number 13's idea) and their
+   surface; the rest of the music is the stoves' own: their draught blown into pipe chords, their roar, their iron.
+   The held scene's sound (lib/scene_sound.py) is laid in alone, with nothing under it, so its measurement (K5) holds.
+3. Level: talk and beds to -17 LUFS through a TRUE-PEAK limiter at -2 dBTP (Part III's sample-peak limiter left
+   +0.7 dBTP); the scene at -20 LUFS through the same limiter. Beds sit 10 dB under the speech of their own shot.
 The picture (render.py) reads timing/kingdom.json: nothing is hand-synced."""
 import os, sys, json, math
 import numpy as np
@@ -24,8 +27,9 @@ SR = C.SR; FPS = 24
 TMP = os.path.join(HERE, 'tmp'); os.makedirs(TMP, exist_ok=True)
 DATA = json.load(open(os.path.join(HERE, 'script.json')))
 CAST, SCRIPT = DATA['CAST'], DATA['SCRIPT']
-LINE_WORDS = 'Telephone to glory, oh what joy divine! I can feel the current moving on the line.'   # Lehman, 1919
-ROOM = {'card': (0.0, 0.0), 'hill': (0.5, 0.08), 'road': (0.35, 0.05), 'night': (1.3, 0.14), 'line': (0.25, 0.04)}
+SCORE = os.path.abspath(os.path.join(ROOT, '..', 'score', 'kingdom-v-score.json'))
+ROOM = {'card': (0.0, 0.0), 'hill': (0.5, 0.08), 'road': (0.35, 0.05), 'night': (1.1, 0.12)}
+TP_CEIL = -2.0
 
 
 def resolve(spec, lines, d):
@@ -44,14 +48,14 @@ def timing():
     shots = []; f = 0
     for s in SCRIPT:
         sh = dict(shot=s['shot'], f0=f, t0=round(f / FPS, 4), room=s.get('room'), lines=[], held=bool(s.get('held')), cam0=s.get('cam0'))
-        cur = 0.0
+        cur = 0.0; cam = s.get('cam0')
         for ln in s.get('lines', []):
-            a = V.render_line(ln['say'], CAST[ln['who']], ln.get('line', False))
+            a = V.render_line(ln['say'], CAST[ln['who']])
             st = ln['at'] if 'at' in ln else cur + ln.get('pre', .6); d = len(a) / SR
             hop = SR // FPS; envl = [float(np.sqrt(np.mean(a[i:i + hop] ** 2))) for i in range(0, len(a), hop)]
             emax = max(envl) or 1
-            sh['lines'].append(dict(who=ln['who'], say=ln['say'], t0=round(st, 3), t1=round(st + d, 3), line=bool(ln.get('line')),
-                                    cam=ln.get('cam'), key=bool(ln.get('key')),
+            cam = ln.get('cam', cam)
+            sh['lines'].append(dict(who=ln['who'], say=ln['say'], t0=round(st, 3), t1=round(st + d, 3), cam=ln.get('cam'), key=bool(ln.get('key')),
                                     env=[round(min(1, (v / emax) ** .7), 2) for v in envl], _a=a))
             cur = st + d
         d = s['d'] if 'd' in s else cur + s.get('tail', 1.5)
@@ -67,10 +71,10 @@ def main():
     TOTAL = NF / FPS
     n = int(TOTAL * SR); L = np.zeros((n + SR * 4, 2), np.float32)      # beds, effects, music
     VB = np.zeros_like(L); SB = np.zeros_like(L)                          # voices; the held scene
-    rng = np.random.default_rng(1996)
+    rng = np.random.default_rng(2007)
+    sc = json.load(open(SCORE))
 
     def put(t, x, g=1.0, p=0.0, buf=None):
-        """x mono or stereo; p in -1..1"""
         B = L if buf is None else buf
         i = int(round(t * SR))
         if i < 0: x = x[-i:]; i = 0
@@ -89,80 +93,105 @@ def main():
         i = int(t0 * SR); x = x * (duck[i:i + len(x)][:len(x)] if ducked else 1)
         put(t0, x, g, p)
 
+    def roar(d, level, seed=1):
+        """the stoves' fires as a bed: brown noise, slow flicker; level a function of shot time or a number"""
+        r = np.random.default_rng(seed); m = int(d * SR); tt = np.arange(m) / SR
+        x = LM.filt(r.standard_normal(m).astype(np.float32), 'lowpass', 380) * 3 + LM.filt(r.standard_normal(m).astype(np.float32), 'bandpass', [600, 2200]) * .3
+        lv = level(tt) if callable(level) else level
+        return LM.fade((x * lv).astype(np.float32), .8, 1.0)
+
+    def pump_strokes(t0, a, b, g=.35):
+        for k, tk in enumerate(np.arange(a + .5, b, 1.0)):
+            put(t0 + tk, scene_sound.stroke(rng), g, -.6)
+
+    def flare(d, a, b, base, k):
+        """the line-fed fires' roar, flaring 0.2-0.5 s after each stroke at 1 Hz from a to b"""
+        def lv(tt):
+            on = np.clip((tt - a) / .5, 0, 1) * np.clip((b - tt) / .5, 0, 1)
+            ph = (tt - a - .5) % 1.0
+            fl = np.exp(-((ph - .35) / .12) ** 2)
+            return base(tt) * (1 + k * fl * on)
+        return lv
+
     for sh in shots:
         t0, d, name = sh['t0'], sh['d'], sh['shot']; cue = {c['k']: c for c in sh['cues']}
+        Ls = sh['lines']
         if name == 'scene':
-            put(t0, scene_sound.build(C.score(), line_voice=V.render_line(LINE_WORDS, CAST['D'])), 1.0, buf=SB); continue
+            put(t0, scene_sound.build(sc), 1.0, buf=SB); continue
         fadebed = lambda x: LM.fade(x, .6, .8)
-        if name in ('card3', 'card4'):
-            put(t0 + cue['ring']['at'], LM.saw_ring(196.0, 4.0), .5); put(t0 + cue['ring']['at'], LM.derrick_thump(41.0, 1.5), .5)
-            bed(t0, fadebed(LM.congregation(d, 82.4)), .25, ducked=False)
-        if name in ('dawn', 'machines', 'premise', 'rites', 'aftermath', 'thirteen'):
-            dens = 1.0 if name != 'premise' else .6
-            x = LM.river(d, rng, dens)
-            if name == 'rites':   # the hush: everything drops before the scene
-                hu = cue['hush']['at']; tt = np.arange(len(x)) / SR; x = x * np.clip(1 - (tt - hu) / 1.0, 0, 1)
-            bed(t0, fadebed(x), .55 if name in ('dawn', 'rites', 'thirteen') else .35, ducked=False)
-        if name == 'dawn':
-            # Georgia Railroad (the road's tune) on a car radio, up under the river before the first line, then under the talk
-            r = LM.radio(LM.recording('georgia_railroad', 22.0, d)); bed(t0, LM.fade(r, .05, .8), .7, .5)
-            g = cue['glide']['at']; put(t0 + g, LM.eelman_glide(2.4, 220, 330), .18, .4)
-        if name == 'machines':
-            bed(t0, fadebed(LM.sequence(d, 66, (0, 7, 12, 7, 3, 7), 196.0, rng)), .22)
-            put(t0 + cue['saw']['at'], LM.saw_ring(587.0, 2.5), .35, -.3)
-            for k in range(2): put(t0 + cue['tower']['at'] + .5 * k, LM.derrick_thump(44.0, 1.0), .7, 0)
-            for k in range(5): put(t0 + cue['stitcher']['at'] + .18 * k, LM.needle_tick(rng), .6, .3)
-        if name in ('premise', 'aftermath'):
-            bed(t0, fadebed(LM.congregation(d, 110.0, rng=np.random.default_rng(5 if name == 'premise' else 9))), .3)
-        if name == 'aftermath':   # Number 13's theme returns after 'I saw thirteen': the departure's own phrase (recording s 3.0-7.5)
-            jh = LM.filt(LM.recording('john_henry', 3.0, 4.5), 'highpass', 120)
-            put(t0 + cue['jh_echo']['at'], LM.fade(jh, .3, 1.5), .5, .2)
-        if name == 'premise':
-            for k in range(13):   # the count: thirteen soft ticks, one for each car as it is counted
-                put(t0 + cue['count']['at'] + .1 + k * .12, LM.needle_tick(rng) * (.4 if k < 12 else .9), .35, -.6 + k * .1)
-        if name == 'rites':
-            b = cue['burden']
-            for tk in np.arange(b['at'], b['to'], .09):
-                lk = LM.needle_tick(rng, .03); put(t0 + tk, lk, .25, -.2)
-            put(t0 + b['to'] - .3, LM.derrick_thump(60.0, .8), .6, 0)
-            c = cue['consecrate']; m = int((c['to'] - c['at']) * SR); tt = np.arange(m) / SR
-            sh_ = sum(np.sin(2 * np.pi * f * tt) for f in (1318.5, 1760.0, 1975.5, 2637.0)) / 4 * np.sin(np.pi * tt / (m / SR)) ** 2
-            sparks = LM.filt(((rng.random(m) > .997) * rng.uniform(-1, 1, m)).astype(np.float32), 'highpass', 2500)
-            put(t0 + c['at'], (sh_ * .25 + sparks).astype(np.float32), .35, .1)
-        if name == 'thirteen':
-            dp = cue['depart']
-            m = int((dp['to'] - dp['at']) * SR); tt = np.arange(m) / SR; dd = m / SR
-            f = 50 + 60 * np.clip(tt / dd, 0, 1); ph = 2 * np.pi * np.cumsum(f) / SR
-            eng = (np.sin(ph) + .5 * np.sin(2 * ph)) * np.clip(tt / .5, 0, 1) * np.clip((dd - tt) / 1.5, 0, 1)
-            put(t0 + dp['at'], eng.astype(np.float32), .25, .3)
-            jh = LM.filt(LM.recording('john_henry', 3.0, d), 'highpass', 120)
-            i = int(t0 * SR); jh = jh * (.45 + .55 * duck[i:i + len(jh)])          # ducked, but kept recognisable
-            put(t0, LM.fade(jh, 1.0, 2.5), .55, .2)
-        if name == 'scar':
-            x = LM.congregation(d, 73.4, parts=(1, 3 / 2, 2), cents=6, rng=np.random.default_rng(13))
-            bed(t0, fadebed(x), .3)
+        if name in ('card5', 'card6'):
+            at = cue['ring']['at']
+            put(t0 + at, LM.iron_clank(rng, 98.0 if name == 'card5' else 87.3, 3.0, .9), .7)
+            bed(t0, LM.draught_chord(d, 49.0 if name == 'card5' else 43.65, (0, 7, 12, 19), np.random.default_rng(5)), .3, ducked=False)
+            put(t0 + at, roar(d - at, lambda tt: np.clip(tt / 2.0, 0, 1) * .5, 3), .35)
+        if name == 'bus':
+            bed(t0, fadebed(LM.river(d, rng, .5)), .22, ducked=False)
+            # Georgia Railroad (the road's tune) on the eelMobile's radio: a wide radio band, so the record's surface stays
+            r = LM.radio(LM.recording('georgia_railroad', 22.0, d), lo=180, hi=5200)
+            i = int(t0 * SR); r = r * (.4 + .6 * duck[i:i + len(r)][:len(r)])
+            put(t0, LM.fade(r, .4, 1.2), .55, .35)
+            put(t0 + cue['bottle']['at'], LM.glass(rng), .7, .25)
+        if name == 'stoves':
+            chorus = [l for l in Ls if CAST[l['who']].get('chorus')]
+            for k, l in enumerate(chorus):            # each stove is set down on the hill, then lit
+                put(t0 + l['t0'] - .55, LM.iron_clank(rng, 150.0 + 11 * k, 1.2, .8), .55, -.5 + k * .09)
+            lit = lambda tt: .12 * np.clip(sum(np.clip((tt - (l['t0'] - .2)) / .6, 0, 1) for l in chorus) / 12.0, 0, 1)
+            pa = cue['pump']['at']
+            put(t0, roar(d, flare(d, pa, d, lambda tt: lit(tt) * 3, .9), 7), .55, .1)
+            pump_strokes(t0, pa, d - .3)
+            bed(t0, LM.draught_chord(d, 55.0, (0, 7, 12, 16, 19), np.random.default_rng(12)), .22)
+        if name == 'driver':
+            bed(t0, fadebed(LM.river(d, rng, .8)), .3, ducked=False)
+            # John Henry: Number 13's theme carries on with whoever refuses, here the driver of car 7, ducked but recognisable
+            jh = LM.filt(LM.recording('john_henry', 3.0, d), 'highpass', 90)
+            i = int(t0 * SR); jh = jh * (.45 + .55 * duck[i:i + len(jh)][:len(jh)])
+            put(t0, LM.fade(jh, 1.0, 2.0), .6, .2)
+            c = cue['climb']
+            for tk in np.arange(c['at'], c['to'], .62):     # footsteps up the gravel
+                st = LM.filt(rng.standard_normal(int(.08 * SR)).astype(np.float32), 'bandpass', [400, 3000]) * np.exp(-np.arange(int(.08 * SR)) / SR / .02)
+                put(t0 + tk, st.astype(np.float32), .12, .3)
+            put(t0, roar(d, lambda tt: .25 * np.clip((tt - c['to'] + 1) / 1.5, 0, 1), 9), .5, .1)
+            s_ = cue['stick']['at']
+            put(t0 + s_, scene_sound.knock(rng), .55, .1)
+            put(t0 + s_ + .2, roar(1.6, lambda tt: np.sin(np.pi * np.clip(tt / 1.6, 0, 1)) * .25, 11), .6, .1)
+        if name == 'y2010':
+            bed(t0, roar(d, .16, 13), .7, ducked=False)
+            r0 = Ls[0]['t0']
+            sw = int(1.2 * SR); tt = np.arange(sw) / SR       # a radio tuned in: a sweep of static, then the voice
+            st = LM.filt(rng.standard_normal(sw).astype(np.float32), 'bandpass', [600, 3000]) * np.sin(np.pi * tt / 1.2) ** 2 * .3
+            put(t0 + r0 - 1.3, st.astype(np.float32), .5, .15)
+            b = cue['build']
+            for k, tk in enumerate(np.linspace(b['at'], b['to'], 4)):      # the preventer built: set down in four pieces
+                put(t0 + tk, LM.iron_clank(rng, 120.0 - 10 * k, 1.4, .7), .5, -.3)
+            bed(t0 + b['at'], LM.draught_chord(d - b['at'], 41.2, (0, 7, 10, 15), np.random.default_rng(20)), .22)
+        if name == 'aftermath':
             m = int(d * SR); tt = np.arange(m) / SR
-            cr = np.zeros(m, np.float32)
-            for k in range(int(d * 1.3)):          # crickets in the field, far off
-                c0 = rng.uniform(0, d - .4); i = int(c0 * SR); nn = int(.25 * SR); u = np.arange(nn) / SR
-                cr[i:i + nn] += (np.sin(2 * np.pi * 4700 * u) * (np.sin(2 * np.pi * 30 * u) > .3) * np.sin(np.pi * u / .25)).astype(np.float32)
-            bed(t0, cr * .05, 1.0, rng.uniform(-.8, .8))
-            put(t0 + d - 4.2, LM.eelman_glide(3.5, 330, 220), .14, .4)
-        if name == 'interlude':
-            gr = LM.recording('georgia_railroad', 40.0, d)
-            bed(t0, LM.fade(gr, .8, 2.0), .5)
-            m = int(d * SR); proj = np.zeros(m, np.float32)
-            for k in np.arange(0, d, 1 / 18):      # the projector: 18 frames a second
-                i = int(k * SR); tk = LM.needle_tick(rng, .02); proj[i:i + len(tk)] += tk[:max(0, m - i)]
-            put(t0, LM.fade(proj, .5, 1.0), .12, -.2)
-            dl = sh['lines'][0]; m = int((dl['t1'] - dl['t0'] + 1.0) * SR); tt = np.arange(m) / SR
-            hymn = np.sin(2 * np.pi * 233.1 * tt) * .5 + np.sin(2 * np.pi * 466.2 * tt) * .2
-            put(t0 + dl['t0'] - .5, LM.fade(LM.filt(hymn.astype(np.float32), 'bandpass', [300, 3300]), .4, .4), .07, 0)
-            sw = cue['switchboard']['at']
-            for k, tk in enumerate(np.arange(sw, d - .1, .25)):   # the switchboard: a relay closes as each row of jacks lights
-                lk = LM.needle_tick(rng, .015); put(t0 + tk, lk, .3 if k % 9 == 0 else .14, -.4 + .1 * (k % 9))
+            wind = LM.filt(rng.standard_normal(m).astype(np.float32), 'lowpass', 500) * (.6 + .4 * np.sin(2 * np.pi * .07 * tt))
+            bed(t0, LM.fade(wind.astype(np.float32), 1, 1), .18, ducked=False)
+            bed(t0, roar(d, .14, 17), .8, .15, ducked=False)                  # one fire: the seventh
+            groan = np.sin(2 * np.pi * np.cumsum(48 + 6 * np.sin(2 * np.pi * .05 * tt)) / SR) * (.8 + .2 * np.sin(2 * np.pi * .23 * tt))
+            bed(t0, LM.fade(groan.astype(np.float32), 2, 2), .12, .5, ducked=False)
+            ca = cue['count']['at']
+            for k in range(12):                       # the count passes each door; only the seventh answers
+                if k == 6: continue
+                put(t0 + ca + k * .55, LM.needle_tick(rng, .05), .18, -.55 + k * .1)
+            jh = LM.filt(LM.recording('john_henry', 3.0, 7.0), 'highpass', 90)
+            put(t0 + cue['jh']['at'], LM.fade(jh, .3, 2.5), .55, .2)
+            bed(t0, LM.draught_chord(d, 36.7, (0, 12, 19), np.random.default_rng(31)), .16)
+        if name == 'bateman':
+            bed(t0, roar(d, .1, 19), .6, .1, ducked=False)
+            put(t0, LM.projector_run(d), .22, -.3)
+            fa = cue['film']['at']
+            bed(t0 + fa, LM.draught_chord(d - fa, 49.0, (0, 5, 12, 17), np.random.default_rng(41), swell=.05), .25)
+        if name == 'furnaces':
+            ca, cb = cue['count']['at'], cue['count']['to']
+            for k in range(43):                        # furnaces 13..55 appear: a soft iron note each, quickening
+                u = k / 42; tk = ca + (cb - ca) * (1 - (1 - u) ** 1.6)
+                put(t0 + tk, LM.iron_clank(rng, 140 + 3 * (k % 12), .6, .2), .16, rng.uniform(-.7, .7))
+            bed(t0, roar(d, lambda tt: .05 + .2 * np.clip((tt - ca) / max(.1, cb - ca), 0, 1), 23), .7, ducked=False)
+            bed(t0, LM.draught_chord(d, 49.0, (0, 7, 12, 16, 19, 24), np.random.default_rng(55)), .2)
         if name == 'end':
-            jh = LM.filt(LM.recording('john_henry', 18.0, d), 'highpass', 120)
+            jh = LM.filt(LM.recording('john_henry', 18.0, d), 'highpass', 90)
             put(t0, LM.fade(jh, 1.5, 4.0), .45, 0)
     # voices
     for sh in shots:
@@ -177,29 +206,24 @@ def main():
         if not sh['lines'] or sh['shot'] == 'scene': continue
         i0, i1 = int(sh['t0'] * SR), int((sh['t0'] + sh['d']) * SR)
         sp = np.median([rms(VB_[int((sh['t0'] + l['t0']) * SR):int((sh['t0'] + l['t1']) * SR)]) for l in sh['lines']])
-        on = np.zeros(i1 - i0, bool)
-        for l in sh['lines']: on[max(0, int(l['t0'] * SR) - SR // 4):int(l['t1'] * SR) + SR // 4] = True
         win = int(.4 * SR); seg = L_[i0:i1]
-        # the loudest 400 ms of bed anywhere in the shot sets the gain
-        e = np.sqrt(np.convolve((seg ** 2).mean(1), np.ones(win) / win, 'same'))
+        from scipy.ndimage import uniform_filter1d
+        e = np.sqrt(uniform_filter1d((seg ** 2).mean(1), win))
         g = min(1.0, sp * 10 ** (-10 / 20) / max(float(e.max()), 1e-9))
         L_[i0:i1] *= g
-    # level: dialogue and beds to -17 LUFS integrated with a lookahead limiter at -1 dBFS; the held scene keeps its own
-    # dynamics (no limiter touches it) and sits at the loudness of the talk around it
     talk = L_ + VB_
     g = 1.0
     for _ in range(4):
-        y = LM.limit(talk * g, .89); lt = LM.lufs(y); g *= 10 ** ((-17.0 - lt) / 20)
-    talk = LM.limit(talk * g, .89)
+        y = LM.limit_tp(talk * g, TP_CEIL); lt = LM.lufs(y); g *= 10 ** ((-17.0 - lt) / 20)
+    talk = LM.limit_tp(talk * g, TP_CEIL)
     sc0 = next(s for s in shots if s['shot'] == 'scene'); i0 = int(sc0['t0'] * SR); i1 = i0 + int(30 * SR)
-    # the scene: to -20 LUFS (a little under the talk); its few transient peaks (strokes, stitches) go through the same
-    # limiter, which costs their onsets nothing measurable (I5's ratios are 15-50x)
     gs = 1.0
     for _ in range(4):
-        y = LM.limit(SB_[i0:i1] * gs, .89); gs *= 10 ** ((-20.0 - LM.lufs(y)) / 20)
-    SB_[i0:i1] = LM.limit(SB_[i0:i1] * gs, .89); SB_[:i0] = 0; SB_[i1:] = 0
+        y = LM.limit_tp(SB_[i0:i1] * gs, TP_CEIL); gs *= 10 ** ((-20.0 - LM.lufs(y)) / 20)
+    SB_[i0:i1] = LM.limit_tp(SB_[i0:i1] * gs, TP_CEIL); SB_[:i0] = 0; SB_[i1:] = 0
     mix = talk + SB_
-    print(f'  mix: {LM.lufs(mix):.1f} LUFS integrated, peak {20 * np.log10(np.abs(mix).max()):.1f} dBFS; scene {LM.lufs(mix[i0:i1]):.1f} LUFS')
+    mix = LM.limit_tp(mix, TP_CEIL)
+    print(f'  mix: {LM.lufs(mix):.1f} LUFS integrated, true peak {20 * np.log10(LM.true_peak(mix)):.2f} dBTP; scene {LM.lufs(mix[i0:i1]):.1f} LUFS')
     mix = np.clip(mix, -1, 1)
     import wave
     with wave.open(os.path.join(TMP, 'kingdom.wav'), 'wb') as w:      # written as is: C.write_wav would peak-normalise
@@ -209,7 +233,7 @@ def main():
     out = dict(fps=FPS, frames=NF, duration=TOTAL, scene_start_frame=scene['f0'], scene_start_s=scene['t0'], cast=CAST, shots=shots)
     os.makedirs(os.path.join(ROOT, 'timing'), exist_ok=True)
     json.dump(out, open(os.path.join(ROOT, 'timing', 'kingdom.json'), 'w'))
-    print(f'kingdom III: {TOTAL:.2f} s, {NF} frames, scene at frame {scene["f0"]} ({scene["t0"]:.3f} s)')
+    print(f'kingdom V: {TOTAL:.2f} s, {NF} frames, scene at frame {scene["f0"]} ({scene["t0"]:.3f} s)')
     for sh in shots:
         print(f"  {sh['shot']:10s} f{sh['f0']:5d} {sh['t0']:7.2f} {sh['d']:6.2f}", ' | '.join(f"{l['who']}@{l['t0']:.1f}-{l['t1']:.1f}" for l in sh['lines']))
 

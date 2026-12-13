@@ -87,9 +87,10 @@ def paint_line(P, inks, lab, flow, phase, gap):
 
 
 # ------------------------------------------------------------------ the pump
-def paint_pump(P, inks, lab, depth, t=0.0):
-    eng, beam, s = K.engine_parts(S.PUMP['h'])
-    x0, base = S.PUMP['x'], S.PUMP['base']
+def paint_pump(P, inks, lab, depth, t=0.0, cfg=None, head=62):
+    cfg = cfg or S.PUMP
+    eng, beam, s = K.engine_parts(cfg['h'])
+    x0, base = cfg['x'], cfg['base']
     put(P, inks, lab, eng, x0, base, ink='rust', k=.45)
     ang = -9.0 + 18.0 * depth                         # the beam rocks; its left end (the head) goes down at the stroke
     px, py = x0 + K.BEAM_PIVOT[0] * s, base - eng.h + K.BEAM_PIVOT[1] * s
@@ -97,42 +98,68 @@ def paint_pump(P, inks, lab, depth, t=0.0):
     put(P, inks, lab, br, px, py, ink='rust', k=.45)
     th = math.radians(ang); dx, dy = (K.BEAM_TIP[0] - K.BEAM_PIVOT[0]) * s, (K.BEAM_TIP[1] - K.BEAM_PIVOT[1]) * s
     tx = px + dx * math.cos(th) + dy * math.sin(th); ty = py - dx * math.sin(th) + dy * math.cos(th)
-    hh = K.horse_head(62)
+    hh = K.horse_head(head)
     hd = put(P, inks, lab, hh, tx, ty, code=PUMP, ink='rust', k=.5)
     hb = ty - hh.anchor[1] + hh.h                      # the polished rod, from the head's foot down into the well
-    wx, wy = S.PUMP['well']
-    ink_on(P, E.polyline([(tx - 2, hb - 4), (wx, wy - 18)], 2.2))
-    ink_on(P, E.polyline([(wx - 10, wy - 18), (wx + 10, wy - 18)], 4)); ink_on(P, E.polyline([(wx, wy - 18), (wx, wy)], 7))
+    wx, wy = cfg['well']; k = head / 62
+    ink_on(P, E.polyline([(tx - 2, hb - 4), (wx, wy - 18 * k)], 2.2 * k))
+    ink_on(P, E.polyline([(wx - 10 * k, wy - 18 * k), (wx + 10 * k, wy - 18 * k)], 4 * k)); ink_on(P, E.polyline([(wx, wy - 18 * k), (wx, wy)], 7 * k))
     return hd
 
 
 # ------------------------------------------------------------------ the preventer
-def paint_preventer(P, inks, lab, gap, build=1.0, t=0.0):
-    x, base, h = S.PREV['x'], S.PREV['base'], S.PREV['h']
-    wh = K.wellhead(64); pr = K.press(h - 30); rq = K.reliquary(pr.w * .78)
+def gauge_dial(P, inks, x, y, r, v):
+    """a pressure gauge (own drawing): a dial, ticks, a needle at v (0..1 of its sweep)"""
+    d = np.hypot(XX - x, YY - y)
+    P[d < r] = .96; ink_on(P, (np.abs(d - r) < 1.4).astype(np.float32))
+    for k in range(9):
+        a = math.radians(225 - 270 * k / 8)
+        ink_on(P, E.polyline([(x + .72 * r * math.cos(a), y - .72 * r * math.sin(a)), (x + .92 * r * math.cos(a), y - .92 * r * math.sin(a))], 1.1))
+    a = math.radians(225 - 270 * v)
+    nm = E.polyline([(x, y), (x + .8 * r * math.cos(a), y - .8 * r * math.sin(a))], max(1.4, r * .09))
+    ink_on(P, nm); inks['fire'] = np.maximum(inks['fire'], nm * .0)
+    ink_on(P, (d < r * .12).astype(np.float32))
+
+
+def paint_preventer(P, inks, lab, gap, build=1.0, t=0.0, cfg=None, gauge=None):
+    cfg = cfg or S.PREV
+    x, base, h = cfg['x'], cfg['base'], cfg['h']; k_ = h / S.PREV['h']
+    wh = K.wellhead(int(64 * k_)); pr = K.press(h - int(30 * k_)); rq = K.reliquary(pr.w * .78)
     drop = (1 - build) * 260
     a1 = put(P, inks, lab, wh, x, base, code=PREVENTER, ink='rust', k=.4)
     a2 = put(P, inks, lab, pr, x, base - wh.h * .55 - drop * .3, code=PREVENTER, ink='rust', k=.35)
     top = base - wh.h * .55 - pr.h - drop
     a3 = put(P, inks, lab, rq, x, top + 14, code=PREVENTER, ink='rust', k=.5)
     # the rams: two blocks across the line where it passes through the press, closing in five blows
-    ly = S.PREV['base'] - 40
-    g0 = 40.0; g = g0 * gap; rw, rh = 44, 26
+    ly = base - 40 * k_
+    g0 = 40.0 * k_; g = g0 * gap; rw, rh = int(44 * k_), int(26 * k_)
     if build >= 1.0:
         rl = K.ram(rw, rh, -1); rr = K.ram(rw, rh, 1)
         put(P, inks, lab, rl, x - g / 2 - rw, ly - rh / 2, code=RAM_L, ink='rust', k=.3)
         put(P, inks, lab, rr, x + g / 2, ly - rh / 2, code=RAM_R, ink='rust', k=.3)
-        ink_on(P, E.polyline([(x - g / 2 - rw - 30, ly), (x - g / 2 - rw, ly)], 6))      # ram rods out to the bonnets
-        ink_on(P, E.polyline([(x + g / 2 + rw, ly), (x + g / 2 + rw + 30, ly)], 6))
+        ink_on(P, E.polyline([(x - g / 2 - rw - 30 * k_, ly), (x - g / 2 - rw, ly)], 6 * k_))      # ram rods out to the bonnets
+        ink_on(P, E.polyline([(x + g / 2 + rw, ly), (x + g / 2 + rw + 30 * k_, ly)], 6 * k_))
         for sx in (-1, 1):
-            bx = x + sx * (g0 / 2 + rw + 34); ink_on(P, (np.hypot((XX - bx) / 10, (YY - ly) / 17) < 1).astype(np.float32))
-            P[np.hypot((XX - bx) / 6, (YY - ly) / 12) < 1] = .5
+            bx = x + sx * (g0 / 2 + rw + 34 * k_); ink_on(P, (np.hypot((XX - bx) / (10 * k_), (YY - ly) / (17 * k_)) < 1).astype(np.float32))
+            P[np.hypot((XX - bx) / (6 * k_), (YY - ly) / (12 * k_)) < 1] = .5
+        if gauge is not None:
+            gauge_dial(P, inks, x + pr.w * .5 + 14 * k_, base - wh.h * .55 - pr.h * .35, 13 * k_, gauge)
     return a1, a2, a3
 
 
+def paint_line_simple(P, inks, pts, flow=False, t=0.0, w=12):
+    m = np.zeros((H, W), np.float32); inner = np.zeros((H, W), np.float32)
+    for a, b in zip(pts[:-1], pts[1:]):
+        m = np.maximum(m, E.polyline([a, b], w)); inner = np.maximum(inner, E.polyline([a, b], w * .45))
+    ink_on(P, m, .95); inks['rust'] = np.maximum(inks['rust'], m * .5)
+    if flow:
+        dash = ((XX - 60 * t) % 22) < 13
+        P[(inner > .5) & ~dash] = .9
+
+
 # ------------------------------------------------------------------ the stoves, their faces and fires
-def paint_stove(P, inks, lab, glow, i, strength, t, land=1.0, dark=False):
-    x, y, h = S.stove_pos(i)
+def paint_stove(P, inks, lab, glow, i, strength, t, land=1.0, dark=False, pos=None):
+    x, y, h = pos or S.stove_pos(i)
     c, door = K.stove(i, int(round(h)))
     yy = y - (1 - land) * 200
     a = put(P, inks, lab, c, x, yy, code=STOVE + i, ink='rust', k=.62)
@@ -154,6 +181,9 @@ def paint_stove(P, inks, lab, glow, i, strength, t, land=1.0, dark=False):
     m = A * (.55 + .45 * T) * (1 - .45 * inside)
     P[fsl] = P[fsl] * (1 - m) + .05 * m
     inks['fire'][fsl] = np.maximum(inks['fire'][fsl], m)
+    # the face prints over its own fire: Ashton's faces look out of the iron through the flames
+    fc = door['face'][sl[0].start - y0:sl[0].stop - y0, sl[1].start - x0:sl[1].stop - x0] * sub
+    P[sl] = np.minimum(P[sl], 1 - fc * .85); inks['fire'][sl] *= (1 - fc * .9)
     if lab is not None: lab[fsl][A > .5] = FIRE + i
     g = np.zeros((H, W), np.float32); g[sl] = sub * (.25 + .75 * strength)
     glow[:] = np.maximum(glow, g)
@@ -200,7 +230,7 @@ def paint(st):
         if i >= n: continue
         paint_stove(P, inks, lab, glow, i, fl[i], t, land=st.get('land', 1.0) if i == n - 1 else 1.0, dark=st.get('dark', False))
         if st.get('feeder') is not None and i == S.HAND: paint_feeder(P, inks, lab, st['feeder'])
-    if prev is not None: paint_preventer(P, inks, lab, gap, prev.get('build', 1.0), t)
+    if prev is not None: paint_preventer(P, inks, lab, gap, prev.get('build', 1.0), t, gauge=prev.get('gauge'))
     glow = ndimage.gaussian_filter(glow, 2.0)
     return P, inks, glow, lab
 
@@ -227,7 +257,7 @@ def scene_state(f):
     sc = score(); fr = sc['frames'][f]; t = fr['t']
     seep = 0.0 if fr['seep'] <= 0 else fr['seep'] / sc['stage']['seep']['r1']
     return dict(kind='dusk', t=t, n=12, flames=fr['flames'], pump=fr['pump'], flow=fr['flow'], phase=40 * t,
-                prev=dict(gap=fr['gap'], build=1.0), feeder=feeder_state(fr), seep=seep, labels=True, dark=True)
+                prev=dict(gap=fr['gap'], build=1.0, gauge=.3 + .65 * min(1, max(0, (t - 12.0) / 3.2))), feeder=feeder_state(fr), seep=seep, labels=True, dark=True)
 
 
 def frame(f):

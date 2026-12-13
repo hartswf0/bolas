@@ -97,7 +97,7 @@ MEASURED_BLOCK
 2. **The inserts are enlargements of the 960×540 scene** (the press at 1.6×, the gate at 3×, the Terminus at 4×). They are softer than the engraved line everywhere else, and the Terminus insert is visibly soft.
 3. **A note on the score, which I have not edited.** Its press reaches `down` = 0.50 at full stroke, but its anvil, where the idea lies, is at y = 0.555. So even an ordinary blow would stop above an idea on the anvil, and "stops short" at 0.72 depth is not distinguishable from a full blow by position alone. The film treats `down` as the top of a standing bulb: the bulbs are 23 px tall, so ordinary blows land on them. The moth lies flat on the pulpit's ledge below, and the halted die hangs 30 px above it. The meter passes, but the score's anvil point is not where the film puts the idea (stage.py documents this). A later score might set `down` to the anvil's height minus the idea's.
 4. **The spray's hiss ends at 11.6 s**, although the score's spray runs to 12.0. Broadband noise still sounding at 12.0 counts as an onset against the quiet after it: the meter's flux takes the max within ±0.12 s against the median within ±1 s, and that gave a ratio of 4.4 against the limit of 2. The picture keeps the score's 12.0.
-5. **The casting gate is measured on the film's own audio, inside each speaker's line windows.** The beds under the lines (the press under the machine talk, the 1924 recordings) add a little to the F0 statistics. The pilot's Vulture voice, `am_santa`, inverted the gate. `am_echo`, the first recast, was lower but wider in range than the Eelman, so it failed "range no wider" on the film. `am_liam` passes.
+5. **The casting gate is measured on the film's own audio, inside each speaker's line windows.** The beds under the lines (the press under the machine talk, the 1924 recordings) add a little to the F0 statistics. The pilot's Vulture voice, `am_santa`, inverted the gate. `am_echo` and then `am_liam` were lower but wider in range than the Eelman on the film (IQR 33 and 21 Hz against 17), although `am_liam` passed on the voices alone; so the gate is sensitive to the mix. `am_onyx` passes with a margin, on the film and on the voices alone (`speech.json`, `casting.voices_alone`). The inspector's line gained a leading "So," because the recogniser dropped its first word after the held scene's sound.
 6. **The recogniser mishears a few words**, for example "year" as "ear". The per-speaker recall is still above 0.9 (see Measured).
 7. **The building passage shows the gallows and the Hoser from 1997**, although they belong to the road passage. Each year adds a stage to the Superstructure only.
 8. **The souls in the queue are the pilot's eel-souls** (Lavater shades on Yarrell eels), each with a drawn diploma. That they read as commuters depends on Part III.
@@ -120,7 +120,7 @@ Car 7 is the eighth car from the left (index 7), the one Number 13 hands the mot
 
 See `build/series/README.md` ("What Part IV added"). In short:
 - `casting.py`, the casting gate measured on the film (now in `speech.json`);
-- the Vulture recast to `am_echo` at 0.8, because the pilot's `am_santa` inverts the gate;
+- the Vulture recast to `am_onyx` at 0.8, because the pilot's `am_santa` inverts the gate;
 - `interlude.py`'s `inner=` callback;
 - `world.to_rgb(..., tints=)`;
 - the true-peak-safe limiter ceiling and the ebur128 measurement on the delivered film;

@@ -29,7 +29,7 @@ SR = C.SR; FPS = 24
 TMP = os.path.join(HERE, 'tmp'); os.makedirs(TMP, exist_ok=True)
 DATA = json.load(open(os.path.join(HERE, 'script.json')))
 CAST, SCRIPT = DATA['CAST'], DATA['SCRIPT']
-LINE_WORDS = 'Put your savings in the company stock.'     # the Dogmatizer's one sentence, down the line in the scene
+LINE_WORDS = 'Put your savings in company stock.'     # the Dogmatizer's one sentence, down the line in the scene
 ROOM = {'card': (0.0, 0.0), 'hill': (0.5, 0.08), 'road': (0.35, 0.05), 'night': (1.3, 0.14), 'line': (0.25, 0.04)}
 CEIL = .70                     # -3.1 dBFS sample peak: room for the AAC's inter-sample overshoot
 
@@ -205,6 +205,8 @@ def main():
     import wave
     with wave.open(os.path.join(TMP, 'kingdom.wav'), 'wb') as w:      # written as is: C.write_wav would peak-normalise
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
+    # the voices alone, as mixed: speech.py measures the casting gate on it too, for comparison with the film's
+    np.savez(os.path.join(TMP, 'voices.npz'), x=(VB_ * g).mean(1).astype(np.float32), sr=SR)
     scene = next(s for s in shots if s['shot'] == 'scene')
     assert scene['nf'] == 720
     out = dict(fps=FPS, frames=NF, duration=TOTAL, scene_start_frame=scene['f0'], scene_start_s=scene['t0'], cast=CAST, shots=shots)

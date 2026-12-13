@@ -182,3 +182,78 @@ def limit(x, ceiling=.89, look=.005):
     L = max(1, int(look * SR))
     g = minimum_filter1d(g, 2 * L + 1); g = uniform_filter1d(g, L)
     return (x * (g[:, None] if x.ndim == 2 else g)).astype(np.float32)
+
+
+# ------------------------------------------------------------------ added in Part I: iron, the forge, the road at night, the telephone
+def iron_ring(f=196.0, d=3.0, bright=1.0):
+    """a flat iron figure struck: inharmonic plate modes (ratios of a free plate), long decay on the low ones (Adam's voice)"""
+    n = int(d * SR); t = np.arange(n) / SR; x = np.zeros(n, np.float32)
+    for r, a, dec in ((1, 1, 1.6), (2.76, .55 * bright, .9), (5.40, .35 * bright, .45), (8.93, .2 * bright, .25), (13.3, .1 * bright, .12)):
+        x += a * np.sin(2 * np.pi * f * r * t + r) * np.exp(-t / dec)
+    return (x * env(n, .001, d) * .35).astype(np.float32)
+
+
+def rivet_hit(rng, f=1150.0, d=.35):
+    """a hammer on a hot rivet: a dull click and a short high ring"""
+    n = int(d * SR); t = np.arange(n) / SR
+    click = filt(rng.standard_normal(n).astype(np.float32), 'bandpass', [800, 6000]) * np.exp(-t / .004)
+    ring = (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 2.41 * t)) * np.exp(-t / .07)
+    thud = np.sin(2 * np.pi * 90 * t) * np.exp(-t / .03)
+    return ((click * .9 + ring * .25 + thud * .5) * .6).astype(np.float32)
+
+
+def anvil(f=880.0, d=1.8):
+    """an anvil struck: a bright inharmonic ring (the forge's own pitched sound, for the sequence)"""
+    n = int(d * SR); t = np.arange(n) / SR; x = np.zeros(n, np.float32)
+    for r, a, dec in ((1, 1, .7), (1.47, .6, .5), (2.09, .45, .35), (2.56, .3, .25), (3.9, .15, .15)):
+        x += a * np.sin(2 * np.pi * f * r * t) * np.exp(-t / dec)
+    return (x * env(n, .0015, d) * .25).astype(np.float32)
+
+
+def forge_sequence(d, bpm=56, notes=(0, 7, 3, 7, 10, 7), root=147.0, rng=None):
+    """the forge's music: a slow ostinato of anvil rings, a bellows breath under each bar"""
+    rng = rng or np.random.default_rng(4); n = int(d * SR); x = np.zeros(n + SR * 2, np.float32)
+    step = 60 / bpm; k = 0; t = 0.0
+    while t < d:
+        i = int(t * SR); a = anvil(root * 2 ** (notes[k % len(notes)] / 12), 1.6); x[i:i + len(a)] += a * (1.0 if k % 2 == 0 else .6)
+        if k % len(notes) == 0:
+            m = int(step * 2 * SR); u = np.arange(m) / m
+            br = filt(rng.standard_normal(m).astype(np.float32), 'bandpass', [150, 900]) * np.sin(np.pi * u) ** 2 * .25
+            x[i:i + m] += br[:max(0, min(m, len(x) - i))]
+        t += step; k += 1
+    return fade(x[:n], .5, 1.5)
+
+
+def car_pass(d=1.6, rng=None, lo=240.0, hi=1600.0):
+    """a car passing at night: a swell, not a click. Engine below `lo`, tyres above `hi`, a raised-cosine envelope;
+    nothing between, so a telephone's bell or a dial tone stays clear in its own band. Returns stereo, left to right."""
+    rng = rng or np.random.default_rng(); n = int(d * SR); u = np.arange(n) / n
+    eng = filt(rng.standard_normal(n).astype(np.float32), 'lowpass', lo, 4) * 3.0
+    tyre = filt(rng.standard_normal(n).astype(np.float32), 'highpass', hi, 4) * .5
+    e = (np.sin(np.pi * u) ** 2).astype(np.float32)
+    x = (eng + tyre) * e
+    pan = u * np.pi / 2
+    return np.stack([x * np.cos(pan), x * np.sin(pan)], 1).astype(np.float32) * 1.2
+
+
+def bell(d=1.5, f=450.0, rate=20.0):
+    """a telephone's call bell: a hammer between two gongs at `rate` strokes a second; stops dead (damped)"""
+    n = int(d * SR); t = np.arange(n) / SR; x = np.zeros(n, np.float32)
+    for k in range(int(d * rate)):
+        i = int(k / rate * SR); m = min(n - i, int(.3 * SR)); tt = np.arange(m) / SR
+        ff = f * (1.0 if k % 2 == 0 else 1.06)
+        x[i:i + m] += (np.sin(2 * np.pi * ff * tt) + .35 * np.sin(2 * np.pi * ff * 2.71 * tt) + .15 * np.sin(2 * np.pi * ff * 5.2 * tt)) * np.exp(-tt / .12)
+    x *= np.clip((d - t) / .02, 0, 1)
+    return (x * .3).astype(np.float32)
+
+
+def dial_tone(d, f=(350.0, 440.0)):
+    n = int(d * SR); t = np.arange(n) / SR
+    return (sum(np.sin(2 * np.pi * ff * t) for ff in f) * .25).astype(np.float32)
+
+
+def click(rng, d=.12, k=1.0, lo=300, hi=7000, dec=.006, thud=0.0):
+    n = int(d * SR); t = np.arange(n) / SR
+    x = filt(rng.standard_normal(n).astype(np.float32), 'bandpass', [lo, hi]) * np.exp(-t / dec)
+    if thud: x = x + thud * np.sin(2 * np.pi * 70 * t) * np.exp(-t / .05)
+    return (x * k).astype(np.float32)

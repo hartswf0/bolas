@@ -1,0 +1,74 @@
+{
+ "title": "The Mechanical Riverfront Kingdom · Part I · Adam (1989)",
+ "note": "The score of the film, after the Cyberiad apparatus (sixth-sally/film-src/script.js) and the Part III pilot's script.json. Each shot: a room (sets the reverb), cues (sound and motion events; times are seconds, or 'L2.t1+0.5', 'L0.t0', 'end', relative to the shot's own lines), lines {who, pre (silence before) or at, say, cam (the setup the picture cuts to just before the line), key (a key line)}. build_sound.py speaks every line, measures it and writes timing/kingdom.json; the picture reads that timing, so shots last as long as their speech. The 'scene' shot is the held scene (part-1/EKPHRASIS.txt, score/kingdom-i-score.json): exactly 720 frames; the caller's few words are the only speech in it, at the score's VOICE (21.5-24.0 s). The narrator is the Meteorite Vulture before it fell: a star over the hill. Ashton is never voiced or drawn: 'the builder' is offstage. The theft and the telephone call are after Ashton's own account, paraphrased; the caller is anonymous and generic.",
+ "CAST": {
+  "N": {
+   "name": "The Star",
+   "voice": "am_echo",
+   "speed": 0.82,
+   "fx": "dry",
+   "pan": 0.0,
+   "role": "the Meteorite Vulture before it fell, a star that watches the hill every night; the series' Vulture voice, cast lower and slower (casting rule)"
+  },
+  "C": {
+   "name": "The Caller",
+   "voice": "af_sarah",
+   "speed": 0.9,
+   "fx": "line",
+   "pan": 0.15,
+   "role": "a voice on a telephone line; anonymous; a few words, then the line goes dead"
+  }
+ },
+ "SCRIPT": [
+  {"shot": "card1", "d": 6.0, "room": "card", "cues": [{"k": "ring", "at": 0.7}]},
+  {"shot": "sky", "room": "sky", "tail": 1.4, "cam0": "star",
+   "cues": [{"k": "radio", "at": "L2.t0-1.0", "to": "L3.t0"}],
+   "lines": [
+    {"who": "N", "pre": 2.6, "say": "Before I fell, I was a star.", "cam": "star"},
+    {"who": "N", "pre": 1.0, "say": "Every night I watched this hill, and the road below it.", "cam": "hill"},
+    {"who": "N", "pre": 0.9, "say": "The cars ran past it all night long, like a river.", "cam": "road"},
+    {"who": "N", "pre": 1.1, "say": "Nobody on the road looked up at the hill.", "cam": "hill"}
+   ]},
+  {"shot": "forge", "room": "forge", "tail": 1.6, "cam0": "forge",
+   "cues": [{"k": "rivets", "at": "L0.t1+0.3", "to": "L2.t0-0.4"}, {"k": "arc", "at": "L1.t1+0.2"}],
+   "lines": [
+    {"who": "N", "pre": 1.8, "say": "In nineteen eighty-nine, the builder made a man out of iron.", "cam": "forge"},
+    {"who": "N", "pre": 2.6, "say": "Flat, and riveted, and the size of a man.", "cam": "bench"},
+    {"who": "N", "pre": 2.2, "say": "His name was Adam.", "cam": "adam", "key": true}
+   ]},
+  {"shot": "adam", "room": "night", "tail": 1.2, "cam0": "cross",
+   "cues": [{"k": "cross", "at": 0.0, "to": 2.6}, {"k": "sweep", "at": "L0.t1+0.5"}, {"k": "sweep", "at": "L2.t0+0.4"}, {"k": "sweep", "at": "L2.t1+0.2"}],
+   "lines": [
+    {"who": "N", "pre": 2.8, "say": "He was set up on the hill, facing the road.", "cam": "hill1"},
+    {"who": "N", "pre": 2.6, "say": "He wanted to be seen.", "cam": "adamlit", "key": true},
+    {"who": "N", "pre": 0.8, "say": "And every car that passed saw him, for a moment.", "cam": "hill1"}
+   ]},
+  {"shot": "men", "room": "night", "tail": 1.8, "cam0": "row",
+   "cues": [{"k": "men", "at": "L0.t0+0.4", "to": "L1.t0"}, {"k": "sweep", "at": "L1.t1+0.3"}, {"k": "hush", "at": "L2.t1+0.4"}],
+   "lines": [
+    {"who": "N", "pre": 1.4, "say": "Then came the Metal Men, one by one.", "cam": "row"},
+    {"who": "N", "pre": 2.4, "say": "Each of them the size of a man.", "cam": "row"},
+    {"who": "N", "pre": 1.8, "say": "And anything the size of a man can be carried.", "cam": "carry", "key": true}
+   ]},
+  {"shot": "scene", "held": true, "d": 30.0, "room": "night",
+   "lines": [{"who": "C", "at": 21.5, "say": "I know where he is."}]},
+  {"shot": "after", "room": "night", "tail": 1.6, "cam0": "gap",
+   "cues": [{"k": "grow", "at": "L2.t1+0.2", "to": "L3.t1+0.6"}, {"k": "sweep", "at": "L0.t1+0.3"}, {"k": "sweep", "at": "L3.t0+0.3"}],
+   "lines": [
+    {"who": "N", "pre": 2.4, "say": "After that night, the builder made nothing a man could carry.", "cam": "gap"},
+    {"who": "N", "pre": 1.4, "say": "What can be carried away, will be.", "cam": "giant", "key": true},
+    {"who": "N", "pre": 0.9, "say": "So build it bigger than the hands that would take it.", "cam": "giant"},
+    {"who": "N", "pre": 3.2, "say": "Every tower on that hill was born that night.", "cam": "towers"}
+   ]},
+  {"shot": "fall", "room": "sky", "tail": 4.2, "cam0": "watch",
+   "cues": [{"k": "fall", "at": "L1.t1+0.5", "to": "L1.t1+3.4"}],
+   "lines": [
+    {"who": "N", "pre": 1.4, "say": "I watched it grow for years. I wanted to see how it ends.", "cam": "watch"},
+    {"who": "N", "pre": 1.2, "say": "So I came down.", "cam": "watch", "key": true}
+   ]},
+  {"shot": "interlude", "d": 16.0, "room": "card",
+   "cues": [{"k": "shrink", "at": 9.6, "to": 10.8}, {"k": "switchboard", "at": 10.8}, {"k": "years", "at": 11.0, "to": 15.2}]},
+  {"shot": "card2", "d": 6.0, "room": "card", "cues": [{"k": "ring", "at": 0.7}]},
+  {"shot": "end", "d": 14.0, "room": "card"}
+ ]
+}

@@ -182,3 +182,75 @@ def limit(x, ceiling=.89, look=.005):
     L = max(1, int(look * SR))
     g = minimum_filter1d(g, 2 * L + 1); g = uniform_filter1d(g, L)
     return (x * (g[:, None] if x.ndim == 2 else g)).astype(np.float32)
+
+
+# ---------------------------------------------------------------- Part V: true peak, and the stoves' own instruments
+def true_peak(x, os_=4):
+    """the true peak (BS.1770-4 annex 2: 4x oversampled), linear, over both channels"""
+    from scipy.signal import resample_poly
+    x = x if x.ndim == 2 else x[:, None]
+    return float(max(np.abs(resample_poly(x[:, c].astype(np.float64), os_, 1)).max() for c in range(x.shape[1])))
+
+
+def limit_tp(x, ceiling_db=-2.0, look=.005, os_=4):
+    """a lookahead limiter on the TRUE peak: the 4x oversampled envelope (max over each sample's four phases) sets the
+    gain, so inter-sample peaks stay under the ceiling too (Part III's sample-peak limiter left +0.7 dBTP)"""
+    from scipy.signal import resample_poly
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    X = x if x.ndim == 2 else x[:, None]; n = len(X); c = 10 ** (ceiling_db / 20)
+    pk = np.zeros(n)
+    for ch in range(X.shape[1]):
+        u = np.abs(resample_poly(X[:, ch].astype(np.float64), os_, 1))[:n * os_].reshape(-1, os_).max(1)
+        pk = np.maximum(pk, u[:n] if len(u) >= n else np.pad(u, (0, n - len(u))))
+    g = np.minimum(1.0, c / np.maximum(pk, 1e-9)); L = max(1, int(look * SR))
+    g = minimum_filter1d(g, 2 * L + 1); g = uniform_filter1d(g, L); g = minimum_filter1d(g, L)
+    y = X * g[:, None]
+    return (y if x.ndim == 2 else y[:, 0]).astype(np.float32)
+
+
+def draught_chord(d, root=55.0, notes=(0, 7, 12, 15, 19), rng=None, swell=.08, q=18.0):
+    """the stoves' own organ: noise blown across stovepipes, each pipe a narrow resonant band of air at its pitch
+    (plus its second partial), swelling slowly and out of step, as draughts do. No onsets."""
+    rng = rng or np.random.default_rng(55); n = int(d * SR); t = np.arange(n) / SR; out = np.zeros(n, np.float32)
+    for k, m in enumerate(notes):
+        f = root * 2 ** (m / 12)
+        src = rng.standard_normal(n).astype(np.float32)
+        y = filt(src, 'bandpass', [f * (1 - 1 / q), f * (1 + 1 / q)], 2) * 6 + filt(src, 'bandpass', [2 * f * (1 - 1 / q), 2 * f * (1 + 1 / q)], 2) * 2
+        sw = .55 + .45 * np.sin(2 * np.pi * swell * (1 + .37 * k) * t + rng.uniform(0, 6))
+        out += (y * sw).astype(np.float32)
+    out /= (np.abs(out).max() + 1e-9)
+    return fade(out, 1.5, 2.0)
+
+
+def iron_clank(rng, f0=180.0, d=1.2, heavy=.6):
+    """an iron thing set down: a dull body thump and a few inharmonic partials"""
+    n = int(d * SR); t = np.arange(n) / SR; x = np.zeros(n, np.float32)
+    for r, a, dec in ((1.0, 1.0, .4), (2.31, .55, .22), (3.9, .35, .12), (6.2, .2, .06)):
+        x += a * np.sin(2 * np.pi * f0 * r * t + rng.uniform(0, 6)) * np.exp(-t / dec)
+    th = np.sin(2 * np.pi * 60 * t * (1 + .5 * np.exp(-t / .02))) * np.exp(-t / .09) * heavy * 2
+    ck = filt(rng.standard_normal(n).astype(np.float32), 'highpass', 1500) * np.exp(-t / .004) * .6
+    return (fade((x * .35 + th + ck).astype(np.float32), .0005, .2) * .6).astype(np.float32)
+
+
+def glass(rng, d=1.4):
+    """a bottle broken on a steel bow (the christening): a crack, then shards ringing and falling"""
+    n = int(d * SR); t = np.arange(n) / SR
+    crack = filt(rng.standard_normal(n).astype(np.float32), 'highpass', 2000) * np.exp(-t / .012) * 1.5
+    sh = np.zeros(n, np.float32)
+    for k in range(40):
+        t0 = rng.exponential(.18); i = int(t0 * SR)
+        if i >= n: continue
+        m = n - i; u = np.arange(m) / SR; f = rng.uniform(2500, 7500)
+        sh[i:] += (np.sin(2 * np.pi * f * u) * np.exp(-u / rng.uniform(.02, .08)) * rng.uniform(.1, .4) * np.exp(-t0 / .5)).astype(np.float32)
+    clong = np.sin(2 * np.pi * 220 * t) * np.exp(-t / .5) * .25 + np.sin(2 * np.pi * 517 * t) * np.exp(-t / .3) * .15
+    return fade((crack + sh + clong).astype(np.float32), .0005, .3)
+
+
+def projector_run(d, fps=18, rng=None):
+    """a projector: a motor's hum and the shutter's tick, fps a second"""
+    rng = rng or np.random.default_rng(18); n = int(d * SR); t = np.arange(n) / SR
+    hum = (np.sin(2 * np.pi * 120 * t) * .3 + np.sin(2 * np.pi * 240 * t) * .12) * (1 + .1 * np.sin(2 * np.pi * fps * t))
+    x = hum.astype(np.float32)
+    for k in np.arange(0, d, 1 / fps):
+        i = int(k * SR); tk = needle_tick(rng, .02); x[i:i + len(tk)] += tk[:max(0, n - i)] * .8
+    return fade(x, .4, .8)

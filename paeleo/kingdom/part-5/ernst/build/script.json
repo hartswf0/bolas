@@ -2,11 +2,11 @@
  "title": "The Mechanical Riverfront Kingdom · Part V · The Stoves (2007-2013)",
  "note": "The one score of the film (the Cyberiad's script.json): every line, its speaker, its pause, its camera, and the cues written against the lines. build_sound.py speaks and times it; render.py reads the timing. Cameras: see lib/shots.py. 'key' marks a line that gets the listener's reaction close within 1.5 s.",
  "CAST": {
-  "V": {"name": "The Meteorite Vulture", "voice": "am_echo", "speed": 0.84, "shift": -2, "fx": "dry", "pan": -0.3, "role": "the witness; lower and slower; takes in the law"},
-  "E": {"name": "The Eelman", "voice": "am_puck", "speed": 1.18, "fx": "tin", "pan": 0.3, "role": "the enthusiast; loves every machine, the preventer included"},
+  "V": {"name": "The Meteorite Vulture", "voice": "am_adam", "speed": 0.84, "shift": -2, "fx": "dry", "pan": -0.3, "role": "the witness; lower and slower; takes in the law"},
+  "E": {"name": "The Eelman", "voice": "am_puck", "speed": 1.18, "shift": 1, "fx": "tin", "pan": 0.3, "role": "the enthusiast; loves every machine, the preventer included"},
   "R": {"name": "A Radio", "voice": "af_river", "speed": 1.0, "fx": "radio", "pan": 0.15, "role": "the news, plainly: generic, band-limited, the series' own"},
   "S1": {"name": "Stove One", "voice": "af_heart", "speed": 0.95, "fx": "stove", "pan": -0.55, "chorus": true},
-  "S2": {"name": "Stove Two", "voice": "am_adam", "speed": 0.95, "fx": "stove", "pan": -0.45, "chorus": true},
+  "S2": {"name": "Stove Two", "voice": "am_eric", "speed": 0.95, "fx": "stove", "pan": -0.45, "chorus": true},
   "S3": {"name": "Stove Three", "voice": "bf_emma", "speed": 0.95, "fx": "stove", "pan": -0.35, "chorus": true},
   "S4": {"name": "Stove Four", "voice": "am_fenrir", "speed": 0.95, "fx": "stove", "pan": -0.25, "chorus": true},
   "S5": {"name": "Stove Five", "voice": "af_bella", "speed": 0.95, "fx": "stove", "pan": -0.15, "chorus": true},
@@ -33,7 +33,7 @@
    ]},
 
   {"shot": "stoves", "room": "hill", "tail": 1.0, "cam0": "row",
-   "cues": [{"k": "seq", "at": 0.0, "to": "end"}, {"k": "pump", "at": "L14.t0-0.6"}, {"k": "cut", "at": "L20.t1+0.15", "cam": "E"}],
+   "cues": [{"k": "seq", "at": 0.0, "to": "end"}, {"k": "pump", "at": "L16.t0-0.6"}, {"k": "cut", "at": "L19.t1+0.15", "cam": "E"}],
    "lines": [
     {"who": "S1", "pre": 2.0, "say": "One.", "cam": "row"},
     {"who": "S2", "pre": 0.55, "say": "Two."},

@@ -104,7 +104,7 @@ def canvas2():
     lines = np.asarray(im, np.float32) / 255
     P = np.minimum(P, 1 - lines * .95); R = R * (1 - lines)
     # the night: thinner over the sky, thick on the ground
-    N[:] = .58; N[hill] = .8; N[road] = .84; N[verge] = .86
+    N[:] = .5; N[hill] = .68; N[road] = .78; N[verge] = .8
     return P.astype(np.float32), R.astype(np.float32), N.astype(np.float32)
 
 
@@ -150,14 +150,14 @@ class Page:
 
 
 # ------------------------------------------------------------------ light
-def beam_field(bx_px, view=IDENT, src_y=ROAD_Y - 4, half=.04 * W, top=150.0, strength=1.0):
+def beam_field(bx_px, view=IDENT, src_y=ROAD_Y - 4, half=.055 * W, top=175.0, strength=1.0):
     """a car's headlights thrown up the bank onto the hill: a cone from the lamp at (bx, road) widening upward, ruled
     with rays as an engraver rules light. Returns L (0..1) in view pixels."""
     X, Y = view.inv(XX, YY)
     up = np.clip((src_y - Y) / (src_y - top), 0, 1.2)
-    hw = half * (.35 + .65 * np.clip(up, 0, 1)) + 2
+    hw = half * (.3 + .7 * np.clip(up, 0, 1) ** .7) + 2
     dx = X - bx_px
-    core = np.clip(1.25 - np.abs(dx) / hw, 0, 1)
+    core = np.clip(1.15 - (np.abs(dx) / hw) ** 1.5, 0, 1)
     core = core * np.clip((src_y + 6 - Y) / 10, 0, 1) * np.clip((Y - top + 30) / 60, 0, 1)
     fall = .55 + .45 * np.clip(1 - up * .6, 0, 1)
     ang = np.arctan2(dx, np.maximum(src_y - Y, 1))

@@ -99,8 +99,11 @@ def switchboard(t, t_on):
 class Interlude:
     BOX = (200, 34, 760, 454)                    # the plate's place on the page (4:3)
 
-    def __init__(self, clips, years, label_story='THE KINGDOM', shrink=(9.6, 10.8), switch_at=10.8, square=(480, 150, 46)):
+    def __init__(self, clips, years, label_story='THE KINGDOM', shrink=(9.6, 10.8), switch_at=10.8, square=(480, 150, 46), inside=None):
+        """inside (Part II): a function (t, t_on) -> RGB float array 540x960x3 drawn inside the square once the film
+        has cut into it, in place of the pilot's switchboard (each part brings its own apparatus)"""
         self.clips, self.years, self.label_story, self.shrink, self.switch_at, self.square = clips, years, label_story, shrink, switch_at, square
+        self.inside = inside
 
     def clip_at(self, t):
         for c in self.clips:
@@ -115,7 +118,7 @@ class Interlude:
     def frame(self, t, d):
         ink = tuple(int(v) for v in INK)
         if t >= self.switch_at:                  # inside the square: the apparatus, and only here the Kingdom's years
-            out = switchboard(t, self.switch_at)
+            out = (self.inside or switchboard)(t, self.switch_at)
             im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d_ = ImageDraw.Draw(im)
             pap = tuple(int(v) for v in PAPER)
             d_.rectangle([W - 210, 40, W - 26, 112], fill=pap, outline=ink, width=2)

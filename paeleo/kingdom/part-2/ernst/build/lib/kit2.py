@@ -2,7 +2,7 @@
 from found plates (sources/plates, listed in sources.json) and, where no plate exists, the swarm's own drawing in the
 engraved language. Everything returns frag.Cut objects (ink 1 = black, alpha 0..1, anchor) at frame pixels.
 
-  eelman_line(scale, mouth, eye) the Eelman of Part II: the series' Eelman (pilot: Lavater's shade 2 on Yarrell's
+  eelman_line(scale, eye, ..)   the Eelman of Part II: the series' Eelman (pilot: Lavater's shade 2 on Yarrell's
                                  Conger, a pointed hat, an eye cut through, a barbed tail), here built ON THE DRAWN LINE
                                  of the held scene's score: the line is its back, from the brim of the hat over the hat's
                                  point, down the nape and along the body to the barbed tail. The hat is the line's first
@@ -84,12 +84,13 @@ def _body_thick(u):
 
 
 @functools.lru_cache(None)
-def eelman_line(scale=1.0, mouth=0, eye=True, wave=0.0):
+def eelman_line(scale=1.0, eye=True, wave=0.0, phase=0):
     """the Eelman built on the score's drawn line, at `scale` times the scene's size. Returns a Cut whose anchor is the
     centroid of the waypoints (the score's c0) and with extra attributes: .pts (the waypoints in the cut's pixels),
     .eye (the eye's centre), .mouth (the lips). mouth 0..6 opens a wedge at the lips. wave (px at scale 1) bends the
-    body in a travelling S (quantised by the caller)."""
-    s = 4 * scale
+    body in a travelling S, phase 0..7 its eighth of a cycle (both quantised by the caller)."""
+    ss = 4 if scale <= 1.25 else 2                            # supersampling (less for the big close-ups)
+    s = ss * scale
     P = np.asarray(path_px(), np.float64)
     c0 = P.mean(0)
     pad = 60.0
@@ -103,7 +104,7 @@ def eelman_line(scale=1.0, mouth=0, eye=True, wave=0.0):
     if wave:
         L = np.r_[0, np.cumsum(np.hypot(*np.diff(back, axis=0).T))]; u = L / L[-1]
         d = np.gradient(back, axis=0); nrm = np.stack([-d[:, 1], d[:, 0]], 1) / (np.hypot(d[:, 0], d[:, 1])[:, None] + 1e-9)
-        back = back + nrm * (wave * s * np.sin(2 * math.pi * (u * 1.3)) * u)[:, None]
+        back = back + nrm * (wave * s * np.sin(2 * math.pi * (u * 1.3 - phase / 8)) * u)[:, None]
     seg = np.hypot(*np.diff(back, axis=0).T); L = np.r_[0, np.cumsum(seg)]; u = L / L[-1]
     d = np.gradient(back, axis=0); t = d / (np.hypot(d[:, 0], d[:, 1])[:, None] + 1e-9)
     nrm = np.tile([[0.0, 1.0]], (len(back), 1))               # the body hangs straight down from its back, as the
@@ -162,23 +163,24 @@ def eelman_line(scale=1.0, mouth=0, eye=True, wave=0.0):
     if eye: al[np.hypot(xx - ex, (yy - ey) * 1.15) < 3.4 * s] = 0
     # the mouth: a wedge at the lips (the face's leftmost point in the lower third of the head)
     ym = int(hy0 + .70 * h_); row = np.nonzero(al[ym, :int(hx0 + w_)] > .5)[0]; lip = float(row.min()) if len(row) else float(hx0)
-    if mouth:
-        op = mouth / 6 * .10 * head_h
-        mm = Image.new('L', (Wc, Hc), 0)
-        ImageDraw.Draw(mm).polygon([(lip + .22 * head_h, ym - .01 * head_h), (lip - 4 * s, ym - op * .5), (lip - 4 * s, ym + op)], 255)
-        al *= 1 - _arr(mm)
-    c = F.Cut(ink, al, ((c0[0] - x0) * s, (c0[1] - y0) * s)).scaled(1 / 4)
+    c = F.Cut(ink, al, ((c0[0] - x0) * s, (c0[1] - y0) * s)).scaled(1 / ss)
     c.pts = [((x - x0) * scale, (y - y0) * scale) for x, y in P]
-    c.eye = ((ex / s) * scale, (ey / s) * scale); c.mouth = ((lip / s) * scale, (ym / s) * scale)
+    c.eye = (ex / ss, ey / ss); c.mouth = (lip / ss, ym / ss); c.head_h = head_h / ss
     c.eye_r = 3.4 * scale
     return c
 
 
-def eelman_pose(scale=1.0, mouth=0, rot=0.0, flip=False, wave=0.0, eye=True):
+def eelman_pose(scale=1.0, mouth=0, rot=0.0, flip=False, wave=0.0, eye=True, phase=0):
     """eelman_line rotated by rot degrees (counter-clockwise, about its anchor) and/or turned (mirrored); returns the
     Cut and the eye's centre in the cut's pixels (so the eye can be labelled and lit)"""
-    c = eelman_line(round(scale, 3), int(mouth), eye, round(wave, 1))
+    c = eelman_line(round(scale, 3), bool(eye), round(wave, 1), int(phase))
+    eye_r = c.eye_r
     ex, ey = c.eye
+    if mouth:                                                 # the mouth: a wedge out of the steel at the lips
+        lip, ym = c.mouth; hh = c.head_h; op = mouth / 6 * .10 * hh
+        mm = Image.new('L', (c.w, c.h), 0)
+        ImageDraw.Draw(mm).polygon([(lip + .22 * hh, ym - .01 * hh), (lip - 2, ym - op * .5), (lip - 2, ym + op)], 255)
+        c = F.Cut(c.ink, c.alpha * (1 - _arr(mm)), c.anchor)
     if flip:
         f = c.flip(); ex = c.w - ex; c = f
     if abs(rot) > .05:
@@ -186,6 +188,7 @@ def eelman_pose(scale=1.0, mouth=0, rot=0.0, flip=False, wave=0.0, eye=True):
         a = math.radians(rot); dx, dy = ex - c.anchor[0], ey - c.anchor[1]
         ex = r.anchor[0] + dx * math.cos(a) + dy * math.sin(a); ey = r.anchor[1] - dx * math.sin(a) + dy * math.cos(a)
         c = r
+    c.eye_r = eye_r
     return c, (ex, ey)
 
 

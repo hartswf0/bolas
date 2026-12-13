@@ -276,51 +276,82 @@ def _crop(c):
 
 # ------------------------------------------------------------------ the eelMobile
 @functools.lru_cache(None)
-def eelmobile(length=430):
-    """Yarrell's Conger made into a bus (Ashton's eelMobile, 2007, blue and white): the eel laid level, head forward
-    (to the right), a row of windows cut through its flank so the paper shows, a band for the blue ink, a roof rack,
-    two drawn wheels. Returns (Cut, band alpha (for the blue ink), window boxes, nose point)"""
+def conger_head(h):
+    """the head of Yarrell's Conger (the front of the plate), cut along its contour, turned level and to the right"""
     a = np.asarray(F.plate('eel_conger'), np.float32) / 255
-    A = F.silhouette(F.levels(a, 1, 99.5), .62, 3); ys, xs = np.nonzero(A)
-    a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; A = A[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.float32)
-    a, A = a[:, ::-1], A[:, ::-1]                                      # head to the right
-    hb = length * a.shape[0] / a.shape[1] * 1.9                         # a bus is deeper than an eel: stretched 1.9x
-    ink = np.clip(_resize(1 - F.levels(a, 2, 98, 1.3), length, hb), 0, 1); al = np.clip(_resize(A, length, hb), 0, 1)
-    Hc = int(hb + hb * .9); Wc = int(length + 10)
-    I = np.zeros((Hc, Wc), np.float32); Al = np.zeros_like(I); top = int(hb * .25)
-    I[top:top + ink.shape[0], 5:5 + ink.shape[1]] = ink; Al[top:top + al.shape[0], 5:5 + al.shape[1]] = al
-    col = (Al > .5).any(0); rows = np.array([np.nonzero(Al[:, x] > .5)[0][[0, -1]] if col[x] else (0, 0) for x in range(Wc)])
-    band = np.zeros_like(I); wins = []
-    yy = np.arange(Hc)[:, None]
-    mid = (rows[:, 0] + rows[:, 1]) / 2; half = (rows[:, 1] - rows[:, 0]) / 2
-    band = ((np.abs(yy - (mid + half * .35)[None, :]) < (half * .22)[None, :]) & (Al > .5)).astype(np.float32)
-    nwin = 9; xa, xb = int(Wc * .14), int(Wc * .80)
+    a = a[:190, :390]
+    A = F.silhouette(F.levels(a, 1, 99.5), .62, 3).astype(np.float32)
+    A[:, 360:] = 0
+    lab, n = ndimage.label(A > .5)
+    if n > 1:
+        sz = ndimage.sum(A, lab, range(1, n + 1)); A = (lab == (1 + int(np.argmax(sz)))).astype(np.float32)
+    ink = 1 - F.levels(a, 2, 98, 1.25)
+    c = F.Cut(ink[:, ::-1].copy(), A[:, ::-1].copy(), (a.shape[1], a.shape[0] / 2))
+    c = F.rotate(c, -14, pivot=(a.shape[1] - 10, a.shape[0] * .55))
+    c, _ = _crop(c)
+    s = h / c.h
+    return F.Cut(np.clip(_resize(c.ink, c.w * s, h), 0, 1), np.clip(_resize(c.alpha, c.w * s, h), 0, 1), (0, h * .5))
+
+
+@functools.lru_cache(None)
+def eelmobile(length=430):
+    """Ashton's eelMobile (2007, a blue-and-white bus) as a hybrid: a short bus body of the builder's own drawing (an
+    engraved, hatched coachwork with a rounded roof, a row of windows, a roof rack and two spoked wheels) whose nose is
+    the head of Yarrell's Conger. c.band is where the blue ink goes (the band under the windows and the skirt), c.windows
+    the window boxes, c.nose the eel's snout. Anchor: the middle of the ground line."""
+    s = SS; L = length; Hb = L * .40; hh = Hb * .62
+    head = conger_head(int(hh))
+    Wc = int(L + head.w * .85 + 8); Hc = int(Hb + Hb * .30 + 16)
+    W_, H_ = Wc * s, Hc * s; top = 12 * s; bot = top + Hb * s
+    m = Image.new('L', (W_, H_), 0); d = ImageDraw.Draw(m)
+    d.rounded_rectangle([4 * s, top, L * s, bot], radius=int(Hb * s * .22), fill=255)
+    M = _arr(m)
+    yy, xx = np.mgrid[0:H_, 0:W_].astype(np.float32)
+    tone = .18 + .35 * np.clip((yy - top) / (bot - top), 0, 1) ** 2
+    ink = _hatch(M.shape, tone, 0, 2.6 * s) * M
+    band = ((yy > top + (bot - top) * .58) & (yy < top + (bot - top) * .74) | (yy > top + (bot - top) * .90)) & (M > .5)
+    ink[band] = np.maximum(ink[band], _hatch(M.shape, .7, 0, 2.0 * s)[band])
+    win = Image.new('L', (W_, H_), 0); dw = ImageDraw.Draw(win); wins = []
+    nwin = 7; xa, xb = L * s * .08, L * s * .93
     for k in range(nwin):
-        x0 = int(xa + (xb - xa) * k / nwin) + 3; x1 = int(xa + (xb - xa) * (k + 1) / nwin) - 3
-        xm = (x0 + x1) // 2
-        if half[xm] < 4: continue
-        y0 = int(mid[xm] - half[xm] * .62); y1 = int(mid[xm] - half[xm] * .05)
-        Al[y0:y1, x0:x1] *= 0.0 + (Al[y0:y1, x0:x1] < 0); I[y0:y1, x0:x1] = 0; wins.append((x0, y0, x1, y1))
-        I[y0 - 1:y0 + 1, x0 - 1:x1 + 1] = 1; Al[y0 - 1:y0 + 1, x0 - 1:x1 + 1] = 1
-    im = Image.new('L', (Wc, Hc), 0); d = ImageDraw.Draw(im)
-    for xr in (Wc * .24, Wc * .72):                                     # wheels
-        xm = int(xr); yb = rows[xm, 1] + 2; r = hb * .30
-        d.ellipse([xr - r, yb - r * .7, xr + r, yb + r * 1.3], fill=255)
-    ra = Image.new('L', (Wc, Hc), 0); dr = ImageDraw.Draw(ra)          # roof rack
-    for x in range(int(Wc * .2), int(Wc * .75), 12):
-        dr.line([(x, rows[x, 0] - 8), (x, rows[x, 0] + 2)], 255, 2)
-    xs_ = list(range(int(Wc * .2), int(Wc * .75), 4)); dr.line([(x, rows[x, 0] - 8) for x in xs_], 255, 2)
-    Wl = _arr(im); Rk = _arr(ra)
-    hub = np.zeros_like(Wl); dh = ImageDraw.Draw(im2 := Image.new('L', (Wc, Hc), 0))
-    for xr in (Wc * .24, Wc * .72):
-        xm = int(xr); yb = rows[xm, 1] + 2; r = hb * .30
-        dh.ellipse([xr - r * .45, yb - r * .7 + r * .55, xr + r * .45, yb + r * .4 + r * .55], fill=255)
-    hub = _arr(im2)
-    I = np.maximum(I, np.maximum(Wl * (1 - .85 * hub), Rk)); Al = np.maximum(Al, np.maximum(Wl, Rk))
-    ys, xs = np.nonzero(Al > .01); y1 = ys.max() + 1
-    c = F.Cut(I[:y1], Al[:y1], (Wc / 2, y1)); c.band = band[:y1] * (Al[:y1] > .5); c.windows = wins
-    nx = int(np.nonzero(col)[0].max()); c.nose = (nx, mid[nx])
-    return c
+        x0 = xa + (xb - xa) * k / nwin + 3 * s; x1 = xa + (xb - xa) * (k + 1) / nwin - 3 * s
+        y0 = top + (bot - top) * .14; y1 = top + (bot - top) * .50
+        dw.rounded_rectangle([x0, y0, x1, y1], radius=3 * s, fill=255); wins.append((int(x0 / s), int(y0 / s), int(x1 / s), int(y1 / s)))
+    Wm = _arr(win) > .5
+    ink[Wm] = .1
+    edge = M - ndimage.binary_erosion(M > .5, iterations=s).astype(np.float32)
+    wedge = ndimage.binary_dilation(Wm, iterations=s) & ~Wm
+    ink = np.maximum(ink, edge); ink[wedge] = 1
+    rack = Image.new('L', (W_, H_), 0); dr = ImageDraw.Draw(rack)
+    dr.line([(L * s * .12, top - 8 * s), (L * s * .80, top - 8 * s)], 255, 2 * s)
+    for x in np.linspace(L * s * .12, L * s * .80, 9): dr.line([(x, top - 8 * s), (x, top + 2 * s)], 255, int(1.5 * s))
+    R = _arr(rack); ink = np.maximum(ink, R); M = np.maximum(M, R)
+    wl = Image.new('L', (W_, H_), 0); dl = ImageDraw.Draw(wl); wi = Image.new('L', (W_, H_), 0); di = ImageDraw.Draw(wi)
+    r = Hb * s * .22
+    for xr in (L * s * .2, L * s * .78):
+        yb = bot + r * .35
+        dl.ellipse([xr - r, yb - r, xr + r, yb + r], fill=255)
+        di.ellipse([xr - r * .62, yb - r * .62, xr + r * .62, yb + r * .62], fill=255)
+        for q in range(8):
+            a_ = math.pi * q / 4; dl.line([(xr, yb), (xr + r * .62 * math.cos(a_), yb + r * .62 * math.sin(a_))], 0, int(1.2 * s))
+    Wl = _arr(wl); Wi = _arr(wi)
+    ink = np.maximum(ink * (1 - Wl), Wl * (1 - .8 * Wi * (1 - _arr(wl.point(lambda v: 255 - v)) * 0)))
+    hub = Wi > .5; ink[hub & (Wl < .5)] = 1
+    M = np.maximum(M, Wl)
+    c = F.Cut(ink, M, (W_ / 2, bot + r * 1.35)).scaled(1 / s)
+    band = band.astype(np.float32)
+    band = np.clip(_resize(band, c.w, c.h), 0, 1)
+    # the eel's head as the nose of the bus
+    I = c.ink.copy(); Al = c.alpha.copy()
+    hx0 = int(L - head.w * .15); hy0 = int(12 + Hb * .55 - head.h * .5)
+    hw = min(head.w, I.shape[1] - hx0); hh_ = min(head.h, I.shape[0] - hy0)
+    ha = head.alpha[:hh_, :hw]
+    I[hy0:hy0 + hh_, hx0:hx0 + hw] = I[hy0:hy0 + hh_, hx0:hx0 + hw] * (1 - ha) + head.ink[:hh_, :hw] * ha
+    Al[hy0:hy0 + hh_, hx0:hx0 + hw] = np.maximum(Al[hy0:hy0 + hh_, hx0:hx0 + hw], ha)
+    band[hy0:hy0 + hh_, hx0:hx0 + hw] *= (1 - ha)
+    out = F.Cut(I, Al, c.anchor); out.band = band * (Al > .5); out.windows = wins
+    out.nose = (hx0 + hw - 2, hy0 + hh_ * .5)
+    return out
 
 
 # ------------------------------------------------------------------ the Bateman 5000

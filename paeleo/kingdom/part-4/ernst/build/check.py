@@ -114,9 +114,10 @@ def main():
     out['red'] = dict(ok=bool(red[~lit].max() < 3) and bool(np.median(red[lit]) > 10), red_px_unlit_max=int(red[~lit].max()), red_px_lit_median=int(np.median(red[lit])))
     inv = json.load(open(os.path.join(ROOT, 'invariants.json')))
     out['level'] = inv.get('loudness'); out['size_bytes'] = inv['size_bytes']; out['size_ok'] = inv['size_bytes'] < 45 * 1024 * 1024
-    out['all_ok'] = all(out[k]['ok'] for k in ('listeners', 'reactions', 'eelman_with_machines', 'patina', 'red')) and \
-        out['level']['lufs_ok'] and out['level']['true_peak_ok'] and out['size_ok']
-    json.dump(out, open(os.path.join(ROOT, 'checks.json'), 'w'), indent=1)
+    out['all_ok'] = bool(all(out[k]['ok'] for k in ('listeners', 'reactions', 'eelman_with_machines', 'patina', 'red')) and \
+        out['level']['lufs_ok'] and out['level']['true_peak_ok'] and out['size_ok'])
+    json.dump(out, open(os.path.join(ROOT, 'checks.json'), 'w'), indent=1,
+              default=lambda o: o.item() if hasattr(o, 'item') else str(o))      # numpy scalars
     print('checks:', {k: (v['ok'] if isinstance(v, dict) and 'ok' in v else v) for k, v in out.items() if k != 'level'}, out['level'])
     for k in ('listeners', 'reactions', 'eelman_with_machines'):
         for x in out[k].get('lines', out[k].get('key_lines', [])):

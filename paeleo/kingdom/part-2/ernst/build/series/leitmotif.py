@@ -182,3 +182,55 @@ def limit(x, ceiling=.89, look=.005):
     L = max(1, int(look * SR))
     g = minimum_filter1d(g, 2 * L + 1); g = uniform_filter1d(g, L)
     return (x * (g[:, None] if x.ndim == 2 else g)).astype(np.float32)
+
+
+# ------------------------------------------------------------------ Part II's additions
+def surface(x, rng=None, level=.05):
+    """a 78 as it sounds: the recording band-limited (100-5000 Hz), a hiss and crackle of the shellac under it, and the
+    slow swish of the groove once a revolution (78 rpm): a 1924 recording heard as a record (carried-over rule 4)"""
+    rng = rng or np.random.default_rng(78); n = len(x); t = np.arange(n) / SR
+    y = filt(filt(x, 'highpass', 100), 'lowpass', 5000)
+    hiss = filt(rng.standard_normal(n).astype(np.float32), 'bandpass', [1500, 7000]) * .35
+    crack = (rng.random(n) < .0009).astype(np.float32) * rng.standard_normal(n).astype(np.float32)
+    crack = filt(crack, 'highpass', 1200) * 2.5
+    swish = (1 + .35 * np.sin(2 * np.pi * (78 / 60) * t)).astype(np.float32)
+    return (y + level * (hiss * swish + crack)).astype(np.float32)
+
+
+def through_wall(x, cutoff):
+    """x heard through a wall: a lowpass whose cutoff (Hz) follows `cutoff`, a per-sample array (or a number), done as
+    a cross-fade between a bank of fixed lowpasses; the wall also takes some level away as it closes"""
+    n = len(x); c = np.broadcast_to(np.asarray(cutoff, np.float32), (n,)).astype(np.float32)
+    bank = [250, 400, 650, 1000, 1600, 2600, 4200]
+    ys = np.stack([filt(x, 'lowpass', f, 2) for f in bank])
+    pos = np.interp(np.log(np.clip(c, bank[0], bank[-1])), np.log(bank), np.arange(len(bank)))
+    k = np.clip(pos.astype(int), 0, len(bank) - 2); u = pos - k
+    y = ys[k, np.arange(n)] * (1 - u) + ys[k + 1, np.arange(n)] * u
+    return (y * (.35 + .65 * (np.log(c / bank[0]) / np.log(bank[-1] / bank[0])))).astype(np.float32)
+
+
+def dial_tone(d):
+    """the North American dial tone (350 + 440 Hz together), as a line carries it: Kingdom Come's chord. The Eelman's
+    glide (196 -> 293.7 Hz) resolves into it a fourth and a fifth below its two tones"""
+    n = int(d * SR); t = np.arange(n) / SR
+    x = (np.sin(2 * np.pi * 350 * t) + np.sin(2 * np.pi * 440 * t)) * .5
+    x = filt(filt(x.astype(np.float32), 'highpass', 300, 2), 'lowpass', 3400, 2)
+    return fade(np.tanh(x * 1.3).astype(np.float32) * .6, .01, .05)
+
+
+def limit_tp(x, ceiling_db=-2.0, look=.004):
+    """a true-peak limiter: the peaks are found on the signal oversampled 4x (as ebur128's true peak is), the gain is
+    the running minimum over the lookahead, smoothed. Stereo or mono float32."""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    from scipy.signal import resample_poly
+    c = 10 ** (ceiling_db / 20)
+    X = x if x.ndim == 2 else x[:, None]
+    pk = np.zeros(len(X), np.float32)
+    for ch in range(X.shape[1]):
+        o = np.abs(resample_poly(X[:, ch].astype(np.float64), 4, 1))[:4 * len(X)]
+        pk = np.maximum(pk, o.reshape(-1, 4).max(1).astype(np.float32))
+    g = np.minimum(1.0, c / np.maximum(pk, 1e-9))
+    L = max(1, int(look * SR))
+    g = minimum_filter1d(g, 2 * L + 1); g = uniform_filter1d(g, L); g = minimum_filter1d(g, L)
+    y = X * g[:, None]
+    return (y if x.ndim == 2 else y[:, 0]).astype(np.float32)

@@ -1,37 +1,37 @@
 {
  "film": "film.mp4",
  "scene": "Kingdom IV \u00b7 The idea with no serial number (held: score frames 0-719)",
- "scene_start_frame": 3068,
- "scene_start_s": 127.8333,
+ "scene_start_frame": 2971,
+ "scene_start_s": 123.7917,
  "scene_frames": 720,
  "scene_frames_in_film": [
-  3068,
-  3787
+  2971,
+  3690
  ],
- "frames_expected": 5661,
- "frames_counted": 5661,
+ "frames_expected": 5550,
+ "frames_counted": 5550,
  "frame_count_ok": true,
- "duration_s": 235.875,
+ "duration_s": 231.25,
  "video": {
   "codec_name": "h264",
   "width": 960,
   "height": 540,
   "r_frame_rate": "24/1",
-  "nb_read_frames": "5661"
+  "nb_read_frames": "5550"
  },
  "audio": {
   "codec_name": "aac",
   "sample_rate": "44100",
   "channels": 2,
-  "duration": "235.875011"
+  "duration": "231.250000"
  },
- "size_bytes": 35428458,
+ "size_bytes": 34767090,
  "size_ok": true,
  "loudness": {
-  "integrated_lufs": -17.3,
-  "true_peak_dbtp": -0.8,
+  "integrated_lufs": -17.2,
+  "true_peak_dbtp": -1.5,
   "lufs_ok": true,
-  "true_peak_ok": false,
+  "true_peak_ok": true,
   "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
  },
  "how": "Meter.frame(f - scene_start_frame, lab[::2, ::2]) for the 720 scene frames only, label rows under the running caption zeroed; sound_report on ffmpeg -ss scene_start_s -t 30 cut from the final film.mp4",
@@ -391,212 +391,212 @@
      "what": "stamp_1",
      "t": 1.0,
      "onset_at": 0.993,
-     "ratio_to_local_median": 10.77,
+     "ratio_to_local_median": 10.14,
      "ok": true
     },
     {
      "what": "stamp_2",
      "t": 2.0,
      "onset_at": 1.991,
-     "ratio_to_local_median": 10.94,
+     "ratio_to_local_median": 10.49,
      "ok": true
     },
     {
      "what": "stamp_3",
      "t": 3.0,
      "onset_at": 2.99,
-     "ratio_to_local_median": 9.74,
+     "ratio_to_local_median": 9.47,
      "ok": true
     },
     {
      "what": "stamp_4",
      "t": 4.0,
      "onset_at": 3.994,
-     "ratio_to_local_median": 7.91,
+     "ratio_to_local_median": 7.74,
      "ok": true
     },
     {
      "what": "stamp_5",
      "t": 5.0,
      "onset_at": 4.992,
-     "ratio_to_local_median": 9.47,
+     "ratio_to_local_median": 9.7,
      "ok": true
     },
     {
      "what": "stamp_6",
      "t": 6.0,
      "onset_at": 5.991,
-     "ratio_to_local_median": 10.65,
+     "ratio_to_local_median": 9.6,
      "ok": true
     },
     {
      "what": "stamp_7",
      "t": 7.0,
      "onset_at": 6.989,
-     "ratio_to_local_median": 7.58,
+     "ratio_to_local_median": 7.29,
      "ok": true
     },
     {
      "what": "stamp_8",
      "t": 8.0,
      "onset_at": 7.993,
-     "ratio_to_local_median": 8.56,
+     "ratio_to_local_median": 7.93,
      "ok": true
     },
     {
      "what": "stamp_9",
      "t": 9.0,
      "onset_at": 8.992,
-     "ratio_to_local_median": 10.97,
+     "ratio_to_local_median": 10.6,
      "ok": true
     },
     {
      "what": "stamp_10",
      "t": 10.0,
      "onset_at": 9.99,
-     "ratio_to_local_median": 10.17,
+     "ratio_to_local_median": 9.71,
      "ok": true
     },
     {
      "what": "stamp_11",
      "t": 11.0,
      "onset_at": 10.995,
-     "ratio_to_local_median": 8.1,
+     "ratio_to_local_median": 7.95,
      "ok": true
     },
     {
      "what": "stamp_12",
      "t": 21.0,
      "onset_at": 20.991,
-     "ratio_to_local_median": 34.9,
+     "ratio_to_local_median": 46.85,
      "ok": true
     },
     {
      "what": "stamp_13",
      "t": 22.0,
      "onset_at": 21.989,
-     "ratio_to_local_median": 8.93,
+     "ratio_to_local_median": 8.96,
      "ok": true
     },
     {
      "what": "stamp_14",
      "t": 23.0,
      "onset_at": 22.994,
-     "ratio_to_local_median": 8.85,
+     "ratio_to_local_median": 7.98,
      "ok": true
     },
     {
      "what": "stamp_15",
      "t": 24.0,
      "onset_at": 23.992,
-     "ratio_to_local_median": 10.12,
+     "ratio_to_local_median": 10.22,
      "ok": true
     },
     {
      "what": "stamp_16",
      "t": 25.0,
      "onset_at": 24.99,
-     "ratio_to_local_median": 10.91,
+     "ratio_to_local_median": 10.19,
      "ok": true
     },
     {
      "what": "stamp_17",
      "t": 26.0,
      "onset_at": 25.995,
-     "ratio_to_local_median": 7.11,
+     "ratio_to_local_median": 7.17,
      "ok": true
     },
     {
      "what": "stamp_18",
      "t": 27.0,
      "onset_at": 26.993,
-     "ratio_to_local_median": 9.02,
+     "ratio_to_local_median": 8.71,
      "ok": true
     },
     {
      "what": "stamp_19",
      "t": 28.0,
      "onset_at": 27.992,
-     "ratio_to_local_median": 9.85,
+     "ratio_to_local_median": 9.7,
      "ok": true
     },
     {
      "what": "stamp_20",
      "t": 29.0,
      "onset_at": 28.99,
-     "ratio_to_local_median": 9.87,
+     "ratio_to_local_median": 9.88,
      "ok": true
     },
     {
      "what": "step_1",
      "t": 1.5,
      "onset_at": 1.498,
-     "ratio_to_local_median": 3.97,
+     "ratio_to_local_median": 3.93,
      "ok": true
     },
     {
      "what": "step_2",
      "t": 2.7,
      "onset_at": 2.694,
-     "ratio_to_local_median": 4.1,
+     "ratio_to_local_median": 3.76,
      "ok": true
     },
     {
      "what": "step_3",
      "t": 3.4,
      "onset_at": 3.396,
-     "ratio_to_local_median": 4.74,
+     "ratio_to_local_median": 4.33,
      "ok": true
     },
     {
      "what": "step_4",
      "t": 4.6,
      "onset_at": 4.598,
-     "ratio_to_local_median": 3.72,
+     "ratio_to_local_median": 3.83,
      "ok": true
     },
     {
      "what": "step_5",
      "t": 5.3,
      "onset_at": 5.294,
-     "ratio_to_local_median": 5.21,
+     "ratio_to_local_median": 5.48,
      "ok": true
     },
     {
      "what": "step_6",
      "t": 6.5,
      "onset_at": 6.496,
-     "ratio_to_local_median": 4.5,
+     "ratio_to_local_median": 4.82,
      "ok": true
     },
     {
      "what": "step_7",
      "t": 7.2,
-     "onset_at": 7.192,
-     "ratio_to_local_median": 4.63,
+     "onset_at": 7.198,
+     "ratio_to_local_median": 4.42,
      "ok": true
     }
    ],
    "no_stamp": {
     "t": 12.0,
     "peak_vs_median_stamp": 0.014,
-    "ratio_to_local_median": 1.37,
+    "ratio_to_local_median": 1.35,
     "ok": true
    },
    "stopped_grid": [
     {
      "t": 13.0,
-     "peak_vs_median_stamp": 0.014,
+     "peak_vs_median_stamp": 0.015,
      "ok": true
     },
     {
      "t": 14.0,
-     "peak_vs_median_stamp": 0.016,
+     "peak_vs_median_stamp": 0.017,
      "ok": true
     },
     {
      "t": 15.0,
-     "peak_vs_median_stamp": 0.018,
+     "peak_vs_median_stamp": 0.019,
      "ok": true
     },
     {
@@ -611,7 +611,7 @@
     },
     {
      "t": 18.0,
-     "peak_vs_median_stamp": 0.013,
+     "peak_vs_median_stamp": 0.012,
      "ok": true
     },
     {
@@ -621,7 +621,7 @@
     },
     {
      "t": 20.0,
-     "peak_vs_median_stamp": 0.018,
+     "peak_vs_median_stamp": 0.019,
      "ok": true
     }
    ]

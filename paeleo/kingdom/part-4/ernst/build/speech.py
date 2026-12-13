@@ -42,6 +42,11 @@ def main(path=None):
     g['gate'] = dict(threshold=0.9, ok=all(v['recall'] >= 0.9 for v in g['per_speaker'].values()))
     g['recogniser'] = 'faster-whisper small.en, int8, CPU, word timestamps; content words = words minus a fixed stop list; digits read as words'
     g['audio'] = os.path.relpath(path, ROOT)
+    stem = os.path.join(ROOT, 'build', 'tmp', 'voices.npz')     # the voices alone, as mixed (written by build_sound)
+    if os.path.exists(stem):
+        z = np.load(stem); vs = CA.speaker_stats(z['x'], int(z['sr']), lines)
+        casting['voices_alone'] = dict(per_speaker={k: vs[k] for k in ('V', 'E')}, gate=CA.gate(vs, 'V', 'E', 1.3),
+                                       note='for comparison only: the same measure on the voice stem before the beds; the gate is the film\'s')
     g['casting'] = casting
     g['transcript'] = text
     s = T['scene_start_s']
