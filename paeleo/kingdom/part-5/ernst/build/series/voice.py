@@ -5,7 +5,7 @@
   recall(said, heard)        -> in-order recall of content words (LCS), with digits read as words
   gate(lines, words)         -> per-speaker and overall recall, matching each line to the recogniser's words by time
 
-A CAST member is {name, voice, speed, fx}. Parts I-VIII keep the Kingdom's double act on the same voices:
+A CAST member is {name, voice, speed, fx, shift}: shift lowers the voice in semitones by slowing it (Part V: the Vulture). Parts I-VIII keep the Kingdom's double act on the same voices:
 the Meteorite Vulture am_santa (slow; am_onyx until pilot round 1, but that is Pugg in the Cyberiad), the Eelman am_puck (quick), and the Super Dogmatizer am_michael on a line."""
 import os, re, hashlib, numpy as np
 from scipy.signal import butter, sosfilt, resample_poly
@@ -49,12 +49,29 @@ def fx_chain(a, fx):
     if fx == 'line':     # on a line: telephone band, a little saturation (the Dogmatizer)
         y = _f(_f(a, 'highpass', 320, 4), 'lowpass', 3300, 4)
         return (np.tanh(y * 2.2) * .7).astype(np.float32)
+    if fx == 'stove':    # a stove: a voice out of an iron box, a 1.9 ms comb, a hollow low-mid body, the top cut
+        d = int(.0019 * SR); y = a.copy(); y[d:] += .45 * a[:-d]
+        y = _f(_f(y, 'highpass', 140), 'lowpass', 5200) + .35 * _f(y, 'bandpass', [380, 900])
+        return (y / (np.abs(y).max() + 1e-9) * .9).astype(np.float32)
+    if fx == 'radio':    # a radio set: 300-3400 Hz, a little saturation and hiss (generic; the series' own voice)
+        y = _f(_f(a, 'highpass', 300, 4), 'lowpass', 3400, 4)
+        y = np.tanh(y * 1.8) * .7
+        y = y + _f(np.random.default_rng(7).standard_normal(len(y)).astype(np.float32), 'bandpass', [2000, 6000]) * .012
+        return y.astype(np.float32)
     return a             # 'dry': close and dry (the Vulture)
+
+
+def shift(a, semitones):
+    """lower (or raise) a voice by playing it slower (or faster), as a tape would: pitch and pace together"""
+    if not semitones: return a
+    from fractions import Fraction
+    fr = Fraction(2 ** (-semitones / 12)).limit_denominator(64)       # -2 st -> 55/49: 12 % longer, 2 st lower
+    return resample_poly(a.astype(np.float64), fr.numerator, fr.denominator).astype(np.float32)
 
 
 def render_line(text, member, slower=False):
     a = speak(text, member['voice'], round(member['speed'] * (.95 if slower else 1.0), 3))
-    return fx_chain(a, member.get('fx', 'dry'))
+    return fx_chain(shift(a, member.get('shift', 0)), member.get('fx', 'dry'))
 
 
 # ---------------------------------------------------------------- the speech gate
@@ -76,6 +93,7 @@ def num_words(n):
     if 1900 <= n < 2100 and n % 100:
         return num_words(n // 100) + num_words(n % 100)
     if n < 1000: return [ONES[n // 100], 'hundred'] + (num_words(n % 100) if n % 100 else [])
+    if n < 1000000: return num_words(n // 1000) + ['thousand'] + (num_words(n % 1000) if n % 1000 else [])
     return [str(n)]
 
 

@@ -93,7 +93,17 @@ MEASURED_BLOCK
 
 ## Known limits
 
-KNOWN_BLOCK
+1. **Number 13 is 52 px tall in the held scene.** That is the score's scale (`n13_h` = 0.09). At that size Doré's Amos and the rust head read as a robed figure on a staff, but not as Amos. His identity rests on the cut from the porch, and on the rust head that is printed at every scale.
+2. **The inserts are enlargements of the 960×540 scene** (the press at 1.6×, the gate at 3×, the Terminus at 4×). They are softer than the engraved line everywhere else, and the Terminus insert is visibly soft.
+3. **A note on the score, which I have not edited.** Its press reaches `down` = 0.50 at full stroke, but its anvil, where the idea lies, is at y = 0.555. So even an ordinary blow would stop above an idea on the anvil, and "stops short" at 0.72 depth is not distinguishable from a full blow by position alone. The film treats `down` as the top of a standing bulb: the bulbs are 23 px tall, so ordinary blows land on them. The moth lies flat on the pulpit's ledge below, and the halted die hangs 30 px above it. The meter passes, but the score's anvil point is not where the film puts the idea (stage.py documents this). A later score might set `down` to the anvil's height minus the idea's.
+4. **The spray's hiss ends at 11.6 s**, although the score's spray runs to 12.0. Broadband noise still sounding at 12.0 counts as an onset against the quiet after it: the meter's flux takes the max within ±0.12 s against the median within ±1 s, and that gave a ratio of 4.4 against the limit of 2. The picture keeps the score's 12.0.
+5. **The casting gate is measured on the film's own audio, inside each speaker's line windows.** The beds under the lines (the press under the machine talk, the 1924 recordings) add a little to the F0 statistics. The pilot's Vulture voice, `am_santa`, inverted the gate. `am_echo`, the first recast, was lower but wider in range than the Eelman, so it failed "range no wider" on the film. `am_liam` passes.
+6. **The recogniser mishears a few words**, for example "year" as "ear". The per-speaker recall is still above 0.9 (see Measured).
+7. **The building passage shows the gallows and the Hoser from 1997**, although they belong to the road passage. Each year adds a stage to the Superstructure only.
+8. **The souls in the queue are the pilot's eel-souls** (Lavater shades on Yarrell eels), each with a drawn diploma. That they read as commuters depends on Part III.
+9. **One paper, one ink is broken twice, on purpose:** the alarm's red in the emergency and the Vulture's grey-green patina in the building passage. `checks.json` measures that the red appears only while the alarm is lit.
+10. **Rights.** The brief says "published in the US before 1931". Typographia (London 1825), Newman's *Moths* (London 1869) and, as in the pilot, Lavater and Yarrell were published in London. They are public domain in the US because every work published before 1931 is. I read the brief's rule as US public-domain status, as the pilot did; if it means US publication strictly, those plates would have to be replaced. The two films (Westinghouse, 1904), the Appletons volumes, Downing, Prescott and the Doré Bible Gallery are US publications.
+11. **No critic has seen this film.** As instructed, no independent critic was run; Judged, not measured lists what a critic should look at.
 
 ## Car 7's driver (for Part V)
 

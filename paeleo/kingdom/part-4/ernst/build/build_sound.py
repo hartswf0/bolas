@@ -10,7 +10,7 @@
 2. Sound pass: rooms are reverbs; cues are synthesised effects; the two 1924 recordings are laid under the lines,
    unfiltered (their surface noise and strums kept), and ducked beneath them; the held scene's sound
    (lib/scene_sound.py, from the Kingdom IV score) is laid in unchanged, with nothing else under it.
-3. Level: -17 LUFS integrated; a lookahead limiter with its ceiling at -2.5 dBFS so the true peak of the AAC in the
+3. Level: -17 LUFS integrated; a lookahead limiter with its ceiling at -3.1 dBFS so the true peak of the AAC in the
    film stays under -1 dBTP (measured on the film by render.py).
 The picture (render.py) reads timing/kingdom.json: nothing is hand-synced."""
 import os, sys, json, math
@@ -31,7 +31,7 @@ DATA = json.load(open(os.path.join(HERE, 'script.json')))
 CAST, SCRIPT = DATA['CAST'], DATA['SCRIPT']
 LINE_WORDS = 'Put your savings in the company stock.'     # the Dogmatizer's one sentence, down the line in the scene
 ROOM = {'card': (0.0, 0.0), 'hill': (0.5, 0.08), 'road': (0.35, 0.05), 'night': (1.3, 0.14), 'line': (0.25, 0.04)}
-CEIL = .75                     # -2.5 dBFS sample peak: room for the AAC's inter-sample overshoot
+CEIL = .70                     # -3.1 dBFS sample peak: room for the AAC's inter-sample overshoot
 
 
 def resolve(spec, lines, d):

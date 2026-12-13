@@ -67,7 +67,7 @@ def conger_strip():
     plate, the first run of the fish from the top (the upper body, before the tail curls under it)"""
     a = np.asarray(F.plate('eel_conger'), np.float32) / 255
     A = F.silhouette(F.levels(a, 1, 99.5), .62, 3)
-    ink = 1 - F.levels(a, 2, 98, 1.5)
+    ink = 1 - F.levels(a, 2, 98, 1.0)
     cols = range(170, 900); rows = 64; out = np.zeros((rows, len(cols)), np.float32)
     for j, x in enumerate(cols):
         ys = np.nonzero(A[:, x])[0]
@@ -80,7 +80,7 @@ def conger_strip():
 
 def _body_thick(u):
     """the body's depth below its back along the line (fraction of the head height): full at the nape, tapering"""
-    return .42 * (1 - u) ** .8 + .07
+    return .58 * (1 - u) ** .9 + .07
 
 
 @functools.lru_cache(None)
@@ -99,15 +99,16 @@ def eelman_line(scale=1.0, mouth=0, eye=True, wave=0.0):
     ink = np.zeros((Hc, Wc), np.float32); al = np.zeros_like(ink)
     head_h = 58 * s                                           # the head (Lavater's shade 2), from brim to chin
     # --- the body: the Conger drawn along the line from the nape (waypoint 3) to the tail (waypoint 8)
-    back = catmull(Q[3:], 40)
+    back = catmull(Q[2:], 40)
     if wave:
         L = np.r_[0, np.cumsum(np.hypot(*np.diff(back, axis=0).T))]; u = L / L[-1]
         d = np.gradient(back, axis=0); nrm = np.stack([-d[:, 1], d[:, 0]], 1) / (np.hypot(d[:, 0], d[:, 1])[:, None] + 1e-9)
         back = back + nrm * (wave * s * np.sin(2 * math.pi * (u * 1.3)) * u)[:, None]
     seg = np.hypot(*np.diff(back, axis=0).T); L = np.r_[0, np.cumsum(seg)]; u = L / L[-1]
     d = np.gradient(back, axis=0); t = d / (np.hypot(d[:, 0], d[:, 1])[:, None] + 1e-9)
-    nrm = np.stack([-t[:, 1], t[:, 0]], 1)                     # points below the back
-    thick = _body_thick(u) * head_h
+    nrm = np.tile([[0.0, 1.0]], (len(back), 1))               # the body hangs straight down from its back, as the
+    u3 = u[40]                                                # Conger lies in its plate; deep at the nape, tapering
+    thick = np.interp(u, [0, u3, .55, 1], [.80, .44, .24, .06]) * head_h
     belly = back + nrm * thick[:, None]
     poly = [tuple(p) for p in back] + [tuple(p) for p in belly[::-1]]
     im = Image.new('L', (Wc, Hc), 0); ImageDraw.Draw(im).polygon(poly, 255); M = _arr(im)
@@ -126,7 +127,7 @@ def eelman_line(scale=1.0, mouth=0, eye=True, wave=0.0):
     if (~filled & (M > .5)).any():
         idx = ndimage.distance_transform_edt(~filled, return_distances=False, return_indices=True)
         body = body[idx[0], idx[1]]
-    body = np.clip(body * 1.05 + .08, 0, 1) * M
+    body = np.clip(ndimage.median_filter(body, 3) * .92 + .05, 0, 1) * M
     ink = np.maximum(ink, body); al = np.maximum(al, M)
     ink = np.maximum(ink, _edge(M, s * .8))                    # the cut edge of the steel
     # --- the head: shade 2 turned to face left, its crown under the hat, its nape on the line's third segment
@@ -134,15 +135,10 @@ def eelman_line(scale=1.0, mouth=0, eye=True, wave=0.0):
     hw = hm.shape[1] * head_h / hm.shape[0]
     head = np.clip(_resize(hm, hw, head_h), 0, 1)
     brim_y = max(Q[0, 1], Q[2, 1]) - 2 * s
-    hx0 = int(Q[0, 0] - .16 * hw); hy0 = int(brim_y - .06 * head_h)
+    hx0 = int(Q[2, 0] - hw + 3 * s); hy0 = int(brim_y - .06 * head_h)
     h_, w_ = head.shape
     sl = (slice(hy0, hy0 + h_), slice(hx0, hx0 + w_))
     al[sl] = np.maximum(al[sl], head); ink[sl] = np.maximum(ink[sl], head)
-    # the neck joins the body: fill the gap between the head's back and the line's nape
-    neck = Image.new('L', (Wc, Hc), 0)
-    ImageDraw.Draw(neck).polygon([tuple(Q[2] + [0, 2 * s]), tuple(Q[3]), tuple(Q[3] + [0, head_h * .45]),
-                                  (hx0 + w_ * .55, hy0 + h_ * .92), (hx0 + w_ * .62, hy0 + h_ * .35)], 255)
-    nk = _arr(neck); ink = np.maximum(ink, nk * .97); al = np.maximum(al, nk)
     # --- the hat: its point is the line's second corner, its brim the first and third
     hat = Image.new('L', (Wc, Hc), 0); dh = ImageDraw.Draw(hat)
     b0 = (Q[0, 0] - 8 * s, Q[0, 1] + 3 * s); b1 = (Q[2, 0] + 10 * s, Q[2, 1] + 5 * s)
@@ -194,29 +190,29 @@ def eelman_pose(scale=1.0, mouth=0, rot=0.0, flip=False, wave=0.0, eye=True):
 
 
 # ------------------------------------------------------------------ the hand, the soapstone, the torch
-GRIP = ((215, 38), (250, 225))          # the lever's axis through the fist in the half-size view of the hand cut
+# the hand of the Buffalo Forge catalogue, scissors along the cuff, the wrist and the fist (plate pixels: the plate file
+# is the catalogue page cropped to the box in forage.py); the lever it held is left behind
+HAND_CUT = [(62, 525), (70, 640), (75, 740), (100, 880), (145, 930), (220, 790), (300, 660), (312, 600), (350, 540),
+            (420, 500), (462, 468), (505, 446), (540, 418), (558, 380), (552, 330), (536, 280), (522, 240), (498, 210),
+            (478, 130), (458, 86), (430, 72), (392, 88), (300, 190), (262, 240), (222, 330), (192, 420), (150, 466),
+            (120, 482)]
+THUMB = (432, 76)          # the top of the fist (the thumb), where the held stick comes out once the hand is turned
 
 
 @functools.lru_cache(None)
 def hand(height=210):
-    """the catalogue hand, turned so that the arm comes in from above (mirrored top to bottom: the cuff up, the fist
-    down, the thumb at the bottom). Anchor: where the held tool leaves the fist at the thumb. .grip: unit vector along
-    the held tool, toward its working end."""
-    poly = [(x - 250, y - 520) for x, y in __import__('forage').HAND_POLY]
-    c = F.cut('hand', poly=[(x + 250, y + 520) for x, y in poly], box=(250, 520, 1000, 1480) and None, height=None, width=None) \
-        if False else None
-    im = F.plate('hand')
-    pm = Image.new('L', im.size, 0); ImageDraw.Draw(pm).polygon(poly, 255)
-    a = np.asarray(im, np.float32) / 255; A = _arr(pm.filter(ImageFilter.GaussianBlur(1.0)))
-    ink = 1 - F.levels(a, 1, 99, 1.0)
-    ink, A = ink[::-1].copy(), A[::-1].copy()                 # cuff up, fist down
+    """the catalogue hand turned over (mirrored top to bottom): the cuff comes in from above, the thumb is lowest and
+    the held tool leaves the fist under it, pointing down. Anchor: that exit point."""
+    im = F.plate('hand'); a = np.asarray(im, np.float32) / 255
+    pm = Image.new('L', im.size, 0); ImageDraw.Draw(pm).polygon(HAND_CUT, 255)
+    A = _arr(pm.filter(ImageFilter.GaussianBlur(.8)))
+    ink = (1 - F.levels(a, 1, 99, 1.0)) * (A > 0)
+    ys, xs = np.nonzero(A > .5); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    ink, A = ink[y0:y1, x0:x1][::-1].copy(), A[y0:y1, x0:x1][::-1].copy()
     sc = height / ink.shape[0]
     I = np.clip(_resize(ink, ink.shape[1] * sc, height), 0, 1); Al = np.clip(_resize(A, A.shape[1] * sc, height), 0, 1)
-    (gx0, gy0), (gx1, gy1) = [(2 * x, ink.shape[0] - 2 * y) for x, y in GRIP]
-    c = F.Cut(I, Al, (gx0 * sc, gy0 * sc))
-    v = np.array([gx0 - gx1, gy0 - gy1], float); c.grip = v / np.hypot(*v)
-    c.fist = (gx1 * sc, gy1 * sc)                             # the other end of the grip, inside the fist
-    return c
+    ex, ey = (THUMB[0] - x0) * sc, ((y1 - 1) - THUMB[1]) * sc
+    return F.Cut(I, Al, (ex, ey - 4 * sc))
 
 
 @functools.lru_cache(None)
@@ -259,7 +255,12 @@ def wall_face_strip(height=150):
     """the face of Fig. 328 (rubble ashlar), as a strip of ink: the plate's front face, levelled; mirrored and
     feather-joined end to end into a long wall (the same plate pasted again, as a builder repeats a course)"""
     im = F.plate('wall'); a = np.asarray(im, np.float32) / 255
-    face = a[175:610, 120:640]                                # the wall's front face and top in the plate
+    # the figure is drawn in oblique projection: its front face is sheared back to the level (courses horizontal, a
+    # shear of 0.36 about x = 230), then only that face is kept, below the cap stones
+    Hh, Ww = a.shape; o = np.ones((Hh + 400, Ww), np.float32)
+    for x in range(Ww):
+        sh = int(round(.36 * (x - 230))); o[sh + 200:sh + 200 + Hh, x] = a[:, x]
+    face = o[548:788, 242:608]
     v = F.levels(face, 2, 98, 1.0)
     sc = height / v.shape[0]; v = np.clip(_resize(v, v.shape[1] * sc, height), 0, 1)
     ov = 30; pieces = [v, v[:, ::-1]] * 6; out = pieces[0]
@@ -271,15 +272,30 @@ def wall_face_strip(height=150):
 
 @functools.lru_cache(None)
 def tpole(height=420):
-    c = F.cut('pole', None, height=height, mode='rect', lo=1, hi=99, gamma=1.0, sharpen=False)
-    ink = c.ink.copy()
-    # keep only the pole and its arms: the guy wire leaving the arms to the right is cleared
-    yy, xx = np.mgrid[0:c.h, 0:c.w]
-    ink[(xx > c.w * .62) & (yy > c.h * .05)] = 0
-    A = ndimage.binary_dilation(ink > .35, iterations=2).astype(np.float32)
-    A = ndimage.binary_fill_holes(A).astype(np.float32)
-    c = F.Cut(np.clip(ink * 1.2, 0, 1), A, (c.w * .30, c.h * .985))
+    """the pole of Fig. 296 with its four cross-arms; the guy wire that leaves its top for the right is scraped out"""
+    im = F.plate('pole'); a = np.asarray(im, np.float32) / 255
+    ink = 1 - F.levels(a, 1, 99, 1.0)
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32)
+    d = E_seg(xx, yy, 108, 28, 252, 132)
+    ink[(d < 4) & (xx > 112)] = 0; ink[(xx > 236) & (yy > 60) & (yy < 140)] = 0
+    ink[yy > a.shape[0] - 20] = 0                                       # the ground line of the figure
+    A = ndimage.binary_fill_holes(ndimage.binary_closing(ink > .3, iterations=3)).astype(np.float32)
+    A = ndimage.binary_dilation(A > .5, iterations=1).astype(np.float32)
+    ys, xs = np.nonzero(A); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    ink, A = ink[y0:y1, x0:x1], A[y0:y1, x0:x1]
+    sc = height / ink.shape[0]
+    I = np.clip(_resize(ink, ink.shape[1] * sc, height), 0, 1); Al = np.clip(_resize(A, A.shape[1] * sc, height), 0, 1)
+    # the pole's foot: the middle of its lowest row of ink
+    xs = np.nonzero(Al[-2] > .5)[0]
+    c = F.Cut(I, Al, (float(xs.mean()) if len(xs) else I.shape[1] / 2, I.shape[0]))
+    tops = np.nonzero(Al[:, int(c.anchor[0])] > .5)[0]
+    c.top = (c.anchor[0], float(tops.min()) if len(tops) else 0.0)
     return c
+
+
+def E_seg(px, py, ax, ay, bx, by):
+    vx, vy = bx - ax, by - ay; u = np.clip(((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy), 0, 1)
+    return np.hypot(px - ax - u * vx, py - ay - u * vy)
 
 
 @functools.lru_cache(None)

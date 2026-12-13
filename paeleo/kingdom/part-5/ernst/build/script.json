@@ -1,0 +1,119 @@
+{
+ "title": "The Mechanical Riverfront Kingdom · Part V · The Stoves (2007-2013)",
+ "note": "The one score of the film (the Cyberiad's script.json): every line, its speaker, its pause, its camera, and the cues written against the lines. build_sound.py speaks and times it; render.py reads the timing. Cameras: see lib/shots.py. 'key' marks a line that gets the listener's reaction close within 1.5 s.",
+ "CAST": {
+  "V": {"name": "The Meteorite Vulture", "voice": "am_echo", "speed": 0.84, "shift": -2, "fx": "dry", "pan": -0.3, "role": "the witness; lower and slower; takes in the law"},
+  "E": {"name": "The Eelman", "voice": "am_puck", "speed": 1.18, "fx": "tin", "pan": 0.3, "role": "the enthusiast; loves every machine, the preventer included"},
+  "R": {"name": "A Radio", "voice": "af_river", "speed": 1.0, "fx": "radio", "pan": 0.15, "role": "the news, plainly: generic, band-limited, the series' own"},
+  "S1": {"name": "Stove One", "voice": "af_heart", "speed": 0.95, "fx": "stove", "pan": -0.55, "chorus": true},
+  "S2": {"name": "Stove Two", "voice": "am_adam", "speed": 0.95, "fx": "stove", "pan": -0.45, "chorus": true},
+  "S3": {"name": "Stove Three", "voice": "bf_emma", "speed": 0.95, "fx": "stove", "pan": -0.35, "chorus": true},
+  "S4": {"name": "Stove Four", "voice": "am_fenrir", "speed": 0.95, "fx": "stove", "pan": -0.25, "chorus": true},
+  "S5": {"name": "Stove Five", "voice": "af_bella", "speed": 0.95, "fx": "stove", "pan": -0.15, "chorus": true},
+  "S6": {"name": "Stove Six", "voice": "bm_daniel", "speed": 0.95, "fx": "stove", "pan": -0.05, "chorus": true},
+  "S7": {"name": "Stove Seven", "voice": "bm_george", "speed": 0.85, "fx": "stove", "pan": 0.05, "chorus": true},
+  "S8": {"name": "Stove Eight", "voice": "af_sarah", "speed": 0.95, "fx": "stove", "pan": 0.15, "chorus": true},
+  "S9": {"name": "Stove Nine", "voice": "am_liam", "speed": 0.95, "fx": "stove", "pan": 0.25, "chorus": true},
+  "S10": {"name": "Stove Ten", "voice": "bf_isabella", "speed": 0.95, "fx": "stove", "pan": 0.35, "chorus": true},
+  "S11": {"name": "Stove Eleven", "voice": "bm_fable", "speed": 0.95, "fx": "stove", "pan": 0.45, "chorus": true},
+  "S12": {"name": "Stove Twelve", "voice": "af_nicole", "speed": 0.95, "fx": "stove", "pan": 0.55, "chorus": true},
+  "F55": {"name": "Furnace Fifty-Five", "voice": "af_kore", "speed": 0.92, "fx": "stove", "pan": 0.2, "chorus": true}
+ },
+ "SCRIPT": [
+  {"shot": "card5", "d": 7.0, "room": "card", "cues": [{"k": "ring", "at": 0.7}]},
+
+  {"shot": "bus", "room": "hill", "tail": 1.2, "cam0": "bus",
+   "cues": [{"k": "radio", "at": 0.0, "to": "end"}, {"k": "bottle", "at": "L0.t1-0.25"}, {"k": "cut", "at": "L2.t1+0.15", "cam": "E"}],
+   "lines": [
+    {"who": "E", "pre": 2.4, "say": "Hold still. I christen you the eelMobile!", "cam": "bus"},
+    {"who": "E", "pre": 0.7, "say": "Blue and white, with my name on its side. Get on! We are going somewhere!", "cam": "Ebus"},
+    {"who": "V", "pre": 0.5, "say": "I am not getting on.", "cam": "V", "key": true},
+    {"who": "E", "pre": 0.35, "say": "Why not?", "cam": "E"},
+    {"who": "V", "pre": 0.5, "say": "It has no engine. Nothing on this hill goes anywhere. Things come up the hill, and they stay.", "cam": "bus"}
+   ]},
+
+  {"shot": "stoves", "room": "hill", "tail": 1.0, "cam0": "row",
+   "cues": [{"k": "seq", "at": 0.0, "to": "end"}, {"k": "pump", "at": "L14.t0-0.6"}, {"k": "cut", "at": "L20.t1+0.15", "cam": "E"}],
+   "lines": [
+    {"who": "S1", "pre": 2.0, "say": "One.", "cam": "row"},
+    {"who": "S2", "pre": 0.55, "say": "Two."},
+    {"who": "S3", "pre": 0.5, "say": "Three."},
+    {"who": "S4", "pre": 0.45, "say": "Four."},
+    {"who": "S5", "pre": 0.4, "say": "Five."},
+    {"who": "S6", "pre": 0.4, "say": "Six."},
+    {"who": "S7", "pre": 0.4, "say": "Seven."},
+    {"who": "S8", "pre": 0.35, "say": "Eight."},
+    {"who": "S9", "pre": 0.35, "say": "Nine."},
+    {"who": "S10", "pre": 0.35, "say": "Ten."},
+    {"who": "S11", "pre": 0.35, "say": "Eleven."},
+    {"who": "S12", "pre": 0.35, "say": "Twelve."},
+    {"who": "E", "pre": 0.8, "say": "One for every number, all the way up to ninety-nine!", "cam": "Erow"},
+    {"who": "V", "pre": 0.5, "say": "They have faces.", "cam": "face"},
+    {"who": "E", "pre": 0.45, "say": "Every stove has a face in its door, and a fire in its belly.", "cam": "face2"},
+    {"who": "V", "pre": 0.5, "say": "What do they burn?", "cam": "V"},
+    {"who": "E", "pre": 0.4, "say": "Whatever comes up the line.", "cam": "Epump"},
+    {"who": "V", "pre": 0.5, "say": "Up out of the ground.", "cam": "pump"},
+    {"who": "E", "pre": 0.4, "say": "Out of the ground, up the line, into the belly. Nothing to carry. It feeds itself!", "cam": "Epump"},
+    {"who": "V", "pre": 0.5, "say": "Then it can stop feeding them, too.", "cam": "V", "key": true},
+    {"who": "E", "pre": 1.4, "say": "Why would it stop?", "cam": "E"}
+   ]},
+
+  {"shot": "driver", "room": "road", "tail": 1.4, "cam0": "road",
+   "cues": [{"k": "jh", "at": 0.0, "to": "end"}, {"k": "climb", "at": "L1.t1+0.2", "to": "L3.t0-0.3"}, {"k": "stick", "at": "L5.t1+0.35"}, {"k": "cut", "at": "L1.t1+0.2", "cam": "climb"}],
+   "lines": [
+    {"who": "V", "pre": 1.6, "say": "That car. Its lamp keeps its own time.", "cam": "road"},
+    {"who": "E", "pre": 0.45, "say": "Car seven! Number Thirteen handed its driver something, and the lamp lit by itself.", "cam": "Eroad"},
+    {"who": "V", "pre": 3.4, "say": "Here comes the driver, with an armful of sticks.", "cam": "climb"},
+    {"who": "V", "pre": 1.0, "say": "The seventh stove is not on the line.", "cam": "feed"},
+    {"who": "E", "pre": 0.4, "say": "Then how will it burn?", "cam": "Efeed"},
+    {"who": "V", "pre": 0.5, "say": "By hand. A stick at a time.", "cam": "feed"},
+    {"who": "S7", "pre": 1.3, "say": "Seven.", "cam": "face7"}
+   ]},
+
+  {"shot": "y2010", "room": "night", "tail": 1.3, "cam0": "news",
+   "cues": [{"k": "build", "at": "L0.t1+2.2", "to": "L0.t1+6.0"}, {"k": "cut", "at": "L0.t1+2.0", "cam": "build"}],
+   "lines": [
+    {"who": "R", "pre": 2.0, "say": "In the Gulf of Mexico, a well has blown out under a drilling rig. Eleven workers were killed. The well is still flowing.", "cam": "news"},
+    {"who": "E", "pre": 6.4, "say": "The builder has made something new.", "cam": "Eprev"},
+    {"who": "V", "pre": 0.5, "say": "What is it for?", "cam": "V"},
+    {"who": "E", "pre": 0.4, "say": "It is a Blowout Preventer. When the ground pushes, it shuts the line. It does exactly what it was built to do.", "cam": "Eprev"},
+    {"who": "V", "pre": 0.6, "say": "Then let us watch it do it.", "cam": "prev"}
+   ]},
+
+  {"shot": "scene", "held": true, "d": 30.0, "room": "night"},
+
+  {"shot": "aftermath", "room": "night", "tail": 1.5, "cam0": "dark",
+   "cues": [{"k": "count", "at": "L0.t1+0.5"}, {"k": "jh", "at": "L8.t1+0.3"}, {"k": "turn", "at": "L8.t1-0.3"}, {"k": "cut", "at": "L5.t1+0.15", "cam": "E"}],
+   "lines": [
+    {"who": "E", "pre": 1.6, "say": "Stoves! Count off!", "cam": "Edark"},
+    {"who": "S7", "pre": 3.9, "say": "Seven.", "cam": "count"},
+    {"who": "E", "pre": 3.2, "say": "Only seven.", "cam": "E"},
+    {"who": "V", "pre": 0.6, "say": "The preventer did exactly what it was built to do. It shut the line.", "cam": "dark"},
+    {"who": "E", "pre": 0.4, "say": "And every fire on the line went out.", "cam": "Edark"},
+    {"who": "V", "pre": 0.6, "say": "It shut the line. It did not shut the ground.", "cam": "seep", "key": true},
+    {"who": "E", "pre": 0.9, "say": "And the seventh?", "cam": "E"},
+    {"who": "V", "pre": 0.5, "say": "Fed by hand. What is fed from the line dies with the line.", "cam": "face7"},
+    {"who": "E", "pre": 0.5, "say": "And what is fed by hand keeps.", "cam": "Edark"},
+    {"who": "V", "pre": 0.8, "say": "As long as somebody keeps feeding it.", "cam": "V"}
+   ]},
+
+  {"shot": "bateman", "room": "night", "tail": 0.6, "cam0": "proj",
+   "cues": [{"k": "film", "at": "L2.t1+0.3", "to": "end"}, {"k": "push", "at": "L2.t1+0.3", "to": "L2.t1+1.8"}, {"k": "cut", "at": "L2.t1+0.3", "cam": "screen"}],
+   "lines": [
+    {"who": "E", "pre": 1.4, "say": "The Bateman Five Thousand! A cinema made of steel.", "cam": "proj"},
+    {"who": "V", "pre": 0.5, "say": "What is it showing?", "cam": "V"},
+    {"who": "E", "pre": 0.4, "say": "Marching. Drill. Crowds.", "cam": "proj"},
+    {"who": "V", "pre": 8.0, "say": "They do not know they are in a battle.", "cam": "screen"},
+    {"who": "V", "pre": 5.5, "say": "Neither do we.", "cam": "screen"}
+   ]},
+
+  {"shot": "furnaces", "room": "night", "tail": 2.4, "cam0": "furn",
+   "cues": [{"k": "count", "at": 0.6, "to": "L0.t0-0.3"}],
+   "lines": [
+    {"who": "F55", "pre": 6.4, "say": "Fifty-five.", "cam": "furn"}
+   ]},
+
+  {"shot": "card6", "d": 6.5, "room": "card", "cues": [{"k": "ring", "at": 0.6}]},
+  {"shot": "end", "d": 16.0, "room": "card"}
+ ]
+}

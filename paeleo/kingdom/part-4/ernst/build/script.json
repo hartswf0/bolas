@@ -2,11 +2,11 @@
  "CAST": {
   "V": {
    "name": "The Meteorite Vulture",
-   "voice": "am_echo",
+   "voice": "am_liam",
    "speed": 0.8,
    "fx": "dry",
    "pan": -0.35,
-   "role": "the skeptic, the witness; lower and slower than the Eelman (casting gate)"
+   "role": "the skeptic, the witness; lower, slower and narrower in pitch than the Eelman (casting gate)"
   },
   "E": {
    "name": "The Eelman",
@@ -34,7 +34,7 @@
   },
   "J": {
    "name": "Second inspector",
-   "voice": "am_liam",
+   "voice": "bm_daniel",
    "speed": 1.0,
    "fx": "line",
    "pan": 0.2,
@@ -449,8 +449,8 @@
     },
     {
      "who": "J",
-     "say": "Where did you get it?",
-     "pre": 0.35,
+     "say": "Who gave it to you?",
+     "pre": 0.8,
      "line": true
     },
     {

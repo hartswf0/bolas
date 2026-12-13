@@ -1,4 +1,4 @@
-"""Kingdom III · Ernst. The ground of the page: paper and ink, the engraved sky, the hill and its field of staked eels
+"""Kingdom III–IV · Ernst (carried from the Part III pilot). The ground of the page: paper and ink, the engraved sky, the hill and its field of staked eels
 (Ashton's Faith in Industry field, after REFERENCE.md), the Mechanical River (a strip of Doré's sea) and its torn seam.
 Paper P: float32 H x W, 1 = white. Everything here is built once per process and cached."""
 import math, functools, numpy as np
