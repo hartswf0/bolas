@@ -225,4 +225,88 @@
    ]
   },
   "K2": {
-   "ok": 
+   "ok": true,
+   "every_figure_seen": 1.0,
+   "left_to_right": 1.0
+  },
+  "K3": {
+   "ok": true,
+   "taken_stays_gone": true,
+   "others_present": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "5": 1.0
+   },
+   "adam_never_moves": 0.0,
+   "light_crosses_the_empty_place": 1.0,
+   "place_stays_empty": true
+  },
+  "K4": {
+   "ok": true,
+   "new_absent_before": true,
+   "new_present_after": 1.0,
+   "times_the_taken_height": 2.21,
+   "stands_in_the_empty_place": true,
+   "on_the_ground": true
+  },
+  "K5": {
+   "ok": true,
+   "onsets": [
+    {
+     "what": "slam",
+     "t": 12.0,
+     "onset_at": 11.993,
+     "ratio_to_local_median": 8.43,
+     "ok": true
+    },
+    {
+     "what": "answered",
+     "t": 21.0,
+     "onset_at": 20.997,
+     "ratio_to_local_median": 10.75,
+     "ok": true
+    },
+    {
+     "what": "hung_up",
+     "t": 24.5,
+     "onset_at": 24.497,
+     "ratio_to_local_median": 8.18,
+     "ok": true
+    },
+    {
+     "what": "bolt_1",
+     "t": 26.0,
+     "onset_at": 25.995,
+     "ratio_to_local_median": 11.35,
+     "ok": true
+    },
+    {
+     "what": "bolt_2",
+     "t": 26.6,
+     "onset_at": 26.598,
+     "ratio_to_local_median": 6.84,
+     "ok": true
+    },
+    {
+     "what": "bolt_3",
+     "t": 27.2,
+     "onset_at": 27.196,
+     "ratio_to_local_median": 12.35,
+     "ok": true
+    },
+    {
+     "what": "bolt_4",
+     "t": 27.8,
+     "onset_at": 27.794,
+     "ratio_to_local_median": 7.82,
+     "ok": true
+    }
+   ],
+   "ring_db": 37.9,
+   "dial_tone_db": 15.6
+  },
+  "all_ok": true
+ }
+}

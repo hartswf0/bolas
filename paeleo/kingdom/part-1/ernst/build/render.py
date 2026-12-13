@@ -13,6 +13,7 @@
                          (speech.py) and each speaker's F0 and rate (series/casting.py) -> speech.json
   4. paperwork           stills/ and contact sheet, narration.txt, sources.json (ledger.py)
 Options: --probe f1,f2,...  render only those frames to build/tmp/probe/;  --no-sound  reuse the timing;
+         --measure-only  measure the rendered film again (from the label masks saved in build/tmp);
          --workers N  (default 2: four swarms share this machine)."""
 import os, sys, json, subprocess, time, math, shutil, re
 import numpy as np
@@ -49,11 +50,11 @@ END_PAGES = [
      ('body', "after Clark Ashton's Mechanical Riverfront Kingdom, Druid Hill, DeKalb County, Georgia."),
      ('body', 'The sculptures, their names and their story are his. This film is a proposal for an adaptation:'),
      ('body', 'it is not his work, it does not show his sculptures, and it is not endorsed by him.'), ('body', ''),
-     ('head', 'The theft'),
-     ('small', 'Told in paraphrase, after published accounts of the Kingdom: an early figure was carried off the hill at night;'),
-     ('small', 'an anonymous caller later said where it was; after it, the figures were built too big to carry.'), ('body', ''),
+     ('head', "The theft, after Clark Ashton's own account (paraphrased)"),
+     ('small', 'One of the early figures was stolen. A woman telephoned to say she knew where it was, and hung up.'),
+     ('small', 'Afterwards everything was built too big to carry away. The caller here is anonymous, a voice on a line.'), ('body', ''),
      ('head', 'Voices (Kokoro-82M, Apache-2.0)'),
-     ('small', 'The star (the Meteorite Vulture, before it fell): am_echo  ·  The caller: af_sarah, on the line'),
+     ('small', 'The star (the Meteorite Vulture, before it fell): {N}  ·  The caller: {C}, on the line'),
      ('small', 'Adam never speaks. He rings once.'), ('body', ''),
      ('head', 'The held scene'), ('small', 'Kingdom I · Adam · score and ekphrasis, frame for frame')],
     [('head', 'Engravings, cut and pasted'),
@@ -134,7 +135,9 @@ def picture(f):
     if name == 'card2': return CD.card('II', 'THE LINE', '1993 – 1995', KINGDOM, t, d), None
     if name == 'end':
         half = d / 2; k = 0 if t < half else 1
-        return CD.end_card(END_PAGES[k], t - k * half, half), None
+        cast = {w: c['voice'] for w, c in st['T']['cast'].items()}          # the credits name the voices the timing used
+        page = [(kind, txt.format(**cast) if '{' in txt else txt) for kind, txt in END_PAGES[k]]
+        return CD.end_card(page, t - k * half, half), None
     if name == 'interlude':
         rgb = st['inter'].frame(t, d)
     elif name == 'scene':
@@ -244,6 +247,34 @@ def loudness(path, ss=None, t=None):
     return dict(integrated_lufs=I, true_peak_dbtp=tp, lra_lu=LRA)
 
 
+def _plain(o):
+    if isinstance(o, np.generic): return o.item()
+    if isinstance(o, np.ndarray): return o.tolist()
+    raise TypeError(type(o))
+
+
+def rows_from_labels():
+    """the Meter rows again from the label masks saved with the frames (build/tmp/labels_*.npz)"""
+    import glob, meter as M
+    m = M.Meter(state()['SN'].score())
+    labs = {}
+    for fn in sorted(glob.glob(os.path.join(TMP, 'labels_*.npz'))):
+        z = np.load(fn); labs.update({int(k[1:]): z[k] for k in z.files})
+    for f in sorted(labs): m.frame(f, labs[f])
+    return m.rows
+
+
+def after_render(film, rows):
+    print('measure ...', flush=True)
+    inv = measure(film, rows)
+    print('  frames', inv['frames_counted'], 'of', inv['frames_expected'], ' all_ok', inv['report'].get('all_ok'),
+          ' size', inv['size_bytes'], ' loudness', inv['loudness'], flush=True)
+    contact(os.path.join(ROOT, 'stills'), os.path.join(ROOT, 'stills', 'contact.jpg'))
+    narration()
+    subprocess.run([sys.executable, os.path.join(HERE, 'speech.py'), film], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, 'ledger.py')], check=True)
+
+
 def measure(film, rows):
     import meter as M
     T = timing(); sc = state()['SN'].score(); s0 = T['scene_start_s']
@@ -266,7 +297,7 @@ def measure(film, rows):
                     'each frame (lib/scene1.py) with rows under the running caption and outside the printed rule zeroed; '
                     'sound_report on ffmpeg -ss scene_start_s -t 30 cut from the final film.mp4'),
                report=rep)
-    json.dump(inv, open(os.path.join(ROOT, 'invariants.json'), 'w'), indent=1)
+    json.dump(inv, open(os.path.join(ROOT, 'invariants.json'), 'w'), indent=1, default=_plain)
     return inv
 
 
@@ -308,20 +339,15 @@ def main():
             t0 = time.time(); rgb, _ = picture(f); s = shot_of(f)
             Image.fromarray(rgb).save(os.path.join(od, f'f{f:05d}_{s["shot"]}.png')); print(f, s['shot'], f'{time.time() - t0:.2f}s')
         return
+    if '--measure-only' in args:                 # re-measure the film already rendered, from its saved label masks
+        after_render(os.path.join(ROOT, 'film.mp4'), rows_from_labels()); return
     workers = int(args[args.index('--workers') + 1]) if '--workers' in args else 2
     t0 = time.time()
     if '--no-sound' not in args:
         subprocess.run([sys.executable, os.path.join(HERE, 'build_sound.py')], check=True)
     print('picture ...', flush=True)
     film, rows = render_film(workers)
-    print('measure ...', flush=True)
-    inv = measure(film, rows)
-    print('  frames', inv['frames_counted'], 'of', inv['frames_expected'], ' all_ok', inv['report'].get('all_ok'),
-          ' size', inv['size_bytes'], ' loudness', inv['loudness'], flush=True)
-    contact(os.path.join(ROOT, 'stills'), os.path.join(ROOT, 'stills', 'contact.jpg'))
-    narration()
-    subprocess.run([sys.executable, os.path.join(HERE, 'speech.py'), film], check=True)
-    subprocess.run([sys.executable, os.path.join(HERE, 'ledger.py')], check=True)
+    after_render(film, rows)
     print(f'done in {time.time() - t0:.0f} s')
 
 

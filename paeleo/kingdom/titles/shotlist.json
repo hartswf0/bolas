@@ -1,0 +1,544 @@
+{
+ "name": "The Mechanical Riverfront Kingdom \u00b7 main titles",
+ "fps": 24,
+ "total_s": 69.417,
+ "sentence": "Beside a road, a hill. On the hill, a man of iron, a vulture that fell, an eel cut from steel, and machines built to open the sky. Every machine does exactly what it was built to do.",
+ "record": {
+  "file": "sources/sound/georgia-railroad_018-066.m4a",
+  "comes_in_at": 1.0,
+  "beat_s": 0.3599,
+  "splice": {
+   "at_beat": 55,
+   "at_s": 20.085,
+   "back_to_s": 13.572,
+   "match": 0.926
+  },
+  "stopped_on_beat_at": 55.439
+ },
+ "parts": {
+  "Prologue": {
+   "part": 0,
+   "name": "Prologue",
+   "film": "../part-0/ernst/film.mp4",
+   "exists": false,
+   "note": "no film yet"
+  },
+  "I": {
+   "part": 1,
+   "name": "I",
+   "film": "../part-1/ernst/film.mp4",
+   "exists": true,
+   "duration": 182.458333,
+   "settled": false,
+   "note": "render log does not end \"done in\" (last: 'TypeError: Object of type bool is not JSON serializable'): interim film",
+   "timing_matches": true
+  },
+  "II": {
+   "part": 2,
+   "name": "II",
+   "film": "../part-2/ernst/film.mp4",
+   "exists": true,
+   "duration": 218.208333,
+   "settled": true,
+   "note": "no render in progress",
+   "timing_matches": true
+  },
+  "III": {
+   "part": 3,
+   "name": "III",
+   "film": "../part-3/ernst/film.mp4",
+   "exists": true,
+   "duration": 233.416667,
+   "settled": true,
+   "note": "no render in progress",
+   "timing_matches": true
+  },
+  "IV": {
+   "part": 4,
+   "name": "IV",
+   "film": "../part-4/ernst/film.mp4",
+   "exists": true,
+   "duration": 230.833333,
+   "settled": true,
+   "note": "no render in progress",
+   "timing_matches": true
+  },
+  "V": {
+   "part": 5,
+   "name": "V",
+   "film": "../part-5/ernst/film.mp4",
+   "exists": true,
+   "duration": 241.625011,
+   "settled": false,
+   "note": "render log does not end \"done in\" (last: \"frames 5799 of 5799  all_ok True  size 23389162  loudness {'\"): interim film",
+   "timing_matches": true
+  }
+ },
+ "title": {
+  "at": 52.417,
+  "pace": 1.1625,
+  "cast_at": 55.439,
+  "exchange": [
+   {
+    "who": "V",
+    "say": "What does it make?",
+    "t0": 58.917,
+    "t1": 60.367
+   },
+   {
+    "who": "E",
+    "say": "Exactly what it was built to.",
+    "t0": 60.817,
+    "t1": 62.25
+   }
+  ],
+  "credit_at": 62.617
+ },
+ "cut": [
+  {
+   "kind": "intro",
+   "f0": 0,
+   "f1": 95,
+   "at": 0.0,
+   "frames": 95
+  },
+  {
+   "kind": "words",
+   "text": "Beside a road, a hill.",
+   "f0": 95,
+   "f1": 166,
+   "at": 3.958,
+   "frames": 71
+  },
+  {
+   "kind": "filler",
+   "id": "P-survey",
+   "part": 0,
+   "part_name": "Prologue",
+   "shows": "the survey sheet",
+   "beats": 6,
+   "f0": 166,
+   "f1": 220,
+   "dur": 2.25,
+   "slot_for": "P-survey",
+   "status": "skipped: Prologue has no film (no film yet); the titles' own roadside fills the slot",
+   "at": 6.917,
+   "frames": 54
+  },
+  {
+   "kind": "filler",
+   "id": "P-road",
+   "part": 0,
+   "part_name": "Prologue",
+   "shows": "the road cutting the hill",
+   "beats": 6,
+   "f0": 220,
+   "f1": 273,
+   "dur": 2.208,
+   "slot_for": "P-road",
+   "status": "skipped: Prologue has no film (no film yet); the titles' own roadside fills the slot",
+   "at": 9.167,
+   "frames": 53
+  },
+  {
+   "kind": "words",
+   "text": "On the hill, a man of iron,",
+   "f0": 273,
+   "f1": 340,
+   "at": 11.375,
+   "frames": 67
+  },
+  {
+   "kind": "shot",
+   "id": "I-adam",
+   "part": 1,
+   "part_name": "I",
+   "shows": "Adam in the headlights: the lamp at his feet, the iron man lit (cam adamlit)",
+   "beats": 6,
+   "f0": 340,
+   "f1": 394,
+   "dur": 2.25,
+   "slot_for": "I-adam",
+   "film": "../part-1/ernst/film.mp4",
+   "film_time": 51.883,
+   "anchor": [
+    "adam",
+    "line",
+    "1",
+    "0.5"
+   ],
+   "status": "adam line 1 +0.50 [interim film]",
+   "at": 14.167,
+   "frames": 54
+  },
+  {
+   "kind": "words",
+   "text": "a vulture that fell,",
+   "f0": 394,
+   "f1": 464,
+   "at": 16.417,
+   "frames": 70
+  },
+  {
+   "kind": "shot",
+   "id": "I-fall",
+   "part": 1,
+   "part_name": "I",
+   "shows": "the Vulture falling as a star across the Metal Men and landing",
+   "beats": 6,
+   "f0": 464,
+   "f1": 515,
+   "dur": 2.125,
+   "slot_for": "I-fall",
+   "film": "../part-1/ernst/film.mp4",
+   "film_time": 136.347,
+   "anchor": [
+    "fall",
+    "cue",
+    "fall",
+    "0.6"
+   ],
+   "status": "fall cue fall +0.60 [interim film]",
+   "at": 19.333,
+   "frames": 51
+  },
+  {
+   "kind": "words",
+   "text": "an eel cut from steel,",
+   "f0": 515,
+   "f1": 587,
+   "at": 21.458,
+   "frames": 72
+  },
+  {
+   "kind": "shot",
+   "id": "II-torch",
+   "part": 2,
+   "part_name": "II",
+   "shows": "the torch drawing the line on the plate",
+   "beats": 6,
+   "f0": 587,
+   "f1": 636,
+   "dur": 2.042,
+   "slot_for": "II-torch",
+   "film": "../part-2/ernst/film.mp4",
+   "film_time": 42.5,
+   "anchor": [
+    "scene",
+    "at",
+    "None",
+    "10.5"
+   ],
+   "status": "scene at +10.50",
+   "at": 24.458,
+   "frames": 49
+  },
+  {
+   "kind": "shot",
+   "id": "II-eel",
+   "part": 2,
+   "part_name": "II",
+   "shows": "the eel lifting off the plate",
+   "beats": 6,
+   "f0": 636,
+   "f1": 688,
+   "dur": 2.167,
+   "slot_for": "II-eel",
+   "film": "../part-2/ernst/film.mp4",
+   "film_time": 51.4,
+   "anchor": [
+    "scene",
+    "at",
+    "None",
+    "19.4"
+   ],
+   "status": "scene at +19.40",
+   "at": 26.5,
+   "frames": 52
+  },
+  {
+   "kind": "words",
+   "text": "and machines built to open the sky.",
+   "f0": 688,
+   "f1": 758,
+   "at": 28.667,
+   "frames": 70
+  },
+  {
+   "kind": "shot",
+   "id": "III-saw",
+   "part": 3,
+   "part_name": "III",
+   "shows": "the Sky Saw turning, cutting the sky",
+   "beats": 6,
+   "f0": 758,
+   "f1": 812,
+   "dur": 2.25,
+   "slot_for": "III-saw",
+   "film": "../part-3/ernst/film.mp4",
+   "film_time": 29.008,
+   "anchor": [
+    "machines",
+    "cue",
+    "saw",
+    "0.8"
+   ],
+   "status": "machines cue saw +0.80",
+   "at": 31.583,
+   "frames": 54
+  },
+  {
+   "kind": "shot",
+   "id": "III-souls",
+   "part": 3,
+   "part_name": "III",
+   "shows": "the souls rising in step, the congregation under the opening sky",
+   "beats": 6,
+   "f0": 812,
+   "f1": 866,
+   "dur": 2.25,
+   "slot_for": "III-souls",
+   "film": "../part-3/ernst/film.mp4",
+   "film_time": 105.975,
+   "anchor": [
+    "scene",
+    "at",
+    "None",
+    "8.1"
+   ],
+   "status": "scene at +8.10",
+   "at": 33.833,
+   "frames": 54
+  },
+  {
+   "kind": "words",
+   "text": "Every machine does exactly",
+   "f0": 866,
+   "f1": 934,
+   "at": 36.083,
+   "frames": 68
+  },
+  {
+   "kind": "shot",
+   "id": "IV-super",
+   "part": 4,
+   "part_name": "IV",
+   "shows": "the Superstructure: booms, boiler, press and the Terminus column",
+   "beats": 6,
+   "f0": 934,
+   "f1": 985,
+   "dur": 2.125,
+   "slot_for": "IV-super",
+   "film": "../part-4/ernst/film.mp4",
+   "film_time": 64.7,
+   "anchor": [
+    "machine",
+    "at",
+    "None",
+    "3.2"
+   ],
+   "status": "machine at +3.20",
+   "at": 38.917,
+   "frames": 51
+  },
+  {
+   "kind": "shot",
+   "id": "IV-lamps",
+   "part": 4,
+   "part_name": "IV",
+   "shows": "the broadcast running again: the hose, the Terminus, the lamps relighting on the river",
+   "beats": 6,
+   "f0": 985,
+   "f1": 1037,
+   "dur": 2.167,
+   "slot_for": "IV-lamps",
+   "film": "../part-4/ernst/film.mp4",
+   "film_time": 144.275,
+   "anchor": [
+    "scene",
+    "at",
+    "None",
+    "20.9"
+   ],
+   "status": "scene at +20.90",
+   "at": 41.042,
+   "frames": 52
+  },
+  {
+   "kind": "shot",
+   "id": "IV-car7",
+   "part": 4,
+   "part_name": "IV",
+   "shows": "car 7 with the moth, its lamp on its own time",
+   "beats": 6,
+   "f0": 1037,
+   "f1": 1091,
+   "dur": 2.25,
+   "slot_for": "IV-car7",
+   "film": "../part-4/ernst/film.mp4",
+   "film_time": 187.436,
+   "anchor": [
+    "aftermath",
+    "line",
+    "11",
+    "0.05"
+   ],
+   "status": "aftermath line 11 +0.05",
+   "at": 43.208,
+   "frames": 54
+  },
+  {
+   "kind": "words",
+   "text": "what it was built to do.",
+   "f0": 1091,
+   "f1": 1161,
+   "at": 45.458,
+   "frames": 70
+  },
+  {
+   "kind": "shot",
+   "id": "V-row",
+   "part": 5,
+   "part_name": "V",
+   "shows": "the stoves in a row, fires in their bellies, counted up the line",
+   "beats": 6,
+   "f0": 1161,
+   "f1": 1213,
+   "dur": 2.167,
+   "slot_for": "V-row",
+   "film": "../part-5/ernst/film.mp4",
+   "film_time": 39.651,
+   "anchor": [
+    "stoves",
+    "line",
+    "12",
+    "-3.0"
+   ],
+   "status": "stoves line 12 -3.00 [interim film]",
+   "at": 48.375,
+   "frames": 52
+  },
+  {
+   "kind": "shot",
+   "id": "V-face",
+   "part": 5,
+   "part_name": "V",
+   "shows": "a stove with a face in its door",
+   "beats": 5,
+   "f0": 1213,
+   "f1": 1258,
+   "dur": 1.875,
+   "slot_for": "V-face",
+   "film": "../part-5/ernst/film.mp4",
+   "film_time": 45.61,
+   "anchor": [
+    "stoves",
+    "line",
+    "13",
+    "0.1"
+   ],
+   "status": "stoves line 13 +0.10 [interim film]",
+   "at": 50.542,
+   "frames": 45
+  },
+  {
+   "kind": "title",
+   "f0": 1258,
+   "f1": 1666,
+   "pace": 1.1625,
+   "cast_at": 55.439,
+   "at": 52.417,
+   "frames": 408
+  }
+ ],
+ "shots": [
+  {
+   "part": "I",
+   "film": "../part-1/ernst/film.mp4",
+   "film_time": 51.883,
+   "duration": 2.25,
+   "at": 14.167,
+   "shows": "Adam in the headlights: the lamp at his feet, the iron man lit (cam adamlit)"
+  },
+  {
+   "part": "I",
+   "film": "../part-1/ernst/film.mp4",
+   "film_time": 136.347,
+   "duration": 2.125,
+   "at": 19.333,
+   "shows": "the Vulture falling as a star across the Metal Men and landing"
+  },
+  {
+   "part": "II",
+   "film": "../part-2/ernst/film.mp4",
+   "film_time": 42.5,
+   "duration": 2.042,
+   "at": 24.458,
+   "shows": "the torch drawing the line on the plate"
+  },
+  {
+   "part": "II",
+   "film": "../part-2/ernst/film.mp4",
+   "film_time": 51.4,
+   "duration": 2.167,
+   "at": 26.5,
+   "shows": "the eel lifting off the plate"
+  },
+  {
+   "part": "III",
+   "film": "../part-3/ernst/film.mp4",
+   "film_time": 29.008,
+   "duration": 2.25,
+   "at": 31.583,
+   "shows": "the Sky Saw turning, cutting the sky"
+  },
+  {
+   "part": "III",
+   "film": "../part-3/ernst/film.mp4",
+   "film_time": 105.975,
+   "duration": 2.25,
+   "at": 33.833,
+   "shows": "the souls rising in step, the congregation under the opening sky"
+  },
+  {
+   "part": "IV",
+   "film": "../part-4/ernst/film.mp4",
+   "film_time": 64.7,
+   "duration": 2.125,
+   "at": 38.917,
+   "shows": "the Superstructure: booms, boiler, press and the Terminus column"
+  },
+  {
+   "part": "IV",
+   "film": "../part-4/ernst/film.mp4",
+   "film_time": 144.275,
+   "duration": 2.167,
+   "at": 41.042,
+   "shows": "the broadcast running again: the hose, the Terminus, the lamps relighting on the river"
+  },
+  {
+   "part": "IV",
+   "film": "../part-4/ernst/film.mp4",
+   "film_time": 187.436,
+   "duration": 2.25,
+   "at": 43.208,
+   "shows": "car 7 with the moth, its lamp on its own time"
+  },
+  {
+   "part": "V",
+   "film": "../part-5/ernst/film.mp4",
+   "film_time": 39.651,
+   "duration": 2.167,
+   "at": 48.375,
+   "shows": "the stoves in a row, fires in their bellies, counted up the line"
+  },
+  {
+   "part": "V",
+   "film": "../part-5/ernst/film.mp4",
+   "film_time": 45.61,
+   "duration": 1.875,
+   "at": 50.542,
+   "shows": "a stove with a face in its door"
+  }
+ ]
+}

@@ -50,6 +50,12 @@ def poly2(pts, width, shape=(H2, W2)):
     out[y0:y1, x0:x1] = np.clip(width / 2 + .5 - best, 0, 1); return out
 
 
+def curve2(ys, width):
+    """an anti-aliased ink line along y = ys[x] (one value per column of the 2x world)"""
+    dy = np.gradient(ys); d = np.abs(YY2 - ys[None, :]) / np.sqrt(1 + dy[None, :] ** 2)
+    return np.clip(width / 2 + .5 - d, 0, 1).astype(np.float32)
+
+
 def view(P2, rect, out=(W, H)):
     """the camera: a rectangle (x0, y0, x1, y1) in frame (960) coordinates, cut from a 2x world"""
     x0, y0, x1, y1 = rect
@@ -123,7 +129,7 @@ def night_world():
     hill = inside & (YY2 < 900)
     hat = E.hatch(np.full((H2, W2), .42, np.float32), 168, 5.0, xx=XX2, yy=YY2 + 6 * np.sin(XX2 / 90))
     P[hill] = np.minimum(1 - hat[hill] * .8, .9)
-    crest = poly2(np.stack([np.arange(0, W2, 6), prof[::6]], 1), 3.2)
+    crest = curve2(prof, 3.2)
     P = np.minimum(P, 1 - crest)
     # the path for feet: two rows of dots at the rise's foot
     rng = np.random.default_rng(7); dots = np.zeros((H2, W2), np.float32)
@@ -224,7 +230,7 @@ def ft_y(ft): return 420.0 - (ft - 972) * 10.8
 
 def hill_y(x):
     """the hill's profile above the cut (frame coordinates): 997 at x = 520"""
-    return CUT_TOP - (CUT_TOP - ft_y(997)) * np.exp(-((x - 520) / 235.0) ** 2.2)
+    return CUT_TOP - (CUT_TOP - ft_y(997)) * np.exp(-(np.abs(x - 520) / 235.0) ** 2.2)
 
 
 STAKE_X = (232.0, 806.0)
@@ -243,7 +249,7 @@ def section_world():
     hat = E.hatch(np.full((H2, W2), .35, np.float32), 90, 6.0, xx=XX2, yy=YY2)
     P[hill] = 1 - hat[hill] * .5
     P[(YY2 >= CUT_TOP * 2) & (YY2 < ROAD_TOP_S * 2)] = 1.0
-    P = np.minimum(P, 1 - poly2(np.stack([np.arange(0, W2, 4), prof[::4]], 1), 3.4))
+    P = np.minimum(P, 1 - curve2(prof, 3.4))
     # the contours that are left, as datum lines across the hill, numbered at the left
     ink = np.zeros((H2, W2), np.float32)
     for ft in (984, 988, 992, 996):

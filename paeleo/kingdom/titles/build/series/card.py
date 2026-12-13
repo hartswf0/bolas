@@ -553,6 +553,7 @@ def _iron(text):
         for k in range(1, len(words)):
             a, b = ' '.join(words[:k]), ' '.join(words[k:])
             w_ = max(d.textlength(a, font=font('serif_b', 64)), d.textlength(b, font=font('serif_b', 64)))
+            w_ = w_ * (.8 if a.endswith(',') else 1.0)                # a break after a comma reads as the phrase does
             if best is None or w_ < best[0]: best = (w_, [a, b])
         lines = best[1]
     px = min(fit(l, 'serif_b', 72, 740) for l in lines)

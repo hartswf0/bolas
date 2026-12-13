@@ -160,6 +160,8 @@ def shot_forge(sh, t):
         u = t / 6.0
         pg, mp, sx = forge_page((40 + 90 * u, 230 + 40 * u, 1790 - 30 * u, 1214 + 23 * u), wash=.5)
         forge_fire(pg, mp, sx, t)
+        X, Y = mp(1150, 1160)                             # the man being made, standing at the hearth, not yet lit by anything but the fire
+        al = I.paste(pg.P, pg.R, I.iron_man(0, int(round(560 * sx))), X, Y); pg.N = pg.N * (1 - al) + .6 * al
         for h in hits:                                    # the hammer on the anvil: a spray at each blow
             if h <= t < h + .25:
                 ax, ay = mp(*ANVIL); sparks(pg, ax, ay - 40 * sx, t, seed=int(h * 100), n=18, length=120 * sx, k=1.8 * (1 - (t - h) / .25))
@@ -274,8 +276,9 @@ def shot_men(sh, t):
 
 
 TOWERS = [  # (kind, x, scale, from, to as fractions of the grow cue)
-    ('derrick', 820.0, 1.0, 0.00, .45), ('giant', 905.0, 1.05, .15, .55), ('crane', 330.0, 1.0, .25, .70),
-    ('giant', 60.0, 1.2, .40, .80), ('giant', 700.0, .9, .55, .95), ('derrick', 245.0, .8, .65, 1.0)]
+    ('derrick', 820.0, 1.0, 0.00, .45), ('giant', 868.0, 1.05, .15, .55), ('crane', 330.0, 1.0, .25, .70),
+    ('giant', 112.0, 1.2, .40, .80), ('giant', 700.0, .9, .55, .95), ('derrick', 245.0, .8, .65, 1.0)]
+# every tower is wholly inside the printed rule (what is named is wholly in frame: 'Every tower on that hill')
 
 
 @functools.lru_cache(None)

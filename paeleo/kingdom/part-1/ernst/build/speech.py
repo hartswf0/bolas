@@ -37,10 +37,13 @@ def casting(path, lines, T):
         L = [l for l in lines if l['who'] == who]
         xs = [V.render_line(l['say'], c) for l in L]; x = np.concatenate(xs)
         alone[who] = dict(CA.f0_stats(x, sr), words_per_s=CA.rate(' '.join(l['say'] for l in L), len(x) / sr), voice=c['voice'], speed=c['speed'], fx=c['fx'])
+        if c['fx'] == 'line':                  # the telephone band (320-3300 Hz) takes the fundamental away: measure the voice before it
+            xd = np.concatenate([V.render_line(l['say'], dict(c, fx='dry')) for l in L])
+            alone[who]['before_line_fx'] = CA.f0_stats(xd, sr)
     N = [l['say'] for l in lines if l['who'] == 'N']
-    ee = V.render_line(' '.join(N[:6]), dict(voice='am_puck', speed=1.06, fx='tin'))
-    eel = dict(CA.f0_stats(ee, sr), words_per_s=CA.rate(' '.join(N[:6]), len(ee) / sr), voice='am_puck', speed=1.06, fx='tin',
-               note="the series' Eelman (Part III pilot casting) saying the star's first six lines; he does not appear in Part I")
+    ee = np.concatenate([V.render_line(t, dict(voice='am_puck', speed=1.06, fx='tin')) for t in N])
+    eel = dict(CA.f0_stats(ee, sr), words_per_s=CA.rate(' '.join(N), len(ee) / sr), voice='am_puck', speed=1.06, fx='tin',
+               note="the series' Eelman (Part III pilot casting) saying every one of the star's lines, one line at a time, as the star does; he does not appear in Part I")
     v = alone['N']
     chk = dict(lower=v['median'] < eel['median'], range_no_wider=v['iqr'] <= eel['iqr'], rate_ratio=round(eel['words_per_s'] / v['words_per_s'], 2))
     chk['rate_ok'] = chk['rate_ratio'] >= 1.3; chk['ok'] = chk['lower'] and chk['range_no_wider'] and chk['rate_ok']

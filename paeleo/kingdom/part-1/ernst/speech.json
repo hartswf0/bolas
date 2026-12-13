@@ -1,8 +1,8 @@
 {
  "per_speaker": {
   "N": {
-   "recovered": 80,
-   "content_words": 82,
+   "recovered": 81,
+   "content_words": 83,
    "recall": 0.976
   },
   "C": {
@@ -12,8 +12,8 @@
   }
  },
  "overall": {
-  "recovered": 82,
-  "content_words": 84,
+  "recovered": 83,
+  "content_words": 85,
   "recall": 0.976
  },
  "lines": [
@@ -21,13 +21,13 @@
    "who": "N",
    "t0": 8.6,
    "say": "Before I fell, I was a star.",
-   "heard": "I fell, I was a star.",
+   "heard": "Before I fell, I was a star.",
    "content_words": 3,
-   "recovered_in_order": 2
+   "recovered_in_order": 3
   },
   {
    "who": "N",
-   "t0": 12.01,
+   "t0": 12.1,
    "say": "Every night I watched this hill, and the road below it.",
    "heard": "Every night I watched this hill and the road below it.",
    "content_words": 6,
@@ -35,31 +35,31 @@
   },
   {
    "who": "N",
-   "t0": 16.49,
+   "t0": 16.44,
    "say": "The cars ran past it all night long, like a river.",
-   "heard": "The cars ran past it all night long, like a river.",
+   "heard": "The cars ran past it all night long like a river.",
    "content_words": 7,
    "recovered_in_order": 7
   },
   {
    "who": "N",
-   "t0": 21.43,
+   "t0": 21.05,
    "say": "Nobody on the road looked up at the hill.",
-   "heard": "Nobody on the road looked up at this hill.",
+   "heard": "Nobody on the road looked up at the hills.",
    "content_words": 4,
-   "recovered_in_order": 4
+   "recovered_in_order": 3
   },
   {
    "who": "N",
-   "t0": 27.63,
+   "t0": 27.72,
    "say": "In nineteen eighty-nine, the builder made a man out of iron.",
-   "heard": "In 1989, the builder made a man out of iron,",
+   "heard": "In 1989, the builder made a man out of",
    "content_words": 8,
-   "recovered_in_order": 8
+   "recovered_in_order": 7
   },
   {
    "who": "N",
-   "t0": 34.34,
+   "t0": 34.38,
    "say": "Flat, and riveted, and the size of a man.",
    "heard": "flat and riveted and the size of a man.",
    "content_words": 4,
@@ -67,7 +67,7 @@
   },
   {
    "who": "N",
-   "t0": 39.65,
+   "t0": 39.61,
    "say": "His name was Adam.",
    "heard": "His name was Adam.",
    "content_words": 2,
@@ -75,7 +75,7 @@
   },
   {
    "who": "N",
-   "t0": 46.05,
+   "t0": 45.88,
    "say": "He was set up on the hill, facing the road.",
    "heard": "He was set up on the hill facing the road.",
    "content_words": 4,
@@ -83,47 +83,47 @@
   },
   {
    "who": "N",
-   "t0": 51.69,
-   "say": "He wanted to be seen.",
-   "heard": "he wanted to be sane",
-   "content_words": 2,
-   "recovered_in_order": 1
-  },
-  {
-   "who": "N",
-   "t0": 54.45,
-   "say": "And every car that passed saw him, for a moment.",
-   "heard": "every car that passed saw him for a moment",
-   "content_words": 5,
-   "recovered_in_order": 5
-  },
-  {
-   "who": "N",
-   "t0": 60.44,
-   "say": "Then came the Metal Men, one by one.",
-   "heard": "came the metal men one by one",
+   "t0": 51.38,
+   "say": "He wanted the cars to see him.",
+   "heard": "He wanted the cars to see him,",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "N",
-   "t0": 65.82,
+   "t0": 54.55,
+   "say": "And every car that passed saw him, for a moment.",
+   "heard": "and every car that passed saw him for a moment.",
+   "content_words": 5,
+   "recovered_in_order": 5
+  },
+  {
+   "who": "N",
+   "t0": 60.23,
+   "say": "Then came the Metal Men, one by one.",
+   "heard": "Then came the metal men one by one,",
+   "content_words": 3,
+   "recovered_in_order": 3
+  },
+  {
+   "who": "N",
+   "t0": 65.47,
    "say": "Each of them the size of a man.",
-   "heard": "of them the size of a man",
+   "heard": "each of them the size of a man,",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "N",
-   "t0": 70.13,
+   "t0": 69.76,
    "say": "And anything the size of a man can be carried.",
-   "heard": "anything the size of a man can be carried.",
+   "heard": "and anything the size of a man can be carried.",
    "content_words": 4,
    "recovered_in_order": 4
   },
   {
    "who": "C",
-   "t0": 96.83,
+   "t0": 96.33,
    "say": "I know where he is.",
    "heard": "I know where he is.",
    "content_words": 2,
@@ -131,7 +131,7 @@
   },
   {
    "who": "N",
-   "t0": 107.73,
+   "t0": 107.23,
    "say": "After that night, the builder made nothing a man could carry.",
    "heard": "After that night, the builder made nothing a man could carry.",
    "content_words": 8,
@@ -139,15 +139,15 @@
   },
   {
    "who": "N",
-   "t0": 112.9,
+   "t0": 112.51,
    "say": "What can be carried away, will be.",
-   "heard": "What can be carried away will be.",
+   "heard": "So what can be carried away will be.",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "N",
-   "t0": 116.22,
+   "t0": 115.73,
    "say": "So build it bigger than the hands that would take it.",
    "heard": "So build it bigger than the hands that would take it.",
    "content_words": 5,
@@ -155,7 +155,7 @@
   },
   {
    "who": "N",
-   "t0": 122.68,
+   "t0": 122.09,
    "say": "Every tower on that hill was born that night.",
    "heard": "Every tower on that hill was born that night.",
    "content_words": 5,
@@ -163,17 +163,17 @@
   },
   {
    "who": "N",
-   "t0": 128.98,
+   "t0": 128.19,
    "say": "I watched it grow for years. I wanted to see how it ends.",
-   "heard": "I watched it grow for years. I wanted to see how it ends.",
+   "heard": "I watched it grow for years. I wanted to see how it ends",
    "content_words": 6,
    "recovered_in_order": 6
   },
   {
    "who": "N",
-   "t0": 134.3,
+   "t0": 133.46,
    "say": "So I came down.",
-   "heard": "So I came down.",
+   "heard": "I came down",
    "content_words": 2,
    "recovered_in_order": 2
   }
@@ -183,38 +183,114 @@
   "ok": true
  },
  "recogniser": "faster-whisper small.en, int8, CPU, word timestamps; content words = words minus a fixed stop list; digits read as words",
- "audio": "build/tmp/kingdom.wav",
- "transcript": "Before I fell, I was a star. Every night I watched this hill and the road below it. The cars ran past it all night long, like a river. Nobody on the road looked up at this hill. In 1989, the builder made a man out of iron, flat and riveted and the size of a man. His name was Adam. He was set up on the hill facing the road. he wanted to be sane in every car that passed saw him for a moment then came the metal men one by one each of them the size of a man and anything the size of a man can be carried. I I know where he is. After that night, the builder made nothing a man could carry. What can be carried away will be. So build it bigger than the hands that would take it. Every tower on that hill was born that night. I watched it grow for years. I wanted to see how it ends. So I came down. liiiiiiiiiii",
+ "audio": "film.mp4",
+ "transcript": "Before I fell, I was a star. Every night I watched this hill and the road below it. The cars ran past it all night long like a river. Nobody on the road looked up at the hills. In 1989, the builder made a man out of irons, flat and riveted and the size of a man. His name was Adam. He was set up on the hill facing the road. He wanted the cars to see him, and every car that passed saw him for a moment. Then came the metal men one by one, each of them the size of a man, and anything the size of a man can be carried. I I know where he is. After that night, the builder made nothing a man could carry. So what can be carried away will be. So build it bigger than the hands that would take it. Every tower on that hill was born that night. I watched it grow for years. I wanted to see how it ends so I came down That's not proper enough, that's what he's going to do. He's going to do my best.",
  "words_heard_inside_held_scene": [
   [
    "I",
-   95.58,
-   96.98
+   95.08,
+   96.48
   ],
   [
    "I",
-   96.98,
-   96.98
+   96.48,
+   96.48
   ],
   [
    "know",
-   96.98,
-   97.14
+   96.48,
+   96.64
   ],
   [
    "where",
-   97.14,
-   97.36
+   96.64,
+   96.86
   ],
   [
    "he",
-   97.36,
-   97.58
+   96.86,
+   97.08
   ],
   [
    "is.",
-   97.58,
-   97.98
+   97.08,
+   97.48
   ]
- ]
+ ],
+ "casting": {
+  "film": {
+   "C": {
+    "median": null,
+    "p25": null,
+    "p75": null,
+    "iqr": null,
+    "voiced": 0.0,
+    "words_per_s": 4.15,
+    "speech_s": 1.21,
+    "lines": 1
+   },
+   "N": {
+    "median": 118.2,
+    "p25": 107.3,
+    "p75": 141.3,
+    "iqr": 34.0,
+    "voiced": 0.276,
+    "words_per_s": 3.02,
+    "speech_s": 56.55,
+    "lines": 19
+   }
+  },
+  "voices_alone": {
+   "N": {
+    "median": 117.2,
+    "p25": 106.2,
+    "p75": 141.4,
+    "iqr": 35.2,
+    "voiced": 0.346,
+    "words_per_s": 3.02,
+    "voice": "am_liam",
+    "speed": 0.8,
+    "fx": "dry"
+   },
+   "C": {
+    "median": 258.0,
+    "p25": 199.9,
+    "p75": 293.8,
+    "iqr": 93.9,
+    "voiced": 0.461,
+    "words_per_s": 4.15,
+    "voice": "af_sarah",
+    "speed": 0.9,
+    "fx": "line",
+    "before_line_fx": {
+     "median": 213.0,
+     "p25": 198.9,
+     "p75": 279.3,
+     "iqr": 80.4,
+     "voiced": 0.548
+    }
+   }
+  },
+  "eelman_reference": {
+   "median": 123.0,
+   "p25": 108.5,
+   "p75": 141.2,
+   "iqr": 32.7,
+   "voiced": 0.328,
+   "words_per_s": 4.56,
+   "voice": "am_puck",
+   "speed": 1.06,
+   "fx": "tin",
+   "note": "the series' Eelman (Part III pilot casting) saying every one of the star's lines, one line at a time, as the star does; he does not appear in Part I"
+  },
+  "rule": "the Vulture lower (median F0), no wider (F0 IQR) and slower (the Eelman >= 1.3x its words per second) than the Eelman",
+  "rule_check": {
+   "lower": true,
+   "range_no_wider": false,
+   "rate_ratio": 1.51,
+   "rate_ok": true,
+   "ok": false
+  },
+  "how": "YIN (series/casting.py: 60-400 Hz, 40 ms frames, 10 ms hop, threshold .15) on the film's audio inside each line window, and on the Kokoro voices alone; words per second = words said / seconds of speech"
+ }
 }
