@@ -1,0 +1,918 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PAE-10 · The two holes in the sky · CRASH LAB</title>
+<meta name="description" content="One scene from Clark Ashton&#x27;s Mechanical Riverfront Kingdom, held still as a description and a score. The Sky Saw opens the sky from the ground; the Superstructure opens it by broadcast. Four SCION swarms build the scene from the bottom up. Can you tell the two holes apart?">
+<link rel="canonical" href="https://hartswf0.github.io/bolas/paeleo/two-holes/"><meta property="og:site_name" content="CRASH LAB"><meta property="og:title" content="PAE-10 · The two holes in the sky">
+<meta property="og:description" content="One scene from Clark Ashton&#x27;s Mechanical Riverfront Kingdom, held still as a description and a score. The Sky Saw opens the sky from the ground; the Superstructure opens it by broadcast. Four SCION swarms build the scene from the bottom up. Can you tell the two holes apart?"><meta property="og:type" content="website"><meta property="og:url" content="https://hartswf0.github.io/bolas/paeleo/two-holes/"><meta property="og:image" content="https://hartswf0.github.io/bolas/paeleo/two-holes/poster.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=JetBrains+Mono:wght@400;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap"><link rel="stylesheet" href="../../paeleo/paeleo.css"></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spk" viewBox="0 0 12 12"><path d="M1 4 H3.5 L7 1 V11 L3.5 8 H1 Z" fill="currentColor"/><path d="M8.5 3.5 Q10.5 6 8.5 8.5" stroke="currentColor" fill="none" stroke-width="1.2"/></symbol>
+</svg>
+<div class="wrap"><div class="sitebar"><a class="home" href="../../"><img src="../../favicon.svg" alt="" width="22" height="22">CRASH LAB</a><nav><a href="../../lab/">Try it</a><a href="../../family/">The Family</a><a href="../../cineosis/">CINEOSIS</a><a href="../../found-odyssey/">The Found Odyssey</a><a href="../../wygwyl/">WYGWYL</a><a href="../../this-side-up/">This Side Up</a><a href="../../paeleo/" aria-current=page>PAELEO</a><a href="../../films/">Films</a><a href="../../process/">How it was made</a></nav></div></div>
+<div class="wrap">
+<p class="crumbs"><a href="../../">CRASH LAB</a> / <a href="../../paeleo/">PAELEO</a> / PAE-10</p>
+<header class="lockup"><div class="l"><span class="lbl">PAE-10 · Druid Hill, DeKalb County · one scene, four operations</span><h1 style="font-size:clamp(48px,8vw,104px)">The two holes in the sky</h1>
+  <p class="tag">One scene from Clark Ashton&#x27;s Mechanical Riverfront Kingdom, held still as a description and a score. The Sky Saw opens the sky from the ground; the Superstructure opens it by broadcast. Four SCION swarms build the scene from the bottom up. Can you tell the two holes apart?</p>
+  <p>Clark Ashton's Mechanical Riverfront Kingdom stands beside North Druid Hills Road. He calls the road the Mechanical River and the commuters souls in transit. His three towers of <i>Faith in Industry</i> (1996) work on them: the Sky Saw opens a hole in the sky, the Control Tower gathers souls, and the Sky Stitcher closes an opening when an ideology turns toxic. In his backyard, the Superstructure manufactures belief and sends it out on lines. Number 13 swallowed the Redemption Chandelier's hook and broke free.</p>
+  <p>Both salvation and domination cut holes in the sky. PAE-10 proposes a way to tell them apart, which is this project's and not Ashton's: <b>unity may be passed through but never held.</b> The first hole is opened by strokes from the ground. The twelve souls under it swing together once and drift apart again. The second hole is opened by broadcast and holds them in step. Its hoist needs all thirteen; the thirteenth will not lock, and that refusal tells the Stitcher which hole to close.</p>
+  <p>The <a href="EKPHRASIS.txt">description</a> and the <a href="score/two-holes-score.json">score</a> are held still. The score is a SCION 48 state machine (<i>Characters That Can Refuse</i>): 32 events in 30 s. Four swarms build the scene from the catalogue's own SCION prompts, run as written.</p>
+  <p><a class="btn" href="#cohort">The swarms</a> <a class="btn" href="BRIEF.md">The brief</a> <a class="btn" href="swarms.json">The four prompts</a> <a class="btn" href="meter-check.json">The meter's own proof</a></p></div>
+  <div class="r"><span class="lbl">Held still, then let go</span><dl class="letters"><dt>P</dt><dd>the prompts: SCION 03, 06, 47 and ALLWAYS 069, copied from the catalogue, with this run's inputs filled in</dd><dt>E</dt><dd>the ekphrasis and the score: twelve strokes and a silent thirteenth, one unison, a lock, a refusal, five stitches; 720 frames</dd><dt>O</dt><dd>the operation: entirely the swarm's</dd></dl>
+  <p class="lbl">The invariants are measured from each film's own label masks and its own audio. Nobody in this run can hear: the sound is judged by its onsets, levels and spectra. Ashton's sculptures appear only as each swarm's own drawing from his published descriptions; the artist's photographs were not in this session.</p></div></header>
+<section class="sec" id="cohort"><div class="sechead"><h2>The swarms</h2><p>Four operators from the SCION catalogues, as far apart as possible in what they build with: engravings, frequencies, sound, borrowed footage.</p></div>
+  <div class="tw"><table class="names"><thead><tr><th>Swarm</th><th>The scene is</th><th>Invariants</th><th>Critic</th></tr></thead><tbody><tr><td><a href="#s03-ernst">SCION 03 · Max Ernst</a></td><td>Engravings joined so the seams feel continuous; the hole repeats in changed function.</td><td>all five hold</td><td><span class="verdict pass">PASS (narrow)</span> (round 1)</td></tr><tr><td><a href="#s06-whitney">SCION 06 · John Whitney</a></td><td>Every soul a frequency: the unison passed through, the lock imposed, the thirteenth at its own rate.</td><td>all five hold</td><td><span class="verdict pass">PASS (narrow)</span> (round 2)</td></tr><tr><td><a href="#s47-sound-to-action">SCION 47 · Sound-to-Action</a></td><td>Nothing moves that a sound did not cause; the thirteenth stroke is a measured silence.</td><td>all five hold</td><td><span class="verdict pass">PASS (narrow)</span> (round 1)</td></tr><tr><td><a href="#a069-a-movie">SCION 069 · A Movie (Bruce Conner)</a></td><td>Unrelated recordings made to look continuous, and then shown to be made.</td><td>all five hold</td><td><span class="verdict pass">PASS (narrow)</span> (round 1)</td></tr></tbody></table></div>
+  <p class="note">The five invariants: every event within ¼ s; the twelve pass through unison and are then held in step only while the voice sounds; the first hole stays open and the square one is sewn shut; the thirteenth never locks and the hook stops above it; every stroke and stitch is an onset, and the thirteenth stroke's slot is silent.</p>
+</section>
+<section class="box" id="s03-ernst">
+  <div class="boxhead"><div class="row"><span class="code">SCION 03</span><span class="lbl">Surreal collage grammar · 30 s · <span class="verdict pass">PASS (narrow)</span></span></div>
+    <h2>Max Ernst</h2><p class="q">Engravings joined so the seams feel continuous; the hole repeats in changed function.</p></div>
+  <div class="hero">
+    <figure class="film" data-src="s03-ernst/film.mp4" data-seg="1.5,26" data-len="0:30"><div class="screen"><video muted playsinline preload="metadata" poster="s03-ernst/stills/still_20.6s.jpg"></video></div><figcaption class="cap">The scene on the score, frame for frame.</figcaption></figure>
+    <div class="trick"><span class="lbl">Thesis</span><ul><li>*<i>Each stroke:</i>* the saw blade bites the tear&#x27;s current edge, throws scraps of sky, and widens the tear one step. A soul leaves its car, and the passenger silhouette in that car&#x27;s window is gone.</li><li>*<i>The unison at 11.0 s:</i>* the rose of light flares.</li><li>*<i>After the flare:</i>* the square is pricked out like a tailor&#x27;s pattern (11.6–13.3 s), and only then cut (13.5 s). Its flap folds back to show the switchboard.</li><li>*<i>The voice:</i>* a line drops from the square. The voice travels down it as knots, one every 2 s. Twelve threads run from a knot on the line to the twelve, so the lock is shown as marionette strings.</li><li>*<i>The hook</i>* pays out faster and faster down the line and stops dead above the thirteenth.</li><li>*<i>The heron&#x27;s attention.</i>* The Stitcher&#x27;s heron head turns down toward the thirteenth, the one who will not lock (20.2–20.9 s). Then its neck shoots up to the square.</li><li>*<i>The five stitches</i><i> pull the flap back up from the bottom, one band at a time. The fifth stitch closes the band the line hangs from and </i><i>severs it</i>*. The line, its threads and the hook fall behind the hill. The twelve drift apart and come home.</li><li>*<i>After:</i>* the river, a strip of Doré&#x27;s sea, speeds up. The torn hole stays open. The sewn square stays as a scar.</li><li>*<i>Sky Saw:</i>* Nasmyth&#x27;s steam hammer, crowned by Doré&#x27;s Dante and Beatrice in a drawn nimbus, driving a drawn saw blade upward. It is part steam hammer, part saint.</li><li>*<i>Control Tower:</i>* a lighthouse whose lantern is a panel of switchboard jacks.</li><li>*<i>Sky Stitcher:</i>* Singer&#x27;s 1851 sewing machine standing on heron legs. A heron neck grows where the needle bar was, and its beak is the needle.</li><li>*<i>Souls:</i>*</li><li>*<i>The twelve:</i>* one workman cut from the steam-hammer plate, repeated twelve times and mirrored. They are mass-produced copies, individual only in their sway.</li><li>*<i>The thirteenth:</i>* Doré&#x27;s Ancient Mariner hanging in the rigging, cut from another plate at another scale and tone. He is the character who crosses from his own engraving into this one.</li><li>*<i>Hook:</i>* the Redemption Chandelier&#x27;s hook is drawn as a chandelier crown over a crane hook.</li></ul><span class="lbl">Made of</span><ul><li>Popular Science Monthly vol. 38 (1890–91), <i>The Nasmyth steam hammer</i>. It gives the Saw&#x27;s housing and the twelve souls.</li><li>Scientific American, 1 Nov 1851, <i>The Singer Machine</i>. It gives the Stitcher&#x27;s body.</li><li>Gustave Doré, <i>Paradiso</i> Canto 31 (1868). It gives what the torn hole shows, and the saint pair on the Saw.</li><li>Gustave Doré, <i>The Rime of the Ancient Mariner</i>, &quot;So lonely&quot; (1876). It gives the thirteenth soul and the Mechanical River (two strips of sea, feathered together).</li><li>the ruled sky, which is heavy at the zenith;</li><li>the hill (lines that follow its swell);</li><li>the torn rim;</li><li>the pricking, the knife line, the flap and the sutures;</li><li>the switchboard behind the square;</li><li>the saw blade and the nimbus;</li><li>the lighthouse;</li><li>the heron legs and neck;</li><li>the hook and chandelier;</li><li>the line, the threads and the voice knots;</li><li>the thirteen carriages (one drawing repeated, like a catalogue) and their passengers;</li><li>the plate&#x27;s edge rule.</li><li>*<i>River:</i>* a low rumble that drops out at the empty slot (8.9–9.45 s) and comes back slowly.</li><li>*<i>Strokes:</i>* a steam-hammer clang (inharmonic iron partials) plus a paper rip, one per stroke.</li><li>*<i>Souls:</i>* each soul out of its car hums its own pitch, and the hum swells with its own sway. The twelve swells meet at 11.0 s. Locked, they pulse at 0.5 Hz. The thirteenth is a reed at 0.8 Hz.</li><li>*<i>Square hole:</i>* a knife.</li><li>*<i>Voice:</i>* a band-limited formant voice (300–3400 Hz) on the line, swelling at 0.5 Hz, from 14.5 to 24.4 s.</li><li>*<i>Hook:</i>* chain clicks while it pays out, a clunk when it stops, then a held tension tone.</li><li>*<i>Stitcher:</i>* a ratchet as it reaches, then five needle punches with the thread drawn tight.</li><li>*<i>Line:</i>* a snap when the fifth stitch severs it, then the falling cord.</li><li>*<i>River moves on:</i>* an engine opening up.</li></ul></div>
+  </div>
+  <div class="part"><h3>The sheets</h3><div class="sheets"><figure><img src="s03-ernst/stills/still_07.0s.jpg" alt="SCION 03, 07.0 s" loading="lazy"><figcaption>7.0 s</figcaption></figure><figure><img src="s03-ernst/stills/still_11.0s.jpg" alt="SCION 03, 11.0 s" loading="lazy"><figcaption>11.0 s</figcaption></figure><figure><img src="s03-ernst/stills/still_16.8s.jpg" alt="SCION 03, 16.8 s" loading="lazy"><figcaption>16.8 s</figcaption></figure><figure><img src="s03-ernst/stills/still_20.6s.jpg" alt="SCION 03, 20.6 s" loading="lazy"><figcaption>20.6 s</figcaption></figure><figure><img src="s03-ernst/stills/still_23.9s.jpg" alt="SCION 03, 23.9 s" loading="lazy"><figcaption>23.9 s</figcaption></figure><figure><img src="s03-ernst/stills/still_29.2s.jpg" alt="SCION 03, 29.2 s" loading="lazy"><figcaption>29.2 s</figcaption></figure></div></div>
+  <div class="cols">
+    <div class="part"><h3>Did the description survive?</h3><p>Measured from this swarm's own label masks and audio by <code>tools/common.py</code>. For each event, the score's time and the time it is found on screen.</p><div class="facts"><span>river runs <b>0.00 → 0.00 s</b></span><span>hole1 opens <b>2.00 → 1.96 s</b></span><span>stroke 1 <b>2.00 → 2.00 s</b></span><span>stroke 2 <b>2.60 → 2.62 s</b></span><span>stroke 3 <b>3.20 → 3.21 s</b></span><span>stroke 4 <b>3.80 → 3.83 s</b></span><span>stroke 5 <b>4.40 → 4.42 s</b></span><span>stroke 6 <b>5.00 → 5.00 s</b></span><span>stroke 7 <b>5.60 → 5.62 s</b></span><span>stroke 8 <b>6.20 → 6.21 s</b></span><span>stroke 9 <b>6.80 → 6.83 s</b></span><span>stroke 10 <b>7.40 → 7.42 s</b></span><span>stroke 11 <b>8.00 → 8.00 s</b></span><span>stroke 12 <b>8.60 → 8.62 s</b></span><span>together <b>11.00 → 11.00 s</b></span><span>hole2 opens <b>13.50 → 13.58 s</b></span><span>line down <b>14.50 → 14.54 s</b></span><span>locked <b>15.71 → 15.75 s</b></span><span>hook down <b>17.50 → 17.50 s</b></span><span>thirteenth rises <b>18.00 → 18.00 s</b></span><span>hook stops <b>20.00 → 20.00 s</b></span><span>stitcher reaches <b>21.50 → 21.58 s</b></span><span>stitch 1 <b>22.00 → 22.00 s</b></span><span>stitch 2 <b>22.60 → 22.62 s</b></span><span>stitch 3 <b>23.20 → 23.21 s</b></span><span>stitch 4 <b>23.80 → 23.83 s</b></span><span>stitch 5 <b>24.40 → 24.42 s</b></span><span>line gone <b>25.00 → 24.96 s</b></span><span>all home <b>28.00 → 28.00 s</b></span><span>river moves on <b>28.00 → 27.92 s</b></span></div><ul><li><b>Unity passed through, not held.</b> It holds. The spread of the twelve sways is 1.25 before 11 s, 0.03 at 11 s, 0.64 after it, 0.04 while the voice holds them and 1.39 once released. The score's own values are 0.97, 0.00, 0.64, 0.03 and 0.90.</li><li><b>The first hole stays open; the second is shut.</b> It holds. The first hole is open in 100% of frames from 2.6 s; the square hole is gone after 24.6 s: True.</li><li><b>The thirteenth never locks.</b> It holds. Its sway correlates with the twelve at r = -0.27, it stays 0.75 amplitudes apart, and the hook is above it in 100% of frames.</li><li><b>The strokes are heard, and the thirteenth is not.</b> It holds. 17 of 17 strokes and stitches have a clear onset; the empty slot at 9.2 s peaks at 2% of a stroke. Measured, not heard: nobody in this run can hear.</li></ul>
+      <p class="note"><b>Known limits.</b> - *<i>Foraging was mostly blocked.</i><i> <code>upload.wikimedia.org</code> refused nearly every original with HTTP 429 (&quot;does not comply with our robot policy&quot;). Thumbnails are served from a host this session cannot reach. archive.org downloads were blocked.
+  - Only four plates could be fetched. Eight more were requested (38 polite refusals, 18:52–19:20 UTC) and never obtained; they are listed in <code>sources.json</code> → <code>not_obtained</code>. They were the telephone switchboard and the Madrid exchange, Doré&#x27;s Ludgate Hill and Over London by Rail, the Flammarion engraving, the PSM heron, Doré&#x27;s Ezekiel and the Bell telephone.
+  - As a result, the sky, the hill, the switchboard behind the square, the Control Tower, the heron neck, the hook and the cars are the swarm&#x27;s own drawing. That is far more drawing than Ernst would use, and the cars and lighthouse look drawn, not found.
+- </i><i>No independent critic ran.</i><i> The prompt&#x27;s critic round (§5, doctrine 9) was not executed in this session. Nothing here has been independently judged.
+- </i><i>The towers are not Ashton&#x27;s.</i><i> They are built from the swarm&#x27;s language and Ashton&#x27;s published functions, not from his sculptures. Photographs of the actual work (a circular saw blade on a mast, a lattice derrick, a needle spire, eels with human heads) were not available to this run.
+- </i><i>Scale and staging.</i><i> The scene is one wide, frontal tableau. Souls are 50–64 px tall, so faces do not read, and the twelve sway only ±11 px. The rows are re-staged into two tiers so their labels do not overlap.
+- </i><i>Paradiso texture.</i><i> Inside the hole, Doré&#x27;s dense angel hatching reduces to a grainy texture, which reads in places as rock rather than light. The flare at 11.0 s washes it out for about 1 s.
+- </i><i>Aliasing.</i><i> The hill&#x27;s long hatching lines alias into a slight woven moiré at 960×540, and H.264 softens the ruled sky.
+- </i><i>The meter is not the film.</i>* The invariants pass on the label masks. The meter does not judge whether the film is good.</p></div>
+    <div class="part"><h3>The critics</h3><p>Each round is a fresh agent. It sees the film's frames, a spectrogram, the brief and this swarm's SCION prompt, never the builder's notes or code.</p><details><summary>Critic round 1 · <span class="verdict pass">PASS (narrow)</span></summary><pre class="prompt"># SCION 03 · critic round 1 · PASS (narrow)
+
+The film tells the scene, and its hole motif works the way Ernst&#x27;s do: a torn sky, then a square cut out along a dotted line, then a sewn scar. It passes narrowly. The first half (twelve strokes, the missing thirteenth, the one unison) and the lock are under-dramatized, and most of the surface is the builder&#x27;s own ruled and hatched texture, not found engraving.
+
+**What I looked at.** I read `BRIEF.md` and `s03-ernst/prompt.md` (the inputs block, sections 1, 2, 4 and 5). From `reviews/packet-r1/` I looked at sheet-1.jpg, sheet-2.jpg, events.jpg, sound.png and sound-measured.json, and I read `invariants.json`. From `film.mp4` (960×540, 720 frames, H.264 plus AAC) I pulled these with ffmpeg: full-resolution frames at 0.0, 2.1, 5.0, 9.2, 11.0, 12.5, 14.6, 16.5, 18.6, 20.5, 22.3, 24.0, 24.7, 26.5, 27.5 and 29.9 s; a 24 fps strip of one Saw stroke (2.4–3.0 s); 3× and 4× crops of the souls, the cars, the square hole, the hook, the thirteenth and the Stitcher; contact sheets at 5–8 fps for 1.8–4.2, 8.5–10.0, 9.6–13.2, 14–18, 17.8–21.4, 24.3–25.5 and 25–28 s; and phone-size (480×270) frames at 9.2, 11.0, 20.5 and 23.0 s. For criterion 4 only, I read `kingdom/REFERENCE.md` afterwards. I cannot hear. Everything I say about sound comes from the spectrogram, the loudness curve and the measured onsets. I did not open method.md, sources.json or build/.
+
+All five invariants pass (`invariants.json`, all_ok true, 720 measured frames, 0 skipped). That shows the score survived into the film. It does not show what a viewer sees.
+
+## 1 · The ekphrasis on screen, beat by beat
+
+**0.0–2.0 s, the river.** Thirteen dark omnibus-like carriages, nose to tail, crawl on an engraved sea. Water standing in for the road is a good Ernst move and needs no caption. Each carriage has a dark passenger in its window, but the passengers are about 4 px tall (3× crop at 1.0 s). At normal size the carriages read as cargo, not as people in transit.
+
+**2.0–8.6 s, the twelve strokes.** Legible as cause and effect. At each stroke the Saw&#x27;s toothed arm shoots out to the hole and draws back (24 fps strip: extended at 2.6 s, retracted by 2.75 s). The torn hole grows with every stroke (sheet-1, 2.0 → 8.5 s), and one figure leaves a carriage and climbs toward it (crops 2.0–4.0 s). Twelve can be counted because the souls end up in two rows of six (12.0 s crop). This is the film&#x27;s clearest early passage.
+
+**8.6–10.0 s, the missing thirteenth.** Not shown in the picture. At 9.2 s nothing happens on screen: the Saw does not wind up and the hole does not react (sheet at 8.5–10.0 s). The only visual trace is that by 12.0 s the thirteenth carriage still has its dark passenger and the others are empty, and that difference is visible only in a 3× crop. The sound carries the beat instead (section 5). A viewer who has not read the score sees twelve jabs and then a pause. They will not see a thirteenth that was withheld.
+
+**11.0 s, one unison, then drifting apart.** Half legible. The whole torn hole flashes pale from about 10.75 to 11.25 s (events.jpg; full frame at 11.0 s). That is a clear signal that something happened once. The souls themselves sway about ±7 px at 960 wide (4× crops at 9.6, 10.0, 10.8, 11.0 and 11.4 s: two neighbouring souls both shift about 10–15 px left between 10.0 and 10.8 s and come back by 11.4 s). Their phase lines up at 11.0 s as the meter says. But twelve identical figures in a fixed 2×6 grid look regimented from 9.5 s onward. &quot;Each at its own pace&quot;, the unison and the drift apart are therefore small differences inside a block that already looks like a formation. At 480×270 the sway is about 3 px and does not show. So the unison reads only through the flash, and the drift apart (12.2–13.2 s) does not read at all.
+
+**12.5–13.6 s, the second hole, square and higher up.** The square reads clearly. Its function reads clearly too. A dotted cut-here line appears in the upper right at 12.5 s, the square turns black at 13.6 s, and by 14.0 s it shows a telephone-switchboard grid. &quot;Higher&quot; does not read. The square&#x27;s top is at about y=10 and the torn hole&#x27;s top at about y=18. Both touch the top edge, and they sit side by side (frames 14.6 and 16.5 s). The meter&#x27;s &quot;above&quot; passes on centre height, but the eye sees two holes in one row.
+
+**14.5–16.0 s, the voice on a line, falling into step.** Legible. A line with knots and beads comes down from the switchboard (14.6 s). By 15.5–16.0 s a fan of thin strings runs from one point on the line to the heads of all twelve souls (16.5 s frame; 14–18 s sheet). Marionette strings make &quot;imposed&quot; readable without a caption. The strings are hard to see at phone size (480×270 frame at 20.5 s: barely visible as a grey wedge).
+
+**15.0–24.0 s, the lock as WRONG and not as a climax.** Not met. Apart from the strings, nothing in the twelve or in the world changes when they lock. Compare 12.0 s with 20.0 s: same figures, same grid, same Doré light in the torn hole, same calm. The lock is not a climax, which is right. But nothing marks it as wrong. A viewer could just as well read it as the souls being gathered or rescued.
+
+**17.5–20.0 s, the hook coming down and waiting.** Legible and strong. A two-armed chandelier hook slides down the line (17.5–20.0 s sheet), stops at 20.0 s and stays there until 24.4 s. The ratchet sound stops exactly at 20.0 s (spectrogram).
+
+**18.0–20.0 s, the thirteenth climbing out late.** Mostly legible. A different, darker, longer figure from another plate comes up off the right-hand carriages at 18.0–18.6 s, walks onto the hill and rocks with its own tilt (17.8–21.4 s sheet). Lateness and difference both read. Refusal does not read cleanly. The figure has both arms raised straight up (4× crop at 20.5 s), directly under the hook. That pose says &quot;reaching for the hook&quot; or &quot;hands up&quot;, the opposite of &quot;will not fall into step&quot;. Its rocking is visible, but at phone size it is a 10 px smudge (480×270 frame at 20.5 s).
+
+**20.0–24.4 s, the hook stops above it.** Legible. The hook hangs about 30 px above the thirteenth&#x27;s raised hands (20.5 s frame).
+
+**21.5–24.4 s, the Stitcher reaches up and sews five stitches.** The best passage in the film. At 21.75 s a long striped heron neck rises out of the sewing machine. Its beak is the needle, and it arcs up to the square&#x27;s right edge (22.3 s crop). At 22.0, 22.6, 23.2, 23.8 and 24.4 s a dark band closes over the switchboard from the bottom up, one stitch line at a time, with thread trailing back to the machine (23.5 s and 24.3 s crops). The five stitches can be counted. At 24.4–24.7 s the switchboard is gone and an empty square of sky with five drawn stitches is left (24.7 s frame). That scar stays to the last frame (29.9 s). This is the sewing machine and heron hybrid causing the image. It is the strongest Ernst moment in the film.
+
+**24.4–25.0 s, the line goes slack and falls.** Legible but brief. The line goes wavy at 24.55 s, the hook drops to the hill and vanishes at about 24.7 s, and only a stub is left at 24.8 s. It is gone by 24.9 s (24.3–25.5 s sheet). The strings vanish at the same moment.
+
+**25.4–28.0 s, the twelve drift apart and come home.** &quot;Come home&quot; reads: the souls come down the hill in a staggered diagonal column to the carriages (25–28 s sheet; 26.5 and 27.5 s frames). &quot;Each back to its own swing&quot; does not read at normal size, for the same reason as at 11–13 s. The thirteenth goes home at about 26.25–26.5 s, at the far right.
+
+**28.0–30.0 s, the first hole still open, the river moving on.** Legible. The carriages speed up and leave to the right, and the left of the river is empty by 29.9 s. The torn hole stays, and the stitched square stays beside it. The last frame holds the whole argument, one hole open and one sewn shut.
+
+**Summary of the ekphrasis.** Legible: the strokes, the hole growing, the cut, the strings, the hook and its stop, the reach, the five stitches, the fall, the return and the river moving on. Half legible: the unison (the flash only) and the thirteenth (its difference reads, its refusal is ambiguous). Not legible in the picture: the withheld thirteenth stroke, the drift apart, &quot;higher up&quot;, and the lock being wrong.
+
+## 2 · The SCION&#x27;s theorem and native language
+
+**The motif repeats in changed function.** It does, and well. The torn hole opens onto Doré&#x27;s Empyrean: a radiant rose with a sun face (3× crop at 12.0 s), framed by a white paper edge deliberately left showing. The square is announced by a dressmaker&#x27;s dotted line (12.5 s). It opens onto a switchboard, an exchange instead of heaven. Then it is sewn and left as a scar. The dotted line, the sewing machine and the stitches belong to one tailoring logic. That is the &quot;one hybrid image causes the next&quot; the prompt asks for.
+
+**The hybrids partly obey their logic.**
+- **The Stitcher works.** It is a sewing-machine engraving on a table with drawn heron legs, and its heron neck carries a needle beak.
+- **The Saw works less well.** It is a steam-hammer engraving with a drawn radial halo on top and a drawn toothed bar. The &quot;saint&quot; inside the halo is a dark double silhouette about 15 px wide, and it cannot be read as a figure (3× crop at 1.0 s). The steam hammer never hammers: the stroke is the drawn bar extending (2.4–3.0 s strip). So the found part is set dressing and the drawn part acts.
+- **The Stitcher&#x27;s found part never acts either.** The sewing machine&#x27;s needle bar does not visibly move during 22.0–24.4 s; the neck does the work.
+
+**Is collage the drama or ornament?** Both, unevenly. The hole (Doré, then switchboard, then scar) is collage acting as drama. Most other actions are done by elements the builder drew: the toothed bar, the line, the strings, the hook, the grid, the stitches. The found engravings (steam hammer, sewing machine, the souls&#x27; figure, the sea) mostly sit still.
+
+**A character crossing from one engraving into another (the section 4 demand).** Only weakly present. The souls go from the sea plate, across the hatched hill, into the ruled sky (2.0–8.6 s), and the thirteenth goes from the sea onto the hill (18.0–18.6 s). Every plate is under the same ruling and the same sepia tone, so no crossing feels like stepping into a new room. No seam is emphasized at the moment of crossing.
+
+**The souls.** The prompt says &quot;the souls are engraved figures cut from their own plates&quot;. All twelve are one workman figure (cap, folded arms) cloned twelve times (4× crop at 12.0 s). The thirteenth is a different plate, which helps it, but the twelve are one copy repeated.
+
+## 3 · The bar: phone size, dead areas, what is generic, found versus drawn
+
+**At phone size (480×270, frames at 9.2, 11.0, 20.5 and 23.0 s):** the torn hole, the flash at 11.0 s, the square, the hook, the heron neck and the stitched square all read. The souls are 8–10 px white specks, their sway does not show, and the strings are barely visible. The passenger left in the thirteenth carriage cannot be seen. The thirteenth is a smudge under a clear hook.
+
+**Dead areas:**
+- **The hill.** It runs from y≈300 to y≈445 across the full width, about 27 % of the frame. It is an even, machine-regular diamond hatch, and nothing happens on it from 9.5 to 18.0 s or after 28.0 s.
+- **The upper-right sky** is empty from 0 to 12.5 s.
+- **The Saw** (left fifth of the frame) is static from 8.6 s to the end.
+- **The Control Tower** (centre, x≈555–600) does nothing in the whole film. Ashton&#x27;s Control Tower gathers souls; this one is a backdrop the strings pass over.
+
+**What is generic:**
+- **The sky** is a uniform horizontal line screen over soft grey clouds, which reads as a digital tint, not a steel-engraved sky.
+- **The hill** is a periodic hatch.
+- **The Control Tower** is a drawn hatched lighthouse.
+- **The carriages** are flat dark silhouettes with perfect spoked wheels, and they look drawn.
+- **The hook, the line, the switchboard grid and the stitches** are clean line drawing.
+
+**Found versus drawn (my estimate by area at 16.5 s).** Found engraving: the sea (about 17 %), the Doré hole (about 10 %), the steam hammer, the sewing machine, the souls and the thirteenth (a few percent between them). The rest is builder texture and drawing: the ruled sky, the hatched hill and the tower, about 70 %.
+
+*Une semaine de bonté* works by putting one intrusion into a dense found plate. Here a sparse drawn stage holds a few found cut-outs. The seams are concealed by the uniform ruling and emphasized at the torn hole&#x27;s white rim, which is a deliberate choice and a good one. But much of what the seams conceal is the builder&#x27;s own drawing, not found engraving.
+
+**Unexplained marks.** Two dark diagonal lines cross the sea at about x=400–470 and x=870–950 (0.0 s frame and 3× crops). They read as creases in the scan, not as road lanes, and nothing explains them.
+
+## 4 · The world
+
+**Against the brief.** The road as river reads, literally, as carriages on a sea. The three towers on a hill read as three machines. The souls rising from vehicles and going home read as commuters&#x27; souls in transit. The Superstructure reads through its switchboard and line, the chandelier hook through its two arms, and Number 13 through its difference and its lateness. As the brief requires, nothing claims to be Druid Hill. Without the brief, a viewer would read the place as a Victorian engraved allegory of industry and broadcast. They would not read it as a yard sculpture kingdom on a commuter road. The weakest of the three towers is the Control Tower. It has no gathering function on screen and no hybrid identity.
+
+**Separately, against REFERENCE.md (which the builder did not have; this is not a reason to fail).** The film&#x27;s forms are far from the real ones.
+- **The souls.** Ashton&#x27;s souls are flat cut-steel eels with human profile heads and hooked tails, hung on chains and wires. The film&#x27;s are Victorian workmen standing upright. The strings at 15.5–24.4 s, which hang the twelve from one line, are closer to Ashton&#x27;s hung eels than the figures are.
+- **The Sky Saw.** Ashton&#x27;s is a circular saw blade on a pole. The film&#x27;s halo, a spoked disc on top of a column, is by accident nearly that silhouette, but it is used as a halo while a toothed bar does the cutting. This is the cheapest correction available.
+- **The Control Tower.** Ashton&#x27;s is a riveted lattice derrick with a tank. The film has a hatched lighthouse.
+- **The Sky Stitcher.** Ashton&#x27;s is a tall thin needle mast with a cross-arm. The film&#x27;s sewing machine on heron legs matches the function but not the form; its extended neck at 22–24.4 s comes closest to a needle mast.
+- **Layout.** In Ashton&#x27;s field the three towers stand together in one field, not spread across a horizon.
+- **Material and mood.** Ashton&#x27;s Kingdom is rusted, black, dense, crowded with faces, eels and chains. The film is clean, airy, pale sepia and sparse.
+
+## 5 · Sound (from the evidence only; I cannot hear)
+
+- **0–2 s:** a steady broadband bed at about −24 dB (the river).
+- **2.0–8.6 s:** twelve broadband transients, each with low horizontal partials (a pitched, struck sound), at 0.6 s spacing. All twelve onsets fall within 12 ms of their score time, at 17.8–29.5× local median.
+- **9.2 s, the empty slot:** the strongest sound decision in the film. Shortly after stroke 12 (about 8.9 s) the spectrogram above the lowest band goes almost black until about 10.3 s, and only a few low partials ring on. Loudness dips to the lowest point of the film near 10.3 s. The 9.2 s peak is 0.017 of the median stroke, and the whole gap measures −28.8 dB against −23.9 dB for the film. The pattern (twelve regular strikes, then the bed itself dropping out) is how a withheld thirteenth would be heard. In this film the beat is carried by sound alone.
+- **11.0 s:** no event in the spectrogram. The unison is silent.
+- **13.5–13.9 s:** a broadband band (the cut).
+- **14.5–24.4 s:** thin, steady low partials, presumably the voice. They are flat lines with no visible formant movement, so on the evidence it reads as a drone or tone rather than a voice. They end at 24.4 s with the fifth stitch, as the score requires.
+- **17.5–20.0 s:** a dense periodic click train (the hook coming down). It stops exactly at 20.0 s, so the hook&#x27;s stop is marked in sound. There is a shorter click train at 21.5–22.0 s (the reach).
+- **22.0–24.4 s:** five transients with higher partials, at 15.6–25.9× local median and within 11 ms of their score times.
+- **24.9–25.4 s:** a broadband band (the line falling).
+- **28–30 s:** the bed gets broader and brighter (the river moving on), with a short fade at the very end.
+
+**What is missing.** The thirteenth&#x27;s rise and its own swing have no sound of their own, and the lock (15–16 s) has none either.
+
+## Strengths to preserve
+
+- **Each stroke causes its effect:** the hole grows at every stroke (2.0–8.6 s).
+- **The tailoring chain:** dotted cut line, then the square, then the sewing machine, then the stitched scar (12.5–24.7 s, kept to 29.9 s).
+- **Doré&#x27;s Empyrean** behind the torn hole, and **the switchboard** behind the square.
+- **The marionette strings** for the lock (15.5–24.4 s).
+- **The hook and its ratchet** stopping together at 20.0 s.
+- **The heron-neck needle and its five countable stitches** (21.75–24.4 s).
+- **The bed dropping out** after the twelfth stroke (about 8.9–10.3 s).
+- **The final frame** with one hole open and one sewn (29.9 s).
+
+## Largest gap
+
+The twelve are one cloned figure in a fixed 2×6 grid with a sway of about ±7 px. So the first half of the law, unity passed through, is shown by a flash of the hole and not by the souls. And because the lock changes nothing in them except the strings, the second half, unity held and wrong, is shown by the strings alone.
+
+## Repairs (each falsifiable)
+
+1. **The withheld thirteenth is invisible (8.6–10.0 s).** At 9.2 s the Saw makes a visible wind-up that does not reach the hole: the arm starts out and stops short, or the steam hammer&#x27;s ram lifts and does not fall. From 8.6 s on, the thirteenth carriage&#x27;s passenger is drawn at least 12 px tall (at 960 wide) and is distinct from the empty windows. **Accept if** at 480×270 a frame at 9.4 s shows the Saw stopped short, and a frame at 12.0 s shows the one occupied carriage at the right end without zooming.
+2. **The unison and drift do not read in the souls (9.6–13.2 s, 25.4–27.6 s).** Raise the sway to at least half a figure width (about 20 px at 960) and break the 2×6 grid into irregular heights and spacing. **Accept if**, viewed at 480×270, frames at 10.0 and 12.5 s show visibly mixed leans and the frame at 11.0 s shows all twelve leaning the same way, with the flash kept.
+3. **The twelve are one figure cloned (whole film).** Use twelve different engraved figures, or at the least six plates with varied poses, never two identical side by side. **Accept if** no two souls are pixel-identical in a 3× crop at 12.0 s.
+4. **The square is not &quot;higher up&quot; (13.5–24.4 s).** Put the square clearly above the torn hole: its bottom edge above the torn hole&#x27;s top edge, or the torn hole lowered by at least 60 px. **Accept if** at 16.0 s a horizontal line can be drawn that has the whole square above it and the whole torn hole below it.
+5. **The lock does not read as wrong (15.0–24.0 s).** The lock must visibly cost something. For example, the Doré light in the torn hole greys out while the switchboard lights up, or the twelve&#x27;s engraved figures go flat and identical in tone and lean, or their faces turn to the line. **Accept if** a still at 20.0 s set beside one at 12.0 s shows a change in the twelve or in the torn hole besides the added strings, and the change reverses after 24.4 s.
+6. **The thirteenth&#x27;s refusal is ambiguous (18.0–24.4 s).** Replace the arms-up figure, or turn it, so its gesture refuses: back to the hook, arms down or out, leaning away. Make its rocking visibly larger than the twelve&#x27;s and out of phase. **Accept if** in a still at 21.0 s the figure is not reaching up toward the hook, and at 480×270 its lean differs from the twelve&#x27;s in frames at 19.5, 21.0 and 22.5 s.
+7. **The Control Tower is inert and generic (whole film).** Give it the gathering function on screen: the souls&#x27; path from 2.0 to 8.6 s, or the strings at 15.5 s, run visibly through or out of it. Build it from a found engraving (a derrick, signal or exchange tower), not drawn hatching. **Accept if** between 2.0 and 16.0 s at least one frame shows a soul or a string touching the tower, and a 3× crop at 0.0 s shows irregular engraved line work on it.
+8. **Builder texture dominates (whole film).** Replace the periodic hill hatch and the line-screen sky with found engraved plates (a landscape slope; a steel-engraved or astronomical sky) so the Saw tears an engraving, not a tint. **Accept if** in a 3× crop at 5.0 s neither the sky nor the hill shows perfectly periodic hatching, and found engraving covers more than half of the frame at 16.5 s.
+9. **The found engravings do not act (2.0–8.6 s, 22.0–24.4 s).** At every stroke the steam hammer&#x27;s ram drops at least 10 px and returns, with the toothed arm reaching out as it lands. At every stitch the sewing machine&#x27;s needle bar moves visibly. **Accept if** a 24 fps strip around 2.6 s and around 23.2 s shows the found part moving on the event frame.
+10. **The Saw&#x27;s &quot;saint&quot; cannot be read (whole film).** Use a recognisable engraved saint, with a readable face or hands, in the halo. Or follow REFERENCE.md and make the disc the circular blade that strikes. **Accept if** in a 2× crop at 1.0 s the saint&#x27;s head can be identified, or the disc visibly spins or strikes at 2.0 s.
+11. **The crossing between engravings is not marked (2.0–8.6 s, 18.0–18.6 s).** Emphasize a seam, such as a torn paper edge between the sea plate and the hill plate, and have the souls, and especially the thirteenth at 18.0 s, step across it. **Accept if** one frame between 18.0 and 18.6 s shows the thirteenth half on each side of a visible seam.
+12. **Sound (11.0 s, 14.5–24.4 s, 18.0 s).**
+    - At 11.0 s, add one soft, consonant event, an onset at least 3× local median within ±80 ms, keeping 9.2 s empty as it is now.
+    - If the 14.5–24.4 s tone is meant as a voice, give it visible formant movement in the spectrogram.
+    - Give the thirteenth&#x27;s climb at 18.0 s an onset of its own, off the 0.6 s grid.
+    - **Accept on** the spectrogram and onset list as I5 already measures them.
+</pre></details>
+      <p><a href="s03-ernst/prompt.md">The SCION prompt</a> · <a href="s03-ernst/method.md">Method</a> · <a href="s03-ernst/invariants.json">Invariants</a> · <a href="s03-ernst/build/">Build</a> · <a href="s03-ernst/sources.json">Sources (7)</a></p></div>
+  </div>
+</section><section class="box" id="s06-whitney">
+  <div class="boxhead"><div class="row"><span class="code">SCION 06</span><span class="lbl">Harmonic motion · 30 s · <span class="verdict pass">PASS (narrow)</span></span></div>
+    <h2>John Whitney</h2><p class="q">Every soul a frequency: the unison passed through, the lock imposed, the thirteenth at its own rate.</p></div>
+  <div class="hero">
+    <figure class="film" data-src="s06-whitney/film.mp4" data-seg="1.5,26" data-len="0:30"><div class="screen"><video muted playsinline preload="metadata" poster="s06-whitney/stills/still_20.6s.jpg"></video></div><figcaption class="cap">The scene on the score, frame for frame.</figcaption></figure>
+    <div class="trick"><span class="lbl">Thesis</span><ul><li>*<i>Differential rates.</i>* The twelve hang in one column under the round hole. Each swings at the score&#x27;s own rate, 0.50 + 0.03·i Hz, so the line through them is a pendulum wave. It coils one way, straightens, and coils the other way.</li><li>*<i>The single unison.</i>* At 11.0 s the column is one straight rainbow line for an instant. The hole&#x27;s rim and the sound both answer. Nowhere else in free time does the bank agree in phase.</li><li>*<i>The forced lock.</i><i> From 15 to 16 s the voice&#x27;s line puts strings on the twelve. The held column is grey, small and haloless, and it swings as a rigid rod for 8.4 s: motion without development. Beside it, large bright </i><i>ghost</i>* rings in each soul&#x27;s own colour keep swinging where the soul would be at its own rate. The development is still there, held off the body.</li><li>*<i>The thirteenth</i>* keeps 0.80 Hz against the lock&#x27;s 0.50 Hz (8 : 5). The hook comes for it and stops above it. An empty ring hangs from the hook on a string, swinging in step with the held twelve, just short of the thirteenth, which swings its own way underneath. The refusal then runs as a red pulse up the hook&#x27;s line into the square hole, and on to the Stitcher&#x27;s needle.</li></ul><span class="lbl">Made of</span><ul><li><code>build/oscillators.py</code> reads the score&#x27;s per-frame phase, sway and out values and maps them to pixel coordinates. It is the motion mathematician&#x27;s layer and does not draw.</li><li><code>picture.py</code> draws.</li><li><code>sound.py</code> synthesises.</li><li><code>render.py</code> assembles and measures.</li><li><code>listen.py</code> measures the audio.</li><li><code>checks.py</code> measures the critic&#x27;s repair conditions.</li><li>the souls swing in *<i>sines</i>*;</li><li>the Sky Saw&#x27;s disc is a *<i>sawtooth</i>* in polar form, and the first hole&#x27;s rim is sawn with the same teeth;</li><li>the Superstructure&#x27;s citadel is built of *<i>square waves</i>* (its battlements), and its hole is square;</li><li>the Sky Stitcher&#x27;s mast bracing and its stitches are *<i>triangle waves</i>* (zigzags).</li><li>The round hole is at (300, 140), with its top at y 90. The square hole is at (760, 42), with its bottom at y 78, which is higher.</li><li>The twelve hang in a column at x = 300, one row each, 13 px apart, fastest nearest the hole.</li><li>The thirteenth&#x27;s station is (610, 300). The hook stops with its tip at y 258, directly above it.</li><li>*<i>The twelve.</i>* Each has a body in its own hue and a satellite at its phase angle, so its rate can be seen. A fan of threads runs to the hole, and a chord line runs through the twelve.</li><li>While held, the bodies are grey, small and haloless. The ghosts are 16 px rings in their own hues.</li><li>When released, the souls drift apart toward the sky above their own cars, still at their own rates, and drop home.</li><li>*<i>The Sky Saw</i>* is a braced mast with a toothed disc on a thrusting arm. The disc spins up and is driven into the hole&#x27;s rim at each stroke.</li><li>*<i>The Control Tower</i>* gathers souls. It has a stem, a funnel of rotating rings open to the sky, and a 13-place dial for an eye (56 px across).</li><li>A beam runs from each soul&#x27;s place on the dial to the soul as it is drawn up.</li><li>A place is lit while its soul is out.</li><li>At 9.2 s the hand steps to the empty 13th place, which flashes white. At the same moment the thirteenth soul flares in its car, with a 40 px amber ring: it is kept.</li><li>*<i>The Superstructure&#x27;s citadel</i>* stands on the ground: a wall, two towers and a keep, with windows scanned at the voice&#x27;s rate. From 12.9 s a feed line rises from its spire into the square hole, carrying pulses up. The voice&#x27;s line comes down out of that hole toward the twelve.</li><li>*<i>The hook</i>* of the Redemption Chandelier is 40 px tall: a crown of seven drops, a shank and a barbed J. It rides the voice&#x27;s line out of the square hole, then drops on its own cable toward the thirteenth.</li><li>*<i>The Sky Stitcher</i>* is a cross-braced mast with a spool and a telescoping needle arm. It sews the square shut from its own side, a fifth at a time.</li><li>*<i>The river and the land:</i>* the river is rippling lines; the cars are dotted outlines with turning spokes; the hill is dotted contours.</li><li>*<i>Text:</i>* the title is large enough to read on a phone (0–1.9 s). The credit sits in the sky at top left (from 28.4 s).</li><li>*<i>The twelve</i>* are partials at 256–425 Hz, panned left and right by their own sway. Each is plucked every time its soul crosses the centre of its swing going right.</li><li>*<i>The unison at 11.0 s:</i>* the twelve plucks coincide, and the first hole rings (512–2048 Hz). The ring is triggered by a rule on the oscillator bank: the twelve, all out and free, with phase coherence above 0.97. That rule fires only at 11.000 s.</li><li>*<i>The lock:</i>* all twelve partials glide to 256 Hz, thinner and quieter, and pluck together every 2 s. Under them is a quiet, vowel-shaped 128 Hz voice: one imposed pitch.</li><li>*<i>The thirteenth:</i>* a 409.6 Hz partial with a metallic pluck at 0.8 Hz.</li><li>*<i>The refusal:</i>* the thirteenth&#x27;s pitch glides up to the first stitch&#x27;s pitch (409.6 → 1280 Hz) over 20.5–21.4 s, with the red pulse.</li><li>*<i>Strokes:</i>* a noise burst, a metal ring, and a tone at the pitch of the soul being freed.</li><li>*<i>Stitches:</i>* a needle click and a falling series of 1280, 1024, 768, 512 and 256 Hz. Each stitch also cuts the voice and the square hole&#x27;s hum by a fifth.</li><li>*<i>9.2 s:</i>* a composed rest for the whole orchestra from 8.95 to 9.45 s. No plucks sound there.</li></ul></div>
+  </div>
+  <div class="part"><h3>The sheets</h3><div class="sheets"><figure><img src="s06-whitney/stills/still_07.0s.jpg" alt="SCION 06, 07.0 s" loading="lazy"><figcaption>7.0 s</figcaption></figure><figure><img src="s06-whitney/stills/still_11.0s.jpg" alt="SCION 06, 11.0 s" loading="lazy"><figcaption>11.0 s</figcaption></figure><figure><img src="s06-whitney/stills/still_16.8s.jpg" alt="SCION 06, 16.8 s" loading="lazy"><figcaption>16.8 s</figcaption></figure><figure><img src="s06-whitney/stills/still_20.6s.jpg" alt="SCION 06, 20.6 s" loading="lazy"><figcaption>20.6 s</figcaption></figure><figure><img src="s06-whitney/stills/still_23.9s.jpg" alt="SCION 06, 23.9 s" loading="lazy"><figcaption>23.9 s</figcaption></figure><figure><img src="s06-whitney/stills/still_29.2s.jpg" alt="SCION 06, 29.2 s" loading="lazy"><figcaption>29.2 s</figcaption></figure></div></div>
+  <div class="cols">
+    <div class="part"><h3>Did the description survive?</h3><p>Measured from this swarm's own label masks and audio by <code>tools/common.py</code>. For each event, the score's time and the time it is found on screen.</p><div class="facts"><span>river runs <b>0.00 → 0.00 s</b></span><span>hole1 opens <b>2.00 → 1.92 s</b></span><span>stroke 1 <b>2.00 → 2.00 s</b></span><span>stroke 2 <b>2.60 → 2.62 s</b></span><span>stroke 3 <b>3.20 → 3.21 s</b></span><span>stroke 4 <b>3.80 → 3.83 s</b></span><span>stroke 5 <b>4.40 → 4.42 s</b></span><span>stroke 6 <b>5.00 → 5.00 s</b></span><span>stroke 7 <b>5.60 → 5.62 s</b></span><span>stroke 8 <b>6.20 → 6.21 s</b></span><span>stroke 9 <b>6.80 → 6.83 s</b></span><span>stroke 10 <b>7.40 → 7.42 s</b></span><span>stroke 11 <b>8.00 → 8.00 s</b></span><span>stroke 12 <b>8.60 → 8.62 s</b></span><span>together <b>11.00 → 11.00 s</b></span><span>hole2 opens <b>13.50 → 13.54 s</b></span><span>line down <b>14.50 → 14.54 s</b></span><span>locked <b>15.71 → 15.71 s</b></span><span>hook down <b>17.50 → 17.50 s</b></span><span>thirteenth rises <b>18.00 → 18.00 s</b></span><span>hook stops <b>20.00 → 20.00 s</b></span><span>stitcher reaches <b>21.50 → 21.67 s</b></span><span>stitch 1 <b>22.00 → 22.00 s</b></span><span>stitch 2 <b>22.60 → 22.62 s</b></span><span>stitch 3 <b>23.20 → 23.21 s</b></span><span>stitch 4 <b>23.80 → 23.83 s</b></span><span>stitch 5 <b>24.40 → 24.42 s</b></span><span>line gone <b>25.00 → 25.00 s</b></span><span>all home <b>28.00 → 28.00 s</b></span><span>river moves on <b>28.00 → 27.96 s</b></span></div><ul><li><b>Unity passed through, not held.</b> It holds. The spread of the twelve sways is 0.43 before 11 s, 0.00 at 11 s, 0.65 after it, 0.03 while the voice holds them and 0.72 once released. The score's own values are 0.97, 0.00, 0.64, 0.03 and 0.90.</li><li><b>The first hole stays open; the second is shut.</b> It holds. The first hole is open in 100% of frames from 2.6 s; the square hole is gone after 24.6 s: True.</li><li><b>The thirteenth never locks.</b> It holds. Its sway correlates with the twelve at r = -0.19, it stays 0.91 amplitudes apart, and the hook is above it in 100% of frames.</li><li><b>The strokes are heard, and the thirteenth is not.</b> It holds. 17 of 17 strokes and stitches have a clear onset; the empty slot at 9.2 s peaks at 9% of a stroke. Measured, not heard: nobody in this run can hear.</li></ul>
+      <p class="note"><b>Known limits.</b> - *<i>Not yet seen by a critic.</i><i> Round 2 has not been run on this film. The operator page and blind rhythm comparison from the prompt are not made.
+- </i><i>The sound has not been heard by anyone.</i><i>
+  - </i><i>The free twelve</i><i> are partials 15.4 Hz apart, which probably beat roughly.
+  - </i><i>The unison accent</i><i> is +5.7 dB over a typical free pluck.
+  - </i><i>The 9.2 s silence</i><i> is composed: the plucks are muted from 8.95 to 9.45 s. It does not emerge from the oscillators.
+  - </i><i>The thirteenth&#x27;s pitch</i><i> equals soul 11&#x27;s own pitch (0.80 Hz × 512). They coincide only after the release.
+- </i><i>&quot;Before&quot; D (9.6–10.2 s) fell from 0.59 to 0.44</i><i> because the souls now arrive faster: there are fewer residuals of the climb in the 2 s detrend. It still passes.
+- </i><i>The label mask</i><i> holds the souls&#x27; body discs only. Trails, threads, strings, ghosts, the slot ring, the cue pulse and the citadel&#x27;s feed line are drawn but unlabelled.
+- </i><i>Determinism:</i>* the sky field and the Saw&#x27;s spin are integrated frame by frame, so frames must be rendered in order. The checkpoint before these repairs was saved outside the project, in session scratch space only.</p></div>
+    <div class="part"><h3>The critics</h3><p>Each round is a fresh agent. It sees the film's frames, a spectrogram, the brief and this swarm's SCION prompt, never the builder's notes or code.</p><details><summary>Critic round 1 · <span class="verdict fail">REFERENCE STRONGER</span></summary><pre class="prompt"># SCION 06 · critic round 1 · REFERENCE STRONGER
+
+**What I looked at.** I read `BRIEF.md` and `s06-whitney/prompt.md`. In `reviews/packet-r1/` I looked at `sheet-1.jpg`, `sheet-2.jpg`, `events.jpg`, `sound.png` and `sound-measured.json`, and I read `invariants.json`. From `film.mp4` (960×540, 720 frames, AAC stereo) I pulled full-resolution frames at 1.0, 4.5, 9.2, 11.0, 14.6, 17.0, 19.0, 20.0, 22.3, 24.6, 24.8, 26.8 and 29.5 s. I also made four phone-size (480×270) frames at 9.2, 11.0, 17.0 and 20.0 s, 4 fps contact sheets for 15–21 s and 24.5–28.5 s, and 2–3× crops of the locked column at 17.0 s and of the hook falling at 24.5, 24.625 and 24.75 s. I opened none of the builder&#x27;s notes or code. I cannot hear. Every claim about sound comes from the spectrogram, the loudness trace and the onset table, plus my own RMS and FFT readings of the decoded audio track.
+
+**Verdict in one line.** This is a serious Whitney film. Its central device is a column of twelve pendulums under the first hole, where the phase gradient shows up as the shape of the curve. That device makes the unison at 11.0 s and the lock at 16.0 s readable to anyone. Four ekphrasis beats are still not legible to a viewer who has not read the score:
+- the lock reads as a reward, not as wrong;
+- the hook does not visibly want the thirteenth;
+- nothing shows that the refusal is what sends the Stitcher;
+- the twelve barely drift apart before they come home.
+
+The world reads as a diagram of pylons, not as Ashton&#x27;s Kingdom. These gaps can be repaired, but the film does not meet the bar yet.
+
+## 1 · The ekphrasis, beat by beat
+
+**0.0–2.0 s, the river.** Thirteen cars, each drawn as a dotted outline with a coloured soul-dot inside, sit on rippling blue lines. They crawl about 3 px/s (car 1 is at x≈38 at 1.0 s and x≈62 at 9.2 s). A hill contour runs behind them with the three towers on it. &quot;Road as river&quot; reads well, because the road is drawn as water. From 0.5 to 1.9 s the title &quot;THE TWO HOLES IN THE SKY&quot; sits top left at about 12 px. At 480×270 it is unreadable.
+
+**2.0 s, the first hole.** The Saw&#x27;s toothed boom swings up to the sky, and a warm dotted ellipse opens at about (330, 110). It grows to about 200×115 px by 9.2 s. Soul 1 (red) leaves car 1 on an arc. The stroke is legible: the boom lunges and the hole flashes a white ring at its left rim (4.5 s, at (280, 128)).
+
+**2.6–8.6 s, twelve strokes, twelve souls.** One soul leaves per stroke, from car 1 to car 12, in hue order. Each one joins a stack under the hole, hanging from it on a thin thread (4.5 s). The Control Tower is a 13-slot dial on a coiled stalk, and it gains one coloured dot per soul. That gives the viewer a counter, which is a strong idea. The dial is only about 48 px across, though, and about 24 px at phone size.
+
+**9.2 s, no thirteenth stroke.** The beat is there but masked:
+- **What works:** the Saw&#x27;s boom stays back. Car 13&#x27;s soul gets an amber halo ring at (866, 478). The dial shows one empty slot at about ten o&#x27;clock. The sound measures silent (0.085 of the median stroke).
+- **What masks it:** in the same frame, soul 12&#x27;s long purple arc from car 12 is still crossing the screen. It passes straight through the Control Tower dial at 9.2 s (the soul is at (557, 293)) and does not reach the stack until about 9.5 s. The one thing moving during the empty beat is the late twelfth soul, so the eye follows it, not the car that kept its soul.
+
+**10.0–12.0 s, the unison and the drift.** This is the best passage in the film:
+- At 10.0 and 10.5 s the stack is a C-curve straightening.
+- At 11.0 s it is a perfectly straight, vertical rainbow line, and every soul brightens together.
+- By 11.5 and 12.0 s it bends the other way.
+- At 12.5–13.0 s it becomes S-curves.
+
+Approach, coincidence and interference can all be read from the shape alone, with no score. At 480×270 the line at 11.0 s is still unmistakable.
+
+**13.5 s, the second hole, square, higher up.** A grey-blue louvred square grows at top right, from about 12 px at 13.75 s to 85×85 px by 14.5 s, at x 638–722 and y 14–98. It reads clearly as a different kind of hole: cold, square and gridded against warm, round and dotted. &quot;Higher up&quot; is weak. Its band (y 14–98) overlaps the first hole&#x27;s band (y 55–170), so it reads as &quot;off to the right&quot; more than &quot;above&quot;.
+
+**14.5–16.0 s, the voice on a line, falling into step.** A beaded line drops from the square&#x27;s bottom edge (14.6 s). By 15.5 s it fans into twelve strings, one to each soul. At 15.75 s the stack is pulled into a slanted line, and by 16.0 s it is a white vertical column. This is clearly imposed: the strings are puppet strings, and colour drains out of the souls as they lock. The dial&#x27;s dots turn white as well (17.0 s), so the Control Tower takes part. That is a good touch.
+
+**16.0–24.4 s, the lock: imposed, yes; wrong, only in a whisper.** For eight seconds the column swings left and right as one rigid bar at 0.5 Hz (contact sheet 15–21 s). That is motion without development, as the prompt asks. The device meant to make it look wrong is a set of ghosts. Each soul&#x27;s free phase is drawn as a small hollow coloured ring (about 8 px at 960 wide), with a thin zigzag joining the rings (crop at 17.0 s). At full size, 3× magnified, this is a fine idea. At normal size, the ghosts sit inside the crossing fan of twelve strings and the comb trails. At 480×270 the ghosts are a few faint dots (phone frame at 17.0 s).
+
+What the viewer actually receives is the opposite:
+- the locked column is the brightest object in the film, white cores with a halo;
+- the lock window is the loudest held passage: −22.9 dB RMS at 16.2–17.4 s, against −25.0 dB around the unison at 10.6–11.4 s and −26.7 dB in the free drift at 11.2–13.3 s.
+
+Light and loudness both crown the lock. A first-time viewer will read 16.0 s as the climax the souls arrived at, not as something wrong being done to them.
+
+**17.5–20.0 s, the hook comes down and waits.** A small J with three crystal drops slides down the main line, below the point where the strings fan out. It goes from about (680, 120) to (676, 255) by 20.0 s and then holds still. At 960 wide it is about 15 px; at phone size it is about 8 px, a glint. Nothing shows that it waits *for the thirteenth*:
+- it hangs on the line that feeds the twelve;
+- it does not turn, travel or point toward the thirteenth;
+- no string, slot or gesture makes &quot;it wants all thirteen&quot; visible.
+
+One thing does carry the guard: the dial from 19.0 s on shows twelve white dots and one amber one. It is too small to work, and nothing ties it to the hook.
+
+**18.0–20.0 s, the thirteenth climbs out, late, its own way.** This is legible:
+- an amber soul leaves car 13 at the right edge at 18.0 s, without any stroke;
+- it arcs up past the Stitcher&#x27;s tower (19.0 s, at (725, 315));
+- from 20.0 s it swings sideways across x≈620–740 at about y 297, with a long comet trail and a visibly different rate from the column.
+
+It is alone, a different colour, and on no string. What is missing is *refusal* as an action. No string reaches for it and no pull is resisted, so it reads as indifferent, not as refusing. The doctrine of acting asks for attention, intention, gesture, resistance and a changed state, and the second half of that chain is absent.
+
+**20.0 s, the hook stops above it.** The hook holds at about (676, 255), about 40 px above the centre of the thirteenth&#x27;s swing and about 50 px to the right of the soul at that frame. &quot;Above&quot; is roughly true and measured (I4: hook above it 1.0). It does not read as a hook that has come down to the thirteenth and stopped.
+
+**21.5–24.4 s, the Stitcher reaches up and sews five stitches.** This is clear and satisfying. The Stitcher&#x27;s red lattice boom rises from its tower at 21.5–22.0 s and lays a red zigzag stitch down the square&#x27;s right edge at 22.0 s (22.3 s frame). It moves left one band per stitch, and at 24.6 s five zigzag columns fill the square. The stitch onsets land within 7 ms of the score. I can count five. The causal link is missing: between the hook stalling at 20.0 s and the reach at 21.5 s, no signal passes from the hook or the thirteenth to the Stitcher. The Stitcher just acts next.
+
+**24.4–25.0 s, the line goes slack and falls.** This is legible. The line goes wavy at 24.6 s and drops, and the hook falls past it (24.8 s). There is one collision: at 24.625 s the hook&#x27;s tip passes just over the thirteenth&#x27;s halo, and at 24.75 s the slack line cuts through its trail (hook crop). For two frames it looks as if the hook has touched it.
+
+**24.8–28.0 s, the twelve drift apart, each to its own swing, and come home.** Colour returns at 24.8 s (the stack slants as a rainbow), which is good. Then:
+- at 25.0, 25.5 and 26.0 s the stack makes travelling-wave curves for about 1.3 s;
+- at about 26.25 s the bottom souls already peel off toward their cars (contact sheet 24.5–28.5 s);
+- from 26.3 to 28.0 s comes a staggered cascade home, which is beautiful and the film&#x27;s second-best image (26.8 s).
+
+&quot;Each back to its own swing&quot; barely registers. The invariant agrees: the released spread D is 0.42 against the score&#x27;s 0.90. The thirteenth goes home first (25.75–26.5 s, to car 13 at the right edge).
+
+**28.0–30.0 s, the first hole still open, the river moves on.** The ellipse stays to the last frame. The cars speed up from about 3 px/s to about 30 px/s: car 1 goes from x≈113 at 26.8 s to x≈185 at 29.5 s. That is visible but modest. From 28.5 s a credit in about 11 px type sits at lower right over the river and the cars, on top of the final beat. The dial still shows all thirteen coloured dots at 29.5 s, after every soul is home. It is a small contradiction, unless the dial is meant as a record.
+
+## 2 · Theorem and native language: drama or ornament?
+
+**The harmonic structure is the drama, for the twelve.** The pendulum-wave stack turns phase into shape. The film&#x27;s first half is an honest Whitney composition, a &quot;phase relation creating approach, interference and reunion&quot; (section 4 as amended):
+- the C-curve closes to a line (10.0–11.0 s);
+- the line opens into S-curves (11.5–13.5 s);
+- strings force a line (15.5–16.0 s);
+- the line dissolves again (24.8–26.0 s).
+
+The sound appears to follow the same structure. During free swinging the spectrum holds a cluster of close tones about 15 Hz apart (318, 333, 349, 364 Hz at 11.2–13.3 s; 333–425 Hz at 25.5–27.8 s), which would beat. During the lock it collapses to a harmonic stack on 64/128/256/512 Hz (16.2–17.4 s), with a 0.5 Hz envelope modulation (the strongest modulation peak in 16.2–24.2 s). A 410 Hz line appears with the thirteenth (18.2–21.4 s). That is 1.6 × 256, the 0.8/0.5 ratio of its sway to the voice&#x27;s. In sound and in picture, the frequencies are the story.
+
+**Where it turns into ornament or goes quiet:**
+- The ghost rings, which carry the film&#x27;s argument that the lock is wrong, are drawn at the weight of decoration (16.0–24.4 s).
+- The thirteenth&#x27;s different rate is shown but given nothing to act against (20.0–24.4 s).
+- The release is too short to let the frequencies diverge audibly and visibly before gravity takes over (24.8–26.3 s).
+
+Section 5&#x27;s &quot;sparse to dense then release&quot; is met in outline:
+- sparse at 0–2 s;
+- accumulation at 2–9 s;
+- dense at 15–24.4 s (strings, ghosts, hook, thirteenth, Stitcher);
+- release at 24.4–28 s.
+
+The release passage is more a falling than a releasing of rates.
+
+## 3 · The bar: phone size, collisions, dead areas, generic
+
+**At 480×270 these read:**
+- the stack and its curves;
+- the 11.0 s unison line;
+- the white locked column and its string fan;
+- the square hole and the Stitcher&#x27;s boom;
+- the amber thirteenth;
+- the homecoming cascade.
+
+**At 480×270 these do not read:**
+- the title (0.5–1.9 s);
+- the dial&#x27;s dots, including the empty slot at 9.2 s and the amber slot from 19.0 s;
+- the ghost rings (16–24.4 s);
+- the hook&#x27;s shape (17.5–24.4 s);
+- the credit (28.5–30 s).
+
+**Collisions that obscure the pattern:**
+- Soul 12&#x27;s arc runs through the dial during the empty beat (9.2 s).
+- The string fan crosses the ghost zigzags (16–24.4 s).
+- The falling hook grazes the thirteenth (24.625–24.75 s).
+- The credit sits over the river during &quot;the river moves on&quot; (28.5–30 s).
+
+**Dead areas.** The upper left quarter above the Saw and the right third between the dial and the Stitcher are empty night for most of the film, except 18–24.4 s. The lower band between the hill and the road (y≈380–460) never carries any action except the arcs.
+
+**Generic.** Three things here are generic:
+- a navy field with glowing HSV-rainbow dots;
+- the pendulum-wave demo as such;
+- thin lattice pylons.
+
+The pendulum wave is redeemed by its dramatic use. The palette and the pylons are not.
+
+## 4 · The world
+
+The road as the Mechanical River reads, because the road is drawn as water. The hill reads. The two holes are distinct in kind. Little else is Ashton&#x27;s:
+- **The towers** are generic transmission pylons and a crane: the Saw is a pylon with a toothed boom, the Stitcher a red lattice crane. The Control Tower is a clock-dial on a coiled spring stalk and does not read as a tower at all.
+- **The Superstructure**, a backyard citadel that manufactures belief, does not exist on screen as a place. It is only a grille in the sky.
+- **The hook** of the Redemption Chandelier is a 15 px J with three drops.
+- **Number 13** is only the colour amber.
+- **The first hole** reads as a lit dish or a lampshade as much as an opening.
+
+Nothing imitates a photograph, which is correct. The brief&#x27;s subtitle is &quot;handmade&quot;, and the film gives no sense of an assembled, made-by-hand kingdom. It is a clean diagram. Whitney&#x27;s point-and-line language allows for character (a citadel is easy to draw in points). Here it has been used generically.
+
+## 5 · Sound (from evidence only; not heard)
+
+**What is measured:**
+- All 12 strokes and 5 stitches have onsets within 7 ms of the score, at 10–15× their local median.
+- The empty slot at 9.2 s peaks at 0.085 of the median stroke, at 1.13× its local median, so it is truly silent.
+- The gap window measures −29.9 dB against −22.7 dB overall.
+- The strokes are stacked harmonic partials up to about 8 kHz that decay over the following 0.6 s (spectrogram).
+- 11.0 s carries an accent: the 50 ms RMS goes from −35.3 dB at 10.9 s to −19.7 dB at 11.1 s.
+- The structure from detuned cluster to locked harmonic stack and back to cluster (section 2) is present in the spectra.
+- A low rumble sits under 0–2 s at −43 dB, and broadband noise rises at 28–30 s (the bright right edge of the spectrogram), presumably the river.
+- L/R correlation is 0.87.
+
+**What I infer but cannot confirm:**
+- **The lock is the loudest held passage** (16–24.4 s, −24.6 dB mean against −27.0 dB for 11–13.5 s). This pushes the lock toward climax in sound as well as in picture.
+- **The thirteenth may have its own voice:** the appearance of 410 Hz with it suggests this. Whether that voice is audible over the locked stack, I cannot say.
+
+## Strengths to preserve
+
+- The pendulum-wave stack and the 11.0 s rainbow line.
+- Colour draining to white under strings at 15.5–16.0 s.
+- The 13-slot Control Tower dial as a counter.
+- The Stitcher&#x27;s boom and the five zigzag columns at 22.0–24.4 s.
+- The slack, wavy line at 24.6 s.
+- The staggered cascade home at 26.3–28.0 s.
+- The silent 9.2 s slot.
+- The cluster-to-stack-to-cluster sound and the 1.6 ratio for the thirteenth.
+
+## Repairs (falsifiable)
+
+1. **The lock reads as a climax (16.0–24.4 s).** The locked column is the brightest object in the film. The lock window (16.2–17.4 s, −22.9 dB) is louder than the unison window (10.6–11.4 s, −25.0 dB). *Fix observed when:* at 17.0 s the locked souls&#x27; peak luminance is below the souls&#x27; at 11.0 s, with no halo. The ghost rings are at least 16 px at 960 wide and at least as bright as the locked souls, so that all twelve are countable in a 480×270 frame at 17.0 s. RMS over 16.2–17.4 s is no louder than RMS over 10.6–11.4 s.
+2. **The hook does not want the thirteenth (17.5–24.4 s).** It hangs on the twelve&#x27;s line, about 40 px above and about 50 px to the right of the thirteenth at 20.0 s, with no gesture toward it. *Fix observed when:* after 18.0 s the hook visibly moves toward the thirteenth, and from 20.0 to 24.4 s it hangs directly above the centre of the thirteenth&#x27;s swing. A still at 21.0 s also shows a thirteenth string or slot reaching for the thirteenth and falling short. A viewer shown frames 18.0, 20.0 and 21.0 s can say what the hook is waiting for.
+3. **The refusal does not send the Stitcher (20.0–21.5 s).** Nothing passes from the stalled hook or the thirteenth to the Stitcher before its boom rises at 21.5 s. *Fix observed when:* between 20.5 and 21.5 s a visible cue starts at the hook or the thirteenth and ends at the Stitcher&#x27;s tip. One example is a pulse along a line, or the dial&#x27;s amber slot flashing and the flash travelling to the Stitcher. The cue must be legible at 480×270.
+4. **The twelve hardly drift apart before coming home (24.8–26.3 s).** The free wave lasts about 1.3 s, and the bottom souls leave at about 26.25 s. Released D is 0.42 against the score&#x27;s 0.90. *Fix observed when:* the twelve stay under the first hole, visibly swinging at different rates (S-curves changing shape), until at least 26.8 s. The descent fits into 26.8–28.0 s, and released D over 26.3–27.6 s is at least 0.7.
+5. **The empty thirteenth beat is masked (8.6–9.6 s).** Soul 12&#x27;s arc crosses the screen and passes through the dial at 9.2 s. Car 13&#x27;s halo is about 25 px. *Fix observed when:* no soul is in flight between 9.0 and 9.6 s, because souls reach the stack within about 0.4 s of their stroke. Car 13&#x27;s halo, or the empty dial slot, is the brightest change on screen at 9.2 s and is visible at 480×270.
+6. **The square hole is not clearly &quot;higher up&quot; (13.5–24.4 s).** Its band, y 14–98, overlaps the first hole&#x27;s band, y 55–170. *Fix observed when:* at 14.5 s the square&#x27;s bottom edge is above the first hole&#x27;s top edge.
+7. **Accidental collisions.**
+   - At 24.625–24.75 s the falling hook and slack line touch the thirteenth&#x27;s halo and trail. *Fix observed when:* no pixel of the hook or line falls within 20 px of the thirteenth after 24.4 s.
+   - At 28.5–30 s the credit lies over the river. *Fix observed when:* the credit is either outside the road band (y 455–505) or starts after the cars have visibly sped up for at least 1.5 s.
+8. **The world is generic (0–30 s).** The towers are stock pylons and a crane. The Control Tower is a dial on a coil. The Superstructure has no ground presence. *Fix observed when:* a single frame at 20.0 s shows three towers that differ in silhouette and each look built to their function (a saw, a gathering tower, a sewing tower), plus a citadel on the ground in the same point-and-line language that the square hole&#x27;s line visibly belongs to. The towers must use Ashton&#x27;s published descriptions, not photographs.
+9. **Phone-size legibility of small signs.** The title (0.5–1.9 s, about 12 px), the dial (about 48 px), the hook (about 15 px) and the ghosts (about 8 px) vanish at 480×270. *Fix observed when:* in 480×270 frames at 1.0, 9.2, 17.0 and 20.0 s you can read, in turn, the title, the empty dial slot, the twelve ghost rings, and the hook&#x27;s shape.
+</pre></details><details><summary>Critic round 2 · <span class="verdict pass">PASS (narrow)</span></summary><pre class="prompt"># SCION 06 · critic round 2 · PASS (narrow)
+
+**What I looked at.** I read `BRIEF.md` and `s06-whitney/prompt.md` (the inputs block and sections 4 and 5). In `reviews/packet-r2/` I looked at `sheet-1.jpg`, `sheet-2.jpg`, `events.jpg`, `sound.png` and `sound-measured.json`, and I read `invariants.json`. From `film.mp4` (960×540, 24 fps, 720 frames, AAC stereo 44.1 kHz) I made the following:
+- full-resolution frames at 0.0, 4.0, 8.9, 9.2, 9.6, 11.0, 12.4, 14.6, 16.5, 17.0, 20.0, 23.0, 24.5, 24.8, 26.3, 27.0 and 29.5 s;
+- a 4 fps contact sheet of the whole film at 320×180 with timestamps;
+- timed strips: the empty slot (8.40–9.77 s, 8 fps); the lock (16.0–17.83 s at 6 fps; 16.5–17.25 s at 4 fps, 2×); the soul lattice at whole voice periods (16.5, 18.5, 20.5, 22.5 s); the hook (17.5–21.0 s, 2 fps, 2×); the refusal signal (20.0–22.2 s, 5 fps, right half); the second hole and the voice (12.9–15.65 s, 4 fps); the square hole at each stitch (21.9–25.0 s, 2×); the line falling (24.30–25.22 s, 12 fps);
+- eighteen 480×270 phone-size frames: 1.0, 2.0, 9.2, 11.0, 16.5, 17.0, 17.5, 20.0, 20.4, 20.6, 20.8, 21.2, 21.5, 23.0, 25.0, 25.5, 28.5 s;
+- a half-second car-displacement track of the river band;
+- my own RMS, spectral-flux and STFT peak readings of the decoded audio.
+
+I did not open `method.md`, `repairs.json`, `listen.json`, `phase.png`, `build/` or any other builder file. I read round 1 only after I had written my own judgement of the picture. I cannot hear. Every statement about sound below comes from the spectrogram, the loudness trace and my own measurements, and is marked as such.
+
+**Verdict in one line.** This is now a real Whitney film. The harmonic structure is the drama, and almost every beat of the ekphrasis can be read without the score. The one beat that is still under-legible is the central one, &quot;the twelve fall into step and stay in step&quot; (16.0–24.4 s). The in-step layer is the dimmest thing in the passage, and the brightest layer is visibly out of step. Two smaller faults weaken &quot;one moment of unison&quot; and &quot;drift apart&quot;: the release at 24.5 s repeats the unison image, and the homecoming at 26.0–26.75 s runs through the Control Tower dial. None of these breaks the film, but they keep the pass narrow.
+
+## 1 · The ekphrasis on screen, beat by beat
+
+**0.0–2.0 s, the river.** Thirteen cars sit on rippling blue water lines at the bottom of the frame (y≈465–495), each a dotted outline with one coloured soul-dot inside, car 13&#x27;s amber. They crawl at about 2 px/s. A hill contour rises behind them with the three towers and a citadel on it. &quot;Road as river&quot; reads at once. The title, &quot;THE TWO HOLES IN THE SKY&quot;, sits top left at 0.5–1.75 s and is still readable at 480×270 (1.0 s).
+
+**2.0–8.6 s, twelve strokes, twelve souls.** The Saw&#x27;s lattice boom swings its toothed disc up into the sky at each stroke (2.0 s, 8.52–8.65 s). A warm, saw-toothed, dotted ellipse opens and grows stroke by stroke, from a small lens at 2.25 s to about 200×105 px by 7.5 s. One soul leaves per stroke, from car 1 to car 12 in hue order. A thin line from the Control Tower&#x27;s dial touches it, and it joins a hanging stack under the hole (4.0 s). The dial is a 13-slot ring, and it fills one coloured slot per soul. The hole grows as the souls gather, which is a clear accumulation, and the dial makes the count readable.
+
+**9.2 s, no thirteenth stroke.** This beat now reads:
+- soul 12 reaches the top of the stack by about 8.9–9.0 s, so nothing is in flight during the empty beat;
+- the Saw&#x27;s boom has dropped back at 8.77 s and stays down through 9.77 s;
+- at 9.15 s car 13&#x27;s own soul flares, the brightest change on screen, and from 9.27 to about 9.9 s an amber ring about 70 px across expands around car 13;
+- the thirteenth dial slot is outlined white and empty (9.15–9.52 s).
+
+At 480×270 (9.2 s) the flare on car 13 is unmistakable, and the empty slot is faint but present. The absence is carried by the rhythm (twelve strokes 0.6 s apart, then nothing) and by the car keeping its soul. The Saw itself makes no mark of the stroke it does not make. I accept that, because a Saw that cocked would be a stroke attempted, and the ekphrasis says the stroke simply is not there.
+
+**9.6–13.5 s, the twelve sway; once they swing together.** This is the best passage in the film, and pure Whitney. The stack hangs from the hole on twelve threads, one soul per row, and each soul trails a short horizontal phase-comb. Because the rates step by 0.03 Hz, the phase gradient appears as the shape of the column:
+- an S-curve at 8.9 s;
+- a diagonal at 9.6 s;
+- a C-arc at 10.0 s;
+- a straight vertical rainbow line at 10.75–11.0 s, every soul brightened;
+- an arc bending the other way at 11.5 s;
+- S-curves again at 12.4 s;
+- double S-curves at 13.0 s.
+
+Approach, unison and interference can be read from the shape alone. At 480×270 the 11.0 s line is the clearest image in the film.
+
+**13.5 s, a second hole, square, higher up.** A beaded antenna rises out of the citadel (12.9–13.4 s). A small square appears at its top at 13.65 s and grows to a grey, louvred square at x≈724–797, y≈5–78 by 14.15 s. Its bottom edge (y≈78) is now above the first hole&#x27;s top (y≈86), and it is plainly &quot;higher&quot;. It reads as a different kind of opening, cold, square and broadcast against warm, round and cut. It also reads as raised by the citadel, not cut from the ground, and that is this run&#x27;s question answered visually.
+
+**14.5–16.0 s, the voice on a line.** A beaded line runs down-left from the square&#x27;s corner (14.65 s) with pulses travelling along it. By 15.15–15.4 s it ends in a fan of twelve strings over the stack. At 15.4–15.65 s the souls empty into hollow rings, and the dial&#x27;s slots turn grey. That is imposed, and legible at phone size (16.5 s).
+
+**16.0–24.4 s, in step: imposed and wrong, yes; in step, only in the dim layer.** This is the largest gap. What the film draws in this window is two layers:
+- **The locked twelve.** A ladder of twelve small grey dots, about 4 px at 960 wide, in one vertical line, swings left and right at 0.5 Hz. It sits at the same place at 16.5, 18.5, 20.5 and 22.5 s, which is motion without development, exactly as the prompt asks.
+- **The souls&#x27; own swings.** Over and beside the ladder, twelve bright, haloed, coloured hollow rings, about 16–18 px across, keep running at their own rates. The zigzag they form differs at each of those four whole voice periods, and between 16.5 and 17.25 s some rings move about 210 px right while others move about 210 px left.
+
+The eye follows the bright coloured rings, not the grey dots. A first-time viewer therefore sees twelve souls still swinging their own ways inside a net of strings, with a dotted metronome beside them. &quot;Imposed&quot; reads, through the puppet strings, the drained colour and the grey dial. &quot;Wrong&quot; reads too. It no longer reads as a climax: the peak luminance in the soul region is 234 at 17.0 s against 249 at 11.0 s (99.5th percentile), and the lock is quieter than the unison (below). But &quot;they fall into step and stay in step&quot; is told by the weakest layer. That also blunts the thirteenth&#x27;s distinction: it &quot;will not fall into step&quot;, but on screen the twelve&#x27;s rings visibly have not fallen into step either. The film&#x27;s idea, the body held while the own swing persists, is good. The weights of the two layers are inverted.
+
+**17.5–20.0 s, the hook comes down and wants all thirteen.** A white J-hook with a small chandelier crown of dots (the Redemption Chandelier, nicely) appears at the square&#x27;s corner at 17.5 s. It slides down the line to about x=610 by 19.0 s, then drops on its own vertical string to hang at y≈255 by 20.0 s and holds still. From its tip a short arm carries an empty ring, the thirteenth place, swinging at its own pace: left at 18.5 s, right at 19.0 and 19.5 s, left at 20.0 s. At 20.0 s the hook hangs directly over the centre of the thirteenth&#x27;s swing, which runs from x≈550 to x≈675 at y≈296, with the empty ring about 25 px short of the soul. &quot;It wants all thirteen; it stops above the thirteenth&quot; reads at 960. At 480×270 the hook is a glyph about 10 px tall, and the ring is about 3 px.
+
+**18.0–20.0 s, the thirteenth climbs out, late, its own way.** At 18.0 s a bright amber soul leaves car 13 at the right edge, with no stroke. It climbs a diagonal past the citadel (18.5–19.0 s) and from about 19.5 s swings sideways under the hook at 0.8 Hz with a long amber trail. It is filled and bright where the twelve are hollow, and it is on no string. It reads as free.
+
+**20.4–21.6 s, the refusal sends the Stitcher.** This is the strongest new passage, and fully legible:
+- 20.39 s: the hook&#x27;s empty ring flares pink;
+- 20.6 s: a pink pulse climbs the hook&#x27;s string;
+- 20.8 s: the pulse turns up the main line toward the square;
+- 21.0 s: the square hole is outlined pink, marking which hole;
+- 21.2–21.4 s: the pulse leaps to the Stitcher&#x27;s needle-tip;
+- 21.6 s: the Stitcher&#x27;s red lattice boom starts to rise.
+
+Every step is visible at 480×270 (20.4, 20.8, 21.2 and 21.5 s). The causal chain runs from the stall, through the line, to the guilty hole and on to the Stitcher. One limit: the refusal is told by the hook&#x27;s slot, not by the thirteenth. The thirteenth makes no gesture at 20.39 s and simply keeps swinging, so the doctrine&#x27;s &quot;gesture → resistance&quot; is carried by the machine, not by the character.
+
+**22.0–24.4 s, five stitches.** The boom lays a red zigzag column down the square&#x27;s right edge at 22.0–22.1 s. Each further stitch (22.6–22.7, 23.2–23.3, 23.8–23.9, 24.4–24.5 s) flashes pink and settles one column further left, while the square&#x27;s louvres recede. Five columns can be counted at 24.5 s. Afterwards the square stays on screen as a red stitched patch to the end. It reads as sewn shut, not as open.
+
+**24.4–25.0 s, the line goes slack and falls.** The line goes wavy and sags about 50 px (from y≈165 at 24.47 s to y≈215 at 24.88 s) and fades. The hook shrinks on a shortening string and vanishes by 24.97 s. &quot;Slack&quot; reads; &quot;falls&quot; is closer to &quot;withdraws and fades&quot;. The hook and line stay at least 50 px from the thirteenth throughout (24.30–25.22 s crop).
+
+**24.5–28.0 s, the twelve drift apart, each back to its own swing, and come home.** At 24.5 s the ghost rings collapse back onto the ladder. The twelve come back as a bright, haloed, straight rainbow line (24.5–24.75 s), which is the 11.0 s unison image again. It then bends into a C (25.0–25.5 s), slants (25.75 s) and flings out into a long diagonal ribbon across x≈100–680 (26.0–26.3 s). That ribbon passes straight through the Control Tower dial (26.0–26.75 s). The lowest souls land in their cars from about 26.4 s, and the rest follow in a staggered cascade of drooping arcs to about 27.9 s, a beautiful image (27.0 s). The dial empties to grey by 28.0 s.
+
+There are two problems here. First, the bright straight line at 24.5 s gives the film a second &quot;moment of unison&quot;, which works against &quot;for one moment&quot; and makes the release look like a reward. Second, &quot;each back to its own swing&quot; is shown as one whip of the whole chain, not as twelve rates coming apart under the hole. The released spread D measures 0.72 against the score&#x27;s 0.90, which passes, and the S-curve vocabulary of 11.5–13.0 s is not reused.
+
+**28.0–30.0 s, the first hole still open; the river moves on.** The round hole stays to the last frame, beside the stitched square. The two holes together are a clear closing argument. The cars, crawling at about 2 px/s before, accelerate from 28.0 s: about 15, 29 and 43 px per half second at 28.5, 29.0 and 29.5 s, by my displacement track. Car 13 slides off the right edge. This is visible at 960, but over 28.0–29.0 s it is less than one car length. The credit now sits top left (y≈20–55), clear of the river.
+
+## 2 · Theorem and native language: is the harmonic structure the drama?
+
+**Yes, in the passages that matter most.** The pendulum-wave column turns phase into visible shape. 8.9–13.0 s is a complete &quot;approach, interference and reunion&quot; phrase, the demand of section 4, built from the score&#x27;s own rates. The film&#x27;s other harmonic ideas are also composed, not decorative:
+- the hook&#x27;s empty ring swinging at a different rate from the thirteenth below it, so they keep missing (19.0–24.4 s);
+- the voice&#x27;s ladder repeating identically each 2 s (16.5/18.5/20.5/22.5 s);
+- the refusal travelling as a pulse along the same lines that carried the voice (20.4–21.6 s).
+
+**Where the language works against the story:**
+- **The lock (16.0–24.4 s).** The persisting own-rates are drawn louder than the lock, so the frequency drama the viewer receives is &quot;nothing changed&quot; rather than &quot;they were forced into one rate&quot;.
+- **The release (24.5–26.3 s).** A geometric fling replaces a return of the differential rates.
+
+**Section 5&#x27;s sparse-to-dense-then-release is met:**
+- sparse, 0–2 s;
+- accumulation, 2–9 s, as souls, slots and the hole grow together;
+- single unison, 11 s;
+- densest, 15.4–24.4 s: two holes, a line, strings, twelve rings, the ladder, the hook, the thirteenth, the pulse and the Stitcher;
+- release, 24.4–28 s;
+- sparse again, 28–30 s.
+
+## 3 · The bar at phone size; collisions; dead and generic areas
+
+**These read at 480×270:**
+- the title (1.0 s);
+- the car-13 flare (9.2 s);
+- the unison line (11.0 s);
+- the square hole and its antenna;
+- the voice line and string fan;
+- the ghost rings, countable at 17.0 s;
+- the amber thirteenth;
+- the whole pink refusal chain (20.4–21.5 s);
+- the Stitcher&#x27;s boom and the stitched patch;
+- the homecoming cascade;
+- the final two-hole tableau.
+
+**These barely read at 480×270:**
+- the empty dial slot (9.2 s);
+- the hook&#x27;s crown and empty ring (20.0 s), a few pixels;
+- the grey ladder (16.5 s), which is visible as a dotted line but not as twelve souls.
+
+**Collisions.**
+- **Accidental.** The release ribbon runs through the Control Tower dial at 26.0–26.75 s, mixing the souls&#x27; coloured dots with the dial&#x27;s coloured slots. That is the one accidental collision that obscures a pattern.
+- **Designed but costly.** During the lock, the rings, their zigzag threads and the twelve strings cross over the ladder (16.0–24.4 s). This is deliberate, but it is what hides the in-step layer.
+
+**Dead areas.** The band between the hill line and the river (y≈400–455) carries action only during the soul flights (2–9 s, 18 s, 26.4–28 s). The upper right is empty night until 12.9 s. For 2–24 s the drama lives in a box about 300×200 px at left centre, and the frame is a fixed frieze. That suits Whitney, but a third of the frame rests most of the time.
+
+**Generic.** The navy ground with rainbow souls is still a stock palette. The rainbow is put to work as an index of rate (red slowest to violet fastest), which redeems it partly.
+
+## 4 · The world: Ashton&#x27;s Kingdom?
+
+**Better than round 1, and recognisably the brief&#x27;s world.**
+- **The river.** The road is drawn as water.
+- **The three towers** differ in silhouette and are built to their jobs. The Sky Saw is a lattice pylon with a boom and a toothed disc that strikes the sky. The Control Tower is a 13-slot dial on a funnel stem with catch-lines; it counts and greys and empties, and its counting is the gathering. The Sky Stitcher is a red lattice tower whose needle-boom reaches and sews.
+- **The Superstructure** now stands on the ground as a citadel. It raises the square hole on its own antenna (12.9–13.65 s), and the voice&#x27;s line belongs to that antenna. The prompt asked for this.
+- **The hook** carries a chandelier crown.
+- **Number 13** has its own colour, its own rate and its own route.
+
+**What is still not Ashton&#x27;s.** The citadel is a storybook castle with crenellations, and nothing in it manufactures anything: it is still from 0 to 30 s apart from its antenna. A &quot;backyard citadel that manufactures belief&quot; should be seen working while the voice sounds. Nothing feels assembled or handmade. It is a clean diagram, which is allowed by the Whitney language but leaves the &quot;Mechanical&quot; in the Kingdom&#x27;s name underplayed. Nothing imitates a photograph.
+
+## 5 · Sound (judged from evidence only; I cannot hear)
+
+**What I measured:**
+- **Strokes and stitches.** All 12 strokes have spectral-flux onsets at 31–39× the whole-film median by my measure (packet: 10–15× local median, within 7 ms of the score). All 5 stitches have onsets at 26–34×.
+- **The empty slot.** 9.2 s has no onset; the nearest is at 9.82 s, at 4×. The window 8.9–9.5 s measures −32.3 dB RMS against −26.7 dB for the strokes, so the slot is truly empty.
+- **The unison** is marked: 10.9–11.5 s measures −23.6 dB against −30.6 dB before it, with an onset at 10.99 s (9×).
+- **The lock is no longer the loud climax.** RMS is −28.2 dB over 16.2–17.4 s against −25.1 dB over 10.6–11.4 s.
+- **Rates as pitches.** The 1-s STFT peaks climb in about 21 Hz steps, 258 → 280 → 301 → 323 → 345 → 366 → 388 → 409 Hz, across 2–9 s as souls are added: each soul seems to carry its own pitch. During the lock they narrow to a 237/258/280 Hz cluster (15–19 s), and a 409 Hz line is present again from 20 s. After release, 25–26 s, they spread back to 345–431 Hz.
+- **Other events.** The hook&#x27;s stop has an onset at 20.00 s (9×) and the line&#x27;s fall one at 25.00 s (8×). The refusal flare at 20.39 s has no onset of its own; the nearest are 20.19 s (5×) and 21.00 s (4×).
+- **The river.** The last two seconds fall to −33.4 dB with low energy at 65–151 Hz, and broadband noise rises in the spectrogram&#x27;s right edge (centroid about 2.7 kHz at 29 s). That is presumably the river moving on.
+
+**Caveats.** The STFT bins are 21.5 Hz wide, so the pitch figures are approximate. Whether the twelve pitches are heard as twelve voices, and whether the lock sounds &quot;wrong&quot;, I cannot judge.
+
+## Strengths to preserve
+
+- **The unison phrase.** The pendulum-wave column and its S → diagonal → C → line → C → S phrase (8.9–13.0 s).
+- **The empty beat.** The clean silent slot with the car-13 flare (9.15–9.9 s).
+- **The second hole.** The antenna raising the square hole out of the citadel (12.9–14.15 s).
+- **The strings and the dial.** Puppet strings, drained colour and the grey dial (15.4–16.0 s).
+- **The hook.** Its empty swinging ring, the thirteenth place (18.5–24.4 s).
+- **The refusal chain** of 20.39–21.6 s.
+- **The five countable stitches** and the stitched patch left in the sky.
+- **The homecoming cascade** (26.4–27.9 s).
+- **The final tableau:** the open round hole beside the sewn square.
+- **Sound:** rate-as-pitch, and the lock quieter than the unison.
+
+## Round 1 repairs checked
+
+1. **The lock reads as a climax.** *Met on its own terms, but overcorrected.* The locked layer is now a dim grey ladder, and the rings are about 16–18 px, bright and countable at 480×270 at 17.0 s. Soul-region peak luminance is 234 at 17.0 s against 249 at 11.0 s, and the lock is quieter than the unison (−28.2 against −25.1 dB). The lock no longer reads as a climax, but &quot;in step&quot; is now carried by the weakest layer (my repair 1).
+2. **The hook does not want the thirteenth.** *Met at 960; partly met at 480×270.* The hook travels down the line (17.5–19.0 s) and drops on its own string to hang over the centre of the thirteenth&#x27;s swing (x≈610 at 20.0 s against a swing of x≈550–675). An empty ring on an arm swings at its own rate about 25 px short of the soul (21.0 s), and the frames at 18.0, 20.0 and 21.0 s say what it waits for. At phone size the ring is about 3 px.
+3. **The refusal does not send the Stitcher.** *Met.* The pink flare at 20.39 s travels up the string (20.6 s) and along the line (20.8 s), outlines the square (21.0 s) and passes to the Stitcher&#x27;s tip (21.2–21.4 s); the boom rises at 21.6 s. All of it is visible at 480×270.
+4. **The twelve hardly drift apart.** *Partly met.* Released D over 26.3–27.6 s is 0.72 (≥0.7 required, met). But the twelve do not stay under the first hole swinging at different rates until 26.8 s. At 26.0 s they are a ribbon spanning x≈100–680, and by 26.4–26.5 s the lowest are landing at their cars.
+5. **The empty beat is masked.** *Met.* No soul is in flight between 9.0 and 9.6 s. The car-13 flare at 9.15 s is the brightest change on screen and is visible at 480×270, and the empty dial slot is outlined white.
+6. **The square hole is not clearly higher.** *Met, narrowly.* At 14.6 s the square&#x27;s bottom edge is at y≈78 and the first hole&#x27;s top at y≈86.
+7. **Accidental collisions.** *Met.*
+   - The hook and line stay at least 50 px from the thirteenth over 24.3–25.2 s.
+   - The credit is top left (y≈20–55) from 28.5 s.
+   - A new collision has appeared: the release ribbon crosses the dial at 26.0–26.75 s (my repair 3).
+8. **The world is generic.** *Partly met.*
+   - Met: the three towers now differ in silhouette and job, and a citadel on the ground raises the square on its own antenna (frame 20.0 s).
+   - Not met: the citadel is a generic storybook castle that does no visible work, and nothing reads as made by hand.
+9. **Phone legibility of small signs.** *Partly met.*
+   - Readable at 480×270: the title (1.0 s), the ghost rings (17.0 s), and the hook&#x27;s J (20.0 s).
+   - Still faint at 480×270: the empty dial slot (9.2 s), the hook&#x27;s crown and empty ring (20.0 s).
+   - The dial contradiction at the end is fixed: it is grey and empty at 29.5 s.
+
+## Repairs (falsifiable)
+
+1. **Make &quot;in step&quot; the strong layer during the lock (16.0–24.4 s).** The twelve locked bodies are now about 4 px grey dots under bright 16–18 px coloured rings that visibly keep their own rates. *Fix observed when:*
+   - in 480×270 frames at 17.0 s and 21.0 s, twelve equal, soul-sized marks can be counted in one vertical line (at least 12 px at 960 wide, desaturated, no halo);
+   - the soul region at 16.5, 18.5, 20.5 and 22.5 s shows those marks in the same positions, while the thirteenth&#x27;s position differs between the same frames;
+   - the own-rate rings stay visible but at no more than half the locked marks&#x27; luminance or line weight;
+   - round-1 repair 1 still holds: peak luminance at 17.0 s is below 11.0 s, and RMS over 16.2–17.4 s is no louder than over 10.6–11.4 s.
+2. **Do not repeat the unison image at the release (24.4–25.0 s).** At 24.5–24.75 s the twelve come back as a bright, haloed, straight rainbow line, like the one at 11.0 s. *Fix observed when:* no frame between 24.4 and 25.0 s shows all twelve at full colour with halos within one soul-diameter of a single straight line. For example, colour returns soul by soul as each leaves the shared phase. The soul-region peak luminance at 24.5 s is visibly below that at 11.0 s.
+3. **Let the twelve come apart by rate, under the hole, and keep them off the dial (25.0–28.0 s).** At 26.0–26.3 s the chain flings into a ribbon across x≈100–680. It passes through the Control Tower dial at 26.0–26.75 s, and the descent starts at about 26.4 s. *Fix observed when:*
+   - from 25.0 to 26.8 s all twelve stay within the first hole&#x27;s horizontal span (x≈200–400), with the column&#x27;s S-curve changing shape between 25.5, 26.0 and 26.5 s;
+   - no soul overlaps the dial&#x27;s disc (about 70 px around (470, 267)) between 25.0 and 28.0 s;
+   - released D over 26.3–27.6 s stays at least 0.7.
+4. **Give the refusal to the thirteenth as well as to the hook (20.0–21.0 s).** At 20.39 s only the hook&#x27;s empty ring flares; the thirteenth makes no gesture, and the flare has no sound onset. *Fix observed when:*
+   - a frame between 20.3 and 20.5 s shows a change at the thirteenth itself, for example its trail bending away from the ring or a pink flare on the soul, timed with the ring&#x27;s flare;
+   - a spectral-flux onset of at least 3× local median falls within ±80 ms of that flare.
+5. **Make the line fall (24.4–25.0 s).** At present the line sags about 50 px and fades, and the hook shrinks in place. *Fix observed when:* the hook&#x27;s tip moves downward at least 100 px between 24.4 and 25.0 s before it vanishes, and it stays more than 20 px from the thirteenth.
+6. **Let the river visibly move on (28.0–30.0 s).** Car 1 covers less than one car length (about 65 px) between 28.0 and 29.0 s. *Fix observed when:* car 1 moves at least 65 px between 28.0 and 29.0 s and at least 150 px between 28.0 and 29.96 s, read from the river band at 480×270.
+7. **Make the Superstructure a working place (13.0–24.4 s).** The citadel is still from 0 to 30 s, apart from its antenna. *Fix observed when:* a mechanism inside the citadel outline, drawn in the film&#x27;s point-and-line language, visibly runs at the voice&#x27;s 0.5 Hz from 14.5 to 24.4 s and stops at 24.4 s. The frames at 16.0 and 17.0 s should then differ inside the citadel, and those at 25.0 and 26.0 s should not.
+8. **Small signs at phone size (9.2 s, 20.0 s).** The empty dial slot and the hook&#x27;s empty ring are about 3 px at 480×270. *Fix observed when:* at 480×270 the empty slot at 9.2 s and the hook&#x27;s empty ring at 20.0 s are each at least 6 px across and visibly brighter than their surroundings.
+</pre></details>
+      <p><a href="s06-whitney/prompt.md">The SCION prompt</a> · <a href="s06-whitney/method.md">Method</a> · <a href="s06-whitney/invariants.json">Invariants</a> · <a href="s06-whitney/build/">Build</a></p></div>
+  </div>
+</section><section class="box" id="s47-sound-to-action">
+  <div class="boxhead"><div class="row"><span class="code">SCION 47</span><span class="lbl">Sound first · 30 s · <span class="verdict pass">PASS (narrow)</span></span></div>
+    <h2>Sound-to-Action</h2><p class="q">Nothing moves that a sound did not cause; the thirteenth stroke is a measured silence.</p></div>
+  <div class="hero">
+    <figure class="film" data-src="s47-sound-to-action/film.mp4" data-seg="1.5,26" data-len="0:30"><div class="screen"><video muted playsinline preload="metadata" poster="s47-sound-to-action/stills/still_20.6s.jpg"></video></div><figcaption class="cap">The scene on the score, frame for frame.</figcaption></figure>
+    <div class="trick"><span class="lbl">Thesis</span><ul><li>*<i>The Saw&#x27;s strokes.</i>* Each struck stroke lifts one soul out of its car. Each soul calls its own number as it comes out (&quot;one&quot;, &quot;two&quot; … &quot;twelve&quot;), the way a shape-note class calls the page before it sings.</li><li>*<i>The thirteenth stroke is a measured silence.</i>* Every sound is gated to nothing from 8.98 to 9.5 s. The silence moves the picture too:</li><li>the blade draws back for a stroke that never comes, and holds there for a second;</li><li>the twelve shut their mouths, hold up their beating hands and look down at the thirteenth car;</li><li>the thirteenth, in its car (the oval portrait at top centre), keeps its mouth closed. Its silence is its first refusal.</li><li>*<i>The twelve sing.</i>* Each sings its shape syllable (fa, sol, la, mi) on its own downbeat. The hand comes down on the beat, and the sway passes centre on it. So the twelve&#x27;s own singing is what spreads them apart. At 11.0 s all twelve downbeats land at once: one chord, twelve hands down together, the first hole flares. Then they drift apart.</li><li>*<i>The voice on the line holds them.</i><i> The voice comes down a line from the square hole: one voice, band-limited like a telephone, reciting on one note, two seconds to the bar. Strings run down from the line to each of the twelve, and the twelve&#x27;s own voices fade out. From then on their mouths take </i>the voice&#x27;s* visemes, all twelve the same, and they stop blinking. Their syllables are gone.</li><li>*<i>The hook.</i>* It comes down one ratchet click at a time. A heavy catch at 20.0 s stops it above the thirteenth. Then the twelve turn their eyes to the thirteenth.</li><li>*<i>The thirteenth refuses.</i>* It climbs out late. First it breathes in (17.78 s), then it calls its own number, &quot;thirteen&quot;. It sings &quot;do&quot; on its own 0.8 Hz beat. It never mouths the voice: its lips stay pressed while the voice sounds.</li><li>*<i>The stitches.</i>* Each needle punch closes the square hole by a fifth, cuts the voice by a fifth, and makes the twelve flinch (blink). The fifth stitch cuts the voice in the middle of the word &quot;line&quot;.</li><li>*<i>The release.</i>* A falling twang drops the line. The twelve get their own syllables back and sing their way down to their cars. Each landing is a latch.</li><li>*<i>The end.</i>* The engines rise and the river moves on. The first hole&#x27;s high shimmer never stops.</li><li>mouths that flap whenever anything is loud;</li><li>a silence that is only an absence;</li><li>a lock that is only a change of numbers and not a change of who is speaking.</li></ul><span class="lbl">Made of</span><ul><li>*<i><code>build/sound_score.py</code> → <code>sound-score.json</code>. The sound, built first.</i>* 189 events. Each has a time, a kind, who makes it, how it is made and the action it causes. The kinds:</li><li>each soul&#x27;s *<i>pulse</i>*: its own phase in eighth-cycles, with every eighth pulse a sung downbeat;</li><li>the voice&#x27;s viseme track at 24 fps.</li><li>*<i>The one place it departs from the score.</i>* The score&#x27;s pull into the voice&#x27;s phase uses a wrap that jumps once for the fastest soul, at 15.58 s. Here the pull is taken by a fixed whole turn instead, so no soul teleports.</li><li>*<i><code>build/voice.py</code>. Typed phoneme timing → audio and → visemes.</i>*</li><li>*<i>Synthesis:</i>* harmonic plus formant envelope. Each harmonic of the glottal source is weighted by an F1/F2/F3 envelope that moves through the phonemes; band-noise fricatives and stop bursts are added.</li><li>*<i>Visemes:</i>* the sprite set is rest, M, F, TH, T, E, O, A and breath. The mouth leads the sound by 30 ms.</li><li>*<i><code>build/sound.py</code>. The mix.</i>* Struck iron (inharmonic bar partials and a crack) for the strokes, the numbers and syllables, a dial tone (350 + 440 Hz) that opens the square hole, a relay click, the voice on the line (300–3400 Hz, driven, crackle), ratchet clicks, a catch, a creak, needle punches, a falling plucked twang, a thud, latches, the river drone and the rev, wind, the first hole&#x27;s shimmer, and a 1.6 s reverb send.</li><li>*<i>Sonic perspective:</i>* each sound is panned to where its maker stands.</li><li>*<i><code>build/picture.py</code>. The picture.</i>* It reads only <code>sound-score.json</code> and <code>build/stage.py</code>. Typed state per frame:</li><li>each soul&#x27;s rise and descent (stroke and landing events), its phase from its pulses, its viseme, its gaze (the sound it attends to), its blinks and its beating hand;</li><li>the Saw&#x27;s blade angle;</li><li>the holes;</li><li>the hook&#x27;s notch;</li><li>the Stitcher&#x27;s joint angles (two-link inverse kinematics to the needle).</li><li>*<i>Souls:</i>* shape-note heads. The four shapes are triangle, oval, rectangle and diamond. The thirteenth is the seven-shape &quot;do&quot; (a house shape), the only soul outside the four.</li><li>*<i>Towers and road:</i>* lattice iron towers on a dark hill; thirteen cars on the road.</li><li>*<i>The holes:</i>* a torn, warm first hole that widens from the point where the blade strikes; a hard, cold square that closes like a mouth.</li><li>*<i>The portrait:</i>* an oval portrait of the thirteenth, top centre, from 7.3 to 28.3 s. It is the archived portrait of the swarm&#x27;s proof scene, moved into this scene. It hands no labels to the Meter.</li><li>*<i><code>gesture-map.json</code>:</i>* each soul&#x27;s viseme, hand, gaze, blink and phase at 4 Hz, sampled from the picture state.</li><li>*<i>The label mask:</i>* every frame hands one to <code>Meter.frame()</code> at full resolution. No frame is skipped.</li></ul></div>
+  </div>
+  <div class="part"><h3>The sheets</h3><div class="sheets"><figure><img src="s47-sound-to-action/stills/still_07.0s.jpg" alt="SCION 47, 07.0 s" loading="lazy"><figcaption>7.0 s</figcaption></figure><figure><img src="s47-sound-to-action/stills/still_11.0s.jpg" alt="SCION 47, 11.0 s" loading="lazy"><figcaption>11.0 s</figcaption></figure><figure><img src="s47-sound-to-action/stills/still_16.8s.jpg" alt="SCION 47, 16.8 s" loading="lazy"><figcaption>16.8 s</figcaption></figure><figure><img src="s47-sound-to-action/stills/still_20.6s.jpg" alt="SCION 47, 20.6 s" loading="lazy"><figcaption>20.6 s</figcaption></figure><figure><img src="s47-sound-to-action/stills/still_23.9s.jpg" alt="SCION 47, 23.9 s" loading="lazy"><figcaption>23.9 s</figcaption></figure><figure><img src="s47-sound-to-action/stills/still_29.2s.jpg" alt="SCION 47, 29.2 s" loading="lazy"><figcaption>29.2 s</figcaption></figure></div></div>
+  <div class="cols">
+    <div class="part"><h3>Did the description survive?</h3><p>Measured from this swarm's own label masks and audio by <code>tools/common.py</code>. For each event, the score's time and the time it is found on screen.</p><div class="facts"><span>river runs <b>0.00 → 0.00 s</b></span><span>hole1 opens <b>2.00 → 2.00 s</b></span><span>stroke 1 <b>2.00 → 2.00 s</b></span><span>stroke 2 <b>2.60 → 2.62 s</b></span><span>stroke 3 <b>3.20 → 3.21 s</b></span><span>stroke 4 <b>3.80 → 3.83 s</b></span><span>stroke 5 <b>4.40 → 4.42 s</b></span><span>stroke 6 <b>5.00 → 5.00 s</b></span><span>stroke 7 <b>5.60 → 5.62 s</b></span><span>stroke 8 <b>6.20 → 6.21 s</b></span><span>stroke 9 <b>6.80 → 6.83 s</b></span><span>stroke 10 <b>7.40 → 7.42 s</b></span><span>stroke 11 <b>8.00 → 8.00 s</b></span><span>stroke 12 <b>8.60 → 8.62 s</b></span><span>together <b>11.00 → 11.00 s</b></span><span>hole2 opens <b>13.50 → 13.54 s</b></span><span>line down <b>14.50 → 14.54 s</b></span><span>locked <b>15.71 → 15.79 s</b></span><span>hook down <b>17.50 → 17.50 s</b></span><span>thirteenth rises <b>18.00 → 18.00 s</b></span><span>hook stops <b>20.00 → 20.00 s</b></span><span>stitcher reaches <b>21.50 → 21.54 s</b></span><span>stitch 1 <b>22.00 → 22.04 s</b></span><span>stitch 2 <b>22.60 → 22.67 s</b></span><span>stitch 3 <b>23.20 → 23.25 s</b></span><span>stitch 4 <b>23.80 → 23.83 s</b></span><span>stitch 5 <b>24.40 → 24.50 s</b></span><span>line gone <b>25.00 → 25.00 s</b></span><span>all home <b>28.00 → 28.00 s</b></span><span>river moves on <b>28.00 → 27.92 s</b></span></div><ul><li><b>Unity passed through, not held.</b> It holds. The spread of the twelve sways is 0.76 before 11 s, 0.02 at 11 s, 0.64 after it, 0.03 while the voice holds them and 0.72 once released. The score's own values are 0.97, 0.00, 0.64, 0.03 and 0.90.</li><li><b>The first hole stays open; the second is shut.</b> It holds. The first hole is open in 100% of frames from 2.6 s; the square hole is gone after 24.6 s: True.</li><li><b>The thirteenth never locks.</b> It holds. Its sway correlates with the twelve at r = -0.23, it stays 0.85 amplitudes apart, and the hook is above it in 100% of frames.</li><li><b>The strokes are heard, and the thirteenth is not.</b> It holds. 17 of 17 strokes and stitches have a clear onset; the empty slot at 9.2 s peaks at 0% of a stroke. Measured, not heard: nobody in this run can hear.</li></ul>
+      <p class="note"><b>Known limits.</b> - *<i>The intended voice is not in the film.</i><i> The Berge Sisters&#x27; </i>The Royal Telephone<i> (Rainbow 1058-B, archive.org item <code>78_the-royal-telephone_the-berge-sisters-f-m-lehman_gbia0438756b</code>) could not be downloaded: archive.org file downloads redirect to data-node hosts this session&#x27;s network refuses.
+  - Its label photograph was seen. It is undated, so the 1922 date rests on archive.org&#x27;s catalogue alone.
+  - The voice on the line is the swarm&#x27;s own formant synthesis, reciting the refrain&#x27;s 1919 words on one tone. It is not an archival voice, and its intelligibility is unknown.
+- </i><i>The faces are small.</i><i> At full frame the twelve&#x27;s visemes read mostly as open/closed/round. The full viseme set is legible only in the thirteenth&#x27;s portrait.
+- </i><i>No independent critic round was run in this session.</i><i> No verdict exists, and the acting choices are unverified.
+- </i><i>Phase comes from the score.</i><i> The souls&#x27; timing is the score&#x27;s phases (audio-driven in this film&#x27;s sense: the beat list drives both the sound and the body). An actor-directed timing pass (anticipation before each downbeat, varied holds) was not tried, as section 6 of the prompt suggests.
+- </i><i>Sonic perspective is thin.</i><i> It is panning and one reverb send; distance does not filter.
+- </i><i>The towers are generic.</i>* They are lattice iron of the swarm&#x27;s own drawing, from Ashton&#x27;s published descriptions of their functions only. They make no claim to resemble his sculptures.</p></div>
+    <div class="part"><h3>The critics</h3><p>Each round is a fresh agent. It sees the film's frames, a spectrogram, the brief and this swarm's SCION prompt, never the builder's notes or code.</p><details><summary>Critic round 1 · <span class="verdict pass">PASS (narrow)</span></summary><pre class="prompt"># SCION 47 · critic round 1 · PASS (narrow)
+
+**What I looked at.** I read `BRIEF.md`, this swarm&#x27;s `prompt.md` (the inputs block and sections 4 and 5 in particular), `invariants.json`, `sound-score.json` and the review packet (`sheet-1.jpg`, `sheet-2.jpg`, `events.jpg`, `sound.png`, `sound-measured.json`). From `film.mp4` I extracted my own material: full-resolution 960×540 frames at 1.0, 2.0, 5.0, 9.2, 11.0, 14.6, 16.5, 18.5, 20.0, 22.0, 24.4, 25.5, 26.5, 28.0 and 29.9 s; 3× crops of the twelve&#x27;s row and of the oval inset at 18 times between 8.8 and 25.2 s; a 4 fps contact sheet of the whole film; 480×270 phone frames; and 4–6 fps strips of the saw (8.4–10.0 s), the unison (10.0–12.0 s), the hook (17.4–20.6 s), the twelve&#x27;s eyes (19.4–21.0 s) and the stitches (20.6–25.6 s). I decoded the AAC track and computed zoomed spectrograms (2–4 s, 8.4–11.6 s, 14.4–17.6 s, 19.8–25.4 s), band levels, levels per section and L/R correlation. I did not open method.md, gesture-map.json, sources.json, index.html or build/. **I cannot hear.** Everything I say about sound comes from spectra, levels and onset timing, not from listening.
+
+**Summary.** The film is a coherent, watchable 30 s. At desktop size most of the ekphrasis can be read without the score. The sound score really comes first. Its onsets lead the picture by 5–10 ms at every stroke and stitch, and several actions follow a sound you can see in the spectrogram (stroke → soul, catch → mouths shut, the thirteenth&#x27;s &quot;do&quot; → the Stitcher&#x27;s creak). The lock reads well as imposed: the twelve are drained to blue, hung on strings and given one mouth. The weak points are the ones SCION 47 was supposed to be best at. The thirteenth&#x27;s refusal has no acting in it. The silent thirteenth stroke is not staged as an absence. Faces and mouths vanish at phone size. And on the evidence, the speech (called numbers, the voice on the line) is unlikely to be recognisable, which is the first item of the section 5 bar. All measured invariants pass, which says nothing about any of this. I pass it narrowly because the film works at desktop size and fails its own bar only partly.
+
+## 1 · The ekphrasis, beat by beat
+
+**River, 0.0–2.0 s.** Thirteen identical sedans on a flat strip at y≈485 under a dark hill with three lattice towers. They crawl about 1 px per second, so it reads as parked traffic, not a river. The sound is almost silent (−47.7 dB RMS for 0–2 s against −28 dB once the strokes start). Two seconds of an almost still, almost silent establishing shot is acceptable, but nothing tells the viewer that this road is a river.
+
+**Strokes 1–12, 2.0–8.6 s: legible.** At 2.0 s the saw blade swings from vertical to touch the sky, and a small hole flares at its tip in the same frame. A soul leaves car 1 in that frame too. The audio onset is at 1.991 s, so the sound comes first and the picture follows, as it should. Every stroke repeats the pattern: the blade touches the hole&#x27;s left edge (seen at 8.57 s in the saw strip), the hole grows a step and a soul climbs from its car. The souls gather into a row above the Control Tower. This beat works.
+
+**No thirteenth stroke, 9.2 s: present, but not staged as an absence.**
+- **The sound gap is real and stark.** From 8.98 to 9.50 s the whole mix is gated down to about −103 dB, below −70 dBFS from 8.80 to 9.70 s. It is a true hole in the spectrogram, and it cuts off the twelfth call (&quot;twelve&quot;, 8.72–9.02 s) and the ring of stroke 12.
+- **The picture does not show an absence.** At 9.2 s the most salient moving thing on screen is soul 12, still rising (pink diamond at x≈715, y≈325). Its 1.2 s rise from the 8.6 s stroke runs until 9.8 s. The saw strip shows the blade back at its rest pose from 8.9 s and holding there. That pose is identical to its pose between any two strokes; there is no wind-up and no hesitation.
+- **What the twelve do is too small.** They shut their mouths and raise their hands at 9.2 s (row crop), but at full size this is a 2 px change, and I could not see any &quot;look down at the thirteenth car&quot; in the 3× crop.
+- **The best cue is tiny.** The thirteenth car is the only car with lit windows from about 8.6 s (full frame at 9.2 s, x≈870). That is a good idea, but it is about 10 px at phone size.
+- **The verdict on this beat.** A viewer who can hear gets a dropout that may read as a glitch, because the river drone vanishes too. A viewer who cannot hear gets almost nothing. It is the film&#x27;s best idea and its worst-staged beat.
+
+**Unison, 11.0 s: legible as a moment, weakly as a swing.** At 11.0 s the first hole flashes white for about 0.3 s (10.75 and 11.25 s are pink again). All twelve mouths open on one frame and all twelve hands come down together (unison strip, sixth row). The spectrogram shows a broadband chord onset at 11.0 s. The sway is only about 10 px, so it is the mouths, the hands and the flash that say &quot;together&quot;, not a visible swing. That is enough at desktop size. At phone size only the flash survives.
+
+**Square hole higher; the voice on a line, 13.5–15.0 s: half legible.** A small blue square appears at about 13.5 s and grows to about 70 px by 14.5 s. A vertical line drops from it, and the spectrogram shows the dial-tone carrier from 13.5 s and a relay click at 14.5 s. Cold square against warm ragged oval is a clear difference in kind. But &quot;higher up&quot; barely reads: the square&#x27;s centre is at y≈50 and the first hole&#x27;s at y≈100, so both sit along the top edge and read as side by side. Between them hangs the oval inset portrait, so the sky holds three objects in a row: glowing oval, framed oval, square. For a film whose question is telling two holes apart, that is a composition fault.
+
+**The lock as imposed and wrong, 15.0–24.4 s: the film&#x27;s strongest image.**
+- **What changes at the lock.** From 15.0 to 16.0 s twelve strings fan out from one point under the square to each soul. By 16.5 s all twelve are drained from their own pastels to the same pale blue, tilt the same way and make the same mouth shape (rows at 17.0, 20.0 and 23.0 s).
+- **The voice takes over.** The twelve&#x27;s own syllables thin out and stop in the spectrogram, leaving one harmonic series at 220 Hz with vibrato.
+- **The release is just as clear.** At 24.6 s colour and individual mouths return within one frame of the last stitch.
+- **Why it reads as wrong.** The wrongness comes from the colour being drained and from the marionette strings. It does not come from the faces, which are dots and an O and do not register strain.
+
+**The hook wants all thirteen and stops above the thirteenth, 17.5–20.0 s: the &quot;stops above&quot; reads; the &quot;wants all thirteen&quot; does not.** The hook descends on the vertical line in ratchet steps, matching 25 ratchet clicks at 0.1 s intervals from 17.5 to 19.9 s. It stops at about y≈240 at 20.0 s, at the same moment as the catch sound, with the thirteenth about 60 px below (full frame at 20.0 s). A small hook also appears above the inset portrait from about 17.9 s, which is a nice echo. But nothing on screen says the hoist needs thirteen:
+- the strings go to twelve souls;
+- there is no empty thirteenth string, slot or count.
+
+The hook just hangs.
+
+**The thirteenth climbs out late and refuses, 18.0–25.0 s: the climb reads; the refusal does not.**
+- **What works.** It leaves car 13 at 18.0 s; the car&#x27;s lights go out, which is correct and nicely done. A breath shows in the spectrum at 17.78 s and a call of &quot;thirteen&quot; at 18.24 s. It stays yellow, has no string and keeps its own mouth. The I4 numbers pass (correlation −0.23, 0.85 amplitude apart).
+- **What looks wrong.** It rises from 18.0 to 19.3 s straight up to sit directly under the hook. Without the score that looks like presenting itself to the hook, not refusing it.
+- **What doesn&#x27;t happen.** From 19.3 to 25.3 s it stays at the same place (x≈740, y≈300 at 20.0, 22.0 and 24.4 s). Its &quot;own swing&quot; is a tilt of a few pixels, and at 480×270 it is a static 12 px icon. It never turns away, pulls against anything, looks at the hook and then away, or answers the voice with its own. Its &quot;do&quot; at D4 every 1.25 s (18.87, 20.12, 21.37, 22.62, 23.87, 25.12 s) is a fine sonic counter-pulse, but in the picture all it produces is an O mouth in the inset (23.0 and 25.2 s).
+- **The acting chain.** For the prompt&#x27;s attention → intention → gesture → resistance → changed state, the gesture and the resistance are missing. This is the largest gap after speech.
+
+**Five stitches, 21.5–24.4 s: legible and the best-made beat.** At 21.5 s the right-hand tower&#x27;s folded arm unfolds up to the square, with an iron creak 0.06 s after the thirteenth&#x27;s downbeat at 21.44 s. This is the only causal link from refusal to Stitcher, and it lives only in the sound. A red X appears at 22.0 s, then XX, XXX and XXXX at 22.6, 23.2 and 23.8 s, and XXXXX at 24.4 s. Each X matches a broadband click in the spectrogram within 10 ms. The square closes from top and bottom like a blind and dims, and the voice steps down in level with it. The count of five can be read at full size. At phone size it is a red smudge.
+
+**The line falls, 24.4–25.0 s: legible but brief.** The line curls at 24.6 s and is gone by 25.0 s, with a falling twang and a thud. That is about half a second, and the slack is the only motion.
+
+**The twelve drift apart and come home, 25.4–28.0 s: they come home, but they don&#x27;t drift apart.** At 25.0 s the row is level. By 26.0 s it has tilted, and at 26.5 s it is a straight, evenly spaced diagonal running from the Saw tower down to the right (full frame at 26.5 s). They then file into their cars one after another, landing 0.08–0.12 s apart from 27.0 to 28.0 s. It reads as an orderly procession that keeps its spacing: a chain, not a dispersal. Each soul&#x27;s own syllables come back in the spectrum around 25 s, and that is the true &quot;each back to its own swing&quot;, but the picture does not show it. I2 &quot;released&quot; measured 0.72, against the score&#x27;s own 0.90.
+
+**The first hole still open; the river moves on, 28.0–30.0 s: legible.** The hole stays at full glow to the last frame. All thirteen cars have lit windows by 28.0 s, and the river shifts about 110 px to the right by 29.9 s (one car leaves the frame), with an engine rise in the spectrum from 28 s. The stitched scar (XXXXX) stays in the sky until 29.9 s, a good mark of the closed hole. But at 28.0–28.25 s the inset closes to an empty dark ring at x≈640, y≈65 (full frame at 28.0 s). For a quarter of a second it is a third hole in the sky. The same empty ring appears at 7.25–7.5 s when the inset opens.
+
+## 2 · The SCION theorem: does sound cause action?
+
+**Where sound really drives the picture.** The score is built first, and its events map one to one to actions:
+- **strokes:** onsets 1.991, 2.595 … 8.591 s against visual events at 2.0 … 8.625 s;
+- **stitches:** onsets 21.995 … 24.393 s;
+- **the catch:** 20.0 s, where the twelve&#x27;s mouths shut at about 20.15 s (eye-row strip, fourth row);
+- **the creak:** 21.5 s;
+- **the latches:** 26.92–28.0 s, as each soul lands.
+
+Each sound precedes or coincides with its action. Nothing visual leads its sound. In the unison and the lock the mouths follow the singing and the voice, not a generic flap: before 11.0 s mouths open in scattered ones and twos (10.0–10.8 s strip), and they open all at once only at 11.0 s.
+
+**Where it is decoration or inert.**
+- **Silence does not animate thought.** The section 1 theorem is &quot;allowing silence to animate thought&quot;. The film&#x27;s one silence (8.98–9.50 s) is filled visually by a rising soul and a resting saw. The twelve&#x27;s hand-raise and mouth-shut are too small to read as listening for a number that does not come.
+- **Gesture timing is not acting at the dramatic peak.** The thirteenth&#x27;s refusal has no gesture at all (19.3–25.3 s).
+- **The &quot;look at the thirteenth&quot; glances don&#x27;t read.** The sound score says the twelve turn their eyes to the thirteenth at 9.2 and 20.0 s. In my 3× crops the pupils stay centred. The glance is written down but cannot be seen.
+- **The inset portrait is ambiguous.** It is the swarm&#x27;s answer to the section 4 &quot;archived portrait&quot;, and it is the only face readable at phone size, so it earns its place as an idea. But as staged it competes with the two holes rather than adding to them.
+
+## 3 · The section 5 bar, at phone size
+
+- **Speech recognizable: probably not (see section 5 below).**
+- **Mouth closures at relevant events: yes, at desktop size.** Closures happen at 9.2 s (gap), about 20.15 s (catch), 24.6 s (release) and at each landing, 27.0–28.0 s. At 480×270 the twelve are about 10 px tall and their mouths are about 1 px. Every closure is invisible except in the inset.
+- **No mechanical flapping in silence: yes.** The twelve sing only on their own downbeats. The identical locked mouths from 16 to 24.4 s are meant to be mechanical, and that is the point.
+- **Gesture relates to thought: partly.** It does for the hand-downbeats and the release. It does not for the refusal.
+- **Impact cue and reaction appropriately spaced: yes for the mechanisms, no for the characters.**
+  - **Mechanisms:** stroke → soul in about 0 s, with the call 0.12 s later; catch → hold; stitch → step.
+  - **Characters:** the strongest impact, the hook stopping over the thirteenth at 20.0 s, gets no reaction from the thirteenth.
+- **Dead areas.** The lower 45 % of the frame (hill and road, y≈330–540) is dark and empty from 10.0 to 18.0 s. After that it holds only the thirteenth, until 25.4 s. The right third of the sky is empty from 0 to 13.5 s. The three towers are thin dark lattices that almost vanish against the hill at phone size.
+- **Generic look.** The souls are emoji-like pastel geometric icons and the sky is a flat-vector gradient. It is clean, but it is the generic explainer-video idiom.
+
+## 4 · Is this Ashton&#x27;s Mechanical Riverfront Kingdom?
+
+**Partly, by function; not by material.** The film does not imitate photographs, which is correct. The towers are built to their jobs:
+- **the Sky Saw** is a lattice tower carrying a literal saw blade that strikes the sky;
+- **the Control Tower** is a hilltop mast with a halo ring, and the twelve do gather in a row centred on it (x≈430);
+- **the Sky Stitcher** is a tower with a folding needle-arm that sews five red stitches.
+
+**What is missing.**
+- **The road is just a road.** Nothing makes it a Mechanical River: no flow, no current, no surface. Until 28 s it is parked cars.
+- **The Superstructure is absent as a structure.** Ashton&#x27;s backyard citadel that manufactures belief is reduced to a square of light. Nothing on the ground makes or sends the belief.
+- **All three towers share one vocabulary.** It is the same thin black pylon lattice, and none of them reads as hand-built or salvaged. The run&#x27;s title is &quot;handmade&quot;, and nothing on screen feels handmade.
+
+## 5 · The synthetic voice and the called numbers
+
+**What is there.** Per `sound-score.json`, everything is the swarm&#x27;s own synthesis; the candidate Berge Sisters recording was not used. The lyric is Lehman&#x27;s 1919 text: &quot;Tel-e-phone to glo-ry, oh what joy di-vine, I can feel the cur-rent mov-ing on the line.&quot;
+
+**The voice on the line.** From my spectrograms and band measurements (14.4–25.4 s):
+- **Pitch is nearly a monotone.** It sits at 220 Hz with vibrato; only &quot;ry&quot; (196 Hz) and &quot;di&quot; (247 Hz) move.
+- **Syllables are rigid blocks.** They are 0.25–0.5 s long, with abrupt changes in harmonic emphasis at block edges and little consonant noise.
+- **The telephone band-limit is shallow.** Mean level drops only 12–16 dB from 1–3 kHz to 3.4–5 kHz, and harmonics are visible up to 5 kHz in an 80 dB window. A real 300–3400 Hz telephone channel would cut far more.
+- **It is not dominant in the mix.** It is the only vocal source from 16 to 24.4 s, but the 14.5–24.4 s section is 2 dB quieter than its neighbours, and from 22.0 s it is stepped down under the stitches.
+
+A sung vowel line on one pitch with rigid timing is the kind of synthesis listeners hear as &quot;a voice singing&quot; but rarely as words. I judge the lyric **unlikely to be intelligible**.
+
+**The called numbers.** Each call is 0.30–0.34 s long and starts 0.12 s after a stroke, while the struck-iron partials are still ringing; those partials sustain through the whole 2–9 s span. The call window is only 3–5 dB above the level after the call and 3–5 dB below the stroke attack (2.0, 4.4 and 8.0 s). The calls show as faint falling glides. Their pitches cycle 163 → 204 → 273 → 410 Hz, so &quot;four&quot;, &quot;eight&quot; and &quot;twelve&quot; sit at a high soprano. Recognising &quot;one … twelve&quot; as numbers is **unlikely**, and that weakens the silence at 9.2 s: the audience has to know a count is running to hear that &quot;thirteen&quot; is missing.
+
+**Is that a failure of the brief?** Yes, partly. The direction asks for called numbers and one voice on a line, and section 5 puts &quot;speech recognizable&quot; first. The ekphrasis survives without intelligible words: the visual count of souls and the timbre contrast between many voices and one voice still carry it. But the SCION 47 bar does not. And this swarm turned down the one human recording the brief pointed it to. This is the largest gap.
+
+## Strengths to preserve
+
+- **The sound-first event score.** Onsets lead the picture by 5–10 ms at every stroke and stitch.
+- **The lit windows of car 13** (8.6–18.0 s), going out at 18.0 s.
+- **The lock image**: drained colour, marionette strings, one mouth, and instant release at 24.6 s.
+- **The five red stitches** with the voice stepping down in level at each one.
+- **The thirteenth&#x27;s own &quot;do&quot; pulse against the voice**, and its timing just before the creak at 21.5 s.
+- **The stitched scar** left in the sky to the end.
+- **The cars lighting up and moving on** at 28 s.
+
+## Repairs (falsifiable)
+
+1. **Make speech recognisable (largest gap).** Times: 2.12–9.02 s (calls) and 14.5–24.6 s (voice).
+   - **What to do:** either use the PD Berge Sisters 1922 recording for the line, or resynthesise with real formant trajectories, consonant bursts and a spoken pitch contour.
+   - **The calls:** duck the stroke ring by at least 10 dB under each call and keep each call in a speaking register (f0 120–260 Hz).
+   - **The voice:** band-limit to 300–3400 Hz with at least 30 dB rejection above 4 kHz.
+   - **Acceptance:** an offline speech recogniser run on the isolated mix transcribes at least 9 of the 12 numbers correctly and at least 6 of the lyric&#x27;s content words (&quot;telephone&quot;, &quot;glory&quot;, &quot;joy&quot;, &quot;divine&quot;, &quot;feel&quot;, &quot;current&quot;, &quot;line&quot;). The spectrum from 16 to 24 s shows at least 30 dB less energy at 4–5 kHz than at 1–3 kHz.
+2. **Stage the silent thirteenth as an absence.** Times: 8.6–9.6 s.
+   - **What to do:** finish soul 12&#x27;s rise by 9.0 s (start the twelfth stroke&#x27;s rise sooner or shorten it), so nothing moves in the sky at 9.0–9.5 s.
+   - **The saw:** wind up visibly past its rest pose at about 9.0 s and hold, raised, until about 9.5 s.
+   - **The twelve:** turn their pupils at least 3 px down and right toward car 13.
+   - **The sound:** keep the river drone under the gap (drop only the stroke, the ring and the call), so it reads as a held breath, not a dropout.
+   - **Acceptance:** in the frame at 9.2 s no soul is between car and row. The blade angle at 9.2 s differs from its angle at 8.0 s (rest) by at least 15°. The gap still passes I5, while the loudness in the gap is at least −60 dB rather than −103 dB.
+3. **Give the refusal a gesture.** Times: 19.3–24.4 s.
+   - **What to do:**
+     - the thirteenth does not rise straight under the hook; it rises off to one side;
+     - at about 20.0 s it looks up at the hook, then visibly turns or leans away;
+     - its sway is wide and slow enough to see at phone size.
+   - **Acceptance:** at 480×270, its horizontal sway is at least 8 px peak to peak over 20–24 s. Between 20.0 and 21.0 s its eyes or body turn from the hook (in the inset and the master). A viewer who has not read the score, shown frames 19.5, 20.5 and 21.5 s, describes it as refusing or turning away, not as waiting for the hook.
+4. **Show that the hoist wants thirteen.** Times: 17.5–20.0 s.
+   - **What to do:** add a thirteenth string from the fan point that hangs empty and swings, or a 13-notch counter on the hoist with 12 filled; the hook moves toward the thirteenth.
+   - **Acceptance:** an empty thirteenth string or slot is visible in every frame from 17.5 to 24.4 s and is gone with the line at 25.0 s.
+5. **Remove the third hole.** Times: 7.25–7.75 s and 28.0–28.25 s, plus the placement of the inset over the whole run.
+   - **What to do:** open and close the inset by fading its contents with its frame, never as an empty dark ring; and move it out of the row of sky objects (lower left, over the road near car 13, where it means &quot;in the car&quot;).
+   - **Acceptance:** no frame shows an empty dark ellipse in the sky. In every frame from 13.5 to 24.4 s the only two openings in the upper 30 % of the frame are the first hole and the square.
+6. **Make &quot;higher&quot; legible.** Times: 13.5–24.6 s.
+   - **What to do:** place the square hole clearly above the first hole.
+   - **Acceptance:** the square&#x27;s centre is at least 120 px above the first hole&#x27;s centre at 960×540, and its line crosses the first hole&#x27;s height on the way down.
+7. **Release into dispersal, not a procession.** Times: 25.0–27.6 s.
+   - **What to do:** each soul leaves the row on its own sway phase and its own path; no shared diagonal.
+   - **Acceptance:** at 26.5 s the twelve&#x27;s positions do not fit a straight line (residual at least 25 px RMS). I2 &quot;released&quot; is at least 0.85, against the score&#x27;s 0.90.
+8. **Make the faces carry at phone size.** All of 9.0–28.0 s.
+   - **What to do:** enlarge the twelve by at least 1.6×, or push the camera in on the row, filling the empty lower 45 % between 10 and 25 s.
+   - **Acceptance:** at 480×270, each soul&#x27;s mouth is at least 3 px tall when open, and the open or shut state at 11.0, 16.5, 20.15 and 24.6 s can be told apart in a 480×270 frame.
+9. **Give the world Ashton&#x27;s functions, not just labels.** Times: 0–2 s and 13.5–24.4 s.
+   - **The river:** give the road a continuous flow cue (moving lane texture, a surface that streams even while the cars crawl).
+   - **The Superstructure:** put a visible structure on the ground that the line and its belief come from.
+   - **Acceptance:** at 1.0 s something on the road moves at least 20 px per second while the cars crawl. From 13.5 to 24.4 s the line can be traced on screen to a built structure, not only to a square of light.
+</pre></details>
+      <p><a href="s47-sound-to-action/prompt.md">The SCION prompt</a> · <a href="s47-sound-to-action/method.md">Method</a> · <a href="s47-sound-to-action/invariants.json">Invariants</a> · <a href="s47-sound-to-action/build/">Build</a> · <a href="s47-sound-to-action/sources.json">Sources (6)</a> · <a href="s47-sound-to-action/sound-score.json">Sound score</a></p></div>
+  </div>
+</section><section class="box" id="a069-a-movie">
+  <div class="boxhead"><div class="row"><span class="code">SCION 069</span><span class="lbl">Borrowed continuity, exposed · 30 s · <span class="verdict pass">PASS (narrow)</span></span></div>
+    <h2>A Movie (Bruce Conner)</h2><p class="q">Unrelated recordings made to look continuous, and then shown to be made.</p></div>
+  <div class="hero">
+    <figure class="film" data-src="a069-a-movie/film.mp4" data-seg="1.5,26" data-len="0:30"><div class="screen"><video muted playsinline preload="metadata" poster="a069-a-movie/stills/still_20.6s.jpg"></video></div><figcaption class="cap">The scene on the score, frame for frame.</figcaption></figure>
+    <div class="trick"><span class="lbl">Thesis</span><ul><li>*<i>The rhythm comes from the splicing.</i><i> The Sky Saw is a smith swinging a sledge on a weld in </i>Welding the Big Ring* (Pittsburgh, 1904).</li><li>He swings about once a second.</li><li>The scene needs a stroke every 0.6 s, so twelve pieces are cut from five of his blows (A B C E, three times), each cut so the sledge lands on a stroke.</li><li>Each splice is marked in red on its first frame.</li><li>A synthesised forge blow sounds on each landing, and a worker from <i>Girls Taking Time Checks</i> rises out of a frame of <i>A Trip Down Market Street</i> (San Francisco, 1906).</li><li>The chain blow → sound → soul is built to be believed.</li><li>*<i>The empty slot unsettles it.</i><i> At the place of the thirteenth stroke (9.04–9.42 s) the film cuts away from the scene to the same smith </i>as filmed*, full frame, at his own speed.</li><li>His next blow lands at 9.2 s. Nothing is heard but the projector motor, and nothing rises.</li><li>In the scene, the Saw has frozen after its twelfth blow.</li><li>This is the consequential disagreement between sound and image: the picture strikes and the track does not. What looked like the hammer&#x27;s cause was the track&#x27;s.</li><li>*<i>Unity is made by the edit and taken back by it.</i>*</li><li>*<i>For one moment at 11.0 s</i>* (4 frames), all twelve windows show one and the same frame of the time-clock line.</li><li>*<i>In step:</i>* from 15 s, one by one, they switch to one common frame and stay copies of each other.</li><li>*<i>Released:</i>* from 25.4 s they return one by one to their own time offsets.</li><li>*<i>The thirteenth</i>* is a man walking down Market Street in 1906, slowed. His gait is observed; that it is a refusal is ours.</li><li>*<i>The end shows the source again.</i>* The register (28.67–30 s) shows the smith at rest as filmed, beside where each fragment came from. The motor runs down and stops.</li></ul><span class="lbl">Made of</span><ul><li>*<i>Projector motor</i>*, the residual mechanical sound: 55 Hz plus a 24-per-second shutter flutter, from the first frame to the run-down.</li><li>*<i>Forge blows</i>* on the 12 strokes.</li><li>*<i>Wood ticks</i>* at each soul&#x27;s sway crest: from 9.6 s, again during the release, and damped while in step.</li><li>*<i>A bell at 0.80 Hz</i>* for the thirteenth.</li><li>*<i>A formant buzz voice</i>* (98 Hz) from 14.5 s, swelling at the locked 0.5 Hz.</li><li>*<i>A chain</i>* that pays out and stops at 20.0 s.</li><li>*<i>A scrape</i>* as the Stitcher reaches.</li><li>*<i>Five needle punches.</i>* Each one also low-passes the voice one step: 7000 → 2600 → 1300 → 650 → 330 Hz, then stops.</li><li>*<i>A falling whistle</i>* for the line.</li><li>*<i>Low settles</i>*, one as each soul reaches its car.</li><li>*<i>The motor</i>* speeds up ×1.5 at 28.0 s, then runs down and stops; the last 0.15 s is silent.</li></ul></div>
+  </div>
+  <div class="part"><h3>The sheets</h3><div class="sheets"><figure><img src="a069-a-movie/stills/still_07.0s.jpg" alt="SCION 069, 07.0 s" loading="lazy"><figcaption>7.0 s</figcaption></figure><figure><img src="a069-a-movie/stills/still_11.0s.jpg" alt="SCION 069, 11.0 s" loading="lazy"><figcaption>11.0 s</figcaption></figure><figure><img src="a069-a-movie/stills/still_16.8s.jpg" alt="SCION 069, 16.8 s" loading="lazy"><figcaption>16.8 s</figcaption></figure><figure><img src="a069-a-movie/stills/still_20.6s.jpg" alt="SCION 069, 20.6 s" loading="lazy"><figcaption>20.6 s</figcaption></figure><figure><img src="a069-a-movie/stills/still_23.9s.jpg" alt="SCION 069, 23.9 s" loading="lazy"><figcaption>23.9 s</figcaption></figure><figure><img src="a069-a-movie/stills/still_29.2s.jpg" alt="SCION 069, 29.2 s" loading="lazy"><figcaption>29.2 s</figcaption></figure></div></div>
+  <div class="cols">
+    <div class="part"><h3>Did the description survive?</h3><p>Measured from this swarm's own label masks and audio by <code>tools/common.py</code>. For each event, the score's time and the time it is found on screen.</p><div class="facts"><span>river runs <b>0.00 → 0.00 s</b></span><span>hole1 opens <b>2.00 → 1.96 s</b></span><span>stroke 1 <b>2.00 → 2.00 s</b></span><span>stroke 2 <b>2.60 → 2.62 s</b></span><span>stroke 3 <b>3.20 → 3.21 s</b></span><span>stroke 4 <b>3.80 → 3.83 s</b></span><span>stroke 5 <b>4.40 → 4.42 s</b></span><span>stroke 6 <b>5.00 → 5.00 s</b></span><span>stroke 7 <b>5.60 → 5.62 s</b></span><span>stroke 8 <b>6.20 → 6.21 s</b></span><span>stroke 9 <b>6.80 → 6.83 s</b></span><span>stroke 10 <b>7.40 → 7.42 s</b></span><span>stroke 11 <b>8.00 → 8.00 s</b></span><span>stroke 12 <b>8.60 → 8.62 s</b></span><span>together <b>11.00 → 11.00 s</b></span><span>hole2 opens <b>13.50 → 13.54 s</b></span><span>line down <b>14.50 → 14.54 s</b></span><span>locked <b>15.71 → 15.75 s</b></span><span>hook down <b>17.50 → 17.50 s</b></span><span>thirteenth rises <b>18.00 → 18.00 s</b></span><span>hook stops <b>20.00 → 19.83 s</b></span><span>stitcher reaches <b>21.50 → 21.62 s</b></span><span>stitch 1 <b>22.00 → 22.00 s</b></span><span>stitch 2 <b>22.60 → 22.62 s</b></span><span>stitch 3 <b>23.20 → 23.21 s</b></span><span>stitch 4 <b>23.80 → 23.83 s</b></span><span>stitch 5 <b>24.40 → 24.42 s</b></span><span>line gone <b>25.00 → 25.00 s</b></span><span>all home <b>28.00 → 28.00 s</b></span><span>river moves on <b>28.00 → 27.92 s</b></span></div><ul><li><b>Unity passed through, not held.</b> It holds. The spread of the twelve sways is 0.63 before 11 s, 0.02 at 11 s, 0.65 after it, 0.03 while the voice holds them and 0.67 once released. The score's own values are 0.97, 0.00, 0.64, 0.03 and 0.90.</li><li><b>The first hole stays open; the second is shut.</b> It holds. The first hole is open in 100% of frames from 2.6 s; the square hole is gone after 24.6 s: True.</li><li><b>The thirteenth never locks.</b> It holds. Its sway correlates with the twelve at r = -0.24, it stays 0.83 amplitudes apart, and the hook is above it in 100% of frames.</li><li><b>The strokes are heard, and the thirteenth is not.</b> It holds. 17 of 17 strokes and stitches have a clear onset; the empty slot at 9.2 s peaks at 3% of a stroke. Measured, not heard: nobody in this run can hear.</li><li><b>Measured on the master.</b> 644 of 720 frames; 76 cards and inserts are recorded and not measured.</li></ul>
+      <p class="note"><b>Known limits.</b> - *<i>No independent critique has happened.</i><i> Execution and acceptance are pending. This page is the builder&#x27;s account, not a review.
+- </i><i>Nobody can hear the film.</i><i> The sound is checked only by onsets, levels and band spectra. The &quot;voice&quot; is a formant buzz, and whether it reads as a voice is unknown.
+- </i><i>The splice table was read off frame strips by eye.</i><i> Each landing is accurate to about ±1 frame at 24 fps (<code>build/stage.py</code>, <code>IMPACTS</code>), and the insert&#x27;s blow lands at about 9.17–9.2 s. The smith&#x27;s motion is blurred at 15 fps, so &quot;the sledge lands&quot; is a judgement of the frames, not a measured contact.
+- </i><i>The souls and the thirteenth are rectangular crops, not mattes of figures.</i><i>
+  - The tracked crops (thirteenth, hook) follow hand keyframes. The figure drifts inside its window, and the thirteenth&#x27;s loop jumps back every 7.2 s.
+  - The label masks are the windows, so the Meter measures the windows&#x27; motion, which is the score&#x27;s. The footage inside each window has its own motion, and that motion is not measured.
+- </i><i>The hook is a 1904 crane shackle (a ring), not a hook.</i><i> It is named in the register.
+- </i><i>Lineage was not viewed.</i><i> </i>A MOVIE<i> (1958) was not viewed; the operator&#x27;s lineage is from text descriptions only (the research record in <code>prompt.md</code>). No claim of formal fidelity to Conner is made.
+- </i><i>Source caveats:</i><i>
+  - </i><i>Archive copies carry uploader title cards.</i><i> The Westinghouse copies on archive.org (Bitzer-named items) have uploader title cards at their heads. None are used: all segments are taken well inside the films.
+  - </i><i>The Market Street file was altered by someone else.</i><i> It is a third party&#x27;s stabilised encode (marked CC0 by its uploader), so the removed camera shake is someone else&#x27;s edit.
+  - </i><i>No LoC identifier for </i>Welding the Big Ring<i>.</i><i> It has no Library of Congress mirror on archive.org, and its LoC identifier was not verified (loc.gov is unreachable).
+  - </i><i>Manhatta has no date in its archive item.</i><i> The year 1921 comes from the film&#x27;s documented first showing.
+- </i><i>Downloads came via archive.org&#x27;s /cors/ path.</i><i> Files were fetched as <code>https://archive.org/cors/&lt;id&gt;/&lt;file&gt;</code>, which serves the same bytes; sizes were checked against the item file lists. The <code>/download/</code> path redirects to data nodes this network blocks, and Wikimedia Commons refused downloads (HTTP 429, robot policy). The Commons metadata fetched before that is kept as a cross-reference only.
+- </i><i>The prompt&#x27;s 60–75 s proof was not made.</i>* It is replaced by this scene, as the run&#x27;s inputs say. Section 8&#x27;s &quot;several expectation systems&quot; is reduced to one, plus its reversal, within 30 s.</p></div>
+    <div class="part"><h3>The critics</h3><p>Each round is a fresh agent. It sees the film's frames, a spectrogram, the brief and this swarm's SCION prompt, never the builder's notes or code.</p><details><summary>Critic round 1 · <span class="verdict pass">PASS (narrow)</span></summary><pre class="prompt"># ALLWAYS 069 · critic round 1 · PASS (narrow)
+
+**What I looked at.** I read `BRIEF.md` and this swarm&#x27;s `prompt.md`, then the packet (`sheet-1.jpg`, `sheet-2.jpg`, `events.jpg`, `sound.png`, `sound-measured.json`) and `invariants.json`. From `film.mp4` I pulled: every frame from 8.75 to 9.75 s; full-resolution frames at 0.0, 0.5, 1.0, 2.25, 5.0, 9.208, 11.0, 15.0, 18.0, 18.5, 20.0, 22.0, 24.4, 25.5, 26.5, 28.5 and 29.5 s; every frame from 10.71 to 11.5 s cropped to the twelve; 3× crops of the souls (5.0 s) and of the thirteenth with the hook (20.0 s); every frame of the Saw strip from 2.46 to 3.25 s and from 8.46 to 9.25 s; six frames at 480×270; and a 4 fps contact sheet of the whole film. I did the same for `alt/film_alt.mp4` from 8.75 to 9.75 s and diffed the two cuts frame by frame. I also measured motion per region and per second, the speed of the film strip, the red flash on the Saw strip&#x27;s border, and the audio: RMS every 100 ms, spectral peak and centroid, narrow-band onsets, and the voice&#x27;s bandwidth. Only after judging the picture did I read `edges.json`, `edl.json` and `sources.json`. **I cannot hear.** Everything I say about sound comes from the spectrogram, levels and onsets, measured or my own, and none of it is a listening judgement.
+
+**The film in one sentence.** It is a single fixed composite tableau, not a cut sequence. Three upright 1904 Westinghouse strips stand on a drawn red hill: *Welding the Big Ring* on the left, *Steam Hammer* in the middle and *Coil Winding Machines* on the right. Above them is a *Manhatta* (1921) sky. Below runs a sprocketed film strip of thirteen blue-toned *Market Street* (1906) frames, which are the cars. Every piece carries a slate with its title, place and year, and an edge-print ticker under the strip keeps saying &quot;NOT NORTH DRUID HILLS ROAD · NOT ATLANTA&quot;. The souls are small windows cut from *Girls Taking Time Checks* (1904). The first hole is a red-rimmed matte onto *Panorama of Machine Co. Aisle*, the square hole a matte onto *Casting a Guide Box*, the hook a shackle from *Assembling a Generator*. The thirteenth is a blue man walking on Market Street. Cards are at 0.292–0.833 s (title), 0.875–1.708 s (register), 9.042–9.375 s (the insert) and 28.667–29.958 s (the closing register).
+
+## 1 · The ekphrasis on screen, beat by beat
+
+**River, 0.0–2.0 s.** Thirteen car-frames sit in a strip that crawls about 3 px/s; I counted thirteen at 0.0 s. Only 7 frames (0.0–0.25 s) of the scene show before the title card cuts in at 0.292 s, so the opening reads as a flash, then black. The scene comes back at 1.75 s.
+
+**Twelve strokes, 2.0–8.6 s.** This is legible, and the strongest passage. On each clang (measured onsets at 1.997, 2.595 … 8.597 s) the smith&#x27;s sledge is at the bottom of its swing; I checked stroke 2 at about 2.58–2.62 s and stroke 12 at about 8.58–8.62 s. A small sepia window rises from the strip, and the oval hole widens from a sliver at 2.0 s to its full size by 8.5 s. The splices in the Saw strip are flagged by a one-to-two-frame red border at 2.25, 2.875, 3.458, 4.083 … 8.25 s, so each blow is visibly a new piece. The rhythm is strict: twelve clangs at -17 dB, within ±0.4 dB of each other. That builds the expectation of a thirteenth. Thirteen cars and twelve souls can be counted at full size, though not easily at phone size.
+
+**The missing thirteenth, 9.042–9.375 s (main cut).** Nine frames of *Welding the Big Ring* &quot;AS FILMED&quot; take the whole screen, captioned &quot;WELDING THE BIG RING · E. PITTSBURGH 1904 · AS FILMED&quot;. The same smith and his helpers work a ring, and a sledge comes down within the insert while the track holds only the decaying tail of stroke 12. Measured level: -36 dB at 9.1 s, -41.9 dB at 9.4 s, the -45.5 dB floor at 9.5 s; the peak is 0.026 of the median stroke. No soul rises. When the composite returns at 9.417 s the twelve hang under the hole and the right-most car still holds its soul. That is the beat, but it lasts 0.375 s (see §2).
+
+**Unison, 11.0 s.** It is present but faint. Only 4 frames (about 10.88–11.0 s) show all twelve windows on one identical frame of the time-clock film, and their positions line up. You see it as an instant of sameness, not as a swing. The sound marks nothing at 11.0 s: 10.2–11.2 s sits at the -45 dB floor, and the only event, a small chirp, comes at 11.31 s, 0.31 s late. By 11.04 s the windows differ again, so &quot;passed through&quot; is shown. The beat is weak at normal speed and lost at phone size.
+
+**Square hole higher, voice on a line, 13.54–14.54 s.** This is clear. The square is red-rimmed at the top right (y 12–95 at full size), above the oval (y 75–168). Through it molten iron is poured, a good stand-in for manufactured belief. A red line comes down from it at 14.54 s. The &quot;voice&quot; begins at 14.8 s: a 100 Hz harmonic buzz that swells at 0.5 Hz, with peaks at 15.1, 17.0, 19.0, 21.0 and 23.0 s. Nothing in the picture tells you it is a voice, and I cannot judge whether it sounds like one.
+
+**The lock, 15.0–24.4 s.** It reads as imposed and wrong through one strong editorial move. From about 15.75 s every one of the twelve windows shows the same frame, so twelve different women become one copied woman (compare 5.0 s, five different figures, with 18.5 s, twelve identical ones). That is the film&#x27;s best image. It is uncanny, and it makes the lock look manufactured. It does not show the line acting on them, though. The line stops at about y 215 to the right of the twelve and touches none of them, so the voice→lock edge rests only on succession.
+
+**The hook, 17.5–20.0 s.** The hook drops from the square on the line and ratchets down: broadband clicks at about 10/s from 17.5 to 19.95 s, ending when the picture stops at 19.83 s. It stops directly above the thirteenth (3× crop at 20.0 s: shackle at y 223–287, the man at y 307–357). &quot;It wants all thirteen&quot; is not visible. The hook never waits over the twelve; it simply heads for the thirteenth.
+
+**The thirteenth refuses, 18.0–24.4 s.** This is clear and well conceived. The thirteenth is blue, from another city and year (MARKET ST · SF 1906), walking at its own gait, while the twelve are identical sepia copies. In the sound, 1320 Hz blips at 19.26, 20.51, 21.76, 23.01, 24.26 and 25.51 s, exactly 1.25 s apart (0.8 Hz), run against the voice&#x27;s 0.5 Hz swell. The refusal is a counter-rhythm in both picture and track.
+
+**Five stitches, 21.6–24.4 s.** The *Coil Winding* strip grows upward (top from y 162 at 21.0 s to y 84 at 22.0 s) and a red arm runs to the square. Red zigzag seams pile up at 22.0, 22.6, 23.2, 23.8 and 24.4 s, each on a bright 3.1 kHz onset at -25 dB. The matte is gone by 24.4 s, leaving five red seams in the sky. This is legible even at phone size.
+
+**The line falls, 24.4–25.0 s.** The line slackens and drops with the hook (24.65 s), and there is a 70 Hz thump at 25.0 s. Clear.
+
+**Drift apart, come home, 25.4–28.0 s.** The windows get their own frames back (different again by 26.0 s) and come down in a diagonal cascade into the strip (26.5 and 27.0 s), with descending chirps from 25.2 to 27.9 s. Clear.
+
+**First hole still open; the river moves on, 28.0–28.667 s.** The oval is open at 28.5 s. The strip starts moving at 28.0 s (about 2 px/frame at full size, with the street frames playing faster) and the hum&#x27;s peak rises from 60 to 70–80 Hz. But the closing register cuts in at 28.667 s, so the last beat of the ekphrasis gets 16 frames and about 30 px of motion. It is barely seen.
+
+## 2 · The operator&#x27;s theorem
+
+**The manufactured chain works.** Cue (the smith lifts), action (the sledge lands with the clang), response (a soul rises, the hole widens) repeats twelve times with a strict 0.6 s meter, and the slates never let you believe it is one place. That fits the prompt: &quot;anticipation even though its constructed nature is announced.&quot;
+
+**Exposure is inside the film, at five levels.** A viewer can find:
+- persistent slates naming every source, place and year, plus the &quot;NOT ATLANTA&quot; ticker (0.0–28.667 s);
+- red splice flashes on the Saw strip (2.25–8.29 s), which match the card&#x27;s &quot;what is red is drawn here&quot;;
+- the insert at 9.042–9.375 s, which shows the smith&#x27;s blow silent and so cuts the clang loose from the blow;
+- the twelve turning into copies of one recording (15.75–25.0 s), which exposes &quot;twelve souls&quot; as one film offset in time;
+- the thirteenth&#x27;s different colour, city and year (18.0 s on).
+
+The critic can name **a specific unsupported inference the work itself makes visible**: &quot;the clang is the smith&#x27;s blow.&quot; It is set up from 2.0 to 8.6 s and unsettled at 9.042–9.375 s, when the same man&#x27;s blow lands in silence. A second one: &quot;these are twelve people.&quot; It is unsettled at 15.75 s, when they become identical frames.
+
+**Where the exposure fails as cinema.** The prompt warns against exposure becoming a lecture, and against an interruption that &quot;looks like a playback failure&quot;. The trouble here is not too much text. It is that the text is on screen for too little time to read:
+- The insert, 9 frames (0.375 s) with an 11-px monospace caption: at normal speed nobody reads the caption, and the blow inside it is a flicker. It registers as a flash of &quot;other factory footage&quot;, not as &quot;the same man, seen whole, with no sound&quot;.
+- The title card, 13 frames (0.54 s) for 13 words; the register card, 20 frames (0.83 s) for 22 words; the closing register, 32 frames (1.33 s) for about 70 words. None can be read without pausing.
+
+So the theorem&#x27;s second half, the exposure, is fully present in the frames but only half **encounterable** at normal speed. What carries it in real time is the always-on slates and the cloned twelve, not the reversal at 9.2 s. The wider view that &quot;alters earlier relations&quot; (insert and closing register) is in the film, but too briefly to change a first-time viewer&#x27;s reading.
+
+**Does the 9.2 s insert do it, or confuse?** Both, at present. It is the right idea: the wider view of the Saw&#x27;s own source, with the blow seen and not heard, is the sound/image disagreement the operator requires, and it is consequential. It moves the strokes from the picture to the track, which the closing register states outright (&quot;sound: synthesised here; the films are silent&quot;). The risk is that a viewer who catches the blow sees a thirteenth stroke and reads &quot;there was a thirteenth stroke but it was silent.&quot; That blurs the ekphrasis (&quot;there is no thirteenth stroke&quot;). What saves it is that no soul rises, and that the right-most car keeps its soul when the composite returns at 9.417 s. The insert needs time, not removal.
+
+**Is the sound/image disagreement consequential?** Yes. Beyond the silent blow, the thirteenth&#x27;s 0.8 Hz blips against the 0.5 Hz voice (19.26–25.51 s) are an independent argument in the sound: the refusal is heard as a rhythm that will not entrain. `edges.json` also claims each stitch low-passes the voice by one step. My measurement does not show that cleanly: the 400 Hz–2 kHz share of the voice stays at about -3 dB relative to 80–400 Hz through 22.9 s and only moves at 23.5–24.1 s, confounded by the 0.5 Hz swell. Treat it as unproven.
+
+**The two cuts, main against alt, at 9.04–9.42 s.** The alt replaces the nine insert frames with flat mid-grey; the audio is byte-identical. **The main cut is stronger.** The alt&#x27;s 0.375 s of uniform grey has no content and no caption. It is exactly the &quot;playback failure&quot; the tribunal warns against: it looks like a dropout. And it unsettles nothing, because it does not show the source. The main cut&#x27;s insert carries the operator&#x27;s defining move (the wider view of the Saw&#x27;s own source, its blow silent) and sets up the closing register&#x27;s &quot;AS FILMED&quot;. Both are too short. The main is the one worth lengthening.
+
+## 3 · The bar, phone size, monotony
+
+**At phone size (480×270)** the geometry carries well: oval hole, square hole, red line, hook, blue thirteenth, red zigzag seams and the cascade home all read (frames at 3.0, 11.0, 16.5, 20.0, 23.0 and 26.5 s). Every slate and the ticker are unreadable (caps about 4 px). That removes the main in-film exposure at the size most people will see it. The souls read as tan cards, not people, and the cloned lock reads only as &quot;uniform&quot;.
+
+**Dead and frozen areas.** The Saw strip is a frozen still from 9.417 to 28.667 s; its motion per second falls to the encoder-noise level of about 2.0, against 8–12 during the strokes. That is a sixth of the frame frozen for 19 s. It reads as a stuck frame rather than &quot;the Saw has stopped&quot;. The overall layout never changes from 1.75 to 28.667 s. The quietest stretch is 9.417–13.5 s: four seconds of the same tableau with small sways, a 4-frame unison and soft chirps (-40 dB). In a 30 s film that is close to slack, but not dead.
+
+**Clutter.** From 19.5 to 24.4 s the slate &quot;ASSEMBLING A GENERATOR · PGH 1904&quot; runs over the vertical &quot;COIL WINDING&quot; slate, which shows as &quot;COIL WINDI&quot; at 20.0 s. With up to nine slates on screen at once, the frame sometimes reads as a labelled diagram rather than a montage.
+
+## 4 · Rights and honesty
+
+**Nothing passes as Druid Hill, Atlanta or Ashton.** The register card (0.875–1.708 s) says &quot;none of it was filmed on Druid Hill or in Atlanta&quot;. The ticker repeats &quot;NOT NORTH DRUID HILLS ROAD · NOT ATLANTA&quot; from 0.0 to 28.667 s. The closing register (28.667–29.958 s) ends &quot;Not Druid Hill. Not Atlanta. Not Ashton&#x27;s work.&quot; Every source is slated with place and year while it is on screen: PGH 1904, SF 1906, MANHATTA · NEW YORK 1921 · STRAND/SHEELER. The closing register maps each title to its role and credits Bitzer / American Mutoscope &amp; Biograph. All sources are pre-1931 US publications; the sound is declared synthesised. `sources.json` gives an archive ID, public-domain basis, source seconds and transforms for each, and `edges.json` marks every causal edge observed, fictional or editorial, with a closing edge stating that no two sources share a time, place or incident. That meets the protected conditions.
+
+**The honesty gap is attribution, not passing-off.** The film never says whose world this is. &quot;Not Ashton&#x27;s work&quot; is true of the footage, but the Sky Saw, Control Tower, Sky Stitcher, the river of commuters and Number 13 *are* Ashton&#x27;s. The film neither credits them to him nor separates them from the run&#x27;s proposal (the strokes, the unison, the lock, the hoist). A viewer could read &quot;Not Ashton&#x27;s work&quot; as disowning the whole conception.
+
+## 5 · Does it still read as Ashton&#x27;s Kingdom?
+
+**Partly.** Road as river works structurally: a strip of moving traffic frames below a hill, crawling, then moving on. Three towers on a hill reads too: three upright strips stand on the red hill, the Saw strikes, the Stitcher reaches up and sews. The Control Tower (*Steam Hammer*) does nothing visible that &quot;gathers souls&quot;; the souls only hover above it. The Superstructure is reduced to the square hole. The poured iron is a strong image of manufactured belief, but there is no citadel and nothing says &quot;Superstructure&quot;. The tower names appear only in the unreadable closing register. Read as the brief describes it, the scene is recognisable. Read cold, it is &quot;a factory sky-machine&quot;, not Ashton&#x27;s Mechanical Riverfront Kingdom.
+
+## 6 · Sound (measured only)
+
+**Measured, not heard.** All five I5 checks pass. Measured details:
+- the hum floor is -45 dB;
+- the twelve strokes are identical copies (-17 dB, with partials at about 70, 350 and 1320 Hz);
+- the empty slot is a pure decay, -36 → -45.5 dB from 9.1 to 9.5 s, with no new onset;
+- the unison has no sound mark at 11.0 s (chirp at 11.31 s);
+- the voice is a 100 Hz drone with a 0.5 Hz swell from 14.8 s, ending by 24.4 s (-46.9 dB at 24.1 s);
+- the hook ratchets from 17.5 to 19.95 s;
+- the thirteenth&#x27;s 0.8 Hz blips run from 19.26 to 25.51 s;
+- the stitches are bright 3.1 kHz onsets at -25 dB; the line&#x27;s fall is a 70 Hz thump at 25.0 s;
+- the hum&#x27;s pitch rises at 28.0–29.3 s for &quot;moves on&quot;, with a fade from 29.5 to 29.95 s;
+- the track is near-mono (side/mid RMS 0.14).
+
+Structurally it is well made. The identical strokes are intentionally mechanical. Whether the drone reads as a voice, I cannot say.
+
+## Verdict
+
+**PASS (narrow).** The film fulfils the ekphrasis (all invariants pass, and most beats are visible at full size). It honours the protected conditions in the film and in the record, and it contains two real, encounterable exposures of construction: the silent wide blow at 9.042–9.375 s, and the twelve turning into copies at 15.75 s. The thirteenth&#x27;s colour, city and counter-rhythm is the strongest idea of its kind I have seen in this run. What keeps the pass narrow: every card and the insert are too short to read at normal speed, so the reversal the operator exists for mostly happens on the pause button. The unison and &quot;it wants all thirteen&quot; are faint. The Saw strip freezes for 19 s. The last beat gets 0.67 s. And Ashton is disowned rather than credited. No reference was inspected, so &quot;reference stronger&quot; does not apply.
+
+**Strengths to protect.** The cut on the sledge&#x27;s landing at each stroke, with red splice flashes. The silent-blow insert as the thirteenth slot (main cut, not alt). The twelve windows collapsing to one frame for the lock and coming apart on release. The blue 1906 San Francisco thirteenth with its 0.8 Hz blips. The red zigzag seams. The persistent slates and the NOT ATLANTA ticker.
+
+## Repairs (falsifiable)
+
+1. **Lengthen the insert.** Run it about 8.95–9.85 s (≥ 0.75 s, ≥ 18 frames), still silent apart from stroke 12&#x27;s decay, keeping the sledge&#x27;s landing inside it. Set the caption at ≥ 20 px cap height. Leave measured frames in 9.85–10.2 s so I2 &quot;before&quot; still exceeds 0.3. *Observable:* the caption is on screen ≥ 0.75 s, and a naive viewer can say afterwards &quot;the same smith, at a ring, 1904, no sound&quot;. I2 still passes.
+2. **Make the opening cards readable.** Drop the 7-frame flash at 0.0–0.25 s. Merge the title and the register into one card of ≤ 12 words, or set them as a large lower third over the river from 0.0 to 1.9 s. *Observable:* at least 0.25 s per word on screen; no card under 1.0 s.
+3. **Rebuild the closing register and give the river its beat.** Cut 28.667–29.958 s down to ≤ 15 words in large type, for example: &quot;Pittsburgh 1904 · San Francisco 1906 · New York 1921. Sound made here. After Clark Ashton&#x27;s Mechanical Riverfront Kingdom. Not Druid Hill.&quot; Keep the full register in `sources.json` and `method.md`. Start the card no earlier than 29.0 s. *Observable:* the strip moves at its &quot;moves on&quot; speed for ≥ 1.0 s (28.0–≥ 29.0 s) before any card, and the closing card can be read at 0.25 s per word.
+4. **Credit Ashton and name the towers in the scene.** Credit the world and its names to Ashton, separately from the run&#x27;s proposal; replace &quot;Not Ashton&#x27;s work&quot; with &quot;the footage is not Ashton&#x27;s; the towers and the river are his; the law is ours&quot;. While 2.0–9.0 s plays, add the role to the three tower slates (&quot;→ SKY SAW&quot;, &quot;→ CONTROL TOWER&quot;, &quot;→ SKY STITCHER&quot;) and to the square from 13.5 s (&quot;→ SUPERSTRUCTURE&quot;). *Observable:* each role name is on screen ≥ 2 s while its tower is acting.
+5. **Unfreeze the Saw strip.** At 9.417–28.667 s, play the smith resting (not striking), or mark the freeze in red as editorial. *Observable:* motion per second in the strip is above twice the strip&#x27;s noise level (&gt; 4.0 on my measure) for most seconds, or a visible freeze mark is present.
+6. **Strengthen the unison at 11.0 s.** Hold the common frame ≥ 6 frames centred on 11.0 s. Then make one sound decision: either put the 11.31 s chirp on 11.0 ± 0.04 s, or leave 10.5–11.5 s fully at the floor, as a deliberate held silence. *Observable:* identical windows from ≤ 10.9 to ≥ 11.1 s; I2 together_min &lt; 0.2, before and after &gt; 0.3; and either a single onset at 11.0 ± 0.04 s or none in 10.5–11.5 s.
+7. **Make &quot;it wants all thirteen&quot; visible.** At 17.5–18.0 s, hold the hook over the centre of the twelve for ≥ 0.4 s before the thirteenth appears, then move it to the thirteenth. *Observable:* hook x within the twelve&#x27;s span for ≥ 10 frames before 18.0 s; I4 &quot;hook above it from 20.0 s&quot; still passes.
+8. **Tie the lock to the line.** Draw twelve thin red threads from the line to the twelve windows at 15.0–16.0 s and drop them with the line at 24.4–25.0 s. *Observable:* threads present in 16.0–24.4 s and gone by 25.0 s. Red stays the colour of what is drawn here.
+9. **Make the slates survive phone size, and clear the collision.** Cut to ≤ 5 slates at once, each with caps ≥ 12 px at 960 wide (≥ 6 px at 480). Move the &quot;ASSEMBLING A GENERATOR&quot; slate off the &quot;COIL WINDING&quot; slate during 19.5–24.4 s. *Observable:* every slate readable in a 480×270 frame, and no slate overlapping another at 20.0 s.
+10. **Prove the stitch narrowing or drop the claim.** Make each stitch narrow the voice by a measurable step, or remove the edge. *Observable:* the voice&#x27;s 400 Hz–2 kHz energy relative to 80–400 Hz drops ≥ 3 dB after each stitch onset at 22.0, 22.6, 23.2 and 23.8 s, measured at the same point of the 0.5 Hz swell; otherwise delete the &quot;voice loses a fifth of its band&quot; edge from `edges.json`.
+
+**Main against alt, 9.04–9.42 s: main is stronger.** The alt&#x27;s grey reads as a dropout and exposes nothing. The main shows the Saw&#x27;s own source with its blow unheard, which is this operator&#x27;s defining reversal. It needs repair 1, not replacement.
+</pre></details>
+      <p><a href="a069-a-movie/prompt.md">The SCION prompt</a> · <a href="a069-a-movie/method.md">Method</a> · <a href="a069-a-movie/invariants.json">Invariants</a> · <a href="a069-a-movie/build/">Build</a> · <a href="a069-a-movie/sources.json">Sources (3)</a> · <a href="a069-a-movie/edl.json">Edl</a> · <a href="a069-a-movie/edges.json">Edges</a></p></div>
+  </div>
+</section>
+<footer>
+  <span>PAELEO · a research program of CRASH LAB · Bolas · Watson Hartsoe, with Claude.</span>
+  <span>The Mechanical Riverfront Kingdom, its towers and their names are Clark Ashton's. SCION prompts are new operational prompts inspired by documented work; they are not claims that the people named wrote or endorsed them. Outside pictures and sounds are public domain or CC-licensed according to their archives and are listed in each swarm's sources.</span>
+</footer>
+</div>
+<script>
+(()=>{const films=[...document.querySelectorAll('.film')];
+films.forEach(f=>{const v=f.querySelector('video'),[a,b]=f.dataset.seg.split(',').map(Number);let full=false;
+  const bar=document.createElement('div');bar.className='bar';
+  bar.innerHTML=`<button class="btn" type="button"><svg viewBox="0 0 12 12"><use href="#spk"/></svg>Watch the whole film with sound · ${f.dataset.len}</button>`;
+  f.insertBefore(bar,f.querySelector('figcaption'));
+  v.addEventListener('loadedmetadata',()=>{if(!full){try{v.currentTime=a}catch(e){}}});
+  v.addEventListener('timeupdate',()=>{if(!full&&(v.currentTime>b||v.currentTime<a-.3)){try{v.currentTime=a}catch(e){}}});
+  bar.querySelector('button').addEventListener('click',()=>{full=true;films.forEach(o=>{if(o!==f)o.querySelector('video').pause()});v.muted=false;v.controls=true;v.currentTime=0;v.play().catch(()=>{});bar.remove()});
+  f._load=()=>{if(!v.src){v.src=f.dataset.src}}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target,v=f.querySelector('video');
+  if(e.isIntersecting){f._load();if(v.muted&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})}else if(v.muted)v.pause()}),{rootMargin:'200px'});
+films.forEach(f=>io.observe(f));})();
+</script>
+</body></html>
