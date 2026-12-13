@@ -153,12 +153,13 @@ def main():
         sound=recordings(),
         voices=dict(engine='Kokoro-82M v1.0 (hexgrad), ONNX build kokoro-v1.0.onnx with voices-v1.0.bin, run with the kokoro-onnx 0.6.1 package',
                     licence='Apache-2.0 (model and voice packs); kokoro-onnx: MIT', model_url='https://huggingface.co/hexgrad/Kokoro-82M',
-                    cast={k: dict(name=v['name'], voice=v['voice'], speed=v['speed'], fx=v['fx']) for k, v in cast.items()},
+                    cast={k: dict(name=v['name'], voice=v['voice'], speed=v['speed'], fx=v['fx'], **({'pitch': v['pitch']} if 'pitch' in v else {})) for k, v in cast.items()},
                     processing=['resampled 24 kHz -> 44.1 kHz, silence trimmed, peak-normalised', "fx 'tin' (the Eelman): a 3.1 ms comb and a 120 Hz high-pass",
                                 "fx 'line' (the Dogmatizer, the inspectors): band 320-3300 Hz, soft clip", 'room reverbs per shot (synthesised impulse responses)'],
-                    note=('Part IV recasts the Vulture as am_onyx at 0.8x: the pilot\'s am_santa measured ABOVE the Eelman in F0 (235 Hz against 118 Hz), '
-                          'which inverted the casting gate; am_echo and then am_liam were lower, but on the film their pitch range came out wider than the '
-                          'Eelman\'s; am_onyx is lower and narrower on the film and on the voices alone (series/casting.py; speech.json). bm_lewis is avoided (Trurl in the Cyberiad).')),
+                    note=('Part IV recasts the Vulture as am_liam at 0.8x: the pilot\'s am_santa measured ABOVE the Eelman in F0 (235 Hz against 118 Hz), '
+                          'which inverted the casting gate; am_echo (tried first) was lower but its pitch range was wider than the Eelman\'s. The Eelman '
+                          'stays am_puck, now spoken at 1.0x and played back 1.08x faster like tape (pitch 1.08: a little higher, quicker, wider), so that '
+                          'on the film the Vulture is lower and narrower (series/casting.py; speech.json). am_onyx (Pugg) and bm_lewis (Trurl) are avoided. bm_lewis is avoided (Trurl in the Cyberiad).')),
         words=dict(dialogue='written for this film (build/script.json; narration.txt)',
                    paraphrased_from_ashton=dict(source="Clark Ashton's account of the Superstructure, the Sewer Brick Road and the Super Hoser (as summarised in paeleo/kingdom/REFERENCE.md and part-4/BRIEF.md)",
                                                 how='paraphrased briefly in the dialogue (the hosed become the hosers; the Superstructure as the other hole that broadcasts); '

@@ -1,0 +1,390 @@
+{
+ "listeners": {
+  "ok": true,
+  "n": 13,
+  "lines": [
+   {
+    "shot": "meeting",
+    "speaker": "E",
+    "listener": "V",
+    "say": "Good morning! Allow me. I am a line. Last night I ",
+    "cam": "two",
+    "moving": 0.0293,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "speaker": "V",
+    "listener": "E",
+    "say": "You were drawn to lie on that plate.",
+    "cam": "two",
+    "moving": 0.1478,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "speaker": "E",
+    "listener": "V",
+    "say": "And here I am, at the foot of your pole. Who are y",
+    "cam": "two",
+    "moving": 0.0307,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "speaker": "V",
+    "listener": "E",
+    "say": "You look like an eel in a hat.",
+    "cam": "two",
+    "moving": 0.1444,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "speaker": "E",
+    "listener": "V",
+    "say": "And one day I will go up there, and see.",
+    "cam": "two",
+    "moving": 0.0313,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "speaker": "E",
+    "listener": "V",
+    "say": "Look! A string, pulled tight between two stakes. H",
+    "cam": "wall",
+    "moving": 0.0463,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "speaker": "V",
+    "listener": "E",
+    "say": "That is a mason's line. He means to build a wall o",
+    "cam": "wall",
+    "moving": 0.1497,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "speaker": "E",
+    "listener": "V",
+    "say": "A wall! A good, straight wall. What does it keep o",
+    "cam": "wall",
+    "moving": 0.0467,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "speaker": "E",
+    "listener": "V",
+    "say": "More vultures, on every pole!",
+    "cam": "poles",
+    "moving": 0.0531,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "speaker": "V",
+    "listener": "E",
+    "say": "Every pole gets one. That is the arrangement.",
+    "cam": "poles",
+    "moving": 0.1153,
+    "ok": true
+   },
+   {
+    "shot": "kingdom",
+    "speaker": "E",
+    "listener": "V",
+    "say": "He has built a chair, and turned it to face the sk",
+    "cam": "kc",
+    "moving": 0.02,
+    "ok": true
+   },
+   {
+    "shot": "kingdom",
+    "speaker": "E",
+    "listener": "V",
+    "say": "And a pole, strung all the way up!",
+    "cam": "kc",
+    "moving": 0.0245,
+    "ok": true
+   },
+   {
+    "shot": "kingdom",
+    "speaker": "V",
+    "listener": "E",
+    "say": "Kingdom Come, he calls it.",
+    "cam": "kc",
+    "moving": 0.12,
+    "ok": true
+   }
+  ]
+ },
+ "reactions": {
+  "ok": true,
+  "key_lines": [
+   {
+    "shot": "meeting",
+    "say": "The Vulture. I fell out of that sky last night. Nobody drew me.",
+    "speaker": "V",
+    "close_up": "E",
+    "cut_at": 0.35,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "say": "A wall! A good, straight wall. What does it keep out?",
+    "speaker": "E",
+    "close_up": "V",
+    "cut_at": 0.5,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "say": "What does it keep in?",
+    "speaker": "V",
+    "close_up": "E",
+    "cut_at": 0.4,
+    "ok": true
+   },
+   {
+    "shot": "kingdom",
+    "say": "Somebody answered!",
+    "speaker": "E",
+    "close_up": "V",
+    "cut_at": 0.5,
+    "ok": true
+   }
+  ]
+ },
+ "eelman_with_machines": {
+  "ok": true,
+  "lines": [
+   {
+    "shot": "meeting",
+    "say": "Good morning! Allow me. I am a line. Last night I was drawn on that plate, and then I was cut out of it.",
+    "names": [
+     "plate"
+    ],
+    "cams": [
+     "two"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "say": "And here I am, at the foot of your pole. Who are you?",
+    "names": [
+     "pole"
+    ],
+    "cams": [
+     "two"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "say": "Out of the sky! What is it like up there?",
+    "names": [
+     "sky"
+    ],
+    "cams": [
+     "E"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "say": "Look! A string, pulled tight between two stakes. He is drawing a line again.",
+    "names": [
+     "string"
+    ],
+    "cams": [
+     "wall"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "say": "A wall! A good, straight wall. What does it keep out?",
+    "names": [
+     "wall"
+    ],
+    "cams": [
+     "wall"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "say": "There are faces in the iron! And they are all looking out.",
+    "names": [
+     "faces",
+     "iron"
+    ],
+    "cams": [
+     "faces"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "say": "More vultures, on every pole!",
+    "names": [
+     "pole",
+     "vultures"
+    ],
+    "cams": [
+     "poles"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "kingdom",
+    "say": "He has built a chair, and turned it to face the sky!",
+    "names": [
+     "chair",
+     "sky"
+    ],
+    "cams": [
+     "kc"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "kingdom",
+    "say": "And a pole, strung all the way up!",
+    "names": [
+     "pole"
+    ],
+    "cams": [
+     "kc"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   }
+  ]
+ },
+ "patina": {
+  "ok": false,
+  "passages": {
+   "meeting": {
+    "green_minus_red": [
+     1.2,
+     1.1,
+     0.9,
+     1.1,
+     1.3,
+     1.4,
+     1.2,
+     1.3,
+     2.1,
+     1.8,
+     1.5,
+     1.5,
+     1.2,
+     1.5,
+     1.4,
+     1.2,
+     0.8,
+     1.1,
+     1.1,
+     1.2,
+     1.3,
+     1.9,
+     2.0,
+     2.0,
+     0.9,
+     1.0,
+     1.6,
+     1.3,
+     0.9,
+     0.8,
+     0.7,
+     0.9
+    ],
+    "median": 1.2
+   },
+   "boundary": {
+    "green_minus_red": [
+     0.1,
+     0.0,
+     0.1,
+     0.1,
+     0.2,
+     0.0,
+     0.0,
+     -0.0,
+     -0.1,
+     -0.1,
+     -0.2,
+     0.1,
+     0.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.2,
+     0.1,
+     0.2,
+     2.9,
+     2.9,
+     1.7,
+     1.8,
+     1.6,
+     1.8,
+     1.4,
+     1.9
+    ],
+    "median": 0.1
+   },
+   "kingdom": {
+    "green_minus_red": [
+     0.6,
+     0.6,
+     0.5,
+     0.4,
+     0.7,
+     0.9,
+     1.0,
+     0.8,
+     1.2,
+     1.5,
+     1.7,
+     1.5,
+     1.6,
+     1.9,
+     1.7,
+     2.8,
+     3.0,
+     2.9,
+     3.0,
+     3.1,
+     3.1
+    ],
+    "median": 1.5
+   }
+  },
+  "note": "mean G - R (8-bit) over the inked pixels of the Vulture box; the paper and ink elsewhere print G - R < 0"
+ },
+ "level": {
+  "integrated_lufs": -17.0,
+  "true_peak_dbtp": -1.6,
+  "lufs_ok": true,
+  "true_peak_ok": true,
+  "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
+ },
+ "size_bytes": 19491843,
+ "size_ok": true,
+ "all_ok": false
+}

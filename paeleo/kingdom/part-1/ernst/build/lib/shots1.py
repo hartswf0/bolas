@@ -140,8 +140,8 @@ def forge_fire(pg, mp, sx, t, seed=0, k=1.0):
 def shot_sky(sh, t):
     cam, tc = cam_at(sh, t)
     if cam == 'star':
-        v = NT.View(150 - 6 * tc, 96, 2.6 - .04 * tc)
-        pg = NT.Page(v); star(pg, v, t, k=1.15)
+        v = NT.View(300 - 5 * tc, 160, 1.8)
+        pg = NT.Page(v); star(pg, v, t, k=1.15, r=62)
         return pg
     if cam == 'road':
         v = NT.View(480, 452, 2.2)
@@ -194,7 +194,7 @@ def shot_forge(sh, t):
 @functools.lru_cache(None)
 def _forge_vignette(w, h):
     a = _forge_full(); x0, y0, x1, y1 = 300, 150, 1790, 1240
-    im = Image.fromarray(a).transform((w, h), Image.EXTENT, (x0, y0, x1, y1), Image.BILINEAR)
+    im = Image.fromarray(a[y0:y1, x0:x1]).resize((w, h), Image.LANCZOS)
     return np.asarray(im, np.float32)
 
 
@@ -231,11 +231,11 @@ def shot_adam(sh, t):
         Lb = NT.beam_field(bx, v, half=.07 * W)
         pg.L = np.maximum(pg.L, Lb * .95)
         fig(pg, 0, v)
-        lamp = I.headlamp(150)                              # the engraved head-lamp, close, at the foot of the frame
-        LX, LY = v.p(bx, NT.ROAD_Y)
-        a = I.paste(pg.P, pg.R, lamp, LX + 40, min(H - 10, LY))
-        pg.N = pg.N * (1 - a) + .3 * a
-        pg.L = np.maximum(pg.L, glare(LX + 40, min(H - 10, LY) - 70, 50, 1.6))
+        lamp = I.headlamp(200)                              # the engraved head-lamp, close, at the foot of the frame: its lens is the beam's source
+        LX, _ = v.p(bx, NT.ROAD_Y); LX = float(np.clip(LX, 150, 900)); LY = H - 90
+        a = I.paste(pg.P, pg.R, lamp, LX, LY)
+        pg.N = pg.N * (1 - a) + .25 * a
+        pg.L = np.maximum(pg.L, glare(LX, LY, 26, 2.0) + glare(LX, LY, 70, .6))
         return pg
     v = NT.View(360, 330, 1.5)                            # hill1: Adam alone on the hill above the road
     pg = NT.Page(v); star(pg, v, t, k=.8); traffic(pg, sh['t0'] + t, v, seed=5, n=3)
@@ -326,8 +326,16 @@ def shot_after(sh, t):
 
 @functools.lru_cache(None)
 def vulture_cut(height):
-    c = F.cut('vulture', (380, 0, 1755, 1537), height=height, mode='fill', lo=2, hi=98, thr=.45, close=3)
-    return I.ICut(c.ink, c.alpha, None, (c.w / 2, c.h / 2))
+    a = np.asarray(F.plate('vulture'), np.float32) / 255
+    m = ndimage.uniform_filter(a, 25) < .38                       # the scissors: the dark bird off its pale desert
+    m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=4))
+    lab, n = ndimage.label(m); m = lab == 1 + int(np.argmax(ndimage.sum(m, lab, range(1, n + 1))))
+    ys, xs = np.nonzero(m); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    ink = 1 - F.levels(a[y0:y1, x0:x1], 2, 98); al = ndimage.gaussian_filter(m[y0:y1, x0:x1].astype(np.float32), 2)
+    s = height / (y1 - y0); w = max(1, int(round((x1 - x0) * s)))
+    rs = lambda q: np.asarray(Image.fromarray(q.astype(np.float32)).resize((w, height), Image.LANCZOS), np.float32)
+    c = I.ICut(rs(ink), rs(al), None, (w / 2, height / 2))
+    return c.rotated(-28)
 
 
 def shot_fall(sh, t):

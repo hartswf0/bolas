@@ -1,19 +1,19 @@
 {
  "per_speaker": {
   "E": {
-   "recovered": 77,
+   "recovered": 78,
    "content_words": 83,
-   "recall": 0.928
+   "recall": 0.94
   },
   "V": {
-   "recovered": 73,
+   "recovered": 71,
    "content_words": 76,
-   "recall": 0.961
+   "recall": 0.934
   },
   "D": {
-   "recovered": 5,
+   "recovered": 6,
    "content_words": 6,
-   "recall": 0.833
+   "recall": 1.0
   },
   "I": {
    "recovered": 2,
@@ -41,13 +41,13 @@
    "who": "E",
    "t0": 8.4,
    "say": "Look! Behind the houses. The builder is making the other hole in the sky.",
-   "heard": "behind the houses. The builder is making the other hole in the sky.",
+   "heard": "Look behind the houses, the builder is making the other hole in the sky.",
    "content_words": 8,
-   "recovered_in_order": 7
+   "recovered_in_order": 8
   },
   {
    "who": "V",
-   "t0": 12.52,
+   "t0": 12.4,
    "say": "It looks like a crane.",
    "heard": "It looks like a crane. It",
    "content_words": 3,
@@ -55,7 +55,7 @@
   },
   {
    "who": "E",
-   "t0": 14.82,
+   "t0": 14.69,
    "say": "It is the one that broadcasts!",
    "heard": "It is the one that broadcasts.",
    "content_words": 1,
@@ -63,7 +63,7 @@
   },
   {
    "who": "V",
-   "t0": 16.61,
+   "t0": 16.42,
    "say": "Broadcasts what?",
    "heard": "Broadcasts what?",
    "content_words": 1,
@@ -71,7 +71,7 @@
   },
   {
    "who": "E",
-   "t0": 18.58,
+   "t0": 18.62,
    "say": "Whatever it is told.",
    "heard": "Whatever it is told.",
    "content_words": 2,
@@ -79,7 +79,7 @@
   },
   {
    "who": "V",
-   "t0": 20.35,
+   "t0": 20.34,
    "say": "A boiler. Gears. Flywheels. Five booms, leaning on each other.",
    "heard": "A boiler gears flywheels, five booms leaning on each other.",
    "content_words": 7,
@@ -87,7 +87,7 @@
   },
   {
    "who": "E",
-   "t0": 25.21,
+   "t0": 25.29,
    "say": "Every year, higher!",
    "heard": "Every year higher.",
    "content_words": 3,
@@ -95,27 +95,27 @@
   },
   {
    "who": "V",
-   "t0": 26.66,
+   "t0": 26.69,
    "say": "Every year, a different pole.",
-   "heard": "Every year a different pole.",
+   "heard": "Is every year a different pole?",
    "content_words": 4,
    "recovered_in_order": 4
   },
   {
    "who": "E",
-   "t0": 29.86,
+   "t0": 29.76,
    "say": "Finished! The Superstructure!",
-   "heard": "finish the superstructure",
+   "heard": "finished the superstructure",
    "content_words": 2,
-   "recovered_in_order": 1
+   "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 31.68,
+   "t0": 31.54,
    "say": "And already rusting.",
-   "heard": "already",
+   "heard": "already rusting",
    "content_words": 2,
-   "recovered_in_order": 1
+   "recovered_in_order": 2
   },
   {
    "who": "V",
@@ -127,31 +127,31 @@
   },
   {
    "who": "E",
-   "t0": 40.02,
+   "t0": 39.98,
    "say": "Every cover is cast in iron, with its year on it.",
-   "heard": "cover is cast in iron with its year on it",
+   "heard": "cover is cast in iron with its ear on it",
    "content_words": 5,
-   "recovered_in_order": 4
+   "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 43.03,
+   "t0": 42.9,
    "say": "And the Super Hoser sprays everyone who walks on it.",
-   "heard": "and the super hoser sprays everyone who walks on it",
+   "heard": "and the super hoser sprays everyone who walks on it it",
    "content_words": 5,
    "recovered_in_order": 5
   },
   {
    "who": "E",
-   "t0": 47.14,
+   "t0": 46.95,
    "say": "It keeps the road clean.",
-   "heard": "keeps the road clean",
+   "heard": "it keeps the road clean",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 48.84,
+   "t0": 48.6,
    "say": "It keeps the people wet.",
    "heard": "keeps the people wet",
    "content_words": 3,
@@ -159,7 +159,7 @@
   },
   {
    "who": "E",
-   "t0": 51.21,
+   "t0": 51.22,
    "say": "They come to the gate with their diplomas.",
    "heard": "come to the gate with their diplomas",
    "content_words": 3,
@@ -167,63 +167,63 @@
   },
   {
    "who": "V",
-   "t0": 53.5,
+   "t0": 53.43,
    "say": "And the ones who get in?",
-   "heard": "the ones who get in They get",
+   "heard": "and the ones who get in They",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "E",
-   "t0": 55.75,
+   "t0": 55.7,
    "say": "They get to hold the hose!",
-   "heard": "They get to hold the hose.",
+   "heard": "get to hold the hose.",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 57.7,
+   "t0": 57.59,
    "say": "So the hosed become the hosers.",
-   "heard": "So the hose become the hosers.",
+   "heard": "So the hosed become the hosers.",
    "content_words": 3,
-   "recovered_in_order": 2
+   "recovered_in_order": 3
   },
   {
    "who": "E",
-   "t0": 62.87,
+   "t0": 62.7,
    "say": "Inside is the Super Dogmatizer. Every idea goes under the press, and comes out with a number.",
-   "heard": "Inside is the super dogmatizer. Every idea goes into the press and comes out with a number.",
+   "heard": "Inside is the super dogmatizer. Every idea goes under the press and comes out with a number.",
    "content_words": 11,
-   "recovered_in_order": 10
+   "recovered_in_order": 11
   },
   {
    "who": "V",
-   "t0": 68.73,
+   "t0": 68.31,
    "say": "Why a number?",
-   "heard": "Why a number?",
+   "heard": "Why a numbers?",
    "content_words": 2,
-   "recovered_in_order": 2
+   "recovered_in_order": 1
   },
   {
    "who": "E",
-   "t0": 70.32,
+   "t0": 70.17,
    "say": "Only a numbered idea can be sent. Up the Terminus, and out along the lines.",
-   "heard": "Only a numbered idea can be sent, up the terminus and out along the lines.",
+   "heard": "Only a numbered idea can be sent up the terminus and out along the lines. In",
    "content_words": 8,
    "recovered_in_order": 8
   },
   {
    "who": "E",
-   "t0": 74.98,
+   "t0": 74.64,
    "say": "And every lamp on the river lights up at once!",
-   "heard": "Every lamp on the river lights up at once.",
+   "heard": "In every lamp on the river lights up at once.",
    "content_words": 5,
    "recovered_in_order": 5
   },
   {
    "who": "V",
-   "t0": 77.71,
+   "t0": 77.32,
    "say": "All of them believing the same thing, at the same moment.",
    "heard": "All of them believing the same thing at the same moment.",
    "content_words": 5,
@@ -231,7 +231,7 @@
   },
   {
    "who": "E",
-   "t0": 82.15,
+   "t0": 81.57,
    "say": "Listen. He speaks to them himself.",
    "heard": "Listen, he speaks to them himself.",
    "content_words": 3,
@@ -239,111 +239,111 @@
   },
   {
    "who": "D",
-   "t0": 84.3,
-   "say": "Good morning. Put your savings in the company stock.",
-   "heard": "Good morning. Put your savings in the company's stock.",
+   "t0": 83.71,
+   "say": "Is this on? Good morning. Put your savings in company stock.",
+   "heard": "this on good morning put your savings in company stock",
    "content_words": 6,
-   "recovered_in_order": 5
+   "recovered_in_order": 6
   },
   {
    "who": "E",
-   "t0": 88.33,
+   "t0": 88.57,
    "say": "Good advice. It has a number.",
-   "heard": "Good advice. It has a number.",
+   "heard": "advice it has a number",
    "content_words": 4,
-   "recovered_in_order": 4
+   "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 90.45,
+   "t0": 90.69,
    "say": "What happens to an idea with no number?",
-   "heard": "What happens to an idea with no number?",
+   "heard": "happens to an idea with no number",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "E",
-   "t0": 94.35,
+   "t0": 94.51,
    "say": "There is no such thing.",
-   "heard": "There is no such thing.",
+   "heard": "is no such thing",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 96.12,
+   "t0": 96.24,
    "say": "We will see.",
-   "heard": "We will say.",
+   "heard": "we will say",
    "content_words": 1,
    "recovered_in_order": 0
   },
   {
    "who": "V",
-   "t0": 100.3,
+   "t0": 100.55,
    "say": "Do you remember Number Thirteen?",
-   "heard": "Do you remember number 13?",
+   "heard": "remember number 13 the",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "E",
-   "t0": 103.13,
+   "t0": 103.34,
    "say": "The loose one. He broke the line and went home.",
-   "heard": "The loose one. He broke the line and went home.",
+   "heard": "loose one he broke the line and went home",
    "content_words": 5,
    "recovered_in_order": 5
   },
   {
    "who": "V",
-   "t0": 105.82,
+   "t0": 106.03,
    "say": "That was seven years ago. He is older now. He sits on his porch.",
-   "heard": "That was seven years ago. He is older now. He sits on his porch.",
+   "heard": "was seven years ago he is older now he sits on his porch",
    "content_words": 7,
    "recovered_in_order": 7
   },
   {
    "who": "E",
-   "t0": 113.11,
+   "t0": 113.32,
    "say": "What has he got?",
-   "heard": "is he got?",
+   "heard": "What does he got",
    "content_words": 2,
    "recovered_in_order": 1
   },
   {
    "who": "V",
-   "t0": 114.47,
+   "t0": 114.66,
    "say": "An idea.",
-   "heard": "An idea.",
+   "heard": "idea who",
    "content_words": 1,
    "recovered_in_order": 1
   },
   {
    "who": "E",
-   "t0": 116.24,
+   "t0": 116.52,
    "say": "Who sent it?",
-   "heard": "Who sent it?",
+   "heard": "sent it",
    "content_words": 1,
    "recovered_in_order": 1
   },
   {
    "who": "V",
-   "t0": 117.63,
+   "t0": 117.9,
    "say": "Nobody.",
-   "heard": "Nobody.",
+   "heard": "",
    "content_words": 1,
-   "recovered_in_order": 1
+   "recovered_in_order": 0
   },
   {
    "who": "E",
-   "t0": 119.44,
+   "t0": 119.79,
    "say": "Then it has no number.",
-   "heard": "Then it is no number.",
+   "heard": "then it is no number",
    "content_words": 2,
    "recovered_in_order": 1
   },
   {
    "who": "I",
-   "t0": 154.08,
+   "t0": 154.38,
    "say": "So, where did you get it?",
    "heard": "So, where did you get it?",
    "content_words": 2,
@@ -351,7 +351,7 @@
   },
   {
    "who": "J",
-   "t0": 156.18,
+   "t0": 156.47,
    "say": "Who gave it to you?",
    "heard": "Who gave it to you?",
    "content_words": 1,
@@ -359,7 +359,7 @@
   },
   {
    "who": "N",
-   "t0": 158.53,
+   "t0": 158.82,
    "say": "On my porch.",
    "heard": "On my porch.",
    "content_words": 1,
@@ -367,7 +367,7 @@
   },
   {
    "who": "E",
-   "t0": 160.97,
+   "t0": 161.26,
    "say": "On his porch?",
    "heard": "On his porch.",
    "content_words": 1,
@@ -375,15 +375,15 @@
   },
   {
    "who": "V",
-   "t0": 162.44,
+   "t0": 162.72,
    "say": "Nobody sent it, so it had no number. The press could not stamp it.",
-   "heard": "Nobody sent it, so it had no number. The press could not stamp it. Then",
+   "heard": "Nobody sent it so it had no number. The press could not stamp it.",
    "content_words": 7,
    "recovered_in_order": 7
   },
   {
    "who": "E",
-   "t0": 167.36,
+   "t0": 167.81,
    "say": "Then it cannot go up the line.",
    "heard": "Then it cannot go up the line.",
    "content_words": 3,
@@ -391,89 +391,89 @@
   },
   {
    "who": "V",
-   "t0": 169.31,
+   "t0": 169.69,
    "say": "No. It cannot be broadcast. It can only be handed on.",
-   "heard": "No, it cannot be broadcast. It can only be handed on.",
+   "heard": "No it cannot be broadcast. It can only be handed on",
    "content_words": 4,
    "recovered_in_order": 4
   },
   {
    "who": "E",
-   "t0": 174.13,
+   "t0": 174.43,
    "say": "From one car to one car? That is so slow!",
-   "heard": "From one car to one car that is so slow.",
+   "heard": "one car to one car that is so slow",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 176.88,
+   "t0": 177.1,
    "say": "Slower. On its own time.",
-   "heard": "Slower on its own time.",
+   "heard": "slower on its own time",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "E",
-   "t0": 182.66,
+   "t0": 182.81,
    "say": "Eleven.",
-   "heard": "Eleven.",
+   "heard": "11",
    "content_words": 1,
    "recovered_in_order": 1
   },
   {
    "who": "V",
-   "t0": 183.79,
+   "t0": 183.94,
    "say": "Eleven. And one with no number.",
-   "heard": "Eleven and one with no number.",
+   "heard": "11 and one with no numbers.",
    "content_words": 2,
-   "recovered_in_order": 2
+   "recovered_in_order": 1
   },
   {
    "who": "E",
-   "t0": 187.29,
+   "t0": 187.39,
    "say": "Where is it going?",
-   "heard": "Where is it going?",
+   "heard": "Where is it going",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 188.66,
+   "t0": 188.74,
    "say": "Where it was going before.",
-   "heard": "Where it was going before.",
+   "heard": "it was going before?",
    "content_words": 3,
-   "recovered_in_order": 3
+   "recovered_in_order": 2
   }
  ],
  "gate": {
   "threshold": 0.9,
-  "ok": false
+  "ok": true
  },
  "recogniser": "faster-whisper small.en, int8, CPU, word timestamps; content words = words minus a fixed stop list; digits read as words",
  "audio": "build/tmp/kingdom.wav",
  "casting": {
   "per_speaker": {
    "D": {
-    "median": 398.7,
-    "p25": 391.8,
-    "p75": 399.6,
-    "iqr": 7.8,
-    "voiced_frames": 13,
-    "words": 9,
-    "seconds": 3.43,
-    "words_per_second": 2.622,
+    "median": 161.2,
+    "p25": 159.6,
+    "p75": 421.8,
+    "iqr": 262.2,
+    "voiced_frames": 22,
+    "words": 11,
+    "seconds": 4.26,
+    "words_per_second": 2.582,
     "lines": 1
    },
    "E": {
-    "median": 144.9,
-    "p25": 134.5,
-    "p75": 151.2,
-    "iqr": 16.8,
-    "voiced_frames": 262,
+    "median": 152.3,
+    "p25": 137.3,
+    "p75": 163.0,
+    "iqr": 25.7,
+    "voiced_frames": 379,
     "words": 166,
-    "seconds": 41.57,
-    "words_per_second": 3.993,
+    "seconds": 40.17,
+    "words_per_second": 4.133,
     "lines": 24
    },
    "I": {
@@ -499,32 +499,32 @@
     "lines": 1
    },
    "N": {
-    "median": 179.1,
-    "p25": 170.7,
-    "p75": 181.9,
-    "iqr": 11.2,
-    "voiced_frames": 10,
+    "median": 177.2,
+    "p25": 169.3,
+    "p75": 182.0,
+    "iqr": 12.7,
+    "voiced_frames": 9,
     "words": 3,
     "seconds": 1.74,
     "words_per_second": 1.726,
     "lines": 1
    },
    "V": {
-    "median": 92.0,
-    "p25": 85.6,
-    "p75": 96.9,
-    "iqr": 11.3,
-    "voiced_frames": 375,
+    "median": 118.6,
+    "p25": 111.0,
+    "p75": 133.5,
+    "iqr": 22.5,
+    "voiced_frames": 395,
     "words": 151,
-    "seconds": 58.58,
-    "words_per_second": 2.578,
+    "seconds": 59.27,
+    "words_per_second": 2.548,
     "lines": 23
    }
   },
   "gate": {
    "lower": true,
    "range_no_wider": true,
-   "rate_ratio": 1.549,
+   "rate_ratio": 1.622,
    "rate_ok": true,
    "ok": true
   },
@@ -532,38 +532,38 @@
   "voices_alone": {
    "per_speaker": {
     "V": {
-     "median": 87.6,
-     "p25": 81.8,
-     "p75": 93.9,
-     "iqr": 12.1,
-     "voiced_frames": 776,
+     "median": 118.4,
+     "p25": 110.6,
+     "p75": 131.7,
+     "iqr": 21.1,
+     "voiced_frames": 421,
      "words": 151,
-     "seconds": 58.58,
-     "words_per_second": 2.578,
+     "seconds": 59.27,
+     "words_per_second": 2.548,
      "lines": 23
     },
     "E": {
-     "median": 141.1,
-     "p25": 127.1,
-     "p75": 149.9,
-     "iqr": 22.7,
-     "voiced_frames": 422,
+     "median": 148.2,
+     "p25": 135.2,
+     "p75": 160.0,
+     "iqr": 24.8,
+     "voiced_frames": 443,
      "words": 166,
-     "seconds": 41.57,
-     "words_per_second": 3.993,
+     "seconds": 40.17,
+     "words_per_second": 4.133,
      "lines": 24
     }
    },
    "gate": {
     "lower": true,
     "range_no_wider": true,
-    "rate_ratio": 1.549,
+    "rate_ratio": 1.622,
     "rate_ok": true,
     "ok": true
    },
    "note": "for comparison only: the same measure on the voice stem before the beds; the gate is the film's"
   }
  },
- "transcript": "Look behind the houses. The builder is making the other hole in the sky. It looks like a crane. It is the one that broadcasts. Broadcasts what? Whatever it is told. A boiler gears flywheels, five booms leaning on each other. Every year higher. Every year a different pole. finish the superstructure and already rusting and there is the road to it the sewer brick road every cover is cast in iron with its year on it and the super hoser sprays everyone who walks on it keeps the road clean that keeps the people wet they come to the gate with their diplomas and the ones who get in They get to hold the hose. So the hose become the hosers. Inside is the super dogmatizer. Every idea goes into the press and comes out with a number. Why a number? Only a numbered idea can be sent, up the terminus and out along the lines. Every lamp on the river lights up at once. All of them believing the same thing at the same moment. Listen, he speaks to them himself. Good morning. Put your savings in the company's stock. Good advice. It has a number. What happens to an idea with no number? There is no such thing. We will say. Do you remember number 13? The loose one. He broke the line and went home. That was seven years ago. He is older now. He sits on his porch. What is he got? An idea. Who sent it? Nobody. Then it is no number. So, where did you get it? Who gave it to you? On my porch. On his porch. Nobody sent it, so it had no number. The press could not stamp it. Then it cannot go up the line. No, it cannot be broadcast. It can only be handed on. From one car to one car that is so slow. Slower on its own time. Eleven. Eleven and one with no number. Where is it going? Where it was going before. I am a beaver this love me for all I am a beaver this love me Don't kill me, don't kill me",
+ "transcript": "Look behind the houses, the builder is making the other hole in the sky. It looks like a crane. It is the one that broadcasts. Broadcasts what? Whatever it is told. A boiler gears flywheels, five booms leaning on each other. Every year higher. Is every year a different pole? finished the superstructure and already rusting and there is the road to it the sewer brick road every cover is cast in iron with its ear on it and the super hoser sprays everyone who walks on it it keeps the road clean it keeps the people wet they come to the gate with their diplomas and the ones who get in They get to hold the hose. So the hosed become the hosers. Inside is the super dogmatizer. Every idea goes under the press and comes out with a number. Why a numbers? Only a numbered idea can be sent up the terminus and out along the lines. In every lamp on the river lights up at once. All of them believing the same thing at the same moment. Listen, he speaks to them himself. is this on good morning put your savings in company stock good advice it has a number what happens to an idea with no number there is no such thing well we will say do you remember number 13 the loose one he broke the line and went home that was seven years ago he is older now he sits on his porch What does he got an idea who sent it nobody's then it is no number So, where did you get it? Who gave it to you? On my porch. On his porch. Nobody sent it so it had no number. The press could not stamp it. Then it cannot go up the line. No it cannot be broadcast. It can only be handed on from one car to one car that is so slow slower on its own time 11 11 and one with no numbers. Where is it going where it was going before? This love me for all, there will be the death of me. Don't kill me, don't kill me.",
  "words_heard_inside_held_scene": []
 }

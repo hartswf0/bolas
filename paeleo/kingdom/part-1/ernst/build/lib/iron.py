@@ -150,8 +150,9 @@ def iron_man(i, height):
         aw = .042 * height
         d.polygon([((sx - aw / 2) * SS, sy * SS), ((sx + aw / 2) * SS, sy * SS), ((ex + aw / 2) * SS, ey * SS), ((ex - aw / 2) * SS, ey * SS)], fill=255)
         hr = .035 * height
-        d.arc([(ex - hr * (1 - side) - (hr if side > 0 else 0)) * SS, (ey - hr * .2) * SS, (ex + hr * (1 + side) - (hr if side > 0 else 0)) * SS, (ey + hr * 1.8) * SS],
-              0, 200, fill=255, width=max(1, int(.016 * height * SS)))
+        hc = ex - side * hr * .8                        # the hook: a J hung from the strap's end
+        d.arc([(hc - hr) * SS, (ey - hr * .6) * SS, (hc + hr) * SS, (ey + hr * 1.4) * SS], 0 if side > 0 else -25, 205 if side > 0 else 180,
+              fill=255, width=max(1, int(.016 * height * SS)))
         for u in np.linspace(.12, .88, 4): riv.append((sx + (ex - sx) * u, sy + (ey - sy) * u))
     arm = np.asarray(im.resize((w, height), Image.LANCZOS), np.float32) / 255
     A = np.maximum(A, arm)
@@ -186,7 +187,26 @@ def iron_man(i, height):
     ink = np.clip(ink + blk * (1 - ink) * 1.0, 0, 1)
     ink = ink * (1 - Rh * .7)                       # the rivet heads catch a point of light
     rust = np.clip(1 - blk * .8, 0, 1)
+    ink, rust = weather(ink, rust, A, height, w, seed, seams=[(.47, bx0, bx1), (.6, 0, w), (.78, 0, w)])
     return ICut(ink, A, rust, (cxp, height))
+
+
+def weather(ink, rust, A, height, w, seed, seams=()):
+    """years outdoors: welded seams across the plate, black scale where the rust has flaked, rust run down in streaks"""
+    r = np.random.default_rng(100 + seed)
+    fine = _resize(r.random((max(2, height // 5), max(2, w // 5))), w, height, Image.BICUBIC)
+    coarse = _resize(r.random((max(2, height // 30), max(2, w // 30))), w, height, Image.BICUBIC)
+    blot = np.clip((fine * .55 + coarse * .45 - .6) / .1, 0, 1) * .85       # flaked scale: bare black iron, in flecks
+    streak = _resize(r.random((max(2, height // 40), max(2, w // 2))), w, height, Image.BICUBIC)
+    streak = np.clip((streak - .5) * 2.2, -1, 1)                           # rust runs, long and vertical
+    im = Image.new('L', (w * SS, height * SS), 0); d = ImageDraw.Draw(im)
+    for y, x0, x1 in seams:
+        d.line([(x0 * SS, y * height * SS), (x1 * SS, (y + r.uniform(-.006, .006)) * height * SS)], fill=255, width=max(1, int(.007 * height * SS)))
+    seam = np.asarray(im.resize((w, height), Image.LANCZOS), np.float32) / 255 * (A > .5)
+    ink = np.clip(ink + .12 * streak * (A > 0), 0, 1)
+    ink = np.maximum(ink, np.maximum(blot * .93, seam * .95) * (A > 0))
+    rust = np.clip(rust * (1 - blot * .85) * (1 - seam) + .08 * np.clip(streak, 0, 1), 0, 1)
+    return ink, rust
 
 
 @functools.lru_cache(None)
@@ -197,6 +217,9 @@ def giant(height):
     tor = sil[int(.22 * Hs):int(.48 * Hs)]; cx = float(np.median(np.nonzero(tor)[1]))
     keep = (np.abs(np.arange(sil.shape[1])[None, :] - cx) < .11 * Hs) | (np.arange(Hs)[:, None] > .56 * Hs)
     m = sil * keep; li = lines * keep
+    lab_, n_ = ndimage.label(m > .5)
+    if n_ > 1: m = m * (lab_ == 1 + int(np.argmax(ndimage.sum(m > .5, lab_, range(1, n_ + 1)))))
+    li = li * (m > 0)
     ys, xs = np.nonzero(m); x0, x1 = xs.min(), xs.max() + 1
     m, li = m[:, x0:x1], li[:, x0:x1]; cx -= x0
     s = height / Hs; bw = int(round(m.shape[1] * s)); w = int(.62 * height); pad = (w - bw) // 2
@@ -236,6 +259,7 @@ def giant(height):
     blk = np.clip(np.maximum.reduce([np.clip(L * 1.5, 0, 1) * (1 - shirt_m * .8), contour, sh_edge, R * .9]), 0, 1)
     ink = np.clip(base + blk * (1 - base), 0, 1) * (1 - Rh * .7)
     rust = np.clip(1 - blk * .8, 0, 1)
+    ink, rust = weather(ink, rust, A, height, w, 9, seams=[(.62, 0, w), (.8, 0, w)])
     return ICut(ink, A, rust, (cxp, height))
 
 

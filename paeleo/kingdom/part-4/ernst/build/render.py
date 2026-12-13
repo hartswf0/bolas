@@ -52,7 +52,7 @@ END_PAGES = [
      ('body', 'it is not his work, it does not show his sculptures, and it is not endorsed by him.'),
      ('small', 'His account of the Superstructure, the Sewer Brick Road and the Super Hoser is paraphrased here, briefly.'), ('body', ''),
      ('head', 'Voices (Kokoro-82M, Apache-2.0)'),
-     ('small', 'The Meteorite Vulture: am_onyx  ·  The Eelman: am_puck  ·  The Super Dogmatizer: am_michael'),
+     ('small', 'The Meteorite Vulture: am_liam  ·  The Eelman: am_puck  ·  The Super Dogmatizer: am_michael'),
      ('small', 'The inspectors: am_adam, bm_daniel  ·  Number 13: bm_fable'), ('body', ''),
      ('head', 'The held scene'), ('small', 'Kingdom IV · The idea with no serial number · score by SCION 48, frame for frame')],
     [('head', 'Engravings, cut and pasted'),

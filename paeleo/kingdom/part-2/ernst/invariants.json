@@ -1,0 +1,224 @@
+{
+ "film": "film.mp4",
+ "scene": "Kingdom II \u00b7 The Line (held: score frames 0-719)",
+ "scene_start_frame": 768,
+ "scene_start_s": 32.0,
+ "scene_frames": 720,
+ "scene_frames_in_film": [
+  768,
+  1487
+ ],
+ "frames_expected": 5191,
+ "frames_counted": 5191,
+ "frame_count_ok": true,
+ "duration_s": 216.29166666666666,
+ "video": {
+  "codec_name": "h264",
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "24/1",
+  "nb_read_frames": "5191"
+ },
+ "audio": {
+  "codec_name": "aac",
+  "sample_rate": "44100",
+  "channels": 2,
+  "duration": "216.290998"
+ },
+ "size_bytes": 19491843,
+ "size_ok": true,
+ "loudness": {
+  "integrated_lufs": -17.0,
+  "true_peak_dbtp": -1.6,
+  "lufs_ok": true,
+  "true_peak_ok": true,
+  "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
+ },
+ "how": "Meter.frame(f - scene_start_frame, lab[::2, ::2]) for the 720 scene frames, the label mask of exactly what is drawn in each frame (lib/scene2.py), rows under the running caption zeroed; sound_report on ffmpeg -ss scene_start_s -t 30 cut from the final film.mp4",
+ "report": {
+  "measured_frames": 720,
+  "K1": {
+   "ok": true,
+   "events": [
+    {
+     "what": "drawn",
+     "t": 4.0,
+     "found_at": 3.875,
+     "dt": -0.125,
+     "ok": true
+    },
+    {
+     "what": "torch_on",
+     "t": 5.0,
+     "found_at": 5.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "torch_at_0",
+     "t": 5.0,
+     "found_at": 5.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "torch_at_1",
+     "t": 6.25,
+     "found_at": 6.4167,
+     "dt": 0.167,
+     "ok": true
+    },
+    {
+     "what": "torch_at_2",
+     "t": 7.5,
+     "found_at": 7.5833,
+     "dt": 0.083,
+     "ok": true
+    },
+    {
+     "what": "torch_at_3",
+     "t": 8.75,
+     "found_at": 8.8333,
+     "dt": 0.083,
+     "ok": true
+    },
+    {
+     "what": "torch_at_4",
+     "t": 10.0,
+     "found_at": 10.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "torch_at_5",
+     "t": 11.25,
+     "found_at": 11.25,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "torch_at_6",
+     "t": 12.5,
+     "found_at": 12.4583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "torch_at_7",
+     "t": 13.75,
+     "found_at": 13.7083,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "torch_at_8",
+     "t": 15.0,
+     "found_at": 14.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "torch_off",
+     "t": 15.0,
+     "found_at": 15.0,
+     "dt": -0.0,
+     "ok": true
+    },
+    {
+     "what": "drops_free",
+     "t": 15.5,
+     "found_at": 15.5,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "eye_pierced",
+     "t": 16.0,
+     "found_at": 16.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "hand_gone",
+     "t": 16.5,
+     "found_at": 16.375,
+     "dt": -0.125,
+     "ok": true
+    },
+    {
+     "what": "first_move",
+     "t": 18.0,
+     "found_at": 18.125,
+     "dt": 0.125,
+     "ok": true
+    },
+    {
+     "what": "off_plate",
+     "t": 20.7083,
+     "found_at": 20.7083,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "vulture_lands",
+     "t": 24.5,
+     "found_at": 24.5,
+     "dt": 0.0,
+     "ok": true
+    }
+   ]
+  },
+  "K2": {
+   "ok": true,
+   "torch_on_the_drawing": 1.0,
+   "cut_only_grows": 1.0
+  },
+  "K3": {
+   "ok": true,
+   "hand_after_16_6": false,
+   "still_before_it_moves": 0.0,
+   "moved_by_itself": 0.597,
+   "off_the_plate": 1.0,
+   "away_from_its_drawing": 1.0
+  },
+  "K4": {
+   "ok": true,
+   "eye_after_pierce": 1.0,
+   "eye_in_the_eel": 1.0,
+   "vulture_on_pole": 1.0,
+   "eel_at_the_pole": true
+  },
+  "K5": {
+   "ok": true,
+   "onsets": [
+    {
+     "what": "drops_free",
+     "t": 15.5,
+     "onset_at": 15.494,
+     "ratio_to_local_median": 32.67,
+     "ok": true
+    },
+    {
+     "what": "eye_pierced",
+     "t": 16.0,
+     "onset_at": 15.993,
+     "ratio_to_local_median": 50.83,
+     "ok": true
+    },
+    {
+     "what": "vulture_lands",
+     "t": 24.5,
+     "onset_at": 24.497,
+     "ratio_to_local_median": 44.99,
+     "ok": true
+    }
+   ],
+   "line_moves_in_silence": {
+    "max_onset_vs_clang": 0.217,
+    "ok": true
+   },
+   "hiss_db_over_silence": 47.7
+  },
+  "all_ok": true
+ }
+}
