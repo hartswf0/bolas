@@ -21,7 +21,7 @@ RUST = np.array([120, 62, 34], np.float32)
 
 
 LAMP = np.array([255, 236, 196], np.float32); FLAME_C = np.array([236, 244, 255], np.float32)
-VERD_INK = np.array([52, 66, 58], np.float32); VERD_PAPER = np.array([150, 164, 146], np.float32)
+VERD_INK = np.array([44, 68, 56], np.float32); VERD_PAPER = np.array([140, 166, 142], np.float32)
 
 
 def to_rgb(P, night=0.0, rust=None, light=None, verd=None, light_color=None):

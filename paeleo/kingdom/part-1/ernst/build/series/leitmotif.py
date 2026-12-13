@@ -17,7 +17,7 @@ from scipy.signal import butter, sosfilt, fftconvolve
 
 SR = 44100
 SND = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sources', 'sound')
-RECORDINGS = {'john_henry': ('john-henry_002-036.m4a', 2.0), 'georgia_railroad': ('georgia-railroad_018-066.m4a', 18.0)}
+RECORDINGS = {'georgia_railroad': ('georgia-railroad_018-066.m4a', 18.0)}   # Part I: no John Henry (the brief); its excerpt is not in this part's sources
 
 
 def filt(x, kind, f, order=2):

@@ -8,7 +8,7 @@ made, while build/tmp still holds boxes.json (the double act's boxes in every fr
                (> 6 grey levels) from frame to frame, averaged over the line
   reactions    every key line is followed within 1.5 s by a cut to the listener's close-up
   eelman       every Eelman line that names a thing of the Kingdom is said with the Eelman in the frame with it
-  patina       the Vulture prints grey-green (G above R) in the meeting, Boundary and Kingdom Come, measured in its box
+  patina       the Vulture prints grey-green (G above R) in the meeting, Boundary and Kingdom Come, measured on the film over its own pixels
   level        integrated loudness and true peak of the film (from invariants.json)
 Judged, not measured here (method.md): no engraver's signature printed; whatever is named is wholly in frame."""
 import os, sys, json, subprocess
@@ -92,22 +92,28 @@ def main():
             cams = sorted(set(cam_at(s, (f - s['f0']) / FPS) for f in range(fa, fb)))
             M.append(dict(shot=s['shot'], say=ln['say'], names=named, cams=cams, eelman_in_frame=round(float(have), 3), ok=have >= .95))
     out['eelman_with_machines'] = dict(ok=all(m['ok'] for m in M), lines=M)
-    # the Vulture's patina: grey-green in its box on the film, in each passage it is in
-    P = {}
+    # the Vulture's patina: grey-green on the film, over the pixels the Vulture itself occupies. The mask comes from
+    # redrawing the sampled frame (the build is deterministic: render.picture) and keeping where the Vulture was pasted
+    # (alpha > .5); the colour is read from the delivered film at those pixels.
+    import render as R
+    SH = R.state()['SH']; P = {}
     for name in ('meeting', 'boundary', 'kingdom'):
-        s = next(x for x in T['shots'] if x['shot'] == name); vals = []
+        s = next(x for x in T['shots'] if x['shot'] == name); vals = []; box_vals = []
         for f in range(s['f0'] + 12, s['f0'] + s['nf'] - 12, 24):
             if f not in boxes or 'V' not in boxes[f]: continue
+            SH.LAST.clear(); fr = SH.SHOTS[name](s, (f - s['f0']) / FPS)
+            m = fr.verd > .5
+            m[522:] = False                              # the caption band
+            if m.sum() < 50: continue
+            im = decode(960, 540, f / FPS, 1, rgb=True)[0]
+            vals.append(float((im[..., 1] - im[..., 0])[m].mean()))
             x0, y0, x1, y1 = [int(v) for v in boxes[f]['V']]
-            x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(960, x1), min(522, y1)
-            if x1 - x0 < 4 or y1 - y0 < 4: continue
-            im = decode(960, 540, f / FPS, 1, rgb=True)[0][y0:y1, x0:x1]
-            dark = im.mean(2) < 170
-            if dark.sum() < 50: continue
-            vals.append(float((im[..., 1] - im[..., 0])[dark].mean()))
-        P[name] = dict(green_minus_red=[round(p, 1) for p in vals], median=round(float(np.median(vals)), 1) if vals else None)
+            bx = im[max(0, y0):min(522, y1), max(0, x0):min(960, x1)]; d = bx.mean(2) < 170
+            if d.sum() >= 50: box_vals.append(float((bx[..., 1] - bx[..., 0])[d].mean()))
+        P[name] = dict(green_minus_red=[round(p, 1) for p in vals], median=round(float(np.median(vals)), 1) if vals else None,
+                       box_dark_median=round(float(np.median(box_vals)), 1) if box_vals else None)
     out['patina'] = dict(ok=all(v['median'] is not None and v['median'] > 4 for v in P.values()), passages=P,
-                         note='mean G - R (8-bit) over the inked pixels of the Vulture box; the paper and ink elsewhere print G - R < 0')
+                         note='mean G - R (8-bit, film) over the pixels the Vulture occupies (mask from a deterministic redraw); box_dark_median: the same over all dark pixels of its bounding box (pole, ground and sky included), for reference. The ordinary ink prints G - R = -5')
     inv = json.load(open(os.path.join(ROOT, 'invariants.json')))
     out['level'] = inv.get('loudness'); out['size_bytes'] = inv['size_bytes']; out['size_ok'] = inv['size_bytes'] < 45 * 1024 * 1024
     out['all_ok'] = bool(all(out[k]['ok'] for k in ('listeners', 'reactions', 'eelman_with_machines', 'patina')) and \
