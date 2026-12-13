@@ -69,7 +69,7 @@ def scars():
 
 
 @functools.lru_cache(None)
-def background():
+def background(stage=5, terminus=True):
     """(P, lab, rust) of everything that does not move: sky, scars, ground, road and covers, the Superstructure, the
     Terminus, the gallows and its engine, the nozzle"""
     P = 1 - Wd.sky(0.0)
@@ -87,11 +87,12 @@ def background():
     gI, gA = I_.gallows(); P = P * (1 - gA) + (1 - gI) * gA
     F.paste(P, I_.fire_engine(74), 532, 352)
     # the Superstructure and its Terminus
-    sI, sA, sR = I_.superstructure()
+    sI, sA, sR = I_.superstructure(stage)
     P = P * (1 - sA) + (1 - sI) * sA; rust = np.maximum(rust, sR * (sA > .3))
     lab[sA > .5] = SUPER
-    tI, tA, tR = I_.terminus()
-    P = P * (1 - tA) + (1 - tI) * tA; rust = np.maximum(rust, tR); lab[tA > .5] = TERMINUS
+    if terminus:
+        tI, tA, tR = I_.terminus()
+        P = P * (1 - tA) + (1 - tI) * tA; rust = np.maximum(rust, tR); lab[tA > .5] = TERMINUS
     nz = I_.nozzle(); a = F.paste(P, nz, S.HOSER[0], S.HOSER[1] - 10); lab[a > .5] = HOSER
     # the covers, each cast with its year (legible only close; here the ribs and rim)
     for k in range(7):
@@ -323,3 +324,41 @@ def frame(f):
     cars(P, lab, t, fr['lamps'], moth_in7=t >= 20.5, rust=rust)
     lab[YY >= H - 18] = 0
     return P, lab, rust, tints
+
+
+# ------------------------------------------------------------------ the works running, for the shots around the scene
+def running(t, spray_on=True, lamps_on=True, stage=5, period=1.0, phase=.8, show_cars=True):
+    """the Superstructure at work on its own clock (a blow every `period` s from `phase`), no Number 13, no idea:
+    (P, rust, tints). Lamps light on each blow (+0.4 .. +0.7) as in the score."""
+    P0, lab0, rust0 = background(stage, stage >= 5); P = P0.copy(); rust = rust0.copy(); lab = np.zeros((H, W), np.uint8)
+    Wd.river(P, 7.4 * t)
+    gl = I_.gate_leaf(S.GATE_HALF, S.GATE_Y1 - S.GATE_Y0)
+    F.paste(P, gl, S.GATE_X - S.GATE_HALF / 2, (S.GATE_Y0 + S.GATE_Y1) / 2); F.paste(P, gl, S.GATE_X + S.GATE_HALF / 2, (S.GATE_Y0 + S.GATE_Y1) / 2)
+    if stage >= 4:
+        u = ((t - phase) / period) % 1.0; s0 = t - u * period          # the last blow
+        dpt = 0.0
+        for s in (s0, s0 + period):
+            if s - .3 <= t <= s + .25: dpt = max(dpt, smooth(s - .3, s, t) * (1 - smooth(s, s + .25, t)))
+        yb = S.PRESS_UP + (S.PRESS_DOWN - S.PRESS_UP) * dpt; d = I_.die()
+        P[:] = np.minimum(P, 1 - E.polyline([(S.PRESS_X - 1, 172), (S.PRESS_X - 1, yb - d.h + 2)], 3))
+        F.paste(P, d, S.PRESS_X, yb)
+        n = int(math.floor((t - phase) / period)) + 1
+        for k, s in ((n, s0), (n + 1, s0 + period)):
+            if s - 1.0 <= t < s + .05:
+                F.paste(P, I_.bulb(23, k % 100), S.PRESS_X + 70 * (1 - smooth(s - 1.0, s - .55, t)), S.BED_Y)
+            elif s + .05 <= t < s + .42 and stage >= 5:
+                u2 = smooth(s + .05, s + .42, t)
+                p0 = (S.PRESS_X, S.BED_Y - 4); p1 = (S.TERMINUS_X, S.TERMINUS_BASE + 4); p2 = (S.TERMINUS_X, S.TERMINUS_TOP + 6)
+                x, y = lerp(p0, p1, u2 / .45) if u2 < .45 else lerp(p1, p2, (u2 - .45) / .55)
+                F.paste(P, I_.bulb(16, k % 100), x, y)
+        lit = lamps_on and stage >= 5 and (s0 + .4 <= t < s0 + .7)
+        if lit:
+            for k in range(6):
+                a_ = k * math.pi / 3 + .3
+                P[:] = np.minimum(P, 1 - E.polyline([(S.TERMINUS_X + 16 * math.cos(a_), S.TERMINUS_TOP + 6 + 9 * math.sin(a_)),
+                                                      (S.TERMINUS_X + 30 * math.cos(a_), S.TERMINUS_TOP + 6 + 17 * math.sin(a_))], 1.2))
+    else: lit = False
+    if spray_on: spray(t, P, lab)
+    bc, _ = beacon(False); F.paste(P, bc, S.ALARM[0], S.ALARM[1])
+    if show_cars: cars(P, lab, t, [lit] * 12)
+    return P, rust, []

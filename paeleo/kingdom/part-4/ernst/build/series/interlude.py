@@ -4,11 +4,12 @@ ruled frame, and labelled large with its own place and year under the frame. Not
 no Kingdom heading or Kingdom year is ever printed over archive footage (pilot round 1, repair 6).
 
 At `switch_at` the plate has drawn in to a small square hung in a ruled sky (the other hole, the one that broadcasts),
-and the film cuts into the square: a switchboard (own drawing, the same wall of jacks the square shows in the held
-scene), its jacks lighting row by row under the next part's voice. Only there does the margin run the Kingdom's years
-(the story's time, not the film's): the bridge to the next part is the apparatus, not the footage.
+and the film cuts into the square: by default a switchboard (own drawing, Part III), its jacks lighting row by row;
+or whatever the part's own `inner(t, t_on) -> RGB float array` draws there (Part IV: a stove with a face looking out
+of its iron door, toward Part V). Only there does the margin run the Kingdom's years (the story's time, not the
+film's): the bridge to the next part is the apparatus, not the footage.
 
-  Interlude(clips, years, label_story, shrink=(a, b), switch_at=b)
+  Interlude(clips, years, label_story, shrink=(a, b), switch_at=b, inner=None)
   .frame(t, d) -> RGB uint8 960x540       t in interlude seconds, d its length
 Footage is read with ffmpeg (24 fps, greyscale) and cached per process."""
 import os, math, functools, subprocess, numpy as np
@@ -99,8 +100,9 @@ def switchboard(t, t_on):
 class Interlude:
     BOX = (200, 34, 760, 454)                    # the plate's place on the page (4:3)
 
-    def __init__(self, clips, years, label_story='THE KINGDOM', shrink=(9.6, 10.8), switch_at=10.8, square=(480, 150, 46)):
+    def __init__(self, clips, years, label_story='THE KINGDOM', shrink=(9.6, 10.8), switch_at=10.8, square=(480, 150, 46), inner=None):
         self.clips, self.years, self.label_story, self.shrink, self.switch_at, self.square = clips, years, label_story, shrink, switch_at, square
+        self.inner = inner
 
     def clip_at(self, t):
         for c in self.clips:
@@ -115,7 +117,7 @@ class Interlude:
     def frame(self, t, d):
         ink = tuple(int(v) for v in INK)
         if t >= self.switch_at:                  # inside the square: the apparatus, and only here the Kingdom's years
-            out = switchboard(t, self.switch_at)
+            out = self.inner(t, self.switch_at) if self.inner else switchboard(t, self.switch_at)
             im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d_ = ImageDraw.Draw(im)
             pap = tuple(int(v) for v in PAPER)
             d_.rectangle([W - 210, 40, W - 26, 112], fill=pap, outline=ink, width=2)

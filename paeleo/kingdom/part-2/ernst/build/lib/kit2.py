@@ -1,0 +1,331 @@
+"""Kingdom II · Ernst. The hybrid nouns of Part II, built to the forms of Ashton's sculptures (../../../../REFERENCE.md)
+from found plates (sources/plates, listed in sources.json) and, where no plate exists, the swarm's own drawing in the
+engraved language. Everything returns frag.Cut objects (ink 1 = black, alpha 0..1, anchor) at frame pixels.
+
+  eelman_line(scale, mouth, eye) the Eelman of Part II: the series' Eelman (pilot: Lavater's shade 2 on Yarrell's
+                                 Conger, a pointed hat, an eye cut through, a barbed tail), here built ON THE DRAWN LINE
+                                 of the held scene's score: the line is its back, from the brim of the hat over the hat's
+                                 point, down the nape and along the body to the barbed tail. The hat is the line's first
+                                 two corners; the body is the Conger's own engraving drawn along the rest of it.
+  hand()                         the hand at the bench: the gripping hand of the Buffalo Forge Co. catalogue (1908),
+                                 cut along cuff, wrist and fist; it is Ashton's only presence and is never a likeness
+  soapstone(), torch()           the soapstone stick (own drawing) and the cutting torch (Satterlee catalogue, 1920)
+  forge(h)                       the Buffalo No. 670 C forge (1908), its cast name painted out
+  wall_face(w, h)                Boundary's face: rubble ashlar (Fig. 328 of Rivington's Notes, 1876), mirrored and
+                                 feather-joined into a long wall
+  tpole(h)                       the telephone pole with four cross-arms (Fig. 296, Miller 1899)
+  throne(h)                      the Bishop's Chair (Baxter C. Swan's catalogue, 1887): Kingdom Come's throne
+  iron_face(h)                   a face looking out of iron: Lavater's plate IX, full face, cast
+  metal_man(h, k)                Adam and the Metal Men (Part I): flat riveted iron figures (own drawing)
+"""
+import math, functools, numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage
+import frag as F
+import kit as K
+
+W, H = 960, 540
+FPS = 24
+
+
+def _arr(im): return np.asarray(im, np.float32) / 255
+
+
+def _resize(a, w, h, m=Image.LANCZOS):
+    return np.asarray(Image.fromarray(a.astype(np.float32)).resize((max(1, int(round(w))), max(1, int(round(h)))), m), np.float32)
+
+
+def _hatch(shape, tone, angle, spacing):
+    yy, xx = np.mgrid[0:shape[0], 0:shape[1]].astype(np.float32)
+    a = math.radians(angle); u = xx * math.cos(a) + yy * math.sin(a)
+    ph = u % spacing; d = np.minimum(ph, spacing - ph)
+    return np.clip(np.clip(tone, 0, 1) * spacing * .9 / 2 + .5 - d, 0, 1).astype(np.float32)
+
+
+def _edge(M, s):
+    return np.clip(M - ndimage.binary_erosion(M > .5, iterations=max(1, int(s))).astype(np.float32), 0, 1)
+
+
+# ------------------------------------------------------------------ the drawn path (score) in frame pixels
+def path_px():
+    import stage2 as S2
+    return [(x * W, y * H) for x, y in S2.PATH]
+
+
+def catmull(pts, n=24):
+    P = np.asarray(pts, np.float64); P = np.vstack([P[0] * 2 - P[1], P, P[-1] * 2 - P[-2]]); out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        for t in np.linspace(0, 1, n, endpoint=False):
+            out.append(.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+    out.append(P[-2]); return np.asarray(out)
+
+
+@functools.lru_cache(None)
+def conger_strip():
+    """the Conger's engraving as a straight strip (rows: back to belly, columns: neck to tail): in each column of the
+    plate, the first run of the fish from the top (the upper body, before the tail curls under it)"""
+    a = np.asarray(F.plate('eel_conger'), np.float32) / 255
+    A = F.silhouette(F.levels(a, 1, 99.5), .62, 3)
+    ink = 1 - F.levels(a, 2, 98, 1.5)
+    cols = range(170, 900); rows = 64; out = np.zeros((rows, len(cols)), np.float32)
+    for j, x in enumerate(cols):
+        ys = np.nonzero(A[:, x])[0]
+        if len(ys) == 0: continue
+        y0 = ys[0]; y1 = y0
+        while y1 + 1 < A.shape[0] and A[y1 + 1, x]: y1 += 1
+        out[:, j] = np.interp(np.linspace(y0 + 1, y1 - 1, rows), np.arange(A.shape[0]), ink[:, x])
+    return out
+
+
+def _body_thick(u):
+    """the body's depth below its back along the line (fraction of the head height): full at the nape, tapering"""
+    return .42 * (1 - u) ** .8 + .07
+
+
+@functools.lru_cache(None)
+def eelman_line(scale=1.0, mouth=0, eye=True, wave=0.0):
+    """the Eelman built on the score's drawn line, at `scale` times the scene's size. Returns a Cut whose anchor is the
+    centroid of the waypoints (the score's c0) and with extra attributes: .pts (the waypoints in the cut's pixels),
+    .eye (the eye's centre), .mouth (the lips). mouth 0..6 opens a wedge at the lips. wave (px at scale 1) bends the
+    body in a travelling S (quantised by the caller)."""
+    s = 4 * scale
+    P = np.asarray(path_px(), np.float64)
+    c0 = P.mean(0)
+    pad = 60.0
+    x0, y0 = P[:, 0].min() - pad, P[:, 1].min() - pad
+    Q = (P - [x0, y0]) * s                                    # waypoints on the supersampled canvas
+    Wc, Hc = int((P[:, 0].max() - x0 + pad) * s), int((P[:, 1].max() - y0 + pad + 30) * s)
+    ink = np.zeros((Hc, Wc), np.float32); al = np.zeros_like(ink)
+    head_h = 58 * s                                           # the head (Lavater's shade 2), from brim to chin
+    # --- the body: the Conger drawn along the line from the nape (waypoint 3) to the tail (waypoint 8)
+    back = catmull(Q[3:], 40)
+    if wave:
+        L = np.r_[0, np.cumsum(np.hypot(*np.diff(back, axis=0).T))]; u = L / L[-1]
+        d = np.gradient(back, axis=0); nrm = np.stack([-d[:, 1], d[:, 0]], 1) / (np.hypot(d[:, 0], d[:, 1])[:, None] + 1e-9)
+        back = back + nrm * (wave * s * np.sin(2 * math.pi * (u * 1.3)) * u)[:, None]
+    seg = np.hypot(*np.diff(back, axis=0).T); L = np.r_[0, np.cumsum(seg)]; u = L / L[-1]
+    d = np.gradient(back, axis=0); t = d / (np.hypot(d[:, 0], d[:, 1])[:, None] + 1e-9)
+    nrm = np.stack([-t[:, 1], t[:, 0]], 1)                     # points below the back
+    thick = _body_thick(u) * head_h
+    belly = back + nrm * thick[:, None]
+    poly = [tuple(p) for p in back] + [tuple(p) for p in belly[::-1]]
+    im = Image.new('L', (Wc, Hc), 0); ImageDraw.Draw(im).polygon(poly, 255); M = _arr(im)
+    # texture: inverse map by splatting a dense (u, v) grid from the Conger strip
+    tex = conger_strip(); tr, tc = tex.shape
+    nu = int(L[-1] / 1.0) + 2; nv = int(thick.max() / 1.0) + 2
+    uu = np.linspace(0, 1, nu); vv = np.linspace(0, 1, nv)
+    bx = np.interp(uu, u, back[:, 0]); by = np.interp(uu, u, back[:, 1])
+    nx = np.interp(uu, u, nrm[:, 0]); ny = np.interp(uu, u, nrm[:, 1]); th = np.interp(uu, u, thick)
+    X = bx[:, None] + nx[:, None] * th[:, None] * vv[None, :]; Y = by[:, None] + ny[:, None] * th[:, None] * vv[None, :]
+    T = tex[np.clip((vv[None, :] * (tr - 1)).astype(int), 0, tr - 1), np.clip((uu[:, None] * (tc - 1)).astype(int), 0, tc - 1)]
+    acc = np.zeros_like(ink); cnt = np.zeros_like(ink)
+    xi = np.clip(X.astype(int), 0, Wc - 1); yi = np.clip(Y.astype(int), 0, Hc - 1)
+    np.add.at(acc, (yi, xi), T); np.add.at(cnt, (yi, xi), 1)
+    filled = cnt > 0; body = np.where(filled, acc / np.maximum(cnt, 1), 0)
+    if (~filled & (M > .5)).any():
+        idx = ndimage.distance_transform_edt(~filled, return_distances=False, return_indices=True)
+        body = body[idx[0], idx[1]]
+    body = np.clip(body * 1.05 + .08, 0, 1) * M
+    ink = np.maximum(ink, body); al = np.maximum(al, M)
+    ink = np.maximum(ink, _edge(M, s * .8))                    # the cut edge of the steel
+    # --- the head: shade 2 turned to face left, its crown under the hat, its nape on the line's third segment
+    hm = K.shade_mask(2)[:, ::-1]
+    hw = hm.shape[1] * head_h / hm.shape[0]
+    head = np.clip(_resize(hm, hw, head_h), 0, 1)
+    brim_y = max(Q[0, 1], Q[2, 1]) - 2 * s
+    hx0 = int(Q[0, 0] - .16 * hw); hy0 = int(brim_y - .06 * head_h)
+    h_, w_ = head.shape
+    sl = (slice(hy0, hy0 + h_), slice(hx0, hx0 + w_))
+    al[sl] = np.maximum(al[sl], head); ink[sl] = np.maximum(ink[sl], head)
+    # the neck joins the body: fill the gap between the head's back and the line's nape
+    neck = Image.new('L', (Wc, Hc), 0)
+    ImageDraw.Draw(neck).polygon([tuple(Q[2] + [0, 2 * s]), tuple(Q[3]), tuple(Q[3] + [0, head_h * .45]),
+                                  (hx0 + w_ * .55, hy0 + h_ * .92), (hx0 + w_ * .62, hy0 + h_ * .35)], 255)
+    nk = _arr(neck); ink = np.maximum(ink, nk * .97); al = np.maximum(al, nk)
+    # --- the hat: its point is the line's second corner, its brim the first and third
+    hat = Image.new('L', (Wc, Hc), 0); dh = ImageDraw.Draw(hat)
+    b0 = (Q[0, 0] - 8 * s, Q[0, 1] + 3 * s); b1 = (Q[2, 0] + 10 * s, Q[2, 1] + 5 * s)
+    dh.polygon([b0, tuple(Q[1]), b1], 255)
+    dh.line([(b0[0] - 6 * s, b0[1] + 1 * s), (b1[0] + 4 * s, b1[1] + 1 * s)], 255, int(3.2 * s))
+    Hm = _arr(hat)
+    hz = _hatch(Hm.shape, .38, 60, 3.0 * s)
+    ink = np.where(Hm > .5, np.maximum(hz, .22), ink); al = np.maximum(al, Hm)
+    ink = np.maximum(ink, _edge(Hm, s))
+    # --- the barbed tail: three barbs at the line's last corner
+    tl = Image.new('L', (Wc, Hc), 0); dt = ImageDraw.Draw(tl); tx, ty = back[-1]
+    dirn = t[-1]; ang = math.atan2(dirn[1], dirn[0])
+    for da, ln in ((-.75, 22), (0.0, 26), (.75, 22)):
+        a = ang + da; ex, ey = tx + ln * s * math.cos(a), ty + ln * s * math.sin(a)
+        px, py = -math.sin(a) * 3 * s, math.cos(a) * 3 * s
+        dt.polygon([(tx - px - 2 * s * math.cos(a), ty - py - 2 * s * math.sin(a)), (ex, ey), (tx + px, ty + py)], 255)
+    Tm = _arr(tl); ink = np.maximum(ink, Tm); al = np.maximum(al, Tm)
+    # the eye: a hole cut through the steel of the face
+    ex, ey = hx0 + .30 * w_, hy0 + .36 * h_
+    yy, xx = np.mgrid[0:Hc, 0:Wc].astype(np.float32)
+    if eye: al[np.hypot(xx - ex, (yy - ey) * 1.15) < 3.4 * s] = 0
+    # the mouth: a wedge at the lips (the face's leftmost point in the lower third of the head)
+    ym = int(hy0 + .70 * h_); row = np.nonzero(al[ym, :int(hx0 + w_)] > .5)[0]; lip = float(row.min()) if len(row) else float(hx0)
+    if mouth:
+        op = mouth / 6 * .10 * head_h
+        mm = Image.new('L', (Wc, Hc), 0)
+        ImageDraw.Draw(mm).polygon([(lip + .22 * head_h, ym - .01 * head_h), (lip - 4 * s, ym - op * .5), (lip - 4 * s, ym + op)], 255)
+        al *= 1 - _arr(mm)
+    c = F.Cut(ink, al, ((c0[0] - x0) * s, (c0[1] - y0) * s)).scaled(1 / 4)
+    c.pts = [((x - x0) * scale, (y - y0) * scale) for x, y in P]
+    c.eye = ((ex / s) * scale, (ey / s) * scale); c.mouth = ((lip / s) * scale, (ym / s) * scale)
+    c.eye_r = 3.4 * scale
+    return c
+
+
+def eelman_pose(scale=1.0, mouth=0, rot=0.0, flip=False, wave=0.0, eye=True):
+    """eelman_line rotated by rot degrees (counter-clockwise, about its anchor) and/or turned (mirrored); returns the
+    Cut and the eye's centre in the cut's pixels (so the eye can be labelled and lit)"""
+    c = eelman_line(round(scale, 3), int(mouth), eye, round(wave, 1))
+    ex, ey = c.eye
+    if flip:
+        f = c.flip(); ex = c.w - ex; c = f
+    if abs(rot) > .05:
+        r = F.rotate(c, rot, c.anchor)
+        a = math.radians(rot); dx, dy = ex - c.anchor[0], ey - c.anchor[1]
+        ex = r.anchor[0] + dx * math.cos(a) + dy * math.sin(a); ey = r.anchor[1] - dx * math.sin(a) + dy * math.cos(a)
+        c = r
+    return c, (ex, ey)
+
+
+# ------------------------------------------------------------------ the hand, the soapstone, the torch
+GRIP = ((215, 38), (250, 225))          # the lever's axis through the fist in the half-size view of the hand cut
+
+
+@functools.lru_cache(None)
+def hand(height=210):
+    """the catalogue hand, turned so that the arm comes in from above (mirrored top to bottom: the cuff up, the fist
+    down, the thumb at the bottom). Anchor: where the held tool leaves the fist at the thumb. .grip: unit vector along
+    the held tool, toward its working end."""
+    poly = [(x - 250, y - 520) for x, y in __import__('forage').HAND_POLY]
+    c = F.cut('hand', poly=[(x + 250, y + 520) for x, y in poly], box=(250, 520, 1000, 1480) and None, height=None, width=None) \
+        if False else None
+    im = F.plate('hand')
+    pm = Image.new('L', im.size, 0); ImageDraw.Draw(pm).polygon(poly, 255)
+    a = np.asarray(im, np.float32) / 255; A = _arr(pm.filter(ImageFilter.GaussianBlur(1.0)))
+    ink = 1 - F.levels(a, 1, 99, 1.0)
+    ink, A = ink[::-1].copy(), A[::-1].copy()                 # cuff up, fist down
+    sc = height / ink.shape[0]
+    I = np.clip(_resize(ink, ink.shape[1] * sc, height), 0, 1); Al = np.clip(_resize(A, A.shape[1] * sc, height), 0, 1)
+    (gx0, gy0), (gx1, gy1) = [(2 * x, ink.shape[0] - 2 * y) for x, y in GRIP]
+    c = F.Cut(I, Al, (gx0 * sc, gy0 * sc))
+    v = np.array([gx0 - gx1, gy0 - gy1], float); c.grip = v / np.hypot(*v)
+    c.fist = (gx1 * sc, gy1 * sc)                             # the other end of the grip, inside the fist
+    return c
+
+
+@functools.lru_cache(None)
+def soapstone(length=34, width=5):
+    """a stick of soapstone (own drawing): pale, square-ended, hatched lightly; anchor at its butt (in the fist),
+    pointing down"""
+    s = 4; w, h = int(width * s + 4), int(length * s + 4)
+    im = Image.new('L', (w, h), 0); ImageDraw.Draw(im).rectangle([2, 2, w - 3, h - 3], 255); M = _arr(im)
+    ink = _hatch(M.shape, .12, 80, 3.5 * s) * M; ink = np.maximum(ink, _edge(M, s) * .8)
+    return F.Cut(ink, M, (w / 2, 2)).scaled(1 / s)
+
+
+@functools.lru_cache(None)
+def torch(length=230):
+    """the cutting torch of the Satterlee catalogue, cut from its page (largest piece of ink), turned so that its head
+    points down: anchor at the nozzle's tip; .grip_at: the place on the body the fist closes on"""
+    c = F.cut('torch', None, width=length, mode='fill', close=2, lo=1, hi=99)
+    # the nozzle tip: the lowest ink in the left fifth of the cut (the head is at the left, bent down)
+    A = c.alpha > .5; ys, xs = np.nonzero(A[:, :int(c.w * .2)])
+    tip = (float(xs[ys == ys.max()].mean()), float(ys.max()))
+    c.anchor = tip
+    c.grip_at = (c.w * .62, c.h * .45)
+    return c
+
+
+# ------------------------------------------------------------------ the forge, the wall, the pole, the throne, the face
+@functools.lru_cache(None)
+def forge(height=260):
+    c = F.cut('forge', None, height=height, mode='fill', close=3, lo=1, hi=99)
+    # paint out the cast name on the fire pan ('BUFFALO NO. 670 C'): the plate's own metal tone over it
+    x0, y0, x1, y1 = [int(v * height / 1780) for v in (1170, 1120, 1520, 1260)]
+    blk = c.ink[y0:y1, x0:x1]; c.ink[y0:y1, x0:x1] = ndimage.uniform_filter(np.minimum(blk, np.percentile(blk, 70)), 5)
+    c.anchor = (c.w * .5, c.h)
+    c.fire = (c.w * .50, c.h * .34)                           # the fire pan, where the glow comes from
+    return c
+
+
+@functools.lru_cache(None)
+def wall_face_strip(height=150):
+    """the face of Fig. 328 (rubble ashlar), as a strip of ink: the plate's front face, levelled; mirrored and
+    feather-joined end to end into a long wall (the same plate pasted again, as a builder repeats a course)"""
+    im = F.plate('wall'); a = np.asarray(im, np.float32) / 255
+    face = a[175:610, 120:640]                                # the wall's front face and top in the plate
+    v = F.levels(face, 2, 98, 1.0)
+    sc = height / v.shape[0]; v = np.clip(_resize(v, v.shape[1] * sc, height), 0, 1)
+    ov = 30; pieces = [v, v[:, ::-1]] * 6; out = pieces[0]
+    ramp = np.linspace(0, 1, ov)[None, :]
+    for q in pieces[1:]:
+        out = np.concatenate([out[:, :-ov], out[:, -ov:] * (1 - ramp) + q[:, :ov] * ramp, q[:, ov:]], 1)
+    return (1 - out).astype(np.float32)
+
+
+@functools.lru_cache(None)
+def tpole(height=420):
+    c = F.cut('pole', None, height=height, mode='rect', lo=1, hi=99, gamma=1.0, sharpen=False)
+    ink = c.ink.copy()
+    # keep only the pole and its arms: the guy wire leaving the arms to the right is cleared
+    yy, xx = np.mgrid[0:c.h, 0:c.w]
+    ink[(xx > c.w * .62) & (yy > c.h * .05)] = 0
+    A = ndimage.binary_dilation(ink > .35, iterations=2).astype(np.float32)
+    A = ndimage.binary_fill_holes(A).astype(np.float32)
+    c = F.Cut(np.clip(ink * 1.2, 0, 1), A, (c.w * .30, c.h * .985))
+    return c
+
+
+@functools.lru_cache(None)
+def throne(height=230):
+    c = F.cut('throne', None, height=height, mode='fill', close=3, lo=1, hi=99, gamma=.9, thr=.55)
+    c.anchor = (c.w * .5, c.h)
+    return c
+
+
+@functools.lru_cache(None)
+def iron_face(height=70):
+    """Lavater's plate IX cut to the face (an oval), printed as cast iron: the engraving's tones pushed dark, a raised
+    rim, flecks of rust; set into the wall it looks out"""
+    im = F.plate('face'); a = np.asarray(im, np.float32) / 255
+    h0, w0 = a.shape; cx, cy, rx, ry = w0 * .52, h0 * .52, w0 * .34, h0 * .42
+    yy, xx = np.mgrid[0:h0, 0:w0].astype(np.float32)
+    A = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1
+    ink = 1 - F.levels(a, 1, 99, 1.0); ink = np.clip(.35 + .65 * ink, 0, 1)
+    rim = A & ~ndimage.binary_erosion(A, iterations=9); ink[rim] = .9
+    sc = height / (2 * ry); y0, y1 = int(cy - ry), int(cy + ry); x0, x1 = int(cx - rx), int(cx + rx)
+    I = np.clip(_resize(ink[y0:y1, x0:x1], (x1 - x0) * sc, height), 0, 1)
+    Al = np.clip(_resize(A[y0:y1, x0:x1].astype(np.float32), (x1 - x0) * sc, height), 0, 1)
+    return F.Cut(I, Al, (I.shape[1] / 2, I.shape[0] / 2))
+
+
+@functools.lru_cache(None)
+def metal_man(height=120, k=0):
+    """Adam and the Metal Men of Part I (own drawing, as cut steel): a flat silhouette of a man seen from behind,
+    riveted at the joints, standing on a stake; k varies the stance. Anchor at the foot of the stake."""
+    s = 4; h = height * s; w = int(h * .42)
+    im = Image.new('L', (w, int(h * 1.12)), 0); d = ImageDraw.Draw(im)
+    cx = w / 2; r = np.random.default_rng(40 + k)
+    lean = r.uniform(-.04, .04) * h; arm = r.uniform(.0, .12)
+    hd = h * .085
+    d.ellipse([cx - hd + lean * .3, 0, cx + hd + lean * .3, hd * 2.3], 255)                      # head
+    d.polygon([(cx - h * .13, hd * 2.6), (cx + h * .13, hd * 2.6), (cx + h * .10, h * .52), (cx - h * .10, h * .52)], 255)  # torso
+    for sg in (-1, 1):                                                                         # arms, flat strips
+        d.polygon([(cx + sg * h * .12, hd * 2.7), (cx + sg * h * .16, hd * 2.9), (cx + sg * h * (.17 + arm), h * .47),
+                   (cx + sg * h * (.13 + arm), h * .47)], 255)
+        d.polygon([(cx + sg * h * .02, h * .52), (cx + sg * h * .10, h * .52), (cx + sg * h * .09, h * .95), (cx + sg * h * .035, h * .95)], 255)
+    d.rectangle([cx - h * .012, h * .95, cx + h * .012, h * 1.12], 255)                         # the stake
+    M = _arr(im)
+    ink = np.maximum(_hatch(M.shape, .55, 0, 2.6 * s) * M, .62 * M)
+    ink = np.maximum(ink, _edge(M, s))
+    for y in (h * .30, h * .50, h * .72):                                                       # rivets
+        for x in (cx - h * .07, cx + h * .07):
+            yy, xx = np.mgrid[0:M.shape[0], 0:M.shape[1]]
+            ink[np.hypot(xx - x, yy - y) < 1.4 * s] = .15
+    return F.Cut(ink, M, (cx, h * 1.12)).scaled(1 / s)

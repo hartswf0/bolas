@@ -49,9 +49,6 @@ BOOKS = {
     'prescott_telephone': dict(id='speakingtelepho01presgoog', file='speakingtelepho01presgoog.pdf',
                                title='The Speaking Telephone, Talking Phonograph, and Other Novelties', maker='George B. Prescott; wood engraving (initials cropped away)',
                                year='1878', publisher='New York: D. Appleton and Company, 1878 (University of Michigan copy)'),
-    'henry_petroleum': dict(id='earlylaterhistor00henrrich', file='earlylaterhistor00henrrich.pdf',
-                            title='The Early and Later History of Petroleum', maker='J. T. Henry; unsigned wood engraving',
-                            year='1873', publisher='Philadelphia: Jas. B. Rodgers Co., 1873'),
 }
 
 # key: (book, pdf page, dpi, crop box x0 y0 x1 y1 in the render's pixels, caption on the page)
@@ -66,15 +63,11 @@ for k, p in enumerate(LAV):
 PLATES.update({
     'eel_sharpnosed': dict(book='yarrell_fishes2', page=292, dpi=300, box=(210, 480, 1225, 780), caption='SHARP-NOSED EEL (vol. 2 p. 284)'),
     'eel_conger': dict(book='yarrell_fishes2', page=312, dpi=300, box=(170, 405, 1190, 790), caption='THE CONGER (vol. 2 p. 304)'),
-    'eel_muraena': dict(book='yarrell_fishes2', page=316, dpi=300, box=(225, 420, 1190, 925), caption='THE MURÆNA (vol. 2 p. 308)'),
-    'eel_weir': dict(book='yarrell_fishes2', page=296, dpi=300, box=(225, 1440, 1180, 1985), caption='vignette: eel-bucks hung on a weir (vol. 2 p. 288)'),
     'vulture': dict(book='yarrell_birds1', page=7, dpi=300, box=(290, 1166, 2045, 2703), caption='EGYPTIAN VULTURE (vol. 1 p. 1)'),
-    # found skies and ground for the stage (critic round 1, repair 12): Doré's own ruled skies and a plain
+    # found sky and ground (pilot critic round 1, repair 12): Doré's own ruled sky and a plain. The pilot's other plates
+    # (the weir, the Muraena, the dawn and night skies, the derrick) are not used in Part IV and are not fetched
     'sky_day': dict(book='dore_bible', page=115, dpi=200, box=(95, 245, 1465, 830), caption='the sky of plate 25, Samson slaying the lion'),
-    'sky_dawn': dict(book='dore_bible', page=251, dpi=200, box=(110, 205, 1480, 600), caption='the sky of plate 59, the flight into Egypt'),
-    'sky_night': dict(book='dore_bible', page=191, dpi=200, box=(105, 230, 1455, 625), caption='the sky of plate 44, Isaiah'),
     'ground': dict(book='dore_bible', page=251, dpi=200, box=(105, 1690, 1470, 1915), caption='the foreground plain of plate 59, the flight into Egypt'),
-    'derrick': dict(book='henry_petroleum', page=306, dpi=300, box=(1060, 380, 1451, 1660), caption='OPERATING WELLS BY GAS-LIGHT. A Scene in the Lower Oil Field.'),
 })
 # Part IV: the Superstructure's parts, the press-pulpit, the hose, the idea, the porch, the line, the stove
 AMOS_POLY = [(x + 330, y + 480) for x, y in [(270, 60), (330, 70), (375, 110), (382, 135), (360, 150), (368, 200), (420, 230), (452, 290),

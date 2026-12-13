@@ -1,0 +1,631 @@
+{
+ "film": "film.mp4",
+ "scene": "Kingdom IV \u00b7 The idea with no serial number (held: score frames 0-719)",
+ "scene_start_frame": 3068,
+ "scene_start_s": 127.8333,
+ "scene_frames": 720,
+ "scene_frames_in_film": [
+  3068,
+  3787
+ ],
+ "frames_expected": 5661,
+ "frames_counted": 5661,
+ "frame_count_ok": true,
+ "duration_s": 235.875,
+ "video": {
+  "codec_name": "h264",
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "24/1",
+  "nb_read_frames": "5661"
+ },
+ "audio": {
+  "codec_name": "aac",
+  "sample_rate": "44100",
+  "channels": 2,
+  "duration": "235.875011"
+ },
+ "size_bytes": 35428458,
+ "size_ok": true,
+ "loudness": {
+  "integrated_lufs": -17.3,
+  "true_peak_dbtp": -0.8,
+  "lufs_ok": true,
+  "true_peak_ok": false,
+  "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
+ },
+ "how": "Meter.frame(f - scene_start_frame, lab[::2, ::2]) for the 720 scene frames only, label rows under the running caption zeroed; sound_report on ffmpeg -ss scene_start_s -t 30 cut from the final film.mp4",
+ "report": {
+  "measured_frames": 720,
+  "K1": {
+   "ok": true,
+   "events": [
+    {
+     "what": "stamp_1",
+     "t": 1.0,
+     "found_at": 1.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_2",
+     "t": 2.0,
+     "found_at": 2.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_3",
+     "t": 3.0,
+     "found_at": 3.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_4",
+     "t": 4.0,
+     "found_at": 4.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_5",
+     "t": 5.0,
+     "found_at": 5.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_6",
+     "t": 6.0,
+     "found_at": 6.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_7",
+     "t": 7.0,
+     "found_at": 7.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_8",
+     "t": 8.0,
+     "found_at": 8.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_9",
+     "t": 9.0,
+     "found_at": 9.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_10",
+     "t": 10.0,
+     "found_at": 10.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_11",
+     "t": 11.0,
+     "found_at": 11.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_12",
+     "t": 21.0,
+     "found_at": 21.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_13",
+     "t": 22.0,
+     "found_at": 22.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_14",
+     "t": 23.0,
+     "found_at": 23.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_15",
+     "t": 24.0,
+     "found_at": 24.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_16",
+     "t": 25.0,
+     "found_at": 25.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_17",
+     "t": 26.0,
+     "found_at": 26.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_18",
+     "t": 27.0,
+     "found_at": 27.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_19",
+     "t": 28.0,
+     "found_at": 28.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "stamp_20",
+     "t": 29.0,
+     "found_at": 29.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "no_stamp",
+     "t": 12.0,
+     "found_at": 12.0,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "step_1",
+     "t": 1.5,
+     "found_at": 1.5417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "step_2",
+     "t": 2.7,
+     "found_at": 2.7083,
+     "dt": 0.008,
+     "ok": true
+    },
+    {
+     "what": "step_3",
+     "t": 3.4,
+     "found_at": 3.5,
+     "dt": 0.1,
+     "ok": true
+    },
+    {
+     "what": "step_4",
+     "t": 4.6,
+     "found_at": 4.6042,
+     "dt": 0.004,
+     "ok": true
+    },
+    {
+     "what": "step_5",
+     "t": 5.3,
+     "found_at": 5.3958,
+     "dt": 0.096,
+     "ok": true
+    },
+    {
+     "what": "step_6",
+     "t": 6.5,
+     "found_at": 6.5,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "step_7",
+     "t": 7.2,
+     "found_at": 7.2708,
+     "dt": 0.071,
+     "ok": true
+    },
+    {
+     "what": "gate_opens",
+     "t": 8.0,
+     "found_at": 8.0833,
+     "dt": 0.083,
+     "ok": true
+    },
+    {
+     "what": "enters",
+     "t": 9.0,
+     "found_at": 8.75,
+     "dt": -0.25,
+     "ok": true
+    },
+    {
+     "what": "idea_shown",
+     "t": 9.5,
+     "found_at": 9.5,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "lamps_dark",
+     "t": 12.4,
+     "found_at": 12.4,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "alarm_on",
+     "t": 12.5,
+     "found_at": 12.5,
+     "dt": 0.0,
+     "ok": true
+    },
+    {
+     "what": "alarm_off",
+     "t": 20.0,
+     "found_at": 19.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "takes_back",
+     "t": 17.0,
+     "found_at": 16.9167,
+     "dt": -0.083,
+     "ok": true
+    },
+    {
+     "what": "exits",
+     "t": 18.0,
+     "found_at": 17.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "handed_on",
+     "t": 20.5,
+     "found_at": 20.5,
+     "dt": -0.0,
+     "ok": true
+    },
+    {
+     "what": "eleven_relight",
+     "t": 21.4,
+     "found_at": 21.4167,
+     "dt": 0.017,
+     "ok": true
+    },
+    {
+     "what": "gone",
+     "t": 26.0,
+     "ok": true,
+     "note": "absent from 26.0 to the end"
+    }
+   ]
+  },
+  "K2": {
+   "ok": true,
+   "captured_before": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lit_in_emergency": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "captured_after": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    -0.006,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "handed_on_lamp": {
+    "corr_with_broadcast": -0.006,
+    "lit_fraction": 0.194,
+    "median_interval": 1.625,
+    "expected_interval": 1.613,
+    "ok": true
+   }
+  },
+  "K3": {
+   "ok": true,
+   "spraying_before": 1.0,
+   "spraying_after": 1.0,
+   "spraying_in_emergency": 0.0,
+   "frames_spray_past_the_gate": 0,
+   "frames_number13_hosed": 100
+  },
+  "K4": {
+   "ok": true,
+   "absent_before": true,
+   "present": 1.0,
+   "absent_after": true,
+   "press_above_idea": 1.0,
+   "idea_never_covered": 0.979,
+   "carried": 1.0,
+   "handed_into_car": true
+  },
+  "K5": {
+   "ok": true,
+   "onsets": [
+    {
+     "what": "stamp_1",
+     "t": 1.0,
+     "onset_at": 0.993,
+     "ratio_to_local_median": 10.77,
+     "ok": true
+    },
+    {
+     "what": "stamp_2",
+     "t": 2.0,
+     "onset_at": 1.991,
+     "ratio_to_local_median": 10.94,
+     "ok": true
+    },
+    {
+     "what": "stamp_3",
+     "t": 3.0,
+     "onset_at": 2.99,
+     "ratio_to_local_median": 9.74,
+     "ok": true
+    },
+    {
+     "what": "stamp_4",
+     "t": 4.0,
+     "onset_at": 3.994,
+     "ratio_to_local_median": 7.91,
+     "ok": true
+    },
+    {
+     "what": "stamp_5",
+     "t": 5.0,
+     "onset_at": 4.992,
+     "ratio_to_local_median": 9.47,
+     "ok": true
+    },
+    {
+     "what": "stamp_6",
+     "t": 6.0,
+     "onset_at": 5.991,
+     "ratio_to_local_median": 10.65,
+     "ok": true
+    },
+    {
+     "what": "stamp_7",
+     "t": 7.0,
+     "onset_at": 6.989,
+     "ratio_to_local_median": 7.58,
+     "ok": true
+    },
+    {
+     "what": "stamp_8",
+     "t": 8.0,
+     "onset_at": 7.993,
+     "ratio_to_local_median": 8.56,
+     "ok": true
+    },
+    {
+     "what": "stamp_9",
+     "t": 9.0,
+     "onset_at": 8.992,
+     "ratio_to_local_median": 10.97,
+     "ok": true
+    },
+    {
+     "what": "stamp_10",
+     "t": 10.0,
+     "onset_at": 9.99,
+     "ratio_to_local_median": 10.17,
+     "ok": true
+    },
+    {
+     "what": "stamp_11",
+     "t": 11.0,
+     "onset_at": 10.995,
+     "ratio_to_local_median": 8.1,
+     "ok": true
+    },
+    {
+     "what": "stamp_12",
+     "t": 21.0,
+     "onset_at": 20.991,
+     "ratio_to_local_median": 34.9,
+     "ok": true
+    },
+    {
+     "what": "stamp_13",
+     "t": 22.0,
+     "onset_at": 21.989,
+     "ratio_to_local_median": 8.93,
+     "ok": true
+    },
+    {
+     "what": "stamp_14",
+     "t": 23.0,
+     "onset_at": 22.994,
+     "ratio_to_local_median": 8.85,
+     "ok": true
+    },
+    {
+     "what": "stamp_15",
+     "t": 24.0,
+     "onset_at": 23.992,
+     "ratio_to_local_median": 10.12,
+     "ok": true
+    },
+    {
+     "what": "stamp_16",
+     "t": 25.0,
+     "onset_at": 24.99,
+     "ratio_to_local_median": 10.91,
+     "ok": true
+    },
+    {
+     "what": "stamp_17",
+     "t": 26.0,
+     "onset_at": 25.995,
+     "ratio_to_local_median": 7.11,
+     "ok": true
+    },
+    {
+     "what": "stamp_18",
+     "t": 27.0,
+     "onset_at": 26.993,
+     "ratio_to_local_median": 9.02,
+     "ok": true
+    },
+    {
+     "what": "stamp_19",
+     "t": 28.0,
+     "onset_at": 27.992,
+     "ratio_to_local_median": 9.85,
+     "ok": true
+    },
+    {
+     "what": "stamp_20",
+     "t": 29.0,
+     "onset_at": 28.99,
+     "ratio_to_local_median": 9.87,
+     "ok": true
+    },
+    {
+     "what": "step_1",
+     "t": 1.5,
+     "onset_at": 1.498,
+     "ratio_to_local_median": 3.97,
+     "ok": true
+    },
+    {
+     "what": "step_2",
+     "t": 2.7,
+     "onset_at": 2.694,
+     "ratio_to_local_median": 4.1,
+     "ok": true
+    },
+    {
+     "what": "step_3",
+     "t": 3.4,
+     "onset_at": 3.396,
+     "ratio_to_local_median": 4.74,
+     "ok": true
+    },
+    {
+     "what": "step_4",
+     "t": 4.6,
+     "onset_at": 4.598,
+     "ratio_to_local_median": 3.72,
+     "ok": true
+    },
+    {
+     "what": "step_5",
+     "t": 5.3,
+     "onset_at": 5.294,
+     "ratio_to_local_median": 5.21,
+     "ok": true
+    },
+    {
+     "what": "step_6",
+     "t": 6.5,
+     "onset_at": 6.496,
+     "ratio_to_local_median": 4.5,
+     "ok": true
+    },
+    {
+     "what": "step_7",
+     "t": 7.2,
+     "onset_at": 7.192,
+     "ratio_to_local_median": 4.63,
+     "ok": true
+    }
+   ],
+   "no_stamp": {
+    "t": 12.0,
+    "peak_vs_median_stamp": 0.014,
+    "ratio_to_local_median": 1.37,
+    "ok": true
+   },
+   "stopped_grid": [
+    {
+     "t": 13.0,
+     "peak_vs_median_stamp": 0.014,
+     "ok": true
+    },
+    {
+     "t": 14.0,
+     "peak_vs_median_stamp": 0.016,
+     "ok": true
+    },
+    {
+     "t": 15.0,
+     "peak_vs_median_stamp": 0.018,
+     "ok": true
+    },
+    {
+     "t": 16.0,
+     "peak_vs_median_stamp": 0.013,
+     "ok": true
+    },
+    {
+     "t": 17.0,
+     "peak_vs_median_stamp": 0.019,
+     "ok": true
+    },
+    {
+     "t": 18.0,
+     "peak_vs_median_stamp": 0.013,
+     "ok": true
+    },
+    {
+     "t": 19.0,
+     "peak_vs_median_stamp": 0.02,
+     "ok": true
+    },
+    {
+     "t": 20.0,
+     "peak_vs_median_stamp": 0.018,
+     "ok": true
+    }
+   ]
+  },
+  "all_ok": true
+ }
+}

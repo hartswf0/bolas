@@ -1,0 +1,565 @@
+{
+ "CAST": {
+  "V": {
+   "name": "The Meteorite Vulture",
+   "voice": "am_echo",
+   "speed": 0.8,
+   "fx": "dry",
+   "pan": -0.35,
+   "role": "the skeptic, the witness; lower and slower than the Eelman (casting gate)"
+  },
+  "E": {
+   "name": "The Eelman",
+   "voice": "am_puck",
+   "speed": 1.08,
+   "fx": "tin",
+   "pan": 0.35,
+   "role": "the enthusiast; believes in every machine"
+  },
+  "D": {
+   "name": "The Super Dogmatizer",
+   "voice": "am_michael",
+   "speed": 0.92,
+   "fx": "line",
+   "pan": 0.0,
+   "role": "one voice on a line"
+  },
+  "I": {
+   "name": "First inspector",
+   "voice": "am_adam",
+   "speed": 1.0,
+   "fx": "line",
+   "pan": -0.2,
+   "role": "a voice on the line"
+  },
+  "J": {
+   "name": "Second inspector",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "fx": "line",
+   "pan": 0.2,
+   "role": "a voice on the line"
+  },
+  "N": {
+   "name": "Number 13",
+   "voice": "bm_fable",
+   "speed": 0.85,
+   "fx": "dry",
+   "pan": 0.0,
+   "role": "older; one line"
+  }
+ },
+ "SCRIPT": [
+  {
+   "shot": "card4",
+   "d": 6.0,
+   "room": "card",
+   "cues": [
+    {
+     "k": "ring",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "building",
+   "room": "hill",
+   "tail": 1.2,
+   "cam0": "yard",
+   "cues": [
+    {
+     "k": "years",
+     "at": 0.6,
+     "to": "L8.t0"
+    },
+    {
+     "k": "bed",
+     "at": 0.0,
+     "to": "end"
+    }
+   ],
+   "lines": [
+    {
+     "who": "E",
+     "say": "Look! Behind the houses. The builder is making the other hole in the sky.",
+     "cam": "yard",
+     "pre": 2.4
+    },
+    {
+     "who": "V",
+     "say": "It looks like a crane.",
+     "cam": "V",
+     "pre": 0.5
+    },
+    {
+     "who": "E",
+     "say": "It is the one that broadcasts!",
+     "cam": "E",
+     "pre": 0.45
+    },
+    {
+     "who": "V",
+     "say": "Broadcasts what?",
+     "cam": "V",
+     "pre": 0.4
+    },
+    {
+     "who": "E",
+     "say": "Whatever it is told.",
+     "cam": "yard",
+     "pre": 0.5
+    },
+    {
+     "who": "V",
+     "say": "A boiler. Gears. Flywheels. Five booms, leaning on each other.",
+     "cam": "yard",
+     "pre": 0.7
+    },
+    {
+     "who": "E",
+     "say": "Every year, higher!",
+     "cam": "E",
+     "pre": 0.5
+    },
+    {
+     "who": "V",
+     "say": "Every year, a different pole.",
+     "cam": "V",
+     "pre": 0.5
+    },
+    {
+     "who": "E",
+     "say": "Finished! The Superstructure!",
+     "cam": "yard",
+     "pre": 0.8
+    },
+    {
+     "who": "V",
+     "say": "And already rusting.",
+     "cam": "V",
+     "pre": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "road",
+   "room": "road",
+   "tail": 1.4,
+   "cam0": "road",
+   "cues": [
+    {
+     "k": "radio",
+     "at": 0.0,
+     "to": "end"
+    },
+    {
+     "k": "cut",
+     "at": "L8.t1+0.15",
+     "cam": "E"
+    }
+   ],
+   "lines": [
+    {
+     "who": "V",
+     "say": "And there is the road to it. The Sewer Brick Road.",
+     "cam": "road",
+     "pre": 1.6
+    },
+    {
+     "who": "E",
+     "say": "Every cover is cast in iron, with its year on it.",
+     "cam": "road",
+     "pre": 0.5
+    },
+    {
+     "who": "V",
+     "say": "And the Super Hoser sprays everyone who walks on it.",
+     "cam": "road",
+     "pre": 0.6
+    },
+    {
+     "who": "E",
+     "say": "It keeps the road clean.",
+     "cam": "E",
+     "pre": 0.45
+    },
+    {
+     "who": "V",
+     "say": "It keeps the people wet.",
+     "cam": "V",
+     "pre": 0.45
+    },
+    {
+     "who": "E",
+     "say": "They come to the gate with their diplomas.",
+     "cam": "gate",
+     "pre": 0.6
+    },
+    {
+     "who": "V",
+     "say": "And the ones who get in?",
+     "cam": "gate",
+     "pre": 0.5
+    },
+    {
+     "who": "E",
+     "say": "They get to hold the hose!",
+     "cam": "gate",
+     "pre": 0.4
+    },
+    {
+     "who": "V",
+     "say": "So the hosed become the hosers.",
+     "cam": "V",
+     "pre": 0.8,
+     "key": true
+    }
+   ]
+  },
+  {
+   "shot": "machine",
+   "room": "hill",
+   "tail": 1.2,
+   "cam0": "press",
+   "cues": [
+    {
+     "k": "bed",
+     "at": 0.0,
+     "to": "end"
+    },
+    {
+     "k": "cut",
+     "at": "L8.t1+0.15",
+     "cam": "E"
+    },
+    {
+     "k": "lamps",
+     "at": "L3.t0+0.3"
+    }
+   ],
+   "lines": [
+    {
+     "who": "E",
+     "say": "Inside is the Super Dogmatizer. Every idea goes under the press, and comes out with a number.",
+     "cam": "press",
+     "pre": 1.2
+    },
+    {
+     "who": "V",
+     "say": "Why a number?",
+     "cam": "V",
+     "pre": 0.5
+    },
+    {
+     "who": "E",
+     "say": "Only a numbered idea can be sent. Up the Terminus, and out along the lines.",
+     "cam": "terminus",
+     "pre": 0.5
+    },
+    {
+     "who": "E",
+     "say": "And every lamp on the river lights up at once!",
+     "cam": "river",
+     "pre": 0.5
+    },
+    {
+     "who": "V",
+     "say": "All of them believing the same thing, at the same moment.",
+     "cam": "river",
+     "pre": 0.6
+    },
+    {
+     "who": "E",
+     "say": "Listen. He speaks to them himself.",
+     "cam": "E",
+     "pre": 0.6
+    },
+    {
+     "who": "D",
+     "say": "Good morning. Put your savings in the company stock.",
+     "cam": "phone",
+     "pre": 0.5,
+     "line": true
+    },
+    {
+     "who": "E",
+     "say": "Good advice. It has a number.",
+     "cam": "E",
+     "pre": 0.6
+    },
+    {
+     "who": "V",
+     "say": "What happens to an idea with no number?",
+     "cam": "V",
+     "pre": 0.7,
+     "key": true
+    },
+    {
+     "who": "E",
+     "say": "There is no such thing.",
+     "cam": "E",
+     "pre": 0.9
+    },
+    {
+     "who": "V",
+     "say": "We will see.",
+     "cam": "V",
+     "pre": 0.6
+    }
+   ]
+  },
+  {
+   "shot": "thirteen",
+   "room": "road",
+   "tail": 2.6,
+   "cam0": "porch",
+   "cues": [
+    {
+     "k": "john_henry",
+     "at": 0.0,
+     "to": "end"
+    },
+    {
+     "k": "moth",
+     "at": "L2.t1+0.2",
+     "to": "L2.t1+2.6"
+    },
+    {
+     "k": "cut",
+     "at": "L2.t1+1.5",
+     "cam": "hand"
+    },
+    {
+     "k": "cut",
+     "at": "L6.t1+0.15",
+     "cam": "E"
+    },
+    {
+     "k": "cut",
+     "at": "L7.t1+0.3",
+     "cam": "porch"
+    },
+    {
+     "k": "step",
+     "at": "L7.t1+0.7",
+     "to": "end"
+    }
+   ],
+   "lines": [
+    {
+     "who": "V",
+     "say": "Do you remember Number Thirteen?",
+     "cam": "porch",
+     "pre": 1.8
+    },
+    {
+     "who": "E",
+     "say": "The loose one. He broke the line and went home.",
+     "cam": "porch",
+     "pre": 0.5
+    },
+    {
+     "who": "V",
+     "say": "That was seven years ago. He is older now. He sits on his porch.",
+     "cam": "porch",
+     "pre": 0.6
+    },
+    {
+     "who": "E",
+     "say": "What has he got?",
+     "cam": "hand",
+     "pre": 2.8
+    },
+    {
+     "who": "V",
+     "say": "An idea.",
+     "cam": "hand",
+     "pre": 0.5
+    },
+    {
+     "who": "E",
+     "say": "Who sent it?",
+     "cam": "E",
+     "pre": 0.5
+    },
+    {
+     "who": "V",
+     "say": "Nobody.",
+     "cam": "V",
+     "pre": 0.6,
+     "key": true
+    },
+    {
+     "who": "E",
+     "say": "Then it has no number.",
+     "cam": "E",
+     "pre": 0.7
+    }
+   ]
+  },
+  {
+   "shot": "scene",
+   "d": 30.0,
+   "room": "hill",
+   "held": true
+  },
+  {
+   "shot": "aftermath",
+   "room": "line",
+   "tail": 3.0,
+   "cam0": "line",
+   "cues": [
+    {
+     "k": "cut",
+     "at": "L2.t1+0.2",
+     "cam": "E"
+    },
+    {
+     "k": "cut",
+     "at": "L6.t1+0.15",
+     "cam": "E"
+    },
+    {
+     "k": "count",
+     "at": "L8.t1+0.3"
+    },
+    {
+     "k": "cut",
+     "at": "L8.t1+0.25",
+     "cam": "count"
+    },
+    {
+     "k": "drive",
+     "at": "L11.t0-0.2",
+     "to": "end"
+    },
+    {
+     "k": "john_henry",
+     "at": "L11.t0-0.5",
+     "to": "end"
+    }
+   ],
+   "lines": [
+    {
+     "who": "I",
+     "say": "Where did you get it?",
+     "cam": "line",
+     "pre": 1.0,
+     "line": true
+    },
+    {
+     "who": "J",
+     "say": "Where did you get it?",
+     "pre": 0.35,
+     "line": true
+    },
+    {
+     "who": "N",
+     "say": "On my porch.",
+     "cam": "n13",
+     "pre": 0.8,
+     "key": true
+    },
+    {
+     "who": "E",
+     "say": "On his porch?",
+     "cam": "E",
+     "pre": 0.7
+    },
+    {
+     "who": "V",
+     "say": "Nobody sent it, so it had no number. The press could not stamp it.",
+     "cam": "two",
+     "pre": 0.6
+    },
+    {
+     "who": "E",
+     "say": "Then it cannot go up the line.",
+     "cam": "two",
+     "pre": 0.5
+    },
+    {
+     "who": "V",
+     "say": "No. It cannot be broadcast. It can only be handed on.",
+     "cam": "V",
+     "pre": 0.6,
+     "key": true
+    },
+    {
+     "who": "E",
+     "say": "From one car to one car? That is so slow!",
+     "cam": "E",
+     "pre": 0.8
+    },
+    {
+     "who": "V",
+     "say": "Slower. On its own time.",
+     "cam": "two",
+     "pre": 0.5
+    },
+    {
+     "who": "E",
+     "say": "Eleven.",
+     "cam": "count",
+     "pre": 3.6
+    },
+    {
+     "who": "V",
+     "say": "Eleven. And one with no number.",
+     "cam": "count",
+     "pre": 0.5
+    },
+    {
+     "who": "E",
+     "say": "Where is it going?",
+     "cam": "car7",
+     "pre": 0.9
+    },
+    {
+     "who": "V",
+     "say": "Where it was going before.",
+     "cam": "car7",
+     "pre": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "interlude",
+   "d": 19.0,
+   "room": "line",
+   "cues": [
+    {
+     "k": "shrink",
+     "at": 11.0,
+     "to": 12.4
+    },
+    {
+     "k": "door",
+     "at": 12.4,
+     "to": "end"
+    },
+    {
+     "k": "years",
+     "at": 12.6,
+     "to": 17.6
+    }
+   ]
+  },
+  {
+   "shot": "card5",
+   "d": 6.0,
+   "room": "card",
+   "cues": [
+    {
+     "k": "ring",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "end",
+   "d": 12.0,
+   "room": "card"
+  }
+ ]
+}

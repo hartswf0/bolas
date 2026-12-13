@@ -1,0 +1,120 @@
+# Kingdom IV · *The Superstructure* (1997–2002) · SCION 03 · Max Ernst
+
+`film.mp4`: 960×540, 24 fps, H.264 + AAC stereo. Rebuild everything with `python3 build/render.py` (the plates with `build/forage.py` once; it needs the network).
+
+## Thesis
+
+The Superstructure is a pulpit that prints. The Super Dogmatizer is a Columbian press (Hansard, 1825) set on a pulpit under a sounding board. Its die is a numbering head. Every idea it takes becomes a numbered bulb, goes up a column of faces in iron, and lights every lamp on the river at once. Number 13 brings an idea nobody sent him: a moth from a natural history of 1869. The press cannot stamp it, so it stops. The idea goes back the way such things have always gone, by hand, into one car. That car's lamp lights on its own time.
+
+The collage argues by **hybrid nouns**, in the manner of Ernst's *La femme 100 têtes*:
+- the press is a pulpit;
+- the Hoser is a fire hose on a gallows;
+- the idea is an insect.
+
+It also argues by one **motif that changes function**: the number.
+1. **A stamp.** The die prints a number on every bulb (`No.` wheels on the die, numbers on the bulbs).
+2. **The count of the years.** The same die strikes the year on a cast plate while the Superstructure goes up, 1997 → 2002. The road's seven covers are cast 1996–2002. Number 13 is "seven years" older.
+3. **The number that is missing.** After the scene, the eleven lamps are counted 1–11 and car 7 is passed over. It carries the moth and has no number.
+
+One **character crosses between engravings**. Number 13 (Doré's Amos, plate 53: *"I was no prophet … but an herdman"*) stands on the veranda of Downing's *Cottage Residences* (1842). He steps off that plate to the right, and the cut takes him into the held scene, where he enters from the left on the Sewer Brick Road.
+
+## Made of
+
+**Pictures.**
+- Every picture is found, cut and pasted, or drawn by the swarm in the engraved language (hatching, ruling, contour) and printed in one ink on one paper.
+- Rust is a second ink, as in Part III. It is used for Number 13's head, the iron of the Superstructure and the faces in the Terminus.
+- Part IV adds two more second printings, each used once:
+  - grey-green on the Vulture in the building passage (Ashton's cast-metal Vulture, greening year by year);
+  - a red beacon in the held scene, lit only during the emergency (12.5–20.0 s). It is the only red in the film.
+- The plates: Appletons' *Cyclopaedia of Applied Mechanics* (New York, 1880), which supplies the traction engine, the floating crane's booms and drums, the steam fire engine, the pump section used as "bulbs" and the stove. Also Hansard's *Typographia* (1825, the Columbian press), Newman's *British Moths* (1869), Downing's *Cottage Residences* (1842), Prescott's *The Speaking Telephone* (1878) and Doré's *Bible Gallery* (Amos; the day sky and the plain, as in Part III).
+- From the Part III kit: Lavater's shades, Yarrell's eels and Egyptian Vulture, and Doré's sea.
+- Every crop and transformation is in `sources.json`.
+
+**The forms after Ashton.** The reference photographs were consulted, never copied or traced.
+- **The Superstructure** is booms, boiler, gears and flywheels, rusted and crowded. Five lattice booms cut from the crane lean on each other over a traction engine and the crane's drums, on an iron arcade.
+- **The Terminus** is a column of faces looking out of iron portholes, on a gear, under a speaking horn.
+- **The manhole covers** are the Sewer Brick Road, each cast with its year.
+- **The stoves with faces** become the interlude's last image: a stove whose firebox door has a face looking out.
+
+**Held scene.** `lib/scene.py` follows the Kingdom IV score (`part-4/score/kingdom-iv-score.json`) frame by frame. Every state is read from the score's own frame record. The picture decides only what stage.py lists:
+- where the moth lies on the pulpit's ledge;
+- the collection plate on a pole that lifts it there and gives it back;
+- the bank above the river, where Number 13 walks after the gate, so he never stands in front of a lamp. His x is always the score's.
+
+Each label of the meter is the mask of the drawn thing itself, rendered with the frame.
+
+**Sound.**
+- The voices are Kokoro.
+- The held scene's sound is synthesised from the score's clock (`lib/scene_sound.py`):
+  - blows;
+  - broadcast chirps;
+  - the seven covers as a scale under the limp;
+  - the hose's hiss;
+  - a siren glide;
+  - a felt chime at the hand-off;
+  - car 7's own chime;
+  - the Dogmatizer's sentence down the line, only while the press runs.
+- Two 1924 recordings by Gid Tanner and Riley Puckett are used unfiltered, with their surface noise and strums kept:
+  - *Georgia Railroad* (the road's tune) under the Sewer Brick Road and the end credits;
+  - *John Henry* (Number 13's theme, the steel-driving man) on the porch, under car 7 driving on, and under the interlude's foundries.
+
+**Archive film.** *Welding the Big Ring* and *Steam Hammer* (G. W. Bitzer, Westinghouse Works, Pittsburgh, 1904). They are the A069 trims, copied with their provenance and labelled with their own place and year.
+
+**Dialogue.** The dialogue is in `narration.txt`; the voices are listed under Casting in Measured. Ashton's account is paraphrased briefly ("the hosed become the hosers"; the other hole in the sky, the one that broadcasts) and credited on the end card, which separates his work from this proposal.
+
+## Measured
+
+Every number below was measured on the final `film.mp4` or on the label masks rendered with its frames. The files hold the detail:
+- `invariants.json`: the meter K1–K5, the frame count, size, loudness and true peak;
+- `speech.json`: the speech gate and the casting gate;
+- `checks.json`: the carried-over series rules.
+
+MEASURED_BLOCK
+
+## Judged, not measured
+
+- **The achievement judged only by viewing:** the moth reads as the one thing in the film that was not made. It is pale, hatched with Newman's fine veins and lightened so the paper shows through it, against the stamped bulbs and the iron. It should look like it does not belong under the die. No number can say whether it does.
+- The press-pulpit reads as both a press and a pulpit (the sounding board, the panelled tub, the stair).
+- The Superstructure looks rusted and crowded rather than assembled.
+- The limp reads as a limp. It is drawn as a lift on alternate steps and heard as long-short on the covers.
+- The step off the porch reads as the same man entering the scene's road.
+- Whatever is named is wholly in frame when it is named (the setups were built for this; see Known limits).
+- No engraver's signature is visible: the crops avoid MARY BYFIELD Sc (Columbian), C.W. (receiver), AA (cottage), and the Doré corners.
+
+**What a critic should look at:**
+1. Stills `scene_10.25s` to `scene_14.00s`: is the moth legible as an insect, and the stopped die as stopped, not merely raised?
+2. The building passage: does the year plate read as struck by the same die that stamps the bulbs (the number motif's first change)?
+3. The count in the aftermath: do the eye and ear catch that car 7 is skipped? Here the number motif becomes the missing number.
+4. The road and gate setups: do the souls with diplomas read as a queue, and the two on the gallows platform as "holding the hose"?
+5. The Terminus insert, enlarged 4×: is it too soft?
+6. Number 13 at 52 px in the scene, which is the score's scale: is he legible as the man from the porch?
+7. Car 7's driver and the moth lamp (the last aftermath shot): is it simple enough for Part V to echo?
+8. The level and balance of the 1924 recordings under the voices.
+
+## Known limits
+
+KNOWN_BLOCK
+
+## Car 7's driver (for Part V)
+
+Car 7 is the eighth car from the left (index 7), the one Number 13 hands the moth to at 20.5 s of the scene.
+- **The driver** is the soul the Part III pilot gave car 7: Lavater's shade 9 (`kit.SOUL_SHADES[7]`). He is a plain black profile of a man's head with a short nose, a high forehead and no hat, facing **right**, the way the river drives. He is cut at the chin, as all the shades are.
+- **In the car** he sits in the front window of the hatched 1990s sedan (`kit.car(7)`).
+- **Since Part IV:**
+  - the Swallow-tailed Moth sits beside him in the window, pale against the dark glass;
+  - the lamp on his roof lights on its own time, 0.35 s every 1.61 s, never with the others.
+- **Where he is drawn:** 13 px in the held scene, 16 px in the count and 84 px in the last aftermath shot (`shots.car7`).
+- **To echo him in Part V,** use shade 9 facing right, black, with the moth near him.
+
+## What the series reuses
+
+See `build/series/README.md` ("What Part IV added"). In short:
+- `casting.py`, the casting gate measured on the film (now in `speech.json`);
+- the Vulture recast to `am_echo` at 0.8, because the pilot's `am_santa` inverts the gate;
+- `interlude.py`'s `inner=` callback;
+- `world.to_rgb(..., tints=)`;
+- the true-peak-safe limiter ceiling and the ebur128 measurement on the delivered film;
+- the faster bed-gain;
+- the unfiltered recordings;
+- Part IV's nouns in `build/lib/iron.py` (the Superstructure by year, press-pulpit, Terminus, covers, moth, Number 13 older, porch, receiver, stove);
+- `scene.running()` for inserts that show the works at a virtual clock.

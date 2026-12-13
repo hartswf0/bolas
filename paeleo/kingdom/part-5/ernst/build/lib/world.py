@@ -176,3 +176,49 @@ def plate_edge(P):
     d = np.minimum(np.minimum(XX - 6, W - 7 - XX), np.minimum(YY - 6, H - 7 - YY))
     P[np.abs(d) < .9] = np.minimum(P[np.abs(d) < .9], .1)
     P[d < -1] = 1.0
+
+
+# ------------------------------------------------------------------ Kingdom V: the inks and the hill of the stoves
+# Une semaine de bonté's Tuesday is Fire. Part V prints in one paper and one ink, with washes laid by hand as on a
+# coloured plate: rust on the iron, grey-green on the cast Vulture, blue on the eelMobile's band, and one saturated
+# ink, the fire's vermilion, used for nothing but fire. 'glow' is light, not ink: the faces brighten when the fires flare.
+INKS = dict(rust=np.array([112, 58, 30], np.float32), verd=np.array([70, 92, 76], np.float32),
+            blue=np.array([46, 78, 138], np.float32), fire=np.array([232, 86, 16], np.float32))
+GLOW = np.array([255, 150, 60], np.float32)
+
+
+def to_rgb5(P, night=0.0, inks=None, glow=None):
+    v = np.clip(P + GRAIN, 0, 1) ** 1.12
+    paper = PAPER * (1 - night) + np.array([62, 66, 84], np.float32) * night
+    ink = np.broadcast_to(INK, (H, W, 3)).astype(np.float32)
+    if inks:
+        for k, m in inks.items():
+            if m is None: continue
+            mm = np.clip(m, 0, 1)[..., None]; ink = ink * (1 - mm) + INKS[k] * mm
+    rgb = ink + (paper - ink) * v[..., None]
+    if inks and inks.get('fire') is not None:          # fire ink is printed over the paper, bright even at night
+        fm = np.clip(inks['fire'], 0, 1)[..., None] * (1 - v[..., None]) ** .5
+        rgb = rgb * (1 - fm) + INKS['fire'] * fm
+    if glow is not None:
+        g = np.clip(glow, 0, 1)[..., None]; rgb = rgb + (GLOW - rgb) * g * .55
+    return np.clip(rgb * VIGNETTE[..., None], 0, 255).astype(np.uint8)
+
+
+@functools.lru_cache(None)
+def hill5(kind='dusk'):
+    """the hill of the stoves: Doré's sky (day: plate 25; dusk: plate 44's night sky, laid lighter), a far crest at
+    HORIZON and Doré's plain (plate 59) tilted up the hill under it, lightened so the iron stands on it"""
+    import stage as S5
+    if kind == 'day': skv = 1 - sky_tall('day', S5.HORIZON + 6)
+    else: skv = 1 - sky_tall('dawn', S5.HORIZON + 6) * 1.1          # dusk: plate 59's low light, laid darker
+    P = skv.copy()
+    crest = S5.HORIZON + 4 * np.sin(np.arange(W) / 150.0) + 2 * np.sin(np.arange(W) / 37.0) - 10 * (np.arange(W) / W)
+    g = plate_v('ground', W, int(225 * W / 1365) + 1)[:105]           # above Doré's and Quartley's signatures
+    below = YY >= crest[None, :]
+    depth = np.clip((YY - crest[None, :]) / (H - crest[None, :]), 0, 1)
+    rows = np.clip((depth ** 1.6 * (g.shape[0] - 1)).astype(int), 0, g.shape[0] - 1)
+    gv = .5 + .5 * g[rows, XX.astype(int)]
+    if kind != 'day': gv = gv * .92
+    P = np.where(below, gv, P)
+    P[np.abs(YY - crest[None, :]) < 1.0] = .15
+    return P.astype(np.float32), crest.astype(np.float32)

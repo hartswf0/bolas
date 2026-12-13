@@ -1,0 +1,201 @@
+{
+ "listeners": {
+  "ok": true,
+  "n": 15,
+  "lines": [
+   {
+    "shot": "building",
+    "speaker": "E",
+    "listener": "V",
+    "say": "Look! Behind the houses. The builder is making the",
+    "cam": "yard",
+    "moving": 0.0154,
+    "ok": true
+   },
+   {
+    "shot": "building",
+    "speaker": "E",
+    "listener": "V",
+    "say": "Whatever it is told.",
+    "cam": "yard",
+    "moving": 0.0195,
+    "ok": true
+   },
+   {
+    "shot": "building",
+    "speaker": "V",
+    "listener": "E",
+    "say": "A boiler. Gears. Flywheels. Five booms, leaning on",
+    "cam": "yard",
+    "moving": 0.0462,
+    "ok": true
+   },
+   {
+    "shot": "building",
+    "speaker": "E",
+    "listener": "V",
+    "say": "Finished! The Superstructure!",
+    "cam": "yard",
+    "moving": 0.0206,
+    "ok": true
+   },
+   {
+    "shot": "road",
+    "speaker": "V",
+    "listener": "E",
+    "say": "And there is the road to it. The Sewer Brick Road.",
+    "cam": "road",
+    "moving": 0.0641,
+    "ok": true
+   },
+   {
+    "shot": "road",
+    "speaker": "E",
+    "listener": "V",
+    "say": "Every cover is cast in iron, with its year on it.",
+    "cam": "road",
+    "moving": 0.0216,
+    "ok": true
+   },
+   {
+    "shot": "road",
+    "speaker": "V",
+    "listener": "E",
+    "say": "And the Super Hoser sprays everyone who walks on i",
+    "cam": "road",
+    "moving": 0.066,
+    "ok": true
+   },
+   {
+    "shot": "machine",
+    "speaker": "E",
+    "listener": "V",
+    "say": "And every lamp on the river lights up at once!",
+    "cam": "river",
+    "moving": 0.0235,
+    "ok": true
+   },
+   {
+    "shot": "machine",
+    "speaker": "V",
+    "listener": "E",
+    "say": "All of them believing the same thing, at the same ",
+    "cam": "river",
+    "moving": 0.0547,
+    "ok": true
+   },
+   {
+    "shot": "thirteen",
+    "speaker": "V",
+    "listener": "E",
+    "say": "Do you remember Number Thirteen?",
+    "cam": "porch",
+    "moving": 0.045,
+    "ok": true
+   },
+   {
+    "shot": "thirteen",
+    "speaker": "E",
+    "listener": "V",
+    "say": "The loose one. He broke the line and went home.",
+    "cam": "porch",
+    "moving": 0.021,
+    "ok": true
+   },
+   {
+    "shot": "thirteen",
+    "speaker": "V",
+    "listener": "E",
+    "say": "That was seven years ago. He is older now. He sits",
+    "cam": "porch",
+    "moving": 0.0472,
+    "ok": true
+   },
+   {
+    "shot": "aftermath",
+    "speaker": "V",
+    "listener": "E",
+    "say": "Nobody sent it, so it had no number. The press cou",
+    "cam": "two",
+    "moving": 0.0603,
+    "ok": true
+   },
+   {
+    "shot": "aftermath",
+    "speaker": "E",
+    "listener": "V",
+    "say": "Then it cannot go up the line.",
+    "cam": "two",
+    "moving": 0.0424,
+    "ok": true
+   },
+   {
+    "shot": "aftermath",
+    "speaker": "V",
+    "listener": "E",
+    "say": "Slower. On its own time.",
+    "cam": "two",
+    "moving": 0.0563,
+    "ok": true
+   }
+  ]
+ },
+ "reactions": {
+  "ok": true,
+  "key_lines": [
+   {
+    "shot": "road",
+    "say": "So the hosed become the hosers.",
+    "speaker": "V",
+    "close_up": "E",
+    "cut_at": 0.15,
+    "ok": true
+   },
+   {
+    "shot": "machine",
+    "say": "What happens to an idea with no number?",
+    "speaker": "V",
+    "close_up": "E",
+    "cut_at": 0.15,
+    "ok": true
+   },
+   {
+    "shot": "thirteen",
+    "say": "Nobody.",
+    "speaker": "V",
+    "close_up": "E",
+    "cut_at": 0.15,
+    "ok": true
+   },
+   {
+    "shot": "aftermath",
+    "say": "On my porch.",
+    "speaker": "N",
+    "close_up": "E",
+    "cut_at": 0.2,
+    "ok": true
+   },
+   {
+    "shot": "aftermath",
+    "say": "No. It cannot be broadcast. It can only be handed on.",
+    "speaker": "V",
+    "close_up": "E",
+    "cut_at": 0.15,
+    "ok": true
+   }
+  ]
+ },
+ "eelman_with_machines": {
+  "ok": true,
+  "lines": [
+   {
+    "shot": "building",
+    "say": "Look! Behind the houses. The builder is making the other hole in the sky.",
+    "names": [
+     "builder"
+    ],
+    "cams": [
+     "yard"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": 
