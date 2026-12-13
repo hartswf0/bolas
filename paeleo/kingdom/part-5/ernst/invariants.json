@@ -1,0 +1,586 @@
+{
+ "film": "film.mp4",
+ "scene": "Kingdom V \u00b7 The Blowout Preventer (held: score frames 0-719)",
+ "scene_start_frame": 2864,
+ "scene_start_s": 119.3333,
+ "scene_frames": 720,
+ "scene_frames_in_film": [
+  2864,
+  3583
+ ],
+ "frames_expected": 5799,
+ "frames_counted": 5799,
+ "frame_count_ok": true,
+ "duration_s": 241.625,
+ "video": {
+  "codec_name": "h264",
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "24/1",
+  "nb_read_frames": "5799"
+ },
+ "audio": {
+  "codec_name": "aac",
+  "sample_rate": "44100",
+  "channels": 2,
+  "duration": "241.625011"
+ },
+ "size_bytes": 23324853,
+ "size_ok": true,
+ "loudness": {
+  "integrated_lufs": -17.4,
+  "true_peak_dbtp": -0.7,
+  "ok": false,
+  "how": "ffmpeg ebur128=peak=true on film.mp4"
+ },
+ "how": "Meter.frame(f - scene_start_frame, lab[::2, ::2]) for the 720 scene frames only (part-5/tools/meter.py), label rows under the running caption zeroed; sound_report on ffmpeg -ss scene_start_s -t 30 cut from the final film.mp4",
+ "report": {
+  "measured_frames": 720,
+  "K1": {
+   "ok": true,
+   "events": [
+    {
+     "what": "pump_1",
+     "t": 1.0,
+     "found_at": 0.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_2",
+     "t": 2.0,
+     "found_at": 1.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_3",
+     "t": 3.0,
+     "found_at": 2.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_4",
+     "t": 4.0,
+     "found_at": 3.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_5",
+     "t": 5.0,
+     "found_at": 4.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_6",
+     "t": 6.0,
+     "found_at": 5.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_7",
+     "t": 7.0,
+     "found_at": 6.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_8",
+     "t": 8.0,
+     "found_at": 7.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_9",
+     "t": 9.0,
+     "found_at": 8.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_10",
+     "t": 10.0,
+     "found_at": 9.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_11",
+     "t": 11.0,
+     "found_at": 10.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_12",
+     "t": 12.0,
+     "found_at": 11.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_13",
+     "t": 13.0,
+     "found_at": 12.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "pump_14",
+     "t": 14.0,
+     "found_at": 13.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "ram_1",
+     "t": 15.2,
+     "found_at": 15.1667,
+     "dt": -0.033,
+     "ok": true
+    },
+    {
+     "what": "ram_2",
+     "t": 15.8,
+     "found_at": 15.7917,
+     "dt": -0.008,
+     "ok": true
+    },
+    {
+     "what": "ram_3",
+     "t": 16.4,
+     "found_at": 16.375,
+     "dt": -0.025,
+     "ok": true
+    },
+    {
+     "what": "ram_4",
+     "t": 17.0,
+     "found_at": 16.9583,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "ram_5",
+     "t": 17.6,
+     "found_at": 17.5833,
+     "dt": -0.017,
+     "ok": true
+    },
+    {
+     "what": "stick_1",
+     "t": 3.5,
+     "found_at": 3.5,
+     "dt": -0.0,
+     "ok": true
+    },
+    {
+     "what": "stick_2",
+     "t": 8.5,
+     "found_at": 8.5,
+     "dt": -0.0,
+     "ok": true
+    },
+    {
+     "what": "stick_3",
+     "t": 14.5,
+     "found_at": 14.5,
+     "dt": -0.0,
+     "ok": true
+    },
+    {
+     "what": "stick_4",
+     "t": 20.3,
+     "found_at": 20.3334,
+     "dt": 0.033,
+     "ok": true
+    },
+    {
+     "what": "stick_5",
+     "t": 25.5,
+     "found_at": 25.5,
+     "dt": -0.0,
+     "ok": true
+    },
+    {
+     "what": "flow_stops",
+     "t": 17.6,
+     "found_at": 17.625,
+     "dt": 0.025,
+     "ok": true
+    },
+    {
+     "what": "out_11",
+     "t": 18.0,
+     "found_at": 17.9584,
+     "dt": -0.042,
+     "ok": true
+    },
+    {
+     "what": "out_10",
+     "t": 18.3,
+     "found_at": 18.3334,
+     "dt": 0.033,
+     "ok": true
+    },
+    {
+     "what": "out_9",
+     "t": 18.6,
+     "found_at": 18.625,
+     "dt": 0.025,
+     "ok": true
+    },
+    {
+     "what": "out_8",
+     "t": 18.9,
+     "found_at": 18.9167,
+     "dt": 0.017,
+     "ok": true
+    },
+    {
+     "what": "out_7",
+     "t": 19.2,
+     "found_at": 19.2084,
+     "dt": 0.008,
+     "ok": true
+    },
+    {
+     "what": "out_5",
+     "t": 19.5,
+     "found_at": 19.5,
+     "dt": -0.0,
+     "ok": true
+    },
+    {
+     "what": "out_4",
+     "t": 19.8,
+     "found_at": 19.8334,
+     "dt": 0.033,
+     "ok": true
+    },
+    {
+     "what": "out_3",
+     "t": 20.1,
+     "found_at": 20.125,
+     "dt": 0.025,
+     "ok": true
+    },
+    {
+     "what": "out_2",
+     "t": 20.4,
+     "found_at": 20.4167,
+     "dt": 0.017,
+     "ok": true
+    },
+    {
+     "what": "out_1",
+     "t": 20.7,
+     "found_at": 20.7084,
+     "dt": 0.008,
+     "ok": true
+    },
+    {
+     "what": "out_0",
+     "t": 21.0,
+     "found_at": 21.0,
+     "dt": -0.0,
+     "ok": true
+    },
+    {
+     "what": "seep_appears",
+     "t": 22.0,
+     "found_at": 22.0,
+     "dt": 0.0,
+     "ok": true
+    }
+   ]
+  },
+  "K2": {
+   "ok": true,
+   "follow_the_pump": [
+    0.998,
+    0.998,
+    0.997,
+    0.998,
+    0.997,
+    0.997,
+    0.08,
+    0.99,
+    0.987,
+    0.988,
+    0.986,
+    0.988
+   ],
+   "hand_fed_alive": 1.0
+  },
+  "K3": {
+   "ok": true,
+   "flow_after_shut": 0.0,
+   "out_far_end_first": true,
+   "relit_after_out": {
+    "11": 0.0,
+    "10": 0.0,
+    "9": 0.0,
+    "8": 0.0,
+    "7": 0.0,
+    "5": 0.0,
+    "4": 0.0,
+    "3": 0.0,
+    "2": 0.0,
+    "1": 0.0,
+    "0": 0.0
+   },
+   "hand_fed_after": 1.0,
+   "hand_fed_lit_at_end": true,
+   "ram_gap_after": 0.048
+  },
+  "K4": {
+   "ok": true,
+   "absent_before": true,
+   "present_after": 1.0,
+   "growth": 36.1,
+   "away_from_preventer": true
+  },
+  "K5": {
+   "ok": true,
+   "onsets": [
+    {
+     "what": "pump_1",
+     "t": 1.0,
+     "onset_at": 0.987,
+     "ratio_to_local_median": 12.15,
+     "ok": true
+    },
+    {
+     "what": "pump_2",
+     "t": 2.0,
+     "onset_at": 1.991,
+     "ratio_to_local_median": 14.89,
+     "ok": true
+    },
+    {
+     "what": "pump_3",
+     "t": 3.0,
+     "onset_at": 2.99,
+     "ratio_to_local_median": 17.43,
+     "ok": true
+    },
+    {
+     "what": "pump_4",
+     "t": 4.0,
+     "onset_at": 3.988,
+     "ratio_to_local_median": 13.43,
+     "ok": true
+    },
+    {
+     "what": "pump_5",
+     "t": 5.0,
+     "onset_at": 4.992,
+     "ratio_to_local_median": 12.15,
+     "ok": true
+    },
+    {
+     "what": "pump_6",
+     "t": 6.0,
+     "onset_at": 5.991,
+     "ratio_to_local_median": 16.07,
+     "ok": true
+    },
+    {
+     "what": "pump_7",
+     "t": 7.0,
+     "onset_at": 6.989,
+     "ratio_to_local_median": 16.19,
+     "ok": true
+    },
+    {
+     "what": "pump_8",
+     "t": 8.0,
+     "onset_at": 7.988,
+     "ratio_to_local_median": 13.0,
+     "ok": true
+    },
+    {
+     "what": "pump_9",
+     "t": 9.0,
+     "onset_at": 8.992,
+     "ratio_to_local_median": 11.18,
+     "ok": true
+    },
+    {
+     "what": "pump_10",
+     "t": 10.0,
+     "onset_at": 9.99,
+     "ratio_to_local_median": 17.76,
+     "ok": true
+    },
+    {
+     "what": "pump_11",
+     "t": 11.0,
+     "onset_at": 10.989,
+     "ratio_to_local_median": 15.22,
+     "ok": true
+    },
+    {
+     "what": "pump_12",
+     "t": 12.0,
+     "onset_at": 11.987,
+     "ratio_to_local_median": 12.58,
+     "ok": true
+    },
+    {
+     "what": "pump_13",
+     "t": 13.0,
+     "onset_at": 12.992,
+     "ratio_to_local_median": 11.78,
+     "ok": true
+    },
+    {
+     "what": "pump_14",
+     "t": 14.0,
+     "onset_at": 13.99,
+     "ratio_to_local_median": 18.13,
+     "ok": true
+    },
+    {
+     "what": "ram_1",
+     "t": 15.2,
+     "onset_at": 15.192,
+     "ratio_to_local_median": 13.21,
+     "ok": true
+    },
+    {
+     "what": "ram_2",
+     "t": 15.8,
+     "onset_at": 15.79,
+     "ratio_to_local_median": 19.6,
+     "ok": true
+    },
+    {
+     "what": "ram_3",
+     "t": 16.4,
+     "onset_at": 16.387,
+     "ratio_to_local_median": 14.51,
+     "ok": true
+    },
+    {
+     "what": "ram_4",
+     "t": 17.0,
+     "onset_at": 16.991,
+     "ratio_to_local_median": 15.52,
+     "ok": true
+    },
+    {
+     "what": "ram_5",
+     "t": 17.6,
+     "onset_at": 17.589,
+     "ratio_to_local_median": 18.61,
+     "ok": true
+    },
+    {
+     "what": "stick_1",
+     "t": 3.5,
+     "onset_at": 3.448,
+     "ratio_to_local_median": 15.81,
+     "ok": true
+    },
+    {
+     "what": "stick_2",
+     "t": 8.5,
+     "onset_at": 8.446,
+     "ratio_to_local_median": 15.6,
+     "ok": true
+    },
+    {
+     "what": "stick_3",
+     "t": 14.5,
+     "onset_at": 14.449,
+     "ratio_to_local_median": 17.37,
+     "ok": true
+    },
+    {
+     "what": "stick_4",
+     "t": 20.3,
+     "onset_at": 20.248,
+     "ratio_to_local_median": 24.27,
+     "ok": true
+    },
+    {
+     "what": "stick_5",
+     "t": 25.5,
+     "onset_at": 25.449,
+     "ratio_to_local_median": 21.68,
+     "ok": true
+    }
+   ],
+   "pump_never_again": [
+    {
+     "t": 18.0,
+     "peak_vs_median_stroke": 0.079,
+     "ok": true
+    },
+    {
+     "t": 19.0,
+     "peak_vs_median_stroke": 0.077,
+     "ok": true
+    },
+    {
+     "t": 20.0,
+     "peak_vs_median_stroke": 0.067,
+     "ok": true
+    },
+    {
+     "t": 21.0,
+     "peak_vs_median_stroke": 0.071,
+     "ok": true
+    },
+    {
+     "t": 22.0,
+     "peak_vs_median_stroke": 0.06,
+     "ok": true
+    },
+    {
+     "t": 23.0,
+     "peak_vs_median_stroke": 0.065,
+     "ok": true
+    },
+    {
+     "t": 24.0,
+     "peak_vs_median_stroke": 0.07,
+     "ok": true
+    },
+    {
+     "t": 25.0,
+     "peak_vs_median_stroke": 0.066,
+     "ok": true
+    },
+    {
+     "t": 26.0,
+     "peak_vs_median_stroke": 0.081,
+     "ok": true
+    },
+    {
+     "t": 27.0,
+     "peak_vs_median_stroke": 0.066,
+     "ok": true
+    },
+    {
+     "t": 28.0,
+     "peak_vs_median_stroke": 0.068,
+     "ok": true
+    },
+    {
+     "t": 29.0,
+     "peak_vs_median_stroke": 0.069,
+     "ok": true
+    }
+   ]
+  },
+  "all_ok": true
+ }
+}

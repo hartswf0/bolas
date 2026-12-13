@@ -245,9 +245,19 @@ def torch(length=230):
 @functools.lru_cache(None)
 def forge(height=260):
     c = F.cut('forge', None, height=height, mode='fill', close=3, lo=1, hi=99)
-    # paint out the cast name on the fire pan ('BUFFALO NO. 670 C'): the plate's own metal tone over it
-    x0, y0, x1, y1 = [int(v * height / 1780) for v in (1170, 1120, 1520, 1260)]
-    blk = c.ink[y0:y1, x0:x1]; c.ink[y0:y1, x0:x1] = ndimage.uniform_filter(np.minimum(blk, np.percentile(blk, 70)), 5)
+    # paint out the cast names: 'BUFFALO NO. 670 C' on the fire pan is covered by a piece of the same pan's front cut
+    # from further left (as a collagist patches); the maker's name on the blower's housing is printed over in the
+    # housing's own dark tone with a little grain
+    s = height / 1780
+    x0, y0, x1, y1 = [int(v * s) for v in (1260, 1180, 1620, 1345)]; dx = int(750 * s)
+    c.ink[y0:y1, x0:x1] = c.ink[y0:y1, x0 - dx:x1 - dx].copy()
+    x0, y0, x1, y1 = [int(v * s) for v in (95, 730, 330, 950)]
+    blk = c.ink[y0:y1, x0:x1]; g = np.random.default_rng(670).normal(0, .04, blk.shape)
+    fill = np.clip(ndimage.uniform_filter(np.maximum(blk, np.percentile(blk, 85)), 5) + ndimage.gaussian_filter(g, .7), 0, 1)
+    yy, xx = np.mgrid[0:y1 - y0, 0:x1 - x0]
+    e = np.hypot((xx - (x1 - x0) / 2) / ((x1 - x0) / 2), (yy - (y1 - y0) / 2) / ((y1 - y0) / 2))
+    m = np.clip((1.05 - e) / .25, 0, 1)                   # a feathered oval, the shape of the housing's boss
+    c.ink[y0:y1, x0:x1] = blk * (1 - m) + fill * m
     c.anchor = (c.w * .5, c.h)
     c.fire = (c.w * .50, c.h * .34)                           # the fire pan, where the glow comes from
     return c

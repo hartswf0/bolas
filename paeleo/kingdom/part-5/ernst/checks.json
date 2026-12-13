@@ -1,0 +1,245 @@
+{
+ "listeners_react": {
+  "test": "in two-shots, moving-pixel fraction (240x135 grey, |diff| > 12) in the listener's box >= 1 % during each line",
+  "lines": [
+   {
+    "t": 9.4,
+    "speaker": "E",
+    "listener": "V",
+    "say": "Hold still. I christen you the eelMobile!",
+    "two_shot_frames": 42,
+    "listener_moving": 0.003
+   },
+   {
+    "t": 18.78,
+    "speaker": "V",
+    "listener": "E",
+    "say": "It has no engine. Nothing on this hill goes anywhere. Things come up the hill, and they stay.",
+    "two_shot_frames": 145,
+    "listener_moving": 0.023
+   },
+   {
+    "t": 67.27,
+    "speaker": "V",
+    "listener": "E",
+    "say": "That car. Its lamp keeps its own time.",
+    "two_shot_frames": 69,
+    "listener_moving": 0.012
+   },
+   {
+    "t": 116.19,
+    "speaker": "V",
+    "listener": "E",
+    "say": "Then let us watch it do it.",
+    "two_shot_frames": 44,
+    "listener_moving": 0.009
+   },
+   {
+    "t": 161.18,
+    "speaker": "V",
+    "listener": "E",
+    "say": "The preventer did exactly what it was built to do. It shut the line.",
+    "two_shot_frames": 115,
+    "listener_moving": 0.008
+   }
+  ],
+  "min": 0.003,
+  "ok": false
+ },
+ "reaction_close": {
+  "test": "the listener's close setup cuts in within 1.5 s after each key line ends",
+  "key_lines": [
+   {
+    "say": "I am not getting on.",
+    "speaker": "V",
+    "line_ends": 17.31,
+    "reaction_close_at": 17.46,
+    "after_s": 0.15
+   },
+   {
+    "say": "Then it can stop feeding them, too.",
+    "speaker": "V",
+    "line_ends": 62.43,
+    "reaction_close_at": 62.58,
+    "after_s": 0.15
+   },
+   {
+    "say": "It shut the line. It did not shut the ground.",
+    "speaker": "V",
+    "line_ends": 171.33,
+    "reaction_close_at": 171.48,
+    "after_s": 0.15
+   }
+  ],
+  "ok": true
+ },
+ "eelman_shares_frame": {
+  "test": "each Eelman line about a machine is spoken in a setup with that machine in frame",
+  "lines": [
+   {
+    "shot": "bus",
+    "say": "Hold still. I christen you the eelMobile!",
+    "cam": "bus",
+    "shares_frame_with": "the eelMobile"
+   },
+   {
+    "shot": "bus",
+    "say": "Blue and white, with my name on its side. Get on! We are going somewhere!",
+    "cam": "Ebus",
+    "shares_frame_with": "the eelMobile"
+   },
+   {
+    "shot": "stoves",
+    "say": "One for every number, all the way up to ninety-nine!",
+    "cam": "Erow",
+    "shares_frame_with": "the stoves"
+   },
+   {
+    "shot": "stoves",
+    "say": "Every stove has a face in its door, and a fire in its belly.",
+    "cam": "face2",
+    "shares_frame_with": "two stoves"
+   },
+   {
+    "shot": "stoves",
+    "say": "Whatever comes up the line.",
+    "cam": "Epump",
+    "shares_frame_with": "the pump, line and stoves"
+   },
+   {
+    "shot": "stoves",
+    "say": "Out of the ground, up the line, into the belly. Nothing to carry. It feeds itself!",
+    "cam": "Epump",
+    "shares_frame_with": "the pump, line and stoves"
+   },
+   {
+    "shot": "stoves",
+    "say": "Why would it stop?",
+    "cam": "Epump",
+    "shares_frame_with": "the pump, line and stoves"
+   },
+   {
+    "shot": "driver",
+    "say": "Car seven! Number Thirteen handed its driver something, and the lamp lit by itself.",
+    "cam": "Eroad",
+    "shares_frame_with": "car 7 and the stoves on the hill"
+   },
+   {
+    "shot": "y2010",
+    "say": "The builder has made something new.",
+    "cam": "Eprev",
+    "shares_frame_with": "the Blowout Preventer"
+   },
+   {
+    "shot": "y2010",
+    "say": "It is a Blowout Preventer. When the ground pushes, it shuts the line. It does exactly what it was built to do.",
+    "cam": "Eprev",
+    "shares_frame_with": "the Blowout Preventer"
+   },
+   {
+    "shot": "aftermath",
+    "say": "Stoves! Count off!",
+    "cam": "Edark",
+    "shares_frame_with": "the dark stoves"
+   },
+   {
+    "shot": "aftermath",
+    "say": "And every fire on the line went out.",
+    "cam": "Edark",
+    "shares_frame_with": "the dark stoves"
+   },
+   {
+    "shot": "bateman",
+    "say": "The Bateman Five Thousand! A cinema made of steel.",
+    "cam": "proj",
+    "shares_frame_with": "the Bateman 5000"
+   },
+   {
+    "shot": "bateman",
+    "say": "Marching. Drill. Crowds.",
+    "cam": "proj",
+    "shares_frame_with": "the Bateman 5000"
+   }
+  ],
+  "ok": true
+ },
+ "loudness_true_peak": {
+  "integrated_lufs": -17.4,
+  "true_peak_dbtp": -0.7,
+  "ok": false,
+  "how": "ffmpeg ebur128=peak=true on film.mp4"
+ },
+ "size": {
+  "bytes": 23324853,
+  "mb": 22.24,
+  "ok": true
+ },
+ "frames": {
+  "expected": 5799,
+  "counted": 5799,
+  "ok": true
+ },
+ "speech_gate": {
+  "per_speaker": {
+   "V": {
+    "recovered": 57,
+    "words": 58,
+    "recall": 0.983
+   },
+   "E": {
+    "recovered": 81,
+    "words": 87,
+    "recall": 0.931
+   },
+   "R": {
+    "recovered": 15,
+    "words": 15,
+    "recall": 1.0
+   },
+   "chorus": {
+    "recovered": 16,
+    "words": 16,
+    "recall": 1.0
+   }
+  },
+  "ok": true
+ },
+ "casting": {
+  "stats": {
+   "V": {
+    "f0_median": 115.5,
+    "f0_iqr": 25.4,
+    "words_per_s": 3.03,
+    "voiced_frames": 481,
+    "words": 145,
+    "speaking_s": 47.86,
+    "voice": "am_adam speed 0.84 shift -2 st, fx dry"
+   },
+   "E": {
+    "f0_median": 141.5,
+    "f0_iqr": 36.0,
+    "words_per_s": 4.3,
+    "voiced_frames": 652,
+    "words": 156,
+    "speaking_s": 36.28,
+    "voice": "am_puck speed 1.18 shift 1 st, fx tin"
+   }
+  },
+  "gate": {
+   "ok": true,
+   "lower": true,
+   "range_no_wider": true,
+   "rate_ratio": 1.419,
+   "rate_ok": true
+  },
+  "how": "YIN (fmin 60, fmax 400, 2048/512, threshold .15) on each line cut from film.mp4; words per second over the lines' own spoken time"
+ },
+ "by_construction": {
+  "4_records_keep_their_surface": "Georgia Railroad on the eelMobile's radio through a wide band (180-5200 Hz), John Henry high-passed only at 90 Hz: the surface noise and strums stay (build_sound.py)",
+  "6_named_wholly_in_frame": "the eelMobile (bus, Ebus), the stoves (row, Erow, face2), the line and pump (Epump, pump), car 7 (road, Eroad), the seventh stove (feed, Efeed, face7), the Blowout Preventer (Eprev: whole, with its crown), the Bateman 5000 (proj: gantry, projector, screen), 55 Furnaces (furn: all 43 new furnaces inside the frame) are drawn inside the page when named",
+  "7_no_engraver_signature": "stoves cut above the names under their feet (kit5.STOVES sig); Doré's plain used only above its signatures (top 105 rows); Doré's furnace cropped inside its frame, 120 px above the foot; Ganot's figures cut along their contours (their reference letters remain in the beam engine: a seam, documented in method.md)",
+  "8_ashtons_look": "the Vulture printed in a grey-green wash in every passage (act.MASK verd); faces look out of iron in every stove door; the stoves printed with a rust wash, crowded twelve to a row and 55 at the end",
+  "archive_without_kingdom_heading": "the archive film is printed with its own title/place and year only; the year tag '2012' is printed on the Bateman's hill, never on the archive plate (shots.screen_page)"
+ },
+ "all_measured_ok": false
+}

@@ -21,7 +21,7 @@
  },
  "SCRIPT": [
   {"shot": "card1", "d": 6.0, "room": "card", "cues": [{"k": "ring", "at": 0.7}]},
-  {"shot": "sky", "room": "sky", "tail": 1.4, "cam0": "star",
+  {"shot": "sky", "room": "sky", "tail": 2.0, "cam0": "star",
    "cues": [{"k": "radio", "at": "L2.t0-1.0", "to": "L3.t0"}],
    "lines": [
     {"who": "N", "pre": 2.6, "say": "Before I fell, I was a star.", "cam": "star"},
@@ -69,6 +69,6 @@
   {"shot": "interlude", "d": 20.0, "room": "card",
    "cues": [{"k": "shrink", "at": 13.4, "to": 14.6}, {"k": "switchboard", "at": 14.6}, {"k": "years", "at": 14.8, "to": 19.2}]},
   {"shot": "card2", "d": 6.0, "room": "card", "cues": [{"k": "ring", "at": 0.7}]},
-  {"shot": "end", "d": 16.0, "room": "card"}
+  {"shot": "end", "d": 17.0, "room": "card"}
  ]
 }

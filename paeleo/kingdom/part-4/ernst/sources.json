@@ -946,8 +946,9 @@
    "E": {
     "name": "The Eelman",
     "voice": "am_puck",
-    "speed": 1.08,
-    "fx": "tin"
+    "speed": 1.0,
+    "fx": "tin",
+    "pitch": 1.08
    },
    "D": {
     "name": "The Super Dogmatizer",
@@ -980,7 +981,7 @@
    "fx 'line' (the Dogmatizer, the inspectors): band 320-3300 Hz, soft clip",
    "room reverbs per shot (synthesised impulse responses)"
   ],
-  "note": "Part IV recasts the Vulture as am_liam at 0.8x: the pilot's am_santa measured ABOVE the Eelman in F0 (235 Hz against 118 Hz), which inverted the casting gate; am_echo (tried first) was lower but its pitch range was wider than the Eelman's; am_liam is lower and narrower (series/casting.py; speech.json). bm_lewis is avoided (Trurl in the Cyberiad)."
+  "note": "Part IV recasts the Vulture as am_liam at 0.8x: the pilot's am_santa measured ABOVE the Eelman in F0 (235 Hz against 118 Hz), which inverted the casting gate; am_echo (tried first) was lower but its pitch range was wider than the Eelman's. The Eelman stays am_puck, now spoken at 1.0x and played back 1.08x faster like tape (pitch 1.08: a little higher, quicker, wider), so that on the film the Vulture is lower and narrower (series/casting.py; speech.json). am_onyx (Pugg) and bm_lewis (Trurl) are avoided. bm_lewis is avoided (Trurl in the Cyberiad)."
  },
  "words": {
   "dialogue": "written for this film (build/script.json; narration.txt)",

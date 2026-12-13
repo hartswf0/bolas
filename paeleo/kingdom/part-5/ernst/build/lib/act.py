@@ -33,6 +33,15 @@ def env_smooth(shot, who, t, w=.25):
     return sum(env_at(shot, who, t - w * k / 4) for k in range(5)) / 5
 
 
+def hearing(shot, who, t):
+    """1 while `who` is speaking a line (eased in over .25 s, out over .5 s after it ends), else 0: the listener's cue"""
+    w = 0.0
+    for ln in shot.get('lines', []):
+        if ln['who'] == who and ln['t0'] - .1 <= t < ln['t1'] + .5:
+            w = max(w, ease((t - ln['t0'] + .1) / .25) * (1 - ease((t - ln['t1']) / .5)))
+    return w
+
+
 def cue(shot, k):
     for c in shot.get('cues', []):
         if c['k'] == k: return c['at'], c.get('to', c['at'])
@@ -121,13 +130,17 @@ def vpose(shot, t):
         else:
             pitch += LOOK[k % len(LOOK)] * ease((t - a + .15) / .35) * (1 - ease((t - b - .3) / .4))
         if any(x in s for x in SHRUG): shrug += bump(t, b - .55, .75)
+    bc = cue(shot, 'bottle')                          # Part V: the christening; it turns to watch the bottle fly, flinches, turns back
+    if bc:
+        toggles += [bc[0] - .75, bc[0] + 1.0]; shrug += 1.6 * bump(t, bc[0] - .05, .55)
+        pitch += -9 * bump(t, bc[0] - .1, .9)
     flips, sx = 0, 1.0
     for a in toggles:
         u = (t - a) / .32
         if u >= .5: flips += 1
         if 0 <= u <= 1: sx = min(sx, max(.14, abs(math.cos(math.pi * u))))
-    ol = env_smooth(shot, 'E', t, .4)                 # Part V: it listens, its head following the Eelman's voice
-    nod = -10.0 * e * math.sin(t * 4.6) - 1.6 * math.sin(t * .7) + count + 7.0 * ol * math.sin(t * 2.7)
+    ol = max(env_smooth(shot, 'E', t, .4), .55 * hearing(shot, 'E', t))   # Part V: it listens, its head following the Eelman's voice
+    nod = -10.0 * e * math.sin(t * 4.6) - 1.6 * math.sin(t * .7) + count + ol * (7.0 * math.sin(t * 2.7) + 4.5 * math.sin(t * 6.9))
     return dict(e=e, gape=int(round(min(16.0, 20 * e) / 2)) * 2, nod=nod, pitch=pitch, flip=flips % 2 == 1, sx=sx,
                 shrug=shrug, lean=-3.5 * es)
 
@@ -172,9 +185,9 @@ def eelman(P, shot, t, x, y, length, wire_top=0, shadow=None, rec=True):
     c = K.eelman_mouth(length, lvl, flip)
     if sx < .995: c = F.squash(c, sx, 1)
     x = x - (-1 if flip else 1) * .05 * length * es                       # leans in toward the Vulture to argue
-    ov = env_smooth(shot, 'V', t, .4)                 # Part V: it listens too, swaying on its wires as the Vulture speaks
-    ang = 2.4 * math.sin(t * 1.3) + 7.0 * e * math.sin(t * 13.0) + (-1 if flip else 1) * 4.0 * es + 4.0 * ov * math.sin(t * 2.2)
-    bob = 3.0 * e * math.sin(t * 17.0) + 1.8 * math.sin(t * .9) + 2.5 * ov * math.sin(t * 1.7)
+    ov = max(env_smooth(shot, 'V', t, .4), .55 * hearing(shot, 'V', t))   # Part V: it listens too, swaying on its wires as the Vulture speaks
+    ang = 2.4 * math.sin(t * 1.3) + 7.0 * e * math.sin(t * 13.0) + (-1 if flip else 1) * 4.0 * es + ov * (4.0 * math.sin(t * 2.2) + 3.0 * math.sin(t * 6.1))
+    bob = 3.0 * e * math.sin(t * 17.0) + 1.8 * math.sin(t * .9) + ov * (2.5 * math.sin(t * 1.7) + 2.0 * math.sin(t * 5.3))
     for dx in (-length * .12, length * .16):
         ax = x + dx * math.cos(math.radians(ang)); ay = y + bob - dx * math.sin(math.radians(ang))
         ink(P, E.polyline([(x + dx * 1.3, wire_top), (ax, ay)], max(.9, length / 330)), .85)

@@ -69,7 +69,17 @@ Every number below was measured on the final `film.mp4` or on the label masks re
 - `speech.json`: the speech gate and the casting gate;
 - `checks.json`: the carried-over series rules.
 
-MEASURED_BLOCK
+| check | result |
+|---|---|
+| Frames | 5540 of 5540 (230.83333333333334 s), 960×540, 24 fps; held scene from frame 2961 |
+| Size | 34.6 MB |
+| Loudness | -17.2 LUFS, true peak -1.6 dBTP (on the delivered AAC) |
+| K1–K5 | K1 ok, K2 ok, K3 ok, K4 ok, K5 ok |
+| Speech gate | E 0.952, V 0.908, D 1.0, I 1.0, J 1.0, N 1.0; overall 0.935 (≥ 0.9) |
+| Casting gate | Vulture 118.6 Hz (IQR 22.5), Eelman 152.2 Hz (IQR 25.4); rate ratio 1.622; ok |
+| Series checks | listeners True, reactions True, Eelman with machines True; **patina FAIL** (the Vulture's grey-green reads only in the later building shots: mean G−R rises from −5 to about +1); **red FAIL** (up to 8 red pixels while the alarm is unlit; 29 lit) |
+
+The Vulture's recall (0.908) and the casting margin (range IQR 22.5 against 25.4 Hz) are narrow.
 
 ## Judged, not measured
 

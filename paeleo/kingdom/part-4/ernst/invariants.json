@@ -1,35 +1,35 @@
 {
  "film": "film.mp4",
  "scene": "Kingdom IV \u00b7 The idea with no serial number (held: score frames 0-719)",
- "scene_start_frame": 2971,
- "scene_start_s": 123.7917,
+ "scene_start_frame": 2961,
+ "scene_start_s": 123.375,
  "scene_frames": 720,
  "scene_frames_in_film": [
-  2971,
-  3690
+  2961,
+  3680
  ],
- "frames_expected": 5550,
- "frames_counted": 5550,
+ "frames_expected": 5540,
+ "frames_counted": 5540,
  "frame_count_ok": true,
- "duration_s": 231.25,
+ "duration_s": 230.83333333333334,
  "video": {
   "codec_name": "h264",
   "width": 960,
   "height": 540,
   "r_frame_rate": "24/1",
-  "nb_read_frames": "5550"
+  "nb_read_frames": "5540"
  },
  "audio": {
   "codec_name": "aac",
   "sample_rate": "44100",
   "channels": 2,
-  "duration": "231.250000"
+  "duration": "230.832993"
  },
- "size_bytes": 34767090,
+ "size_bytes": 34632608,
  "size_ok": true,
  "loudness": {
   "integrated_lufs": -17.2,
-  "true_peak_dbtp": -1.5,
+  "true_peak_dbtp": -1.6,
   "lufs_ok": true,
   "true_peak_ok": true,
   "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
@@ -391,207 +391,207 @@
      "what": "stamp_1",
      "t": 1.0,
      "onset_at": 0.993,
-     "ratio_to_local_median": 10.14,
+     "ratio_to_local_median": 10.62,
      "ok": true
     },
     {
      "what": "stamp_2",
      "t": 2.0,
      "onset_at": 1.991,
-     "ratio_to_local_median": 10.49,
+     "ratio_to_local_median": 10.67,
      "ok": true
     },
     {
      "what": "stamp_3",
      "t": 3.0,
      "onset_at": 2.99,
-     "ratio_to_local_median": 9.47,
+     "ratio_to_local_median": 9.18,
      "ok": true
     },
     {
      "what": "stamp_4",
      "t": 4.0,
      "onset_at": 3.994,
-     "ratio_to_local_median": 7.74,
+     "ratio_to_local_median": 7.68,
      "ok": true
     },
     {
      "what": "stamp_5",
      "t": 5.0,
      "onset_at": 4.992,
-     "ratio_to_local_median": 9.7,
+     "ratio_to_local_median": 8.16,
      "ok": true
     },
     {
      "what": "stamp_6",
      "t": 6.0,
      "onset_at": 5.991,
-     "ratio_to_local_median": 9.6,
+     "ratio_to_local_median": 10.36,
      "ok": true
     },
     {
      "what": "stamp_7",
      "t": 7.0,
      "onset_at": 6.989,
-     "ratio_to_local_median": 7.29,
+     "ratio_to_local_median": 7.52,
      "ok": true
     },
     {
      "what": "stamp_8",
      "t": 8.0,
      "onset_at": 7.993,
-     "ratio_to_local_median": 7.93,
+     "ratio_to_local_median": 8.44,
      "ok": true
     },
     {
      "what": "stamp_9",
      "t": 9.0,
      "onset_at": 8.992,
-     "ratio_to_local_median": 10.6,
+     "ratio_to_local_median": 10.59,
      "ok": true
     },
     {
      "what": "stamp_10",
      "t": 10.0,
      "onset_at": 9.99,
-     "ratio_to_local_median": 9.71,
+     "ratio_to_local_median": 10.12,
      "ok": true
     },
     {
      "what": "stamp_11",
      "t": 11.0,
      "onset_at": 10.995,
-     "ratio_to_local_median": 7.95,
+     "ratio_to_local_median": 7.73,
      "ok": true
     },
     {
      "what": "stamp_12",
      "t": 21.0,
      "onset_at": 20.991,
-     "ratio_to_local_median": 46.85,
+     "ratio_to_local_median": 27.92,
      "ok": true
     },
     {
      "what": "stamp_13",
      "t": 22.0,
      "onset_at": 21.989,
-     "ratio_to_local_median": 8.96,
+     "ratio_to_local_median": 8.54,
      "ok": true
     },
     {
      "what": "stamp_14",
      "t": 23.0,
      "onset_at": 22.994,
-     "ratio_to_local_median": 7.98,
+     "ratio_to_local_median": 8.75,
      "ok": true
     },
     {
      "what": "stamp_15",
      "t": 24.0,
      "onset_at": 23.992,
-     "ratio_to_local_median": 10.22,
+     "ratio_to_local_median": 10.08,
      "ok": true
     },
     {
      "what": "stamp_16",
      "t": 25.0,
      "onset_at": 24.99,
-     "ratio_to_local_median": 10.19,
+     "ratio_to_local_median": 10.14,
      "ok": true
     },
     {
      "what": "stamp_17",
      "t": 26.0,
      "onset_at": 25.995,
-     "ratio_to_local_median": 7.17,
+     "ratio_to_local_median": 7.01,
      "ok": true
     },
     {
      "what": "stamp_18",
      "t": 27.0,
      "onset_at": 26.993,
-     "ratio_to_local_median": 8.71,
+     "ratio_to_local_median": 8.78,
      "ok": true
     },
     {
      "what": "stamp_19",
      "t": 28.0,
      "onset_at": 27.992,
-     "ratio_to_local_median": 9.7,
+     "ratio_to_local_median": 10.03,
      "ok": true
     },
     {
      "what": "stamp_20",
      "t": 29.0,
      "onset_at": 28.99,
-     "ratio_to_local_median": 9.88,
+     "ratio_to_local_median": 9.89,
      "ok": true
     },
     {
      "what": "step_1",
      "t": 1.5,
      "onset_at": 1.498,
-     "ratio_to_local_median": 3.93,
+     "ratio_to_local_median": 3.98,
      "ok": true
     },
     {
      "what": "step_2",
      "t": 2.7,
      "onset_at": 2.694,
-     "ratio_to_local_median": 3.76,
+     "ratio_to_local_median": 4.07,
      "ok": true
     },
     {
      "what": "step_3",
      "t": 3.4,
      "onset_at": 3.396,
-     "ratio_to_local_median": 4.33,
+     "ratio_to_local_median": 4.59,
      "ok": true
     },
     {
      "what": "step_4",
      "t": 4.6,
      "onset_at": 4.598,
-     "ratio_to_local_median": 3.83,
+     "ratio_to_local_median": 3.54,
      "ok": true
     },
     {
      "what": "step_5",
      "t": 5.3,
      "onset_at": 5.294,
-     "ratio_to_local_median": 5.48,
+     "ratio_to_local_median": 4.85,
      "ok": true
     },
     {
      "what": "step_6",
      "t": 6.5,
      "onset_at": 6.496,
-     "ratio_to_local_median": 4.82,
+     "ratio_to_local_median": 3.88,
      "ok": true
     },
     {
      "what": "step_7",
      "t": 7.2,
-     "onset_at": 7.198,
-     "ratio_to_local_median": 4.42,
+     "onset_at": 7.192,
+     "ratio_to_local_median": 4.46,
      "ok": true
     }
    ],
    "no_stamp": {
     "t": 12.0,
-    "peak_vs_median_stamp": 0.014,
-    "ratio_to_local_median": 1.35,
+    "peak_vs_median_stamp": 0.015,
+    "ratio_to_local_median": 1.41,
     "ok": true
    },
    "stopped_grid": [
     {
      "t": 13.0,
-     "peak_vs_median_stamp": 0.015,
+     "peak_vs_median_stamp": 0.014,
      "ok": true
     },
     {
      "t": 14.0,
-     "peak_vs_median_stamp": 0.017,
+     "peak_vs_median_stamp": 0.018,
      "ok": true
     },
     {
@@ -611,7 +611,7 @@
     },
     {
      "t": 18.0,
-     "peak_vs_median_stamp": 0.012,
+     "peak_vs_median_stamp": 0.013,
      "ok": true
     },
     {
@@ -621,7 +621,7 @@
     },
     {
      "t": 20.0,
-     "peak_vs_median_stamp": 0.019,
+     "peak_vs_median_stamp": 0.018,
      "ok": true
     }
    ]

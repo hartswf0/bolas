@@ -29,7 +29,7 @@ DATA = json.load(open(os.path.join(HERE, 'script.json')))
 CAST, SCRIPT = DATA['CAST'], DATA['SCRIPT']
 SCORE = os.path.abspath(os.path.join(ROOT, '..', 'score', 'kingdom-v-score.json'))
 ROOM = {'card': (0.0, 0.0), 'hill': (0.5, 0.08), 'road': (0.35, 0.05), 'night': (1.1, 0.12)}
-TP_CEIL = -2.0
+TP_CEIL = -3.0        # the AAC encode adds about 1.3 dB of inter-sample overshoot: -2.0 measured -0.7 dBTP on film.mp4
 
 
 def resolve(spec, lines, d):

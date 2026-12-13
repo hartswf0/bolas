@@ -9,7 +9,7 @@
     "listener": "V",
     "say": "Look! Behind the houses. The builder is making the",
     "cam": "yard",
-    "moving": 0.0151,
+    "moving": 0.013,
     "ok": true
    },
    {
@@ -18,7 +18,7 @@
     "listener": "V",
     "say": "Whatever it is told.",
     "cam": "yard",
-    "moving": 0.0126,
+    "moving": 0.0129,
     "ok": true
    },
    {
@@ -27,7 +27,7 @@
     "listener": "E",
     "say": "A boiler. Gears. Flywheels. Five booms, leaning on",
     "cam": "yard",
-    "moving": 0.0427,
+    "moving": 0.0438,
     "ok": true
    },
    {
@@ -36,7 +36,7 @@
     "listener": "V",
     "say": "Finished! The Superstructure!",
     "cam": "yard",
-    "moving": 0.0236,
+    "moving": 0.0221,
     "ok": true
    },
    {
@@ -54,7 +54,7 @@
     "listener": "V",
     "say": "Every cover is cast in iron, with its year on it.",
     "cam": "road",
-    "moving": 0.0239,
+    "moving": 0.0201,
     "ok": true
    },
    {
@@ -63,7 +63,7 @@
     "listener": "E",
     "say": "And the Super Hoser sprays everyone who walks on i",
     "cam": "road",
-    "moving": 0.0544,
+    "moving": 0.0527,
     "ok": true
    },
    {
@@ -72,7 +72,7 @@
     "listener": "V",
     "say": "And every lamp on the river lights up at once!",
     "cam": "river",
-    "moving": 0.022,
+    "moving": 0.0228,
     "ok": true
    },
    {
@@ -81,7 +81,7 @@
     "listener": "E",
     "say": "All of them believing the same thing, at the same ",
     "cam": "river",
-    "moving": 0.0599,
+    "moving": 0.0534,
     "ok": true
    },
    {
@@ -99,7 +99,7 @@
     "listener": "V",
     "say": "The loose one. He broke the line and went home.",
     "cam": "porch",
-    "moving": 0.0228,
+    "moving": 0.0236,
     "ok": true
    },
    {
@@ -108,7 +108,7 @@
     "listener": "E",
     "say": "That was seven years ago. He is older now. He sits",
     "cam": "porch",
-    "moving": 0.046,
+    "moving": 0.0458,
     "ok": true
    },
    {
@@ -117,7 +117,7 @@
     "listener": "E",
     "say": "Nobody sent it, so it had no number. The press cou",
     "cam": "two",
-    "moving": 0.0619,
+    "moving": 0.0611,
     "ok": true
    },
    {
@@ -126,7 +126,7 @@
     "listener": "V",
     "say": "Then it cannot go up the line.",
     "cam": "two",
-    "moving": 0.0438,
+    "moving": 0.0474,
     "ok": true
    },
    {
@@ -135,7 +135,7 @@
     "listener": "E",
     "say": "Slower. On its own time.",
     "cam": "two",
-    "moving": 0.0592,
+    "moving": 0.0569,
     "ok": true
    }
   ]
@@ -198,4 +198,127 @@
      "yard"
     ],
     "eelman_in_frame": 1.0,
-    "ok": 
+    "ok": true
+   },
+   {
+    "shot": "building",
+    "say": "Finished! The Superstructure!",
+    "names": [
+     "Superstructure"
+    ],
+    "cams": [
+     "yard"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "road",
+    "say": "They come to the gate with their diplomas.",
+    "names": [
+     "gate"
+    ],
+    "cams": [
+     "gate"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "road",
+    "say": "They get to hold the hose!",
+    "names": [
+     "hose"
+    ],
+    "cams": [
+     "gate"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "machine",
+    "say": "Inside is the Super Dogmatizer. Every idea goes under the press, and comes out with a number.",
+    "names": [
+     "Dogmatizer",
+     "press"
+    ],
+    "cams": [
+     "press"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "machine",
+    "say": "Only a numbered idea can be sent. Up the Terminus, and out along the lines.",
+    "names": [
+     "Terminus"
+    ],
+    "cams": [
+     "terminus"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   },
+   {
+    "shot": "machine",
+    "say": "And every lamp on the river lights up at once!",
+    "names": [
+     "lamp"
+    ],
+    "cams": [
+     "river"
+    ],
+    "eelman_in_frame": 1.0,
+    "ok": true
+   }
+  ]
+ },
+ "patina": {
+  "ok": false,
+  "green_minus_red_in_vulture_box": [
+   -5.0,
+   -5.0,
+   -4.8,
+   -4.4,
+   -4.2,
+   -4.4,
+   -3.6,
+   -3.4,
+   -2.7,
+   -2.5,
+   -2.1,
+   -1.7,
+   -1.2,
+   -0.5,
+   -0.3,
+   0.3,
+   0.2,
+   0.4,
+   0.7,
+   0.7,
+   1.2,
+   0.3,
+   0.9,
+   0.6,
+   0.9
+  ],
+  "note": "mean G - R (8-bit) over the inked pixels of the Vulture box; the rest of the film is one ink on one paper (G - R < 0)"
+ },
+ "red": {
+  "ok": false,
+  "red_px_unlit_max": 8,
+  "red_px_lit_median": 29
+ },
+ "level": {
+  "integrated_lufs": -17.2,
+  "true_peak_dbtp": -1.6,
+  "lufs_ok": true,
+  "true_peak_ok": true,
+  "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
+ },
+ "size_bytes": 34632608,
+ "size_ok": true,
+ "all_ok": false
+}

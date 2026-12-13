@@ -69,3 +69,24 @@ These are the parts of the Part III pilot that every later part of *The Mechanic
   - Short marker phrases may be quoted, with credit on the end card.
 - **Places:** archive film is always labelled with its own place and year, and no Kingdom heading or year is printed over it. Nothing outside may pass as Druid Hill (DeKalb County, Georgia; not Atlanta).
 - **Held scenes:** a held scene's frames are measured only by its own tool (for PAE-10, the Meter in `paeleo/two-holes/tools/common.py`), on the frames it was given. Nothing else is laid under its sound.
+
+## Added in Part I (`part-1/ernst/build/`)
+
+Part I reuses the kit as copied from the pilot and adds the pieces below. They are copies in this folder; nothing in another part was edited.
+
+| file | what it gives | call |
+|---|---|---|
+| `series/casting.py` | **The casting gate, measured.** YIN F0 per frame (60–400 Hz), F0 median and IQR, words per second; `audition` speaks the same lines with several voices; `measure_lines` measures each speaker inside their own line windows of a mix. The rule (BRIEF, carried over): the Vulture lower (median F0), no wider (IQR) and slower (the Eelman ≥ 1.3× its words per second) than the Eelman. | `audition([(voice, speed)], lines)`, `measure_lines(audio, sr, lines)` |
+| `series/leitmotif.py` (appended) | **Iron, forge, road and telephone sounds.** `iron_ring` (a flat iron figure struck: free-plate modes; Adam's one ring), `rivet_hit`, `anvil`, `forge_sequence` (an ostinato of anvil rings with bellows), `car_pass` (a swell, engine under 240 Hz and tyres over 1.6 kHz, nothing in the bell or dial band; `tyre=` sets the hiss), `bell` (a call bell that stops dead), `dial_tone` (350 + 440 Hz), `click` (a click with an optional thud). | `car_pass(1.6, rng, tyre=.04)` etc. |
+| `lib/night.py` | **The night page.** Four layers: paper `P`, rust share `R`, night wash `N`, light `L`. Light lifts the wash and warms the paper, so a headlight, a forge or a star shows the print under the night. The stage at 2× (Doré's night sky, Doré's plain printed in rust as clay, the bank, the ruled road, the chain fence), a `View(cx, cy, z)` camera, `beam_field` (a ruled cone of headlight up the bank), `car`, `spot`, `star_rays`. | `pg = Page(View(...)); pg.L = max(pg.L, beam_field(x)); pg.rgb()` |
+| `lib/iron.py` | **Hybrid nouns.** `ICut` (ink, alpha, rust, anchor; flip, scale, rotate about the anchor) and `paste` (writes a label where alpha > .5). `iron_man(i, h)`: an Albinus outline plate cut along its contour, on riveted boiler plate, with breastplate, strap arms, hooks, face slits, seams and weathering. `giant(h)`: the skeleton in a boiler-plate shirt. `shadow_man`, `truck` (an engraved engine pulling a drawn wagon), `headlamp`, `telephone_box`, `telephone_hand`. | `paste(P, R, iron_man(0, 160), x, y, label=10, lab=lab)` |
+| `lib/scene1.py`, `lib/scene_sound.py` | **The Kingdom I held scene**, picture and sound, from `part-1/score/kingdom-i-score.json`, with the label mask drawn with each frame (values as in `part-1/tools/meter.py`). | `frame(k) -> (Page, lab)`, `build(score, caller, adam_t)` |
+| `forage.py` | **Plates from archive.org PDFs**: renders a page with `pdftoppm` at a given dpi (and rotation), crops a box, writes `sources/plates/<key>.jpg` and a `.json` record (book, page, dpi, box, caption, book metadata). `KINGDOM_CACHE` points at the downloaded PDFs. | `python3 build/forage.py` |
+
+**Lessons from Part I, for the next part:**
+
+- **Measure the sound the way the meter does.** The Kingdom I meter's onsets are spectral flux on log magnitude against a ±1 s local median. Broadband hiss (night air, tyre noise) raises that median in every bin and buried four of seven onsets; low-passed air and tyre-less cars brought the ratios from 2.1–3.1 up to 5.8–12 (after AAC). A bed's level hardly matters; its bandwidth does.
+- **Plan the true peak.** The pilot ended at +0.7 dBTP. Limit at a ceiling of 0.74 (−2.6 dBFS) before AAC and check with `ffmpeg -af ebur128=peak=true` on the encoded film.
+- **Check every key word with the recogniser before the render.** "He wanted to be seen" came back "sane" from both `am_echo` and `am_liam`; the line was rewritten as "He wanted the cars to see him."
+- **Cache by size.** The `lru_cache`d cutters (`iron_man`, `giant`) make one entry per pixel height: keep figure cameras static (no per-frame zoom), or the cache grows by a figure a frame.
+- **What is named is wholly in frame.** The key shot on "His name was Adam" shows Adam whole.

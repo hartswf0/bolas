@@ -75,6 +75,7 @@ SCION 03, Max Ernst, after Clark Ashton's *Mechanical Riverfront Kingdom* (Druid
 ## Known limits
 
 - **Nobody heard the film.** All sound was judged by meters (onsets, loudness, true peak, recogniser recall, F0).
+- **First full render failed two carried rules, and both were fixed before this film:** the true peak measured −0.7 dBTP on film.mp4 with the limiter at −2 dBTP (AAC overshoot), so the ceiling is now −3 dBTP; and three two-shots had a listener moving under 1 % (the Vulture at 0.3 % in the bus wide during the christening, the Eelman at 0.8–0.9 %), so listening is now gated on the other's line and the Vulture reacts to the bottle.
 - **No zoom for the stage closes:** the seep close is a 1.6× enlargement of the page, so it is softer than the rest.
 - **The skies do not carry Part III's scars** (the torn hole and the sewn square), which the series README asks for. Part V uses the dusk sky of plate 59 without them.
 - **The beam engine keeps Ganot's reference letters.** This is a documented seam, not a signature.

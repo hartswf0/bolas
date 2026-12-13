@@ -1,0 +1,166 @@
+# Method · Kingdom II · The Line (1993–1995)
+
+SCION 03, Max Ernst, after Clark Ashton's *Mechanical Riverfront Kingdom* (Druid Hill, DeKalb County, Georgia). Part II is the origin of the double act: the Eelman is cut out of a plate and the Meteorite Vulture takes its pole. It is made after the Part III pilot and alongside Parts IV and V. The pilot's kit is copied into `build/series/` and `build/lib/` and extended. Nothing in another part was edited, and nothing here depends on Parts IV or V at run time.
+
+- **Film:** `film.mp4`. 960×540, 24 fps, H.264 (CRF 27, preset slow, tune grain) with AAC stereo 160 kb/s. It runs {{DUR}} s ({{MMSS}}): exactly {{NF}} frames. The file is {{MB}} MB.
+- **Rebuild:** `python3 build/render.py` rebuilds everything from the plates in `sources/`: the voices, timing and sound (`build_sound.py`), the picture (2 worker processes, 16 segments), the measurements (`invariants.json`, `speech.json`, `checks.json`), the stills, the ledger (`sources.json`) and `narration.txt`. On this shared machine it took {{MIN}} minutes. Kokoro is needed the first time; after that the voices come from a cache in `build/tmp/`.
+
+## Thesis
+
+**A line cut free does not have to follow its drawing.** Everything in the Kingdom before this film does exactly what it was made to do. The Eelman is drawn, cut exactly along the drawing, set free, and then it moves by itself, in silence. Every later part turns on that exception, and Number 13 of Part III is its descendant.
+
+The viewer's central experience is the held scene's silence: after a minute of noise from the forge, the soapstone, the torch's hiss and the clang, nothing moves, and then the line lifts its head with no sound at all. The defining passage is that scene, 32.0–62.0 s. What would make the film bland: a scene in which the cut-out *looks* like an animation of an eel (the line must stay the drawn line); a meeting in which the two characters explain the scene; and a Kingdom Come in which God answers.
+
+**The telling** follows the user's *Cyberiad* cinema (`../../CYBERIAD.md`):
+- The double act argues the Kingdom into view. The Eelman is new, quick and believes in everything; the Vulture fell out of the sky last night and is not impressed.
+- One score (`build/script.json`) drives the voices, the timing, the sound, the picture and the cutting. Each line names its camera. Cues ("rise", "others", "sit", "tone", "answer") are written against the lines (`L4.t1+2.2`) and resolved to seconds by `build_sound.py`.
+- A running caption prints the words along the bottom edge as they are spoken. In the held scene it prints `EKPHRASIS.txt` sentence by sentence.
+
+**The picture** stays in the Ernst collage language: one paper, one ink, and three further inks used for one thing each. Rust is cut steel (the kerf, the faces in the iron). Lamp is lit paper (the forge, the torch, the eye). **Verd, new in Part II, is grey-green cast metal: the Vulture and its poles' birds**, after Ashton's grey-green cast vultures.
+
+**The Eelman of Part II** is made out of the score's own line. `kit2.eelman_line` takes the drawn path (`score.PATH`, the path the torch cut). The Conger's back hangs from it, taken column by column from Yarrell's plate, deep at the nape and tapering to the barbed tail. Lavater's shade 2 is the profile with sideburns, its back on the path's second corner. The hat is hatched on the first corner. The eye is a hole where the flame pierced it. So the figure in the meeting is exactly the piece that came off the plate: the same line, the same hole, the same hat. It is recognisably the pilot's Eelman (the pilot's shade, Conger, hat, barbs and wedge mouth), but now born from a drawing.
+
+**The shape** (frames from `timing/kingdom.json`):
+
+| frames | seconds | shot | what happens |
+|---|---|---|---|
+| 0–143 | 0–6.0 | card2 | II · THE LINE · 1993–1995, with the series marker. |
+| 144–767 | 6.0–32.0 | workshop | Night, Doré's night sky (Bible Gallery plate 44). Adam and the Metal Men (own drawing, flat riveted silhouettes) stand at the edge of the yard from behind, facing the road and its headlights. Nobody talks: the caption says *1993. The yard at night, and the road beyond it. Adam and the Metal Men stand at the edge of the yard, facing the road. Nobody on the hill talks yet.* The camera pans 7–19 s to the workshop: the forge glow, the bench, the plate. At 21 s it cuts to the bench and pushes out to the held scene's framing. |
+| **768–1487** | **32.0–62.0** | **scene** | **The held scene: score frames 0–719, frame for frame, no dialogue.** The hand (a catalogue engraving) draws the line in soapstone. The torch follows it corner to corner. The piece drops free with a clang, the flame pierces the eye, and the hand goes. Then nothing, and then the line lifts its head and slides off the plate, over the bench, to the foot of the pole, in silence. A Vulture falls out of the sky onto the pole. The Eelman's glide is heard for the first time as it looks up. |
+| 1488–2499 | 62.0–104.2 | meeting | Dawn (plate 59). The first conversation in the series, cut between a two-shot (the bench with the eel-shaped hole in its plate, the pole, the two of them) and closes. "Good morning! Allow me. I am a line, a steel line. Last night I was drawn on that plate, and then I was cut out of it." / "I saw." … "The Vulture. I fell out of that sky last night. Nobody drew me." … "You look like an eel in a hat." / "Then I am the Eelman!" … "Nobody goes up. Things come down." |
+| 2500–3458 | 104.2–144.1 | boundary | Day (plate 25). A mason's line between two stakes along the road; the wall (a building-construction plate, de-skewed and laid again course by course) rises during the Vulture's "He means to build a wall on it". "What does it keep out?" / "What does it keep in?" / "Us?" / "Them. Look at the faces." Faces in the iron (Lavater heads, darkened and rusted, crowded). Four more vultures fall onto their poles: "More vultures. One on every pole!" / "Every pole gets one. That is the arrangement." *Georgia Railroad* plays on the road beyond the wall as a 78, filtered darker as each course goes up. |
+| 3459–4396 | 144.1–183.2 | kingdom | Dusk. A telephone pole (1899 practice manual) strung up out of the frame, a Bishop's chair (1887 church-furniture catalogue) on a drawn dais, turned to the sky. The Eelman climbs into it and calls: "Hello? Hello, up there! This is the Eelman, down in the yard. Is anybody on the line?" A dial tone (350 + 440 Hz). Then a light runs down the wire and his own words come back, thin and late. "Somebody answered!" / "Something did." / "It said just what I said." / "Whatever goes up comes down. I did." |
+| 4397–4756 | 183.2–198.2 | interlude | Archive film, each clip labelled with its own year and place only: *Girls Taking Time Checks* and *Steam Hammer* (Westinghouse Works, Pittsburgh, 1904); Strand and Sheeler's *Manhatta* clouds (New York, 1921). The frame draws in to a square at 8.5–11 s; inside it is Kingdom Come at night, and only there does the margin run THE KINGDOM 1995 → 1996. |
+| 4757–4900 | 198.2–204.2 | card3 | III · FAITH IN INDUSTRY · JULY 4, 1996. |
+| 4901–5236 | 204.2–218.2 | end | Two pages of credits. |
+
+**What answers on the line.** The brief leaves it to the swarm, and forbids a voice of God. What comes back down the wire is the Eelman's own call, band-limited to 500–2600 Hz, soft-clipped, late and reverberant: an echo of the line. The Eelman hears an answer; the Vulture hears "Something", and has the last word: what goes up comes down, and the Vulture itself is the proof.
+
+## Made of
+
+**Pictures.** Everything in the picture is either a public-domain engraving or film, cut and pasted, or the swarm's own drawing in the engraving's language. Every fragment is in `sources.json` with its archive id, page, dpi, box in plate pixels, transformations, public-domain basis and use.
+
+| source | what it gives the film |
+|---|---|
+| **Yarrell**, *British Fishes* vol. 2 (1836) | the Conger: the Eelman's body, fitted to the score's line |
+| **Yarrell**, *British Birds* vol. 1 (1843) | the Vulture (as in the pilot: head and mandible cut separately), printed in verd |
+| **Lavater**, *Essays on Physiognomy* vol. 2 (1789) | shade 2, the Eelman's profile (as in the pilot); plate IX's head, the faces in the iron |
+| **Buffalo Forge Co.**, *Blacksmith Tools* catalogue 78A (1908) | the forge (its cast maker's names covered: a patch of the same pan, and the housing's own tone); **the hand** at the bench, the film's only trace of Ashton: a catalogue hand cut at the cuff, the lever it held left behind |
+| **U.S. oxy-acetylene outfits** catalogue (1920) | the cutting torch |
+| ***Notes on Building Construction*** (1876), Fig. 328 | Boundary's wall: the front face sheared level (0.36), mirrored and feather-joined, laid course by course |
+| ***American Telephone Practice*** (1899), Fig. 296 | Kingdom Come's pole, its guy wire scraped out |
+| **Baxter C. Swan**, *Church Furniture* catalogue (1887) | the throne: the Bishop's Chair |
+| **Doré**, *The Doré Bible Gallery* ([1890?]) | the skies: night (plate 44), dawn and dusk (plate 59), day (plate 25); the yard: plate 59's plain, its top rows only (the bottom rows carry the engravers' signatures and are never printed) |
+| **Archive film** (US public domain, published before 1931) | *Girls Taking Time Checks* and *Steam Hammer* (Bitzer, Biograph, Westinghouse Works, 1904); *Manhatta* (Strand and Sheeler, 1921): copied with provenance from the series' A Movie trims into `sources/film/` |
+
+- **Own drawing** (listed in `sources.json`): the plate of steel, the soapstone line, the kerf and its glow, the flame and sparks; the Eelman's hat and barbs and the fitting; the bench, the poles, the yard's horizon, the cars' headlights; Adam and the Metal Men; the mason's line, stakes, coping and rising courses; Kingdom Come's dais, steps, wires and receiver horn, and the light down the wire; card, caption, frames.
+- `build/forage.py` fetched and cut the new plates from archive.org PDFs (page renders with `pdftoppm`); Wikimedia Commons refused this session's requests and was not used.
+- **The reference photographs of Ashton's work** were looked at to learn the forms only (the Eelman, DSC_7068; the vultures on poles; the throne; the arch and wall). Nothing was copied, traced or pasted, and none of them is in this folder or the film.
+
+**Words.**
+- The dialogue is written for this film (`narration.txt`). The series' "A line appears in the steel and introduces itself" is acted, not quoted: the Eelman's first words are "Good morning! Allow me. I am a line."
+- Load-bearing words were reworded until the recogniser returns them: "I am a line, a steel line" (the bare "I am a line" was heard as "I am aligned"), "Cold, at first. Then hard.", "More vultures. One on every pole!", "It said just what I said."
+- The maker is always "he", offstage, as in the pilot's "the builder". He is never named, drawn or voiced; his hand is a catalogue engraving.
+
+**Voices.** Kokoro-82M v1.0 (Apache-2.0) through kokoro-onnx.
+
+| character | voice | speed | effect |
+|---|---|---|---|
+| the Vulture | **am_liam** (recast) | 0.80 | dry, panned left |
+| the Eelman | am_puck (as in the pilot) | 1.08 (pilot 1.06) | tin: a 3.1 ms comb and a 120 Hz high-pass, panned right |
+
+**The recast, stated plainly: the Vulture's voice is am_liam at speed 0.80, not the pilot's am_santa.** The casting rule (Part IV's brief, carried over) asks for the Vulture lower and slower than the Eelman, and measured. On this film's lines am_santa inverts it: it is higher and wider in pitch than am_puck. am_echo at 0.80 is lower (median 110 Hz) but its pitch range (IQR 42 Hz) is wider than the Eelman's, so it fails "measured". am_adam is not lower. am_liam at 0.80 passes all three parts of the gate (below). Part IV's swarm reached the same voice (am_liam 0.8) independently; this film uses the same voice so the double act sounds the same across the parts. The Eelman keeps the pilot's am_puck; its speed rises from 1.06 to 1.08 to keep the words-per-second ratio clear of the gate. Parts III, IV and V should use am_liam 0.80 for the Vulture.
+
+**Sound.** `build/build_sound.py` makes all of it from the score.
+- The held scene (`lib/scene_sound2.py`, all synthesised): room tone; the forge; the soapstone's scratches; the torch's pop, its hiss (2–8 kHz) and sparks; the clang; the pierce; then silence while the line moves; the air of the Vulture's fall and its landing; and the Eelman's glide as it looks up. It is laid alone at −19 LUFS.
+- Beds per shot (crickets, wind, dawn birds, the road's hum and passing cars, trowel taps, cast-iron clanks, the throne's creak, the projector) sit at least 10 dB under the speech.
+- The talk is levelled to −16.8 LUFS. The whole mix goes through a 4× oversampled true-peak limiter at −2 dBTP (`leitmotif.limit_tp`, new), so the AAC as delivered stays under −1 dBTP.
+
+**Music.**
+- **_Georgia Railroad_** (Gid Tanner and Riley Puckett, Columbia, 1924; Library of Congress National Jukebox) is used **only in Boundary**, as the brief suggests: the road beyond the wall plays it as a worn 78 (surface noise, `leitmotif.surface`). Through the rising wall it goes darker, its low-pass sliding from 3600 to 330 Hz as the courses go up (`leitmotif.through_wall`). It is not used anywhere else. *John Henry* is not used.
+- **The Eelman's leitmotif**, a slow gliding tone like a pedal steel (`leitmotif.eelman_glide`): introduced in the held scene at 25.3 s, when the eel looks up at the Vulture; again before its first words in the meeting and under "Then I am the Eelman!", when it names itself; in Kingdom Come it glides into the dial tone; and under the end card.
+- **Kingdom Come's dial tone** (350 + 440 Hz, `leitmotif.dial_tone`) is the passage's chord, twice: after "Then I will sit on it, and call", and after the call.
+- The congregation chord (series kit) under the interlude's last seconds and card III.
+
+**Code** (`build/`).
+- `render.py` runs everything; `build_sound.py` the voices, timing and sound; `speech.py` the speech and casting gates; `ledger.py` the rights ledger; `check.py` the series rules.
+- `lib/stage2.py`: the score's geometry read from `part-2/tools/score.py` and `part-2/score/kingdom-ii-score.json` (read only): the path, plate and bench, the pole, the timings, where the torch is, how far the eel has moved.
+- `lib/scene2.py`: the held scene. Each frame returns the picture layers and the label mask of exactly what was drawn (plate 1, drawn 2, kerf 3, hand and tool 4, flame 5, freed Eelman 6, eye 7, pole 8, vulture 9).
+- `lib/kit2.py`: the Eelman fitted to the line, its poses; the hand, soapstone, torch, forge, wall, telephone pole, throne, iron faces, Metal Men.
+- `lib/shots2.py`: the cutting and acting of every shot but the held scene.
+- `lib/world.py`: the found skies and yard; the inks (verd and lamp are new).
+
+## Measured
+
+Everything here was measured by `build/render.py` on the final `film.mp4`, except K1–K4, which are measured on the label masks rendered with the scene's frames.
+
+| measure | result |
+|---|---|
+| frame count | {{NF}} counted by `ffprobe -count_frames`; {{NF}} expected ({{DUR}} s × 24). **ok** |
+| held scene | film frames 768–1487 = score frames 0–719, 720 contiguous frames, start 32.000 s (`invariants.json` → `scene_start_frame` 768) |
+{{KTABLE}}
+| **all_ok** (K1–K5) | **{{ALLOK}}** |
+| loudness | {{LUFS}} LUFS integrated; true peak {{TP}} dBTP (ffmpeg `ebur128=peak=true` on the AAC as delivered) |
+| size | {{MB}} MB (< 45 MB) |
+
+The Meter was fed `lab[::2, ::2]` for the 720 scene frames, the label mask of exactly what is drawn in each frame, with the rows under the caption strip zeroed. `sound_report` was given `ffmpeg -ss 32.0 -t 30` cut from `film.mp4`.
+
+**Speech gate** (faster-whisper small.en on the film's own audio, each line cut out with its timing, ≥ 0.90 of words per speaker; `speech.json`):
+{{SPEECH}}
+
+**Casting gate** (`series/casting.py`: YIN pitch on each speaker's voiced frames in the film's audio, and words per second of speech; `speech.json` → `casting`):
+{{CASTING}}
+
+**Series rules** (`build/check.py` → `checks.json`):
+{{CHECKS}}
+
+**The numeric invariant** this film protects above all is K3/K5 together: the line is still until 18.0 s and then moves by itself ({{MOVED}} of its path by 24.0 s, off the plate after 21.5 s, away from its drawing in {{AWAY}} of frames), while no onset between 17.6 and 23.8 s rises above 0.4 of the clang (largest {{ONSETMAX}}).
+
+## Judged, not measured
+
+**The artistic achievement judged only by viewing:** whether the silent minute of the held scene reads as a thought. The torch's noise stops, the hand leaves, and the cut line lifts its head and slides away from its drawing with no sound. Does that feel like the moment something decides for itself? No number above can say so.
+
+The builder cannot judge these. An independent critic (none was run, by instruction) should watch at normal speed, with sound, before reading anything else, and look at:
+
+1. **The Eelman's design.** Is the figure fitted to the score's line legible as Ashton's Eelman (flat cut steel, a human profile with sideburns, a pointed hat, an eye cut through, a barbed tail) and as the same character as the pilot's? Does the Conger's back hanging from the line read as *cut steel* or as a stuffed fish? Does it read at phone size in the wide shots?
+2. **The held scene.** Does the line lift its head by itself, or does it look pushed? Does the Vulture's fall read as falling out of the sky?
+3. **The cuts.** Are the push-out from the bench to the scene's framing (27–32 s) and the cut from the held scene to the meeting's two-shot clear about place: the same bench, the same plate, now with the eel-shaped hole?
+4. **The listeners.** Does the Vulture's head-bob while the Eelman talks read as listening, or as a tic? Does the Eelman's undulation while the Vulture talks read as reacting?
+5. **"Named is wholly in frame".** When the Eelman says "plate", "pole", "string", "wall", "faces", "chair", "sky", is the thing he names fully in frame with him? `check.py` measures only that he is in frame while saying it.
+6. **The Metal Men.** They are deliberately crude, flat riveted cut-outs, from behind. Do they read as Ashton's Adam and the Metal Men, or as clip-art?
+7. **The wall and the faces.** Does the repeated plate read as rubble masonry going up, and the Lavater heads as faces *in the iron*, crowded and rusted (Ashton's look), or as portraits pasted on a wall? Are they too pink, too clean, too regular?
+8. **Verd.** Does the Vulture read as grey-green cast metal next to everything else in one ink? Is it too green?
+9. **Kingdom Come.** Do the dial tone, the light down the wire and the echo read as "something answered, and it was his own voice"? Is the Vulture's last line earned?
+10. **Sound.** Is *Georgia Railroad* legible through the wall as the courses go up, and does its darkening read as the wall closing the road off? Is the glide recognisable as a leitmotif when it returns?
+11. **Rights.** No engraver's signature or maker's name should print anywhere (the plain's bottom rows are never used; the forge's cast names are covered; the guy wire and figure lines are scraped). Nothing should look like a photograph of Ashton's sculptures.
+
+## Known limits
+
+- **The Eelman is a fitting, not a cut.** Its body is the Conger's back hung from the line, so in the meeting's two-shot (scale 1.0) it is a long low figure, and the human profile is small. The undulation is a travelling wave along the line, not a bend of steel.
+- **Cut-out acting.** As in the pilot: the Vulture's head turns by mirroring, the bill opens on loudness, the Eelman's mouth is a wedge. The listening bob (3.2° at 3.6 Hz) is a rule, not a performance.
+- **The brief's line vs the score's path.** `EKPHRASIS.txt` says the soapstone line is "a profile with sideburns and a pointed hat, a long body, a barbed tail". The score's drawn path traces the hat, the back and the tail, but no profile: its first corners make the hat's peak and then run straight into the back. The film keeps the path's proportions (as the brief requires) and puts the profile on as Lavater's shade, so the profile is *not* drawn by the hand. If the score is meant to carry the profile, the path needs more waypoints around the face; this film did not change it (the score is not this swarm's to edit).
+- **Recognition.** {{MISSES}}
+- **Archive film stands in for 1995 → 1996 only thematically** (industry, shift change, the forge, clouds). Nothing is presented as Druid Hill.
+- **The wall is one plate laid again**: mirrored and feather-joined, so its repeat is visible on a long look.
+- **Stretched skies.** The close-ups enlarge Doré's skies; their ruling goes soft at the Vulture's 370 px close.
+- **The patina check** measures over the Vulture's own pixels, found by redrawing the sampled frames (the build is deterministic), and reads the colour from the film. An earlier version measured the dark pixels of the Vulture's bounding box, which mostly hold the pole, the ground and the sky; that failed although the Vulture itself printed G − R ≈ 13. The box figure is still reported for reference.
+- **The rebuild leaves derived files in `build/tmp/`** (voice cache, mix, boxes, labels); they were deleted at the end of this run. `check.py` needs `build/tmp/boxes.json`, which only a render writes.
+- **Not checked by an independent critic** (by instruction). Every judgment above is open.
+
+## What the series reuses
+
+`build/series/` is documented in `build/series/README.md` ("What Part II added").
+
+| module | what it gives |
+|---|---|
+| `card.py`, `caption.py`, `voice.py` | as in the pilot (year card and end card, running caption, Kokoro voices and the speech gate) |
+| `casting.py` | **new:** the casting gate: YIN pitch median and IQR per speaker on the film's audio and words per second; `gate(V, E)` (V lower, IQR no wider, E ≥ 1.3× words/s) |
+| `leitmotif.py` | **new:** `surface()` (78 surface noise), `through_wall(x, cutoff)` (a time-varying low-pass by cross-fading a low-pass bank), `dial_tone()` (350 + 440 Hz), `limit_tp()` (4× oversampled true-peak limiter, the −1 dBTP rule) |
+| `interlude.py` | **new:** `inside=`: any callable (t, t_on) → RGB to cut into the square instead of the switchboard |
+
+Beyond the kit:
+- **The Eelman of the series' origin:** `kit2.eelman_line(scale, eye, wave, phase)` and `kit2.eelman_pose(...)`, the Eelman as the cut line (Parts III–V can paste the same figure: it carries its own `pts`, `eye`, `mouth`, `head_h`).
+- **The verd ink** in `world.to_rgb(..., verd=mask)` for the Vulture and any cast metal; **lamp** (`light=`) for lit paper that the night does not darken.
+- **The listeners** (`shots2.vpose`'s bob to the other's loudness, `shots2.eelman`'s undulation) and **the label-mask pattern** for a held scene (`scene2.render` returns the labels from exactly the layers drawn).
+- **New plates** in `sources/plates/` with their `.json`: the catalogue hand, forge, torch, rubble wall, telephone pole, Bishop's chair, Lavater face.
+- **The rights ledger pattern** (`build/ledger.py`) and **`check.py`**, the carried-over rules measured on the film: listeners, reactions, the Eelman in frame with what it names, patina, level, size.
