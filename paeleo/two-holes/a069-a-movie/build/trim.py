@@ -19,7 +19,7 @@ SEGMENTS = {
     'generator_hook': ('generator.mp4', 110.0, 120.0, 640, 480, 'the hook (a crane shackle on its chain)'),
     'market_cars': ('market_street.mp4', 100.0, 124.0, 320, 240, 'the river: thirteen frames of a film strip'),
     'market_walker': ('market_street.mp4', 351.0, 361.0, 640, 480, 'the thirteenth soul (a man walking ahead of the cable car)'),
-    'manhatta_clouds': ('manhatta.ogv', 555.0, 567.0, 400, 300, 'the sky (sunset clouds over the harbour)'),
+    'manhatta_clouds': ('manhatta.ogv', 557.2, 565.8, 400, 300, 'the sky (sunset clouds over the harbour)'),
 }
 
 def main():

@@ -58,19 +58,15 @@ def hill_ink(top):
 
 # ------------------------------------------------------------------ sky and the beyonds
 def sky():
-    """the engraver's sky: fine ruled lines, a little heavier at the zenith, cumulus left as white paper with a fine
-    contour and shaded underneath by thickened lines (own drawing in the manner of a wood-engraved sky)"""
+    """the engraver's sky: ruled lines, heavy at the zenith and thinning to bare paper at the horizon; long cloud banks
+    are left as paper where the lines break off (own drawing in the manner of a wood-engraved sky; no contour)"""
     rng = np.random.default_rng(3)
-    n = ndimage.zoom(E.smooth_noise((H // 4, W // 12), 6, rng, 3), (4, 12), order=3)[:H, :W]
-    n = ndimage.gaussian_filter(n, (3, 8)) + .35 * (YY / 300.0)            # clouds bank up toward the horizon
-    base = .95 - .55 * np.clip(YY / 300.0, 0, 1)
-    cl = n > .55
-    soft = np.clip((n - .45) * 5, 0, 1)
-    under = np.clip(ndimage.gaussian_filter(cl.astype(np.float32), 2) - np.roll(ndimage.gaussian_filter(cl.astype(np.float32), 2), 6, 0), 0, 1)
-    w = base * (1 - soft) + 1.6 * np.clip(np.roll(under, -2, 0), 0, 1) * (1 - soft * .3)
-    ink = E.ruled(np.clip(w, 0, 2.4), 3.0)
-    edge = E.contour(cl, 1.0) * .75 * (np.gradient(n, axis=0) > 0)         # the cloud's upper contour only
-    return np.clip(ink + edge, 0, 1).astype(np.float32)
+    n = ndimage.zoom(E.smooth_noise((H // 6, W // 24), 4, rng, 3), (6, 24), order=3)[:H, :W]
+    n = ndimage.gaussian_filter(n, (4, 30))
+    base = 1.9 * np.clip(1 - YY / 290.0, 0, 1) ** 1.3 + .35
+    bank = np.clip((n - .3) * 2.5, 0, 1) * np.clip(YY / 120.0, 0, 1)            # banks of cloud lower down
+    w = base * (1 - .85 * bank)
+    return E.ruled(np.clip(w, 0, 2.6), 3.0).astype(np.float32)
 
 
 def beyond1():
@@ -80,7 +76,7 @@ def beyond1():
     cx, cy = S.HOLE1['cx'], S.HOLE1['cy'] + 10
     r = np.hypot((XX - cx) / 1.25, YY - cy); a = np.arctan2(YY - cy, XX - cx)
     if Fg.have('dore_paradiso31'):
-        c = Fg.cut('dore_paradiso31', PL_BOX['dore_paradiso31'], height=330, mode='rect', lo=3, hi=99.5, gamma=1.35)
+        c = Fg.cut('dore_paradiso31', PL_BOX['dore_paradiso31'], height=330, mode='rect', lo=8, hi=99.0, gamma=.85)
         Pc = np.ones((H, W), np.float32); Fg.paste(Pc, c, cx, cy + 6); return Pc
     # the other side of the sky is night: a star-plate (drawn after the astronomical plates: ruled black, white stars)
     rng = np.random.default_rng(9)
@@ -155,16 +151,15 @@ def flap(P, rect, sky_patch):
 
 
 def scar(P, rect, stitches, t):
-    """the sewn hole: the cut outline stays, and every stitch the Stitcher has made: the third function of the hole"""
+    """the sewn hole: the cut outline stays, and each of the five stitches stays: a suture across the square with its
+    two punctures; the third function of the hole (a scar)"""
     x0, y0, x1, y1 = rect; side = x1 - x0
     for k in range(stitches):
-        yb = y1 - side * (k + 1) / 5                                         # the seam each stitch closes, from the bottom up
-        for j in range(5):
-            cx = x0 + side * (j + .5) / 5
-            P[:] = np.minimum(P, 1 - E.polyline([(cx - 4, yb - 4), (cx + 4, yb + 4)], 1.5))
-            P[:] = np.minimum(P, 1 - E.polyline([(cx - 4, yb + 4), (cx + 4, yb - 4)], 1.5))
-        for xe in (x0, x1):
-            P[:] = np.minimum(P, 1 - E.polyline([(xe - 4, yb + side / 10 - 4), (xe + 4, yb + side / 10 + 4)], 1.3))
+        yb = y1 - side * (k + 1) / 5 + side / 10                            # the middle of the band this stitch closed
+        P[:] = np.minimum(P, 1 - E.polyline([(x0 - 5, yb + 3), (x1 + 5, yb - 3)], 2.0))
+        for xe, ye in ((x0 - 5, yb + 3), (x1 + 5, yb - 3)):
+            P[:] = np.minimum(P, 1 - (np.hypot(XX - xe, YY - ye) < 2.2).astype(np.float32))
+            P[:] = np.minimum(P, 1 - E.polyline([(xe - 3, ye - 4), (xe + 3, ye + 4)], 1.0))
 
 
 # ------------------------------------------------------------------ the line, the voice, the threads, the hook
@@ -249,8 +244,8 @@ def line_hook(P, fr, t, HILL):
             hx, hy = p[0], p[1] - S.SOUL_H / 2 + 2
             ex, ey = kx + (hx - kx) * g, ky + (hy - ky) * g
             sag = 10 * (1 - g)
-            th = E.polyline(E.bezier((kx, ky), (kx + (ex - kx) * .3, ky + sag), (kx + (ex - kx) * .7, ey + sag), (ex, ey), 12), .8)
-            ink = np.maximum(ink, th * .85)
+            th = E.polyline(E.bezier((kx, ky), (kx + (ex - kx) * .3, ky + sag), (kx + (ex - kx) * .7, ey + sag), (ex, ey), 12), .6)
+            ink = np.maximum(ink, th * .7)
             lab_line |= E.polyline(E.bezier((kx, ky), (kx + (ex - kx) * .3, ky + sag), (kx + (ex - kx) * .7, ey + sag), (ex, ey), 12), 2.6) > .3
         if any(fr['souls'][i]['state'] == 'LOCKED' for i in range(12)) and t < t_cut + .02:
             m = np.hypot(XX - S.LINE_X, YY - KNOT_Y) < 3.5; ink = np.maximum(ink, m.astype(np.float32))
