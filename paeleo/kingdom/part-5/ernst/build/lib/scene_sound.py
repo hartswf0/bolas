@@ -72,7 +72,7 @@ def ram_blow(rng, k):
 def knock(rng):
     """a stick of wood struck into an iron door: the wood's dull knock, the door's ring"""
     n = int(1.0 * SR); t = np.arange(n) / SR
-    wood = (bp(rng.standard_normal(n).astype(np.float32), 350, 1400) * np.exp(-t / .012) * 3.0
+    wood = (bp(rng.standard_normal(n).astype(np.float32), 350, 2600) * np.exp(-t / .010) * 3.5 + hp(rng.standard_normal(n).astype(np.float32), 2500) * np.exp(-t / .003) * 1.5
             + np.sin(2 * np.pi * 180 * t) * np.exp(-t / .03) * .8)
     door = iron(rng, 640.0, 1.0, ((1.0, 1.0, .35), (2.13, .6, .2), (3.44, .4, .12), (5.9, .2, .06))) * .35
     return taper((wood + door).astype(np.float32), .4)
@@ -109,7 +109,7 @@ def build(sc, seed=2010):
     # pump strokes, rams, sticks
     for s in sc['pump']: add2(buf, s - .005, pan(stroke(rng), -.75), .9)
     for k, s in enumerate(sc['rams']): add2(buf, s - .005, pan(ram_blow(rng, k), -.35), 1.0)
-    for s in sc['sticks']: add2(buf, s - 1 / fps - .005, pan(knock(rng), .35), .8)
+    for s in sc["sticks"]: add2(buf, s - 1 / fps - .005, pan(knock(rng), .35), 1.6)
     # the seep: a groan rising out of the ground, no onsets
     s0 = sc['seep']; u = np.clip((t - s0) / (D - s0), 0, 1)
     on = np.clip((t - s0) / 2.5, 0, 1) ** 2
