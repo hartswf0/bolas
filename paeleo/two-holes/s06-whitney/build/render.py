@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SCION 06 · John Whitney, Harmonic Motion Orchestra · PAE-10, The two holes in the sky.
 Run: python3 build/render.py   (numpy, Pillow, scipy, ffmpeg). Deterministic: no random state except seeded noise in the sound.
-Writes film.mp4, invariants.json, stills/, phase.png, sources.json next to build/.
+Writes film.mp4, invariants.json, stills/, phase.png, sources.json, listen.json and repairs.json next to build/.
 """
 import os, sys, json, math
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.abspath(os.path.join(HERE, '..'))
@@ -55,3 +55,4 @@ if __name__ == '__main__':
     json.dump([], open(os.path.join(OUT, 'sources.json'), 'w'))
     print({k: (v['ok'] if isinstance(v, dict) else v) for k, v in rep.items()})
     import subprocess; subprocess.run([sys.executable, os.path.join(HERE, 'listen.py')], check=True)   # listening by measurement
+    subprocess.run([sys.executable, os.path.join(HERE, 'checks.py')], check=True)                     # critic round 1's repair conditions

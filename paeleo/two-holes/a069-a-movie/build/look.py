@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 TINT = {
     'pgh': np.array([1.00, 0.84, 0.62], np.float32),
     'sf': np.array([0.62, 0.80, 1.00], np.float32),
-    'sky': np.array([0.86, 0.88, 0.92], np.float32),
+    'ny': np.array([0.86, 0.88, 0.92], np.float32),
 }
 RED = np.array([214, 40, 30], np.float32)
 MONO = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'

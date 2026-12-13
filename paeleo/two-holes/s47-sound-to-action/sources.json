@@ -1,0 +1,41 @@
+{
+ "swarm": "SCION 47 · Sound-to-Action — Viseme and Gesture Swarm (PAE-10)",
+ "summary": "Every sound and every image in film.mp4 is this swarm's own synthesis and drawing (build/). One outside fragment is used: the words of a 1919 gospel-song refrain, set by the swarm to its own reciting tone and sung by its own formant synthesiser. No outside recording or image appears in the film.",
+ "used": [
+  {
+   "what": "words of the refrain (first two lines), sung by the voice on the line, 14.5-24.4 s",
+   "title": "The Royal Telephone",
+   "maker": "F. M. Lehman (Frederick Martin Lehman), words and music",
+   "year": "1919 (publication)",
+   "text_used": "Telephone to glory, O what joy divine! I can feel the current moving on the line.",
+   "where_the_text_was_checked": "Not fetched from a hymnal in this session (hymnary.org and loc.gov are not reachable here). The year 1919 is from the Wikimedia Commons description of File:The_Royal_Telephone.ogg (https://commons.wikimedia.org/wiki/File:The_Royal_Telephone.ogg, which calls it 'the song \"The royal telephone\" (1919)'); the writer credit 'F. M. Lehman' is printed on the Rainbow 1058-B label (archive.org item below). The wording of the two lines is from the swarm's own knowledge of the hymn and was not checked against a printed source here.",
+   "rights_basis": "US public domain: a work published in 1919 (before 1931). Only the words are used; Lehman's melody is NOT used (the line is recited on one tone of the swarm's own, two seconds to the bar).",
+   "transformations": "Text only: split into syllables and phonemes by hand (build/sound_score.py LYRIC), sung by the swarm's harmonic-plus-formant synthesiser (build/voice.py) on A3 with small cadential inflections, band-limited to 300-3400 Hz and saturated (a telephone line), with synthesised crackle; stepped down a fifth in gain at each of the five stitches and cut at 24.4 s in the middle of the word 'line'."
+  }
+ ],
+ "examined_not_used": [
+  {
+   "title": "The Royal Telephone",
+   "performer": "The Berge Sisters (soprano and alto with orchestra)",
+   "label": "Rainbow 1058-B, Rodeheaver Record Company, Chicago; matrix 7958",
+   "year": "1922 per archive.org metadata ('date': '1922'); the label itself carries no date",
+   "archive_id": "78_the-royal-telephone_the-berge-sisters-f-m-lehman_gbia0438756b",
+   "url": "https://archive.org/details/78_the-royal-telephone_the-berge-sisters-f-m-lehman_gbia0438756b",
+   "what_was_checked": "The item metadata (archive.org/metadata API) and the label photograph (the item's .jpg, viewed). The label shows Rainbow, 1058-B, THE ROYAL TELEPHONE, F. M. Lehman, THE BERGE SISTERS, Soprano & Alto with Orch., RODEHEAVER RECORD COMPANY, CHICAGO, and the matrix 7958 scratched in the run-out; it shows no date or year. So the 1922 date rests on archive.org's catalogue only and could not be supported from the label in this session.",
+   "why_not_used": "The audio could not be downloaded: every archive.org file download (mp3, flac) redirects to data-node hosts (dn601303.us.archive.org, dn720302.ca.archive.org) that this session's network refuses (HTTP 403 from the proxy). Only the label photograph was served. The recording is therefore not in the film and not in sources/. Had it been reachable, its PD basis would have been: a US sound recording published before 1926 (date per archive.org catalogue; label undated).",
+   "seconds_used": 0
+  },
+  {
+   "title": "Rock of Ages (Edison Mixed Quartet, 1913) and Battle Hymn of the Republic (Stanley, Stevenson, Edison Amberol 79, 1908)",
+   "urls": ["https://commons.wikimedia.org/wiki/File:EdisonMixedQuartet_RockOfAges1913.ogg", "https://commons.wikimedia.org/wiki/File:Battle_Hymn_of_the_Republic,_Frank_C._Stanley,_Elise_Stevenson.ogg"],
+   "why_not_used": "Considered as replacement voices (both US public domain recordings published before 1926 per their Commons pages). Rejected: a quartet is not one voice on a line, and a Civil War anthem sewn shut over Atlanta would make a specific political claim the scene does not make. The download of the first was also rate-limited (HTTP 429) and abandoned.",
+   "seconds_used": 0
+  }
+ ],
+ "own_work": [
+  "all picture: build/picture.py (PIL drawing, supersampled), build/stage.py",
+  "all sound: build/sound.py (struck iron, clicks, clank, stitch, twang, breath, river, wind, shimmer, hum, dial tone, reverb) and build/voice.py (formant synthesis of every called number, sung syllable and the voice on the line)",
+  "the sound score: build/sound_score.py -> sound-score.json"
+ ],
+ "sources_folder": "none: no outside audio or image is used, so there is nothing to keep in sources/"
+}

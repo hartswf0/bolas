@@ -1,0 +1,384 @@
+{
+ "measured_frames": 720,
+ "skipped_frames": 0,
+ "I1": {
+  "ok": true,
+  "events": [
+   {
+    "what": "river_runs",
+    "t": 0.0,
+    "found_at": 0.0,
+    "dt": 0.0,
+    "ok": true
+   },
+   {
+    "what": "hole1_opens",
+    "t": 2.0,
+    "found_at": 2.0,
+    "dt": 0.0,
+    "ok": true
+   },
+   {
+    "what": "stroke_1",
+    "t": 2.0,
+    "found_at": 2.0,
+    "dt": 0.0,
+    "ok": true
+   },
+   {
+    "what": "stroke_2",
+    "t": 2.6,
+    "found_at": 2.625,
+    "dt": 0.025,
+    "ok": true
+   },
+   {
+    "what": "stroke_3",
+    "t": 3.2,
+    "found_at": 3.2083,
+    "dt": 0.008,
+    "ok": true
+   },
+   {
+    "what": "stroke_4",
+    "t": 3.8,
+    "found_at": 3.8333,
+    "dt": 0.033,
+    "ok": true
+   },
+   {
+    "what": "stroke_5",
+    "t": 4.4,
+    "found_at": 4.4167,
+    "dt": 0.017,
+    "ok": true
+   },
+   {
+    "what": "stroke_6",
+    "t": 5.0,
+    "found_at": 5.0,
+    "dt": 0.0,
+    "ok": true
+   },
+   {
+    "what": "stroke_7",
+    "t": 5.6,
+    "found_at": 5.625,
+    "dt": 0.025,
+    "ok": true
+   },
+   {
+    "what": "stroke_8",
+    "t": 6.2,
+    "found_at": 6.2083,
+    "dt": 0.008,
+    "ok": true
+   },
+   {
+    "what": "stroke_9",
+    "t": 6.8,
+    "found_at": 6.8333,
+    "dt": 0.033,
+    "ok": true
+   },
+   {
+    "what": "stroke_10",
+    "t": 7.4,
+    "found_at": 7.4167,
+    "dt": 0.017,
+    "ok": true
+   },
+   {
+    "what": "stroke_11",
+    "t": 8.0,
+    "found_at": 8.0,
+    "dt": 0.0,
+    "ok": true
+   },
+   {
+    "what": "stroke_12",
+    "t": 8.6,
+    "found_at": 8.625,
+    "dt": 0.025,
+    "ok": true
+   },
+   {
+    "what": "together",
+    "t": 11.0,
+    "found_at": 11.0,
+    "dt": 0.0,
+    "ok": true
+   },
+   {
+    "what": "hole2_opens",
+    "t": 13.5,
+    "found_at": 13.5417,
+    "dt": 0.042,
+    "ok": true
+   },
+   {
+    "what": "line_down",
+    "t": 14.5,
+    "found_at": 14.5417,
+    "dt": 0.042,
+    "ok": true
+   },
+   {
+    "what": "locked",
+    "t": 15.7083,
+    "found_at": 15.7917,
+    "dt": 0.083,
+    "ok": true
+   },
+   {
+    "what": "hook_down",
+    "t": 17.5,
+    "found_at": 17.5,
+    "dt": 0.0,
+    "ok": true
+   },
+   {
+    "what": "thirteenth_rises",
+    "t": 18.0,
+    "found_at": 18.0,
+    "dt": 0.0,
+    "ok": true
+   },
+   {
+    "what": "hook_stops",
+    "t": 20.0,
+    "found_at": 20.0,
+    "dt": 0.0,
+    "ok": true
+   },
+   {
+    "what": "stitcher_reaches",
+    "t": 21.5,
+    "found_at": 21.5417,
+    "dt": 0.042,
+    "ok": true
+   },
+   {
+    "what": "stitch_1",
+    "t": 22.0,
+    "found_at": 22.0417,
+    "dt": 0.042,
+    "ok": true
+   },
+   {
+    "what": "stitch_2",
+    "t": 22.6,
+    "found_at": 22.6667,
+    "dt": 0.067,
+    "ok": true
+   },
+   {
+    "what": "stitch_3",
+    "t": 23.2,
+    "found_at": 23.25,
+    "dt": 0.05,
+    "ok": true
+   },
+   {
+    "what": "stitch_4",
+    "t": 23.8,
+    "found_at": 23.8333,
+    "dt": 0.033,
+    "ok": true
+   },
+   {
+    "what": "stitch_5",
+    "t": 24.4,
+    "found_at": 24.5,
+    "dt": 0.1,
+    "ok": true
+   },
+   {
+    "what": "line_gone",
+    "t": 25.0,
+    "found_at": 25.0,
+    "dt": 0.0,
+    "ok": true
+   },
+   {
+    "what": "all_home",
+    "t": 28.0,
+    "found_at": 28.0,
+    "dt": 0.0,
+    "ok": true
+   },
+   {
+    "what": "river_moves_on",
+    "t": 28.0,
+    "found_at": 27.9167,
+    "dt": -0.083,
+    "ok": true
+   }
+  ]
+ },
+ "I2": {
+  "together_min": 0.017030229030724375,
+  "before": 0.758955452594712,
+  "after": 0.6442066825600347,
+  "held": 0.031054141599981065,
+  "released": 0.7186268853981109,
+  "reference": {
+   "together_min": 0.00014329124854973806,
+   "before": 0.9714852934279671,
+   "after": 0.6430278614175392,
+   "held": 0.02620733831177951,
+   "released": 0.900749346790467
+  },
+  "ok": true
+ },
+ "I3": {
+  "hole1_open_after_2_6": 1.0,
+  "hole1_open_last_frame": true,
+  "hole2_absent_before_13_4": true,
+  "hole2_absent_after_24_6": true,
+  "hole2_above_hole1": true,
+  "ok": true
+ },
+ "I4": {
+  "corr_with_the_twelve": -0.2315208736146926,
+  "mean_apart": 0.8533814600363434,
+  "hook_above_it": 1.0,
+  "absent_before_17_75": true,
+  "ok": true
+ },
+ "I5": {
+  "ok": true,
+  "onsets": [
+   {
+    "what": "stroke_1",
+    "t": 2.0,
+    "onset_at": 1.991,
+    "ratio_to_local_median": 25.16,
+    "ok": true
+   },
+   {
+    "what": "stroke_2",
+    "t": 2.6,
+    "onset_at": 2.595,
+    "ratio_to_local_median": 15.69,
+    "ok": true
+   },
+   {
+    "what": "stroke_3",
+    "t": 3.2,
+    "onset_at": 3.193,
+    "ratio_to_local_median": 18.9,
+    "ok": true
+   },
+   {
+    "what": "stroke_4",
+    "t": 3.8,
+    "onset_at": 3.791,
+    "ratio_to_local_median": 13.75,
+    "ok": true
+   },
+   {
+    "what": "stroke_5",
+    "t": 4.4,
+    "onset_at": 4.394,
+    "ratio_to_local_median": 14.98,
+    "ok": true
+   },
+   {
+    "what": "stroke_6",
+    "t": 5.0,
+    "onset_at": 4.992,
+    "ratio_to_local_median": 15.04,
+    "ok": true
+   },
+   {
+    "what": "stroke_7",
+    "t": 5.6,
+    "onset_at": 5.59,
+    "ratio_to_local_median": 11.79,
+    "ok": true
+   },
+   {
+    "what": "stroke_8",
+    "t": 6.2,
+    "onset_at": 6.194,
+    "ratio_to_local_median": 16.25,
+    "ok": true
+   },
+   {
+    "what": "stroke_9",
+    "t": 6.8,
+    "onset_at": 6.792,
+    "ratio_to_local_median": 16.15,
+    "ok": true
+   },
+   {
+    "what": "stroke_10",
+    "t": 7.4,
+    "onset_at": 7.39,
+    "ratio_to_local_median": 12.9,
+    "ok": true
+   },
+   {
+    "what": "stroke_11",
+    "t": 8.0,
+    "onset_at": 7.993,
+    "ratio_to_local_median": 18.43,
+    "ok": true
+   },
+   {
+    "what": "stroke_12",
+    "t": 8.6,
+    "onset_at": 8.591,
+    "ratio_to_local_median": 19.84,
+    "ok": true
+   },
+   {
+    "what": "stitch_1",
+    "t": 22.0,
+    "onset_at": 21.995,
+    "ratio_to_local_median": 13.43,
+    "ok": true
+   },
+   {
+    "what": "stitch_2",
+    "t": 22.6,
+    "onset_at": 22.593,
+    "ratio_to_local_median": 18.46,
+    "ok": true
+   },
+   {
+    "what": "stitch_3",
+    "t": 23.2,
+    "onset_at": 23.191,
+    "ratio_to_local_median": 18.08,
+    "ok": true
+   },
+   {
+    "what": "stitch_4",
+    "t": 23.8,
+    "onset_at": 23.795,
+    "ratio_to_local_median": 15.0,
+    "ok": true
+   },
+   {
+    "what": "stitch_5",
+    "t": 24.4,
+    "onset_at": 24.393,
+    "ratio_to_local_median": 17.84,
+    "ok": true
+   }
+  ],
+  "no_thirteenth_stroke": {
+   "t": 9.2,
+   "peak_vs_median_stroke": 0.0,
+   "ratio_to_local_median": 0.0,
+   "ok": true
+  },
+  "loudness_db": {
+   "whole": -26.4,
+   "gap": -180.0
+  }
+ },
+ "all_ok": true
+}

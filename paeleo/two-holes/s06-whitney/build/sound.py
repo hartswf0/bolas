@@ -66,8 +66,8 @@ def build(path):
         if a.max() <= 0: continue
         th = np.cumsum(2 * np.pi * f / SR)
         x = np.sin(th) + (.25 * np.sin(3 * th) if i == 12 else .18 * np.sin(2 * th))
-        g = (.016 if i < 12 else .04) * a
-        base = .34 if i < 12 else .7
+        g = (.016 * (1 - .6 * Lk) if i < 12 else .04) * a          # held partials are thinner: the lock is no climax
+        base = .31 if i < 12 else .64
         M.add_stream((x * g).astype(np.float32), base + .22 * np.sin(ph[i]) * out[i])
 
     # the plucks: each soul at every rightward pass through the centre of its swing
@@ -81,10 +81,10 @@ def build(path):
     for t, i, f, o, lk in plucks:
         if i < 12:
             x = C.tone(f, 1.2, a=.003, r=.45, harm=(1.0, .35, .12))
-            M.add(t, x, .11 * o / (1 + 1.4 * lk), .34)
+            M.add(t, x, .11 * o / (1 + 3.0 * lk), .31)
         else:
             x = metal(f, 1.6, .7) * .8 + C.tone(f, 1.6, a=.003, r=.5)
-            M.add(t, x, .16 * o, .72)
+            M.add(t, x, .16 * o, .64)
 
     # the first hole rings when unity passes through it: whenever the twelve, all out and free, agree in phase
     # (|mean e^(i phase)| > 0.97). Found from the oscillator bank, not placed by hand; in this score it happens once.
@@ -105,7 +105,7 @@ def build(path):
     # the square hole: a raster hum at 64 Hz (odd harmonics) and a 2048 Hz carrier, cut a fifth at each stitch
     e2 = env_steps(tt, 13.5, STITCHES[-1], 1.0)
     hum = sum(np.sin(2 * np.pi * 64 * m * tt) / m for m in (1, 3, 5, 7, 9, 11))
-    M.add_stream((hum * .012 + np.sin(2 * np.pi * 2048 * tt) * .003) * e2, .68)
+    M.add_stream((hum * .006 + np.sin(2 * np.pi * 2048 * tt) * .002) * e2, .78)
 
     # the voice: one imposed pitch, 128 Hz, vowel-shaped, swelling on its own 0.5 Hz beat
     ev = env_steps(tt, 14.5, STITCHES[-1], .5)
@@ -115,21 +115,27 @@ def build(path):
     vo = vo / np.abs(vo).max()
     beat = .72 + .28 * np.cos(2 * np.pi * F_VOICE * (tv - SC['together_t']))
     v = np.zeros(n, np.float32); v[m] = vo * beat * ev[m]
-    M.add_stream(v * .07, .62)
+    M.add_stream(v * .032, .62)
 
     # the hook comes down (a falling glide) and stops (a clank) above the thirteenth
     m = (tt >= 17.5) & (tt < 20.0); u = (tt[m] - 17.5) / 2.5
     g = np.zeros(n, np.float32); g[m] = np.sin(2 * np.pi * np.cumsum(1100 * (330 / 1100) ** (u ** 1.35)) / SR) * (.6 + .4 * np.sin(2 * np.pi * 11 * tt[m])) * np.minimum(1, u / .1)
-    M.add_stream(g * .010, .7)
-    M.add(20.0, metal(196, 1.8, .6), .22, .7); M.add(20.0, C.noise(.04, rng, r=.01), .12, .7)
+    M.add_stream(g * .010, .64)
+    M.add(20.0, metal(196, 1.8, .6), .22, .64); M.add(20.0, C.noise(.04, rng, r=.01), .12, .64)
 
+    # the refusal travels to the Stitcher (20.5-21.4 s): the thirteenth's own pitch glides up to the first stitch's
+    # pitch (409.6 -> 1280 Hz) while a red pulse runs from the thirteenth up the hook's line to the Stitcher's needle
+    m = (tt >= 20.5) & (tt < 21.45); u = (tt[m] - 20.5) / .95
+    g = np.zeros(n, np.float32); g[m] = np.sin(2 * np.pi * np.cumsum(409.6 * (1280 / 409.6) ** np.clip(u, 0, 1)) / SR) * np.sin(np.pi * np.clip(u, 0, 1)) ** .7
+    gp = np.zeros(n, np.float32); gp[m] = .72 + .22 * u
+    a_, b_ = pan_gains(gp); M.L += g * .03 * a_; M.R += g * .03 * b_
     # the Stitcher reaches (a rising glide) and stitches: a needle click and a falling series 1280..256 Hz
     m = (tt >= 21.5) & (tt < 22.0); u = (tt[m] - 21.5) / .5
     g = np.zeros(n, np.float32); g[m] = np.sin(2 * np.pi * np.cumsum(300 * 4 ** u) / SR) * np.sin(np.pi * u)
-    M.add_stream(g * .012, .85)
+    M.add_stream(g * .012, .94)
     for k, s in enumerate(STITCHES):
-        M.add(s, C.noise(.03, rng, r=.006), .7, .74)
-        M.add(s, C.tone(128 * (10 - 2 * k), .9, a=.001, r=.28, harm=(1.0, .5, .2)), .22, .74)
+        M.add(s, C.noise(.03, rng, r=.006), .7, .8)
+        M.add(s, C.tone(128 * (10 - 2 * k), .9, a=.001, r=.28, harm=(1.0, .5, .2)), .22, .8)
 
     # the line goes slack and falls; it lands
     m = (tt >= 24.4) & (tt < 25.0); u = (tt[m] - 24.4) / .6
@@ -141,7 +147,7 @@ def build(path):
     # home: each soul lands in its car with a low pluck an octave and a half under its own pitch
     for i in range(13):
         k = np.nonzero((out[i][:-1] > 0) & (out[i][1:] == 0) & (tt[1:] > 25))[0]
-        if len(k): M.add(k[0] / SR, C.tone(PITCH * F_OWN[i] / 3, .8, a=.004, r=.3), .10, .34 if i < 12 else .72)
+        if len(k): M.add(k[0] / SR, C.tone(PITCH * F_OWN[i] / 3, .8, a=.004, r=.3), .10, .31 if i < 12 else .64)
 
     st = np.stack([M.L, M.R], 1)
     C.write_wav(path, st)

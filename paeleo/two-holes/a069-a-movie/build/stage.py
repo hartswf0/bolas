@@ -12,17 +12,17 @@ W, H = 960, 540
 ROAD_Y = 0.865                     # centre of the film strip that plays the river
 CAR_W, CAR_H = 0.060, 0.095        # one frame of the strip = one car
 HILL_TOP, HILL_BASE = 0.66, 0.80
-SAW = dict(x=0.095, w=0.074, top=0.22, base=0.79)
-TOWER = dict(x=0.445, w=0.062, top=0.60, base=0.79)
+SAW = dict(x=0.095, w=0.130, top=0.22, base=0.79)
+TOWER = dict(x=0.445, w=0.100, top=0.60, base=0.79)
 STITCHER = dict(x=0.885, w=0.074, top=0.30, base=0.79, reach_top=0.155)
 HOLE1 = dict(cx=0.40, cy=0.225, rx=0.145, ry=0.085)
 HOLE2 = dict(cx=0.70, cy=0.100, hx=0.043, hy=0.0765)     # square in pixels: 41 x 41 half-sides
 LINE_X = HOLE2['cx']
-STATIONS = [(0.23 + 0.034 * i, 0.405 + 0.085 * (i % 2) + 0.015 * math.sin(math.pi * i / 11)) for i in range(12)]
+STATIONS = [(0.23 + 0.034 * i, 0.405 + 0.100 * (i % 2) + 0.012 * math.sin(math.pi * i / 11)) for i in range(12)]
 THIRTEENTH = (0.70, 0.615)
-SOUL_W, SOUL_H = 0.024, 0.074
+SOUL_W, SOUL_H = 0.030, 0.095
 SWAY = 0.017
-HOOK_W, HOOK_H = 0.030, 0.062
+HOOK_W, HOOK_H = 0.040, 0.120
 HOOK_BOTTOM_FULL = THIRTEENTH[1] - SOUL_H / 2 - 0.035          # where the hook stops: above the thirteenth
 LINE_REACH = 0.40                                               # how far the bare line comes down before the hook
 

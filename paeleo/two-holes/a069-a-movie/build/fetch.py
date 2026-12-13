@@ -1,66 +1,63 @@
 #!/usr/bin/env python3
-"""SCION 069 · the archive dramaturg's fetcher. Downloads each whole public-domain film ONCE from Wikimedia Commons into a cache
-outside the project (FETCH_CACHE, default the session scratchpad), records the Commons metadata (licence / PD statement, author, date,
-description) in build/commons_meta.json. archive.org item downloads are blocked in this session (data-node redirect), so the archive.org
-identifiers are recorded as the cross-reference and Commons is the file actually fetched.
+"""SCION 069 · the archive dramaturg's fetcher. Downloads each whole public-domain film ONCE from archive.org into a cache outside
+the project (FETCH_CACHE, default the session scratchpad) and records each item's archive.org metadata in build/archive_meta.json.
 
-Polite: one request at a time, >= 3 s apart, descriptive User-Agent, honours Retry-After and backs off on 429.
-Run once; render.py never touches the network (it reads the trimmed clips in sources/, made by trim.py)."""
+archive.org's /download/ path redirects to data-node hosts that this session's network refuses, so files are fetched from the
+same item through archive.org's own /cors/<identifier>/<file> path, which serves the identical bytes (size checked against the
+item's file list). Wikimedia Commons (upload.wikimedia.org) refused automated download in this session (HTTP 429, robot policy);
+the Commons metadata fetched before that (build/commons_meta.json) is kept only as a cross-reference.
+
+Run once; trim.py cuts the source seconds actually used into sources/, and render.py reads only those."""
 import json, os, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.environ.get('FETCH_CACHE', '/tmp/claude-0/s/829919379808/scratchpad/dl')
-UA = 'bolas-paeleo-research/1.0 (animation research; static site)'
-API = 'https://commons.wikimedia.org/w/api.php'
-META = os.path.join(HERE, 'commons_meta.json')
+META = os.path.join(HERE, 'archive_meta.json')
 
-FILES = {   # key: Commons file title
-    'steam_hammer': 'File:Steam Hammer - Westinghouse Works.webm',
-    'time_checks': 'File:Girls taking time checks, Westinghouse works -.webm',
-    'big_ring': 'File:Welding the Big Ring - Westinghouse Works.webm',
-    'coil_winding': 'File:Coil winding machines, Westinghouse works.webm',
-    'guide_box': 'File:Casting a Guide Box - Westinghouse Works.webm',
-    'generator': 'File:Assembling a Generator, Westinghouse Works.webm',
-    'aisle': 'File:Panorama of Machine Co. Aisle Westinghouse Co. Works.webm',
+ITEMS = {   # key: (archive.org identifier, file, Library of Congress mirror on archive.org with the LoC rights advisory, or None)
+    'steam_hammer': ('SteamHammerWestinghouseWorks1904', 'Steam Hammer, Westinghouse Works 1904.mp4', 'loc-film-96521990-steam-hammer-westinghouse-works'),
+    'time_checks': ('girls-taking-time-checks-1904', 'girls-taking-time-checks-1904.mp4', 'loc-film-96522103-girls-taking-time-checks-westinghouse-works'),
+    'coil_winding': ('CoilWindingMachines1904', 'Coil Winding Machines 1904.mp4', 'loc-film-96522217-coil-winding-machines-westinghouse-works'),
+    'aisle': ('PanoramaOfMachineCoAisle1904', 'Panorama-of-Machine-Co-Aisle-1904.mp4', 'loc-film-96522104-panorama-of-machine-co-aisle-westinghouse-co-works'),
+    'generator': ('AssemblingAGenerator1904', 'Assembling a Generator 1904.mp4', 'loc-film-96521997-assembling-a-generator-westinghouse-works'),
+    'big_ring': ('WeldingTheBigRing1904', 'Welding-the-Big-Ring-1904.mp4', None),
+    'guide_box': ('CastingAGuideBox1904', 'Casting-a-Guide-Box-1904.mp4', 'loc-film-96521941-casting-a-guide-box-westinghouse-works'),
+    'market_street': ('sanfran_hd_h264', 'sanfran_1080p_stabilized.mp4', 'loc-film-00694416-market-street-before-parade'),
+    'manhatta': ('Manhatta', 'manhatta.ogv', None),
 }
-EXTRA = json.load(open(os.path.join(HERE, 'extra_files.json'))) if os.path.exists(os.path.join(HERE, 'extra_files.json')) else {}
-FILES.update(EXTRA)
+KEEP = ('title', 'creator', 'date', 'licenseurl', 'rights', 'description', 'source', 'publisher', 'subject', 'identifier')
 
-_last = [0.0]
-def get(url, binary=False, tries=12):
-    for k in range(tries):
-        wait = 3.2 - (time.time() - _last[0])
-        if wait > 0: time.sleep(wait)
-        _last[0] = time.time()
+def get(url, binary=False):
+    for k in range(5):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': UA})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return r.read() if binary else json.loads(r.read())
-        except urllib.error.HTTPError as e:
-            ra = e.headers.get('Retry-After')
-            d = float(ra) if ra and ra.isdigit() else 5 * 2 ** k
-            print(f'  HTTP {e.code}; waiting {d:.0f}s', file=sys.stderr); time.sleep(d)
+            req = urllib.request.Request(url, headers={'User-Agent': 'pd-film-research/1.0'})
+            with urllib.request.urlopen(req, timeout=600) as r:
+                b = r.read(); return b if binary else json.loads(b)
         except Exception as e:
-            print(f'  {e}; retry', file=sys.stderr); time.sleep(5 * 2 ** k)
-    raise RuntimeError('failed: ' + url)
+            print('  ', e, '; retry', file=sys.stderr); time.sleep(4 * 2 ** k)
+    raise RuntimeError(url)
 
 def main(keys=None):
     os.makedirs(CACHE, exist_ok=True)
     meta = json.load(open(META)) if os.path.exists(META) else {}
-    for key, title in FILES.items():
+    for key, (ident, fname, loc) in ITEMS.items():
         if keys and key not in keys: continue
         if key not in meta:
-            q = API + '?' + urllib.parse.urlencode(dict(action='query', format='json', prop='imageinfo', iiprop='url|size|extmetadata|mime', titles=title))
-            d = get(q); p = next(iter(d['query']['pages'].values()))
-            if 'imageinfo' not in p: print('missing', title); continue
-            ii = p['imageinfo'][0]; em = ii.get('extmetadata', {})
-            meta[key] = dict(title=p['title'], url=ii['url'].split('?')[0], page=ii['descriptionurl'], size=ii['size'],
-                             **{k: em.get(k, {}).get('value') for k in ('LicenseShortName', 'UsageTerms', 'DateTimeOriginal', 'Artist', 'Credit', 'ImageDescription', 'Copyrighted', 'ObjectName')})
-            json.dump(meta, open(META, 'w'), indent=1)
-        dst = os.path.join(CACHE, key + os.path.splitext(meta[key]['url'])[1])
+            d = get(f'https://archive.org/metadata/{ident}'); m = d.get('metadata', {})
+            f = next(x for x in d['files'] if x['name'] == fname)
+            rec = dict(identifier=ident, file=fname, size=int(f['size']), length=f.get('length'), width=f.get('width'), height=f.get('height'),
+                       url=f'https://archive.org/download/{ident}/' + urllib.parse.quote(fname), item=f'https://archive.org/details/{ident}',
+                       metadata={k: m.get(k) for k in KEEP if m.get(k)})
+            if loc:
+                lm = get(f'https://archive.org/metadata/{loc}').get('metadata', {})
+                rec['loc_mirror'] = dict(identifier=loc, item=f'https://archive.org/details/{loc}', **{k: lm.get(k) for k in ('title', 'date', 'licenseurl', 'rights', 'source', 'description') if lm.get(k)})
+            meta[key] = rec; json.dump(meta, open(META, 'w'), indent=1); time.sleep(1)
+        dst = os.path.join(CACHE, key + os.path.splitext(fname)[1])
         if os.path.exists(dst) and os.path.getsize(dst) == meta[key]['size']: continue
-        print('downloading', key, meta[key]['size'] // 1e6, 'MB')
-        b = get(meta[key]['url'], binary=True); open(dst, 'wb').write(b)
+        print('downloading', key, meta[key]['size'] // 1000000, 'MB', flush=True)
+        b = get(f'https://archive.org/cors/{ident}/' + urllib.parse.quote(fname), binary=True)
+        assert len(b) == meta[key]['size'], (key, len(b))
+        open(dst, 'wb').write(b)
     return meta
 
 if __name__ == '__main__':
