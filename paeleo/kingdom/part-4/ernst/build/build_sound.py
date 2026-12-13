@@ -98,7 +98,8 @@ def main():
     def blows(t0, a, b, period=1.0, g=.35, p=.2):
         """the press at work, off screen or on: a blow every period s, a chirp after each as the bulb goes up"""
         for tk in np.arange(a, b, period):
-            put(t0 + tk, scene_sound.blow(rng), g, p); put(t0 + tk + .12, scene_sound.chirp(), g * .12, p + .2)
+            dk = float(duck[min(len(duck) - 1, int((t0 + tk) * SR))])          # under a line: further off
+            put(t0 + tk, scene_sound.blow(rng), g * dk, p); put(t0 + tk + .12, scene_sound.chirp(), g * .12 * dk, p + .2)
 
     for sh in shots:
         t0, d, name = sh['t0'], sh['d'], sh['shot']; cue = {c['k']: c for c in sh['cues']}
@@ -110,7 +111,7 @@ def main():
             bed(t0, fadebed(LM.congregation(d, 82.4 if name == 'card4' else 73.4)), .25, ducked=False)
         if name in ('building', 'road', 'machine', 'aftermath', 'thirteen'):
             x = LM.river(d, rng, .7 if name != 'thirteen' else .4)
-            bed(t0, fadebed(x), .35, ducked=False)
+            bed(t0, fadebed(x), .35, ducked=True)
         if name == 'building':
             # each year is struck by the numbering head as the counter turns over; rivets between
             y = cue['years']; ny = 5
