@@ -30,7 +30,7 @@ for l in narr.splitlines():
     if m: lines.append(f'<tr><td class="t">{float(m[1]):.0f}s</td><td class="who">{e(m[2].title())}</td><td>{e(m[3])}</td></tr>')
     elif not l.strip(): lines.append('<tr class="gap"><td colspan="3"></td></tr>')
 stills = sorted(os.path.basename(p) for p in glob.glob(os.path.join(pilot, 'stills/still_*.jpg')))
-pick = [s for s in stills if any(k in s for k in ('dawn_16', 'machines_21', 'premise_17', 'rites_12', 'scene_11', 'scene_20.8', 'thirteen_08', 'scar_06', 'interlude_10'))]
+pick = [stills[round(i * (len(stills) - 1) / 8)] for i in range(9)] if len(stills) >= 9 else stills
 recall = sp.get('per_speaker') or sp.get('speakers') or {}
 def rc(v): return v.get('recall', v) if isinstance(v, dict) else v
 NAMES = {'V': 'Vulture', 'E': 'Eelman', 'D': 'Dogmatizer', 'N': 'Narrator'}
