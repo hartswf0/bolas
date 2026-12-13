@@ -70,7 +70,7 @@ FILMS = {   # key: (archive id, file, title, year, place as labelled, rights, st
     'market_1903': ('loc-film-00694416-market-street-before-parade', '00045689.mp4', 'Market Street before parade', 1903,
                     'Market Street, San Francisco', 'Public domain: American film first published before 1926; LoC: no known restrictions. archive.org licence: Public Domain Mark 1.0', 20.0, 30.0),
 }
-COPY_PLATES = ['sky_day', 'sky_dawn', 'sky_night', 'ground', 'vulture', 'eel_conger', 'shade_02', 'dore_mariner_lonely']
+COPY_PLATES = ['sky_day', 'sky_dawn', 'ground', 'vulture', 'eel_conger', 'shade_02']
 COPY_SOUND = ['john-henry_002-036.m4a', 'georgia-railroad_018-066.m4a']
 
 

@@ -126,7 +126,8 @@ def vpose(shot, t):
         u = (t - a) / .32
         if u >= .5: flips += 1
         if 0 <= u <= 1: sx = min(sx, max(.14, abs(math.cos(math.pi * u))))
-    nod = -10.0 * e * math.sin(t * 4.6) - 1.6 * math.sin(t * .7) + count
+    ol = env_smooth(shot, 'E', t, .4)                 # Part V: it listens, its head following the Eelman's voice
+    nod = -10.0 * e * math.sin(t * 4.6) - 1.6 * math.sin(t * .7) + count + 7.0 * ol * math.sin(t * 2.7)
     return dict(e=e, gape=int(round(min(16.0, 20 * e) / 2)) * 2, nod=nod, pitch=pitch, flip=flips % 2 == 1, sx=sx,
                 shrug=shrug, lean=-3.5 * es)
 
@@ -171,8 +172,9 @@ def eelman(P, shot, t, x, y, length, wire_top=0, shadow=None, rec=True):
     c = K.eelman_mouth(length, lvl, flip)
     if sx < .995: c = F.squash(c, sx, 1)
     x = x - (-1 if flip else 1) * .05 * length * es                       # leans in toward the Vulture to argue
-    ang = 2.4 * math.sin(t * 1.3) + 7.0 * e * math.sin(t * 13.0) + (-1 if flip else 1) * 4.0 * es
-    bob = 3.0 * e * math.sin(t * 17.0) + 1.8 * math.sin(t * .9)
+    ov = env_smooth(shot, 'V', t, .4)                 # Part V: it listens too, swaying on its wires as the Vulture speaks
+    ang = 2.4 * math.sin(t * 1.3) + 7.0 * e * math.sin(t * 13.0) + (-1 if flip else 1) * 4.0 * es + 4.0 * ov * math.sin(t * 2.2)
+    bob = 3.0 * e * math.sin(t * 17.0) + 1.8 * math.sin(t * .9) + 2.5 * ov * math.sin(t * 1.7)
     for dx in (-length * .12, length * .16):
         ax = x + dx * math.cos(math.radians(ang)); ay = y + bob - dx * math.sin(math.radians(ang))
         ink(P, E.polyline([(x + dx * 1.3, wire_top), (ax, ay)], max(.9, length / 330)), .85)

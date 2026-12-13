@@ -341,7 +341,7 @@ def metal_man(height=120, k=0):
         d.polygon([(cx + sg * h * .02, h * .52), (cx + sg * h * .10, h * .52), (cx + sg * h * .09, h * .95), (cx + sg * h * .035, h * .95)], 255)
     d.rectangle([cx - h * .012, h * .95, cx + h * .012, h * 1.12], 255)                         # the stake
     M = _arr(im)
-    ink = np.maximum(_hatch(M.shape, .55, 0, 2.6 * s) * M, .62 * M)
+    ink = np.maximum(_hatch(M.shape, .75, 0, 2.6 * s) * M, .8 * M)
     ink = np.maximum(ink, _edge(M, s))
     for y in (h * .30, h * .50, h * .72):                                                       # rivets
         for x in (cx - h * .07, cx + h * .07):

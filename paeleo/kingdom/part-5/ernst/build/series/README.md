@@ -42,9 +42,9 @@ These are the parts of the Part III pilot that every later part of *The Mechanic
 
 ## What stays fixed across the parts
 
-- **The double act and its voices:**
-  - the Meteorite Vulture: `am_santa`, speed 0.86, dry, panned left (until pilot round 1 it was `am_onyx`, which is Pugg's voice in the Sixth Sally: do not use it);
-  - the Eelman: `am_puck`, speed 1.06, `tin`, panned right.
+- **The double act and its voices** (recast in Part V after measuring them, see below):
+  - the Meteorite Vulture: `am_adam`, speed 0.84, `shift: -2` (played two semitones lower and 12 % slower), dry, panned left. Part III's `am_santa` failed the casting rule on these lines; `am_onyx` is Pugg in the Sixth Sally: do not use it;
+  - the Eelman: `am_puck`, speed 1.18, `shift: 1`, `tin`, panned right.
   - Check that the words a part leans on come back from the recogniser (in Part III: "thirteen", "Sky Saw", "sewn", "soul"); reword ("It was sewn shut", "a soul in it") rather than accept a miss.
 - **Their figures** live in `../lib/kit.py` and `../lib/shots.py`:
   - **The Vulture** is cut from Yarrell's Egyptian Vulture (1843). It sits on a drawn pole. It acts (`shots.vpose`): its bill opens on its voice (the lower mandible is cut from the plate, `kit.vulture_parts`), its head nods, pitches and turns (mirrored through edge-on) on the key lines, it breathes, shrugs and leans to speak, and between close setups it hops to the other pole.
@@ -69,3 +69,21 @@ These are the parts of the Part III pilot that every later part of *The Mechanic
   - Short marker phrases may be quoted, with credit on the end card.
 - **Places:** archive film is always labelled with its own place and year, and no Kingdom heading or year is printed over it. Nothing outside may pass as Druid Hill (DeKalb County, Georgia; not Atlanta).
 - **Held scenes:** a held scene's frames are measured only by its own tool (for PAE-10, the Meter in `paeleo/two-holes/tools/common.py`), on the frames it was given. Nothing else is laid under its sound.
+
+
+## What Part V added (Kingdom V · The Stoves)
+
+| file | what it gives | call |
+|---|---|---|
+| `pitch.py` | **The casting gate** (Part IV's carried rule 1). YIN F0 per 512-sample hop; per-speaker median F0, its interquartile range and words per second; the gate: the Vulture lower, no wider, and the Eelman ≥ 1.3× as quick. Measure it on lines cut from the final film (`build/speech.py`). | `yin(x, sr)`, `voice_stats(chunks, sr, n_words, seconds)`, `casting(stats)` |
+| `voice.py` | `shift` in a CAST member: a voice lowered (or raised) in semitones by rational resampling, pitch and pace together. Effects `stove` (a voice out of an iron box: 1.9 ms comb, hollow 380–900 Hz body) and `radio` (300–3400 Hz, soft clip, faint hiss: the series' own generic news voice). `num_words` now reads thousands ("Five Thousand"). | `CAST['V'] = {voice, speed, shift: -2, fx}` |
+| `leitmotif.py` | **True-peak limiting**: `true_peak(x)` (BS.1770 annex 2, 4× oversampled) and `limit_tp(x, ceiling_db)` (look-ahead limiter on the oversampled envelope). Part III's sample-peak limiter left +0.7 dBTP; Part V mixes to −17 LUFS at a −2 dBTP ceiling so the AAC stays under −1 dBTP. **The stoves' instruments**: `draught_chord` (noise blown across tuned stovepipes; no onsets), `iron_clank` (an iron thing set down), `glass` (a christening bottle), `projector_run` (motor hum and an 18 fps shutter). | `limit_tp(mix, -2.0)`, `draught_chord(d, root, notes)` |
+| `card.py` | Long part names (VI · THE BATTLE OF DRUID HILL) set smaller so they stay on the plate. | |
+| `../lib/kit5.py` | Part V's hybrids: the **stoves** (Perry & Co.'s 1868 catalogue, each with a Lavater head in its door and a flame whose AREA is its strength, Doré's Fiery Furnace inside), the **pump** (Ganot's beam engine with its beam rocking), the **Blowout Preventer** (Ganot's press + drawn reliquary, spool, rams, gauge), the **driver of car 7** (Ganot's workman), the **eelMobile** (drawn coachwork with the Conger's head as its nose), the **Bateman 5000** (Ganot's projector). | `stove(i, h)`, `fire(w, h, strength, t)`, `engine_parts(h)`, `press(h)`, `driver(h)`, `eelmobile(L)`, `projector(h)` |
+| `../lib/world.py` | **Hand-laid washes**: `to_rgb5(P, night, inks, glow)` prints one ink on one paper, then colours it where a mask says: `rust` (iron), `verd` (the Vulture's grey-green cast), `blue` (the eelMobile's band), `fire` (vermilion, only fire, printed bright over the paper); `glow` lightens the faces when the fires flare. `hill5(kind)`: the hill of the stoves (Doré's plain above its signatures, tilted up the hill). | `to_rgb5(P, .3, inks, glow)` |
+| `../lib/act.py` | The double act, moved out of `shots.py` so a part's shots can import it. Part V: every paste of the Vulture is recorded in `MASK['verd']` (so it is printed grey-green), the Eelman's in `MASK['steel']`; both listeners move with the other's voice (the Vulture's head follows the Eelman, the Eelman sways on its wires) so two-shots pass the listener rule. | `vulture(...)`, `eelman(...)`, `close(...)`, `cuts(shot)`, `cam_at(shot, t)` |
+
+**What a later part should know.**
+- **The stoves exist from 2008 on**, twelve in a row on the hill (`lib/stage.py`), stove 7 (index 6) hand-fed by the driver of car 7 and still burning; the other eleven dark since 2010; the black ground spreading at the lower right; the Blowout Preventer standing in the line with the Vulture perched on its crown; 55 furnaces by 2013 (`shots.FURN`).
+- **Chorus voices**: a crowd that speaks only numbers is gated as one speaker scored on all its words (`one` is on the stop list); each member keeps its own Kokoro voice (`script.json` S1–S12, F55).
+- **Bed loudness**: `build_sound.py` now measures the loudest 400 ms of bed with `uniform_filter1d` (Part III's `np.convolve` took minutes).

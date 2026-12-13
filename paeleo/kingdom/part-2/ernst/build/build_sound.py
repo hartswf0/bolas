@@ -155,7 +155,7 @@ def main():
             bed(t0, fadebed(LM.filt(LM.river(d, rng, .7), 'lowpass', 1500)) * (1 - .6 * h), .18)
             # the mason at work while the wall rises: a trowel tapping each stone home
             for tk in np.arange(r0 + .2, r1 - .2, .38):
-                put(t0 + tk, LM.needle_tick(rng, .05) * 1.5 + LM.derrick_thump(180.0, .08) * .3, .3, rng.uniform(-.5, .5))
+                put(t0 + tk, LM.needle_tick(rng, .08) * 1.5 + LM.derrick_thump(180.0, .08)[:int(.08 * SR)] * .3, .3, rng.uniform(-.5, .5))
             # the vultures take their poles: one clank for each, cast iron on iron
             o0, o1 = cue['others']['at'], cue['others']['to']
             for k, tk in enumerate(np.linspace(o0 + .3, o1 - .3, 4)):

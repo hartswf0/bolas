@@ -87,7 +87,7 @@ def card(numeral, name, date, sub, t, d, paper=(241, 233, 214)):
     emb = Image.new('L', (W, H), 0); de = ImageDraw.Draw(emb)
     emblem(de, W / 2, my0 + 2, 66, col=255, w=3)
     dt.text((W / 2, my0 + 118), numeral, font=font('serif_b', 54), fill=255, anchor='mm')
-    dt.text((W / 2, my0 + 186), name, font=font('serif_b', 46 if len(name) < 20 else 38), fill=255, anchor='mm')
+    dt.text((W / 2, my0 + 186), name, font=font('serif_b', 46 if len(name) < 20 else (38 if len(name) < 22 else 31)), fill=255, anchor='mm')
     dt.text((W / 2, my0 + 244), date, font=font('serif_b', 32), fill=255, anchor='mm')
     dt.line([(W / 2 - 90, my0 + 276), (W / 2 + 90, my0 + 276)], fill=255, width=3)
     dt.text((W / 2, my0 + 308), sub, font=font('serif', 19), fill=255, anchor='mm')

@@ -235,7 +235,7 @@ def stoves(shot, t):
     if cam == 'Erow': A.eelman(P, shot, t, 640, 120, 380)
     elif cam == 'Epump': A.eelman(P, shot, t, 300, 92, 300)
     else:
-        A.vulture(P, shot, t, 900, 532, 190); A.eelman(P, shot, t, 640, 92, 250)
+        A.vulture(P, shot, t, 868, 532, 180); A.eelman(P, shot, t, 640, 92, 250)
     counter(P, n)
     return finish(P, inks, glow, 0.0)
 
@@ -293,7 +293,7 @@ def road_scene(shot, t, P, inks, glow, cars=True):
     if cars:
         for k in range(9):                                # the Mechanical River, nose to tail, barely moving
             i = (k + 3) % 13
-            cx = -60 + k * 118 + 4 * t if i != 6 else 560
+            cx = -60 + k * 118 + 4 * t
             c = KI.car(i, 96)
             F.paste(P, c, cx, 478 + .6 * math.sin(t * 2.1 + i))
             if i == 6:                                    # car 7: its lamp on the roof
@@ -326,7 +326,8 @@ def driver(shot, t):
     if cam == 'climb':
         P = np.ones((H, W), np.float32); road_scene(shot, t, P, inks, glow)
         a, b = cue(shot, 'climb'); u = ease((t - a) / max(.1, b - a))
-        x = 560 + (330 - 560) * u; y = 470 + (240 - 470) * u; h = 120 + (60 - 120) * u
+        x7 = -60 + 3 * 118 + 4 * a + 30                    # car 7 (the river's fourth car) where it stood when he got out
+        x = x7 + (290 - x7) * u; y = 492 + (215 - 492) * u; h = 110 + (46 - 110) * u
         c = K.driver(int(h), True)
         F.paste(P, c, x, y + 2 * math.sin(t * 9))
         hx = x - c.anchor[0] + c.hands[0]; hy = y - c.anchor[1] + c.hands[1]
@@ -351,7 +352,7 @@ def driver(shot, t):
             u = ease((t - stk + .6) / .6); px, py = hx + (dx - hx) * u, hy + (dy - hy) * u - 30 * math.sin(math.pi * u)
             ink(P, E.polyline([(px - 30, py + 6), (px + 30, py - 6)], 7))
         if cam == 'Efeed': A.eelman(P, shot, t, 790, 110, 330)
-        else: A.vulture(P, shot, t, 880, 540, 230)
+        else: A.vulture(P, shot, t, 850, 540, 230)
     glow = SN.ndimage.gaussian_filter(glow, 2.5)
     return finish(P, inks, glow, .25)
 
@@ -380,7 +381,7 @@ def y2010(shot, t):
     if cam == 'news':
         eelmobile(P, inks, 760, 520, 330, t, lit=.8, glow=glow)
     if cam == 'prev':
-        A.vulture(P, shot, t, 900, 532, 190); A.eelman(P, shot, t, 640, 92, 250)
+        A.vulture(P, shot, t, 868, 532, 180); A.eelman(P, shot, t, 640, 92, 250)
     tag(P, '2010')
     return finish(P, inks, glow, .3)
 
@@ -407,25 +408,26 @@ def aftermath(shot, t):
     P, inks, glow, _ = SN.paint(after_state(shot, t))
     if cam == 'seep':
         P, inks, glow = zoom(P, inks, glow, S.SEEP['x'] - 40, S.SEEP['y'] - 60, 1.6)
-        A.vulture(P, shot, t, 150, 540, 300)
+        A.vulture(P, shot, t, 140, 540, 300)
         return finish(P, inks, glow, .4)
     if cam == 'count':
         ca = cue(shot, 'count')[0]
         for i in range(12):
             if t < ca + i * .55: break
             x, y, h = S.stove_pos(i)
-            m = text_mask(str(i + 1), x, y - h - 12 / S.Z[i] - 6, int(22 / S.Z[i] ** .5) + (8 if i == S.HAND else 0))
+            m = text_mask(str(i + 1), x, y - h - 14, int(34 / S.Z[i] ** .5) + (10 if i == S.HAND else 0))
             if i == S.HAND: inks['fire'] = np.maximum(inks['fire'], m); ink(P, m)
-            else: ink(P, m, .45)
+            else: ink(P, m, .55)
     if cam == 'Edark': A.eelman(P, shot, t, 620, 92, 330)
     elif cam in ('dark', 'count'):
-        A.vulture(P, shot, t, 900, 532, 190); A.eelman(P, shot, t, 640, 92, 250)
+        px, py = SN.preventer_top()                  # the Vulture perched on the preventer's crown, a witness
+        A.vulture(P, shot, t, px, py, 150, pole_on=False); A.eelman(P, shot, t, 640, 92, 250)
     return finish(P, inks, glow, .4)
 
 
 # ------------------------------------------------------------------ the Bateman 5000
-SCREEN = (690, 250, 300)          # the oval's centre and width on the hill
-CLIPS = [('marines_1898', 0.0, 'Marines of the U.S. cruiser Brooklyn · 1898', 2.0),
+SCREEN = (680, 250, 400)          # the screen's centre and width on the hill
+CLIPS = [('marines_1898', 0.0, 'Parade of Marines, U.S. cruiser Brooklyn · 1898', 2.0),
          ('gundrill_1900', 6.6, 'Naval Training School, Newport, Rhode Island · 1900', 3.0),
          ('market_1903', 13.2, 'Market Street, San Francisco, before a parade · 1903', 4.0)]
 
@@ -460,19 +462,24 @@ def bateman(shot, t):
     gantry(P, 190, 520, 250)
     pc = K.projector(230); F.paste(P, pc, 190, 262)
     lx, ly = 190 - pc.anchor[0] + pc.lens[0], 262 - pc.anchor[1] + pc.lens[1]
-    sx, sy, sw = SCREEN; so = K.screen_oval(sw)
-    for dx in (-sw * .3, sw * .3): ink(P, E.polyline([(sx + dx, sy + so.h * .45), (sx + dx, 520)], 4))
-    a = F.paste(P, so, sx, sy)
+    sx, sy, sw = SCREEN; sh_ = int(sw * .75); x0, y0 = int(sx - sw / 2), int(sy - sh_ / 2)
+    for dx in (-sw * .38, sw * .38):                  # the screen's steel legs and frame (own drawing)
+        ink(P, E.polyline([(sx + dx, sy), (sx + dx * 1.15, 522)], 5))
+        ink(P, E.polyline([(sx + dx, sy + sh_ * .3), (sx + dx * .2, 522)], 1.6))
+    P[y0:y0 + sh_, x0:x0 + sw] = .93
+    ink(P, ((np.abs(XX - x0) < 3) | (np.abs(XX - (x0 + sw)) < 3)) * (YY >= y0 - 3) * (YY <= y0 + sh_ + 3))
+    ink(P, ((np.abs(YY - y0) < 3) | (np.abs(YY - (y0 + sh_)) < 3)) * (XX >= x0 - 3) * (XX <= x0 + sw + 3))
+    for k in range(1, 6):
+        xr = x0 + sw * k / 6; ink(P, E.polyline([(xr, y0 - 3), (xr - 6, y0 - 14), (xr + 6, y0 - 14), (xr, y0 - 3)], 1.2))
+    so = None
     if t >= fa:
         g, _ = clip_at(t - fa)
-        im = np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((so.w, so.h), Image.LANCZOS), np.float32) / 255
-        y0, x0 = int(round(sy - so.anchor[1])), int(round(sx - so.anchor[0]))
-        reg = P[y0:y0 + so.h, x0:x0 + so.w]; m = so.alpha[:reg.shape[0], :reg.shape[1]]
-        reg[:] = reg * (1 - m) + (.15 + .85 * im[:reg.shape[0], :reg.shape[1]]) * m
+        im = np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((sw - 8, sh_ - 8), Image.LANCZOS), np.float32) / 255
+        P[y0 + 4:y0 + sh_ - 4, x0 + 4:x0 + sw - 4] = .1 + .85 * im
     # the beam of light from the lens to the oval
     d = np.hypot(sx - lx, sy - ly); ux, uy = (sx - lx) / d, (sy - ly) / d
     along = (XX - lx) * ux + (YY - ly) * uy; across = np.abs(-(XX - lx) * uy + (YY - ly) * ux)
-    beam = ((along > 0) & (along < d) & (across < 4 + along / d * so.h * .45)).astype(np.float32) * (.35 + .1 * math.sin(t * 37))
+    beam = ((along > 0) & (along < d) & (across < 4 + along / d * sh_ * .45)).astype(np.float32) * (.35 + .1 * math.sin(t * 37))
     glow[:] = np.maximum(glow, beam * .5)
     A.eelman(P, shot, t, 520, 80, 260)
     tag(P, '2012')
@@ -503,12 +510,12 @@ def screen_page(tf, t, shot):
 # ------------------------------------------------------------------ 55 Furnaces (2013)
 FURN = []
 _r = np.random.default_rng(55)
-for k in range(43):                                  # where furnaces 13..55 stand: rows up the hill, behind the stoves
-    row = k // 11; j = k % 11
-    z = 2.6 + row * .55
-    x = S.VAN[0] + (90 + j * 70 - S.VAN[0]) * .9 / z * 2.2 + _r.uniform(-8, 8)
-    y = 236 + (446 - 236) / z + _r.uniform(-3, 3)
-    FURN.append((x, y, 150 / z))
+for k in range(43):                                  # where furnaces 13..55 stand: rows up the hill, behind the row
+    row = k % 4; j = k // 4
+    y = 262 + row * 13 + _r.uniform(-2, 2)
+    x = 150 + j * 72 + row * 18 + _r.uniform(-6, 6)
+    FURN.append((x, y, 26 + row * 5))
+
 
 
 def furnaces(shot, t):
@@ -522,7 +529,10 @@ def furnaces(shot, t):
                feeder=driver_at_seventh(t))
     P, inks, glow, _ = SN.paint(st)
     speak = A.env_at(shot, 'F55', t)
-    for j in range(k):
+    order = sorted(range(43), key=lambda j: FURN[j][1])
+    shown = set(range(k))
+    for j in order:
+        if j not in shown: continue
         x, y, h = FURN[j]
         i = j % 12 if j % 12 != S.HAND else 5
         if not (0 <= x < W): continue

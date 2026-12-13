@@ -195,9 +195,8 @@ def eelman(fr, shot, t, x, y, scale, rot0=0.0, flip=False, rec=True, lean_dir=-1
     wave = 2.0 if es < .3 else 3.0
     if still: lvl, phase, wave = 0, 0, 0.0
     rot = rot0 + (0 if still else 2.2 * math.sin(t * 1.3) + 6.0 * e * math.sin(t * 9.0) + 2.0 * min(1.0, ov * 2.5) * math.sin(t * 2 * math.pi * 2.7))
-    if flip: rot = -rot
     x = x + lean_dir * .04 * 330 * scale * es
-    c, (ex, ey) = K2.eelman_pose(scale, lvl, -rot, flip, wave, True, phase)
+    c, (ex, ey) = K2.eelman_pose(scale, lvl, -rot if flip else rot, flip, wave, True, phase)   # rot < 0: the head up
     bob = 0 if still else 2.0 * e * math.sin(t * 15.0) * scale
     a = F.paste(fr.P, c, x, y + bob)
     if rec:
@@ -240,7 +239,7 @@ def workshop_pano():
     for x, h, k in MEN:                                                         # Adam is the tallest, in the middle
         c = K2.metal_man(h, k)
         a = F.paste(P, c, x, 492)
-        rust = np.maximum(rust, a * .5)
+        rust = np.maximum(rust, a * .1)
     return P, rust
 
 
@@ -302,7 +301,7 @@ def meeting_back():
     px0, py0, px1, py1 = 70, 296, 330, 392
     plate = (XX >= px0) & (XX < px1) & (YY >= py0) & (YY < py1)
     mott = E.smooth_noise((H, W), 30, np.random.default_rng(2), 3)
-    steel = 1 - np.clip(E.hatch(np.clip(.42 + .05 * mott, .3, .6), 90, 2.2) * .85, 0, 1)
+    steel = (1 - np.clip(E.hatch(np.clip(.42 + .05 * mott, .3, .6), 90, 2.2) * .85, 0, 1)) * .62
     P = np.where(plate, steel, P)
     ec = K2.eelman_line(.62, True, 0.0)
     hole = np.zeros((H, W), np.float32); hx, hy = 200 - ec.anchor[0], 344 - ec.anchor[1]
@@ -319,7 +318,7 @@ def meeting(shot, t):
     cam, since, nv = cam_at(shot, t)
     night = .30 * (1 - ease(t / 8.0))
     if cam == 'V':
-        fr = Frame((1 - Wd.sky_tall('dawn', 476) * .85).copy(), night); close_V(fr, shot, t, 'dawn', nv); return fr
+        fr = Frame(yard_back('dawn', 478).copy(), night); close_V(fr, shot, t, 'dawn', nv); return fr
     if cam == 'E':
         fr = Frame(yard_back('dawn', 300).copy(), night); close_E(fr, shot, t); return fr
     fr = Frame(meeting_back().copy(), night)
@@ -375,13 +374,13 @@ def boundary_wide(shot, t, fr):
         part = strip[full - int(hq):, :x1 - x0]
         sl = (slice(base - int(hq), base), slice(x0, x1))
         P[sl] = np.minimum(P[sl], 1 - part * .9)
-        P[sl] = np.where(part < .08, np.maximum(P[sl], .93), P[sl])
+        P[sl] = np.where(part < .08, np.maximum(P[sl], .80), P[sl]) * .92
         ink(P, E.polyline([(x0, base - hq), (x1, base - hq)], 2.2), .9)
         ink(P, E.polyline([(x0, base - hq), (x0, base)], 1.6), .9); ink(P, E.polyline([(x1, base - hq), (x1, base)], 1.6), .9)
         for fx_, fh, fs in FACES:                                      # the faces cast into it, as it rises past them
             if fh + fs / 2 <= hq:
                 c = K2.iron_face(int(fs)); a = F.paste(P, c, fx_, base - fh)
-                fr.rust[:] = np.maximum(fr.rust, a * .55)
+                P[:] = np.where(a > .5, P * .5, P); fr.rust[:] = np.maximum(fr.rust, a * .18)
     if hq < full - .5:                                                 # the line: the next course's top, pulled tight
         ly = base - min(full, hq + COURSE)
         for sx in (x0 - 8, x1 + 8): ink(P, E.polyline([(sx, ly - 10), (sx, base + 6)], 3.0), .95)
@@ -392,21 +391,21 @@ def boundary_wide(shot, t, fr):
 def boundary(shot, t):
     cam, since, nv = cam_at(shot, t)
     if cam == 'V':
-        fr = Frame((1 - Wd.sky_tall('day', 476) * .8).copy(), 0.0); close_V(fr, shot, t, 'day', nv + 1); return fr
+        fr = Frame(yard_back('day', 478).copy(), 0.0); close_V(fr, shot, t, 'day', nv + 1); return fr
     if cam == 'E':
         fr = Frame(yard_back('day', 300).copy(), 0.0); close_E(fr, shot, t); return fr
     if cam == 'faces':
         fr = Frame(yard_back('day', 150).copy(), 0.0)
         strip = K2.wall_face_strip(300)
-        sl = (slice(150, 450), slice(0, W))
-        fr.P[sl] = np.minimum(fr.P[sl], 1 - strip[:, 300:300 + W] * .9)
-        ink(fr.P, E.polyline([(0, 150), (W, 150)], 4.0), .95)
-        for k, (fx_, fy_, fs) in enumerate([(120, 250, 92), (250, 330, 80), (370, 240, 96), (500, 320, 84), (630, 245, 90),
-                                            (760, 330, 82), (880, 250, 94), (190, 405, 70), (440, 410, 72), (700, 405, 70)]):
-            c = K2.iron_face(fs); a = F.paste(fr.P, c, fx_, fy_)
-            fr.rust[:] = np.maximum(fr.rust, a * .6)
+        sl = (slice(140, 440), slice(0, W))
+        fr.P[sl] = np.minimum(np.full((300, W), .78, np.float32), 1 - strip[:, 300:300 + W] * .9)
+        ink(fr.P, E.polyline([(0, 140), (W, 140)], 4.0), .95)
+        for k, (fx_, fy_, fs) in enumerate([(120, 240, 92), (250, 320, 80), (370, 230, 96), (500, 310, 84), (630, 235, 90),
+                                            (760, 320, 82), (880, 240, 94), (190, 395, 70), (440, 400, 72), (700, 395, 70)]):
+            c = K2.iron_face(fs); a = F.paste(fr.P, c, fx_, fy_, flat=.0)
+            fr.P[:] = np.where(a > .5, fr.P * .5, fr.P); fr.rust[:] = np.maximum(fr.rust, a * .18)
         vulture(fr, shot, t, 70, 560, 300, pole_on=False, rec=False) if False else None
-        eelman(fr, shot, t, 560, 488, 1.35, rot0=-8.0)
+        eelman(fr, shot, t, 560, 462, 1.3, rot0=-8.0)
         return fr
     fr = Frame(boundary_back().copy(), 0.0)
     boundary_wide(shot, t, fr)
@@ -495,19 +494,19 @@ def kingdom(shot, t, dark=None):
     cam, since, nv = cam_at(shot, t)
     night = .25 + .35 * ease(t / shot['d']) if dark is None else dark
     if cam == 'V':
-        fr = Frame((1 - Wd.sky_tall('dawn', 470) * .85).copy(), night); close_V(fr, shot, t, 'dusk', nv, perch='tpole'); return fr
+        fr = Frame(yard_back('dusk', 486).copy(), night); close_V(fr, shot, t, 'dusk', nv, perch='tpole'); return fr
     if cam == 'E':
         fr = Frame(yard_back('dusk', 300).copy(), night); close_E(fr, shot, t, rot0=-10.0); return fr
     s0, s1 = cue(shot, 'sit') if cue(shot, 'sit') else (1e9, 1e9)
     if cam == 'throne':                                                # close: the chair big, the Eelman in it
-        fr = Frame((1 - Wd.sky_tall('dawn', 540) * .85).copy(), night)
+        fr = Frame(yard_back('dusk', 520).copy(), night)
         th = K2.throne(520)
         F.paste(fr.P, th, 470, 600)
         hx, hy = 640, 250
         wire = [(hx + 10 + (1000 - hx) * u, hy - 8 + (-60 - hy) * u - 30 * math.sin(math.pi * u)) for u in np.linspace(0, 1, 40)]
         ink(fr.P, E.polyline(wire, 1.6), .9)
         horn(fr.P, hx, hy, 2.2, 200)
-        eelman(fr, shot, t, 430, 300, 1.45, rot0=-24.0)
+        eelman(fr, shot, t, 400, 372, 1.3, rot0=-22.0, flip=True, lean_dir=1)
         answer_light(fr, shot, t, wire[::-1])
         return fr
     P, (hx, hy) = kc_back(0)
@@ -516,8 +515,8 @@ def kingdom(shot, t, dark=None):
     vulture(fr, shot, t, TP[0] + 2, y0 + 4, 92, pole_on=False)
     horn(fr.P, hx, hy, 1.0, 200)
     u = ease((t - s0) / max(.1, s1 - s0))
-    ex, ey = 560 + (SEAT[0] - 20 - 560) * u, 462 + (SEAT[1] - 40 - 462) * u
-    eelman(fr, shot, t, ex, ey, .8 - .25 * u, rot0=-6.0 - 22 * u)
+    ex, ey = 560 + (SEAT[0] - 40 - 560) * u, 462 + (SEAT[1] - 52 - 462) * u
+    eelman(fr, shot, t, ex, ey, .8 - .3 * u, rot0=-6.0 - 16 * u, flip=u > .5)
     return fr
 
 

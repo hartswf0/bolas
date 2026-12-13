@@ -1,7 +1,8 @@
 """Series kit · voices. The cast's voices (Kokoro, kokoro-onnx; Apache-2.0 model), their effects, and the speech gate.
 
   speak(text, voice, speed)  -> mono float32 at SR, trimmed, cached in build/tmp/voice-cache/ (md5 of voice|speed|text)
-  render_line(text, member)  -> the line through the member's fx chain ('dry', 'tin', 'line')
+  render_line(text, member)  -> the line through the member's fx chain ('dry', 'tin', 'line'); an optional member['pitch']
+                                (e.g. 0.85) plays the voice back slowed, like tape: pitch, pitch range and tempo all x pitch
   recall(said, heard)        -> in-order recall of content words (LCS), with digits read as words
   gate(lines, words)         -> per-speaker and overall recall, matching each line to the recogniser's words by time
 
@@ -54,6 +55,11 @@ def fx_chain(a, fx):
 
 def render_line(text, member, slower=False):
     a = speak(text, member['voice'], round(member['speed'] * (.95 if slower else 1.0), 3))
+    p = member.get('pitch', 1.0)
+    if p != 1.0:         # tape-slowed: played back at `pitch` x speed, so pitch, range (Hz) and tempo all scale by it
+        from fractions import Fraction
+        r = Fraction(p).limit_denominator(40)
+        a = resample_poly(a, r.denominator, r.numerator).astype(np.float32)
     return fx_chain(a, member.get('fx', 'dry'))
 
 

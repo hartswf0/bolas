@@ -1,0 +1,569 @@
+{
+ "per_speaker": {
+  "V": {
+   "recovered": 57,
+   "words": 58,
+   "recall": 0.983
+  },
+  "E": {
+   "recovered": 81,
+   "words": 87,
+   "recall": 0.931
+  },
+  "R": {
+   "recovered": 15,
+   "words": 15,
+   "recall": 1.0
+  },
+  "chorus": {
+   "recovered": 16,
+   "words": 16,
+   "recall": 1.0
+  }
+ },
+ "chorus_by_stove": {
+  "S1": {
+   "recovered": 1,
+   "words": 1,
+   "recall": 1.0
+  },
+  "S2": {
+   "recovered": 1,
+   "words": 1,
+   "recall": 1.0
+  },
+  "S3": {
+   "recovered": 1,
+   "words": 1,
+   "recall": 1.0
+  },
+  "S4": {
+   "recovered": 1,
+   "words": 1,
+   "recall": 1.0
+  },
+  "S5": {
+   "recovered": 1,
+   "words": 1,
+   "recall": 1.0
+  },
+  "S6": {
+   "recovered": 1,
+   "words": 1,
+   "recall": 1.0
+  },
+  "S7": {
+   "recovered": 3,
+   "words": 3,
+   "recall": 1.0
+  },
+  "S8": {
+   "recovered": 1,
+   "words": 1,
+   "recall": 1.0
+  },
+  "S9": {
+   "recovered": 1,
+   "words": 1,
+   "recall": 1.0
+  },
+  "S10": {
+   "recovered": 1,
+   "words": 1,
+   "recall": 1.0
+  },
+  "S11": {
+   "recovered": 1,
+   "words": 1,
+   "recall": 1.0
+  },
+  "S12": {
+   "recovered": 1,
+   "words": 1,
+   "recall": 1.0
+  },
+  "F55": {
+   "recovered": 2,
+   "words": 2,
+   "recall": 1.0
+  }
+ },
+ "gate": {
+  "threshold": 0.9,
+  "speakers": [
+   "V",
+   "E",
+   "R",
+   "chorus"
+  ],
+  "ok": true
+ },
+ "lines": [
+  {
+   "who": "E",
+   "t0": 9.4,
+   "say": "Hold still. I christen you the eelMobile!",
+   "heard": "Old still, I christened you the eel mobile.",
+   "scored_words": 4,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "E",
+   "t0": 11.87,
+   "say": "Blue and white, with my name on its side. Get on! We are going somewhere!",
+   "heard": "Blue and white with my name on its side. Get on, we are going somewhere.",
+   "scored_words": 7,
+   "recovered_in_order": 7
+  },
+  {
+   "who": "V",
+   "t0": 15.54,
+   "say": "I am not getting on.",
+   "heard": "I am not getting on. Why",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "E",
+   "t0": 17.66,
+   "say": "Why not?",
+   "heard": "Why not?",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "V",
+   "t0": 18.78,
+   "say": "It has no engine. Nothing on this hill goes anywhere. Things come up the hill, and they stay.",
+   "heard": "It has no engine. Nothing on this hill goes anywhere. Things come up the hill and they stay.",
+   "scored_words": 10,
+   "recovered_in_order": 10
+  },
+  {
+   "who": "S1",
+   "t0": 28.04,
+   "say": "One.",
+   "heard": "One. One.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "S2",
+   "t0": 29.16,
+   "say": "Two.",
+   "heard": "Two.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "S3",
+   "t0": 30.25,
+   "say": "Three.",
+   "heard": "Three.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "S4",
+   "t0": 31.49,
+   "say": "Four.",
+   "heard": "Four.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "S5",
+   "t0": 32.48,
+   "say": "Five.",
+   "heard": "Five.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "S6",
+   "t0": 33.52,
+   "say": "Six.",
+   "heard": "Six.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "S7",
+   "t0": 34.76,
+   "say": "Seven.",
+   "heard": "Seven.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "S8",
+   "t0": 36.04,
+   "say": "Eight.",
+   "heard": "Eight.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "S9",
+   "t0": 37.05,
+   "say": "Nine.",
+   "heard": "Nine.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "S10",
+   "t0": 38.22,
+   "say": "Ten.",
+   "heard": "Ten.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "S11",
+   "t0": 39.59,
+   "say": "Eleven.",
+   "heard": "Eleven.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "S12",
+   "t0": 41.0,
+   "say": "Twelve.",
+   "heard": "Twelve.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "E",
+   "t0": 42.65,
+   "say": "One for every number, all the way up to ninety-nine!",
+   "heard": "One for every number all the way up to 99.",
+   "scored_words": 5,
+   "recovered_in_order": 5
+  },
+  {
+   "who": "V",
+   "t0": 45.51,
+   "say": "They have faces.",
+   "heard": "They have faces.",
+   "scored_words": 2,
+   "recovered_in_order": 2
+  },
+  {
+   "who": "E",
+   "t0": 47.44,
+   "say": "Every stove has a face in its door, and a fire in its belly.",
+   "heard": "Every stove has a face in its door and a fire in its belly.",
+   "scored_words": 7,
+   "recovered_in_order": 7
+  },
+  {
+   "who": "V",
+   "t0": 50.7,
+   "say": "What do they burn?",
+   "heard": "What do they burn? Whatever",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "E",
+   "t0": 52.51,
+   "say": "Whatever comes up the line.",
+   "heard": "Whatever comes up the line.",
+   "scored_words": 3,
+   "recovered_in_order": 3
+  },
+  {
+   "who": "V",
+   "t0": 54.12,
+   "say": "Up out of the ground.",
+   "heard": "Up out of the ground. Out of",
+   "scored_words": 2,
+   "recovered_in_order": 2
+  },
+  {
+   "who": "E",
+   "t0": 56.07,
+   "say": "Out of the ground, up the line, into the belly. Nothing to carry. It feeds itself!",
+   "heard": "of the ground, up the line, into the belly, nothing to carry, it feeds itself.",
+   "scored_words": 9,
+   "recovered_in_order": 8
+  },
+  {
+   "who": "V",
+   "t0": 60.28,
+   "say": "Then it can stop feeding them, too.",
+   "heard": "Then it can stop feeding them, too.",
+   "scored_words": 2,
+   "recovered_in_order": 2
+  },
+  {
+   "who": "E",
+   "t0": 63.83,
+   "say": "Why would it stop?",
+   "heard": "Why would it stop?",
+   "scored_words": 3,
+   "recovered_in_order": 3
+  },
+  {
+   "who": "V",
+   "t0": 67.27,
+   "say": "That car. Its lamp keeps its own time.",
+   "heard": "That car, its lamp, keeps its own time.",
+   "scored_words": 5,
+   "recovered_in_order": 5
+  },
+  {
+   "who": "E",
+   "t0": 70.56,
+   "say": "Car seven! Number Thirteen handed its driver something, and the lamp lit by itself.",
+   "heard": "Car 7, number 13, handed its driver something, and the lamp lit by itself.",
+   "scored_words": 10,
+   "recovered_in_order": 10
+  },
+  {
+   "who": "V",
+   "t0": 77.85,
+   "say": "Here comes the driver, with an armful of sticks.",
+   "heard": "Here comes the driver, with an armful of sticks.",
+   "scored_words": 4,
+   "recovered_in_order": 4
+  },
+  {
+   "who": "V",
+   "t0": 82.03,
+   "say": "The seventh stove is not on the line.",
+   "heard": "The seventh stove is not on the line. And",
+   "scored_words": 3,
+   "recovered_in_order": 3
+  },
+  {
+   "who": "E",
+   "t0": 84.98,
+   "say": "Then how will it burn?",
+   "heard": "how will it burn?",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "V",
+   "t0": 86.38,
+   "say": "By hand. A stick at a time.",
+   "heard": "By hand, a stick at a time.",
+   "scored_words": 3,
+   "recovered_in_order": 3
+  },
+  {
+   "who": "S7",
+   "t0": 89.83,
+   "say": "Seven.",
+   "heard": "Seven.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "R",
+   "t0": 94.17,
+   "say": "In the Gulf of Mexico, a well has blown out under a drilling rig. Eleven workers were killed. The well is still flowing.",
+   "heard": "In the Gulf of Mexico, a well has blown out under a drilling rig. Eleven workers were killed. The well is still flowing.",
+   "scored_words": 15,
+   "recovered_in_order": 15
+  },
+  {
+   "who": "E",
+   "t0": 106.77,
+   "say": "The builder has made something new.",
+   "heard": "Builder has made something new.",
+   "scored_words": 5,
+   "recovered_in_order": 5
+  },
+  {
+   "who": "V",
+   "t0": 108.6,
+   "say": "What is it for?",
+   "heard": "What is it for? It",
+   "scored_words": 0,
+   "recovered_in_order": 0
+  },
+  {
+   "who": "E",
+   "t0": 110.35,
+   "say": "It is a Blowout Preventer. When the ground pushes, it shuts the line. It does exactly what it was built to do.",
+   "heard": "It is a blowout preventer. When the ground pushes, it shuts the line. It does exactly what it was built to do",
+   "scored_words": 9,
+   "recovered_in_order": 9
+  },
+  {
+   "who": "V",
+   "t0": 116.19,
+   "say": "Then let us watch it do it.",
+   "heard": "let us watch it do it",
+   "scored_words": 2,
+   "recovered_in_order": 2
+  },
+  {
+   "who": "E",
+   "t0": 150.93,
+   "say": "Stoves! Count off!",
+   "heard": "Doves count off.",
+   "scored_words": 3,
+   "recovered_in_order": 2
+  },
+  {
+   "who": "S7",
+   "t0": 155.74,
+   "say": "Seven.",
+   "heard": "Seven.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "E",
+   "t0": 159.87,
+   "say": "Only seven.",
+   "heard": "Only seven.",
+   "scored_words": 2,
+   "recovered_in_order": 2
+  },
+  {
+   "who": "V",
+   "t0": 161.18,
+   "say": "The preventer did exactly what it was built to do. It shut the line.",
+   "heard": "The preventer did exactly what it was built to do. It shut the line.",
+   "scored_words": 5,
+   "recovered_in_order": 5
+  },
+  {
+   "who": "E",
+   "t0": 166.37,
+   "say": "And every fire on the line went out.",
+   "heard": "Every fire on the line went out.",
+   "scored_words": 5,
+   "recovered_in_order": 5
+  },
+  {
+   "who": "V",
+   "t0": 168.4,
+   "say": "It shut the line. It did not shut the ground.",
+   "heard": "It shut the line. It did not shut the ground. In",
+   "scored_words": 4,
+   "recovered_in_order": 4
+  },
+  {
+   "who": "E",
+   "t0": 172.23,
+   "say": "And the seventh?",
+   "heard": "seventh.",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "V",
+   "t0": 173.44,
+   "say": "Fed by hand. What is fed from the line dies with the line.",
+   "heard": "Fed by hand. What is fed from the line dies with the line.",
+   "scored_words": 6,
+   "recovered_in_order": 6
+  },
+  {
+   "who": "E",
+   "t0": 178.28,
+   "say": "And what is fed by hand keeps.",
+   "heard": "What is fed by hand keeps?",
+   "scored_words": 3,
+   "recovered_in_order": 3
+  },
+  {
+   "who": "V",
+   "t0": 180.44,
+   "say": "As long as somebody keeps feeding it.",
+   "heard": "As long as somebody keeps feeding it.",
+   "scored_words": 4,
+   "recovered_in_order": 4
+  },
+  {
+   "who": "E",
+   "t0": 185.69,
+   "say": "The Bateman Five Thousand! A cinema made of steel.",
+   "heard": "Bateman 5000, a cinema made of steel.",
+   "scored_words": 6,
+   "recovered_in_order": 6
+  },
+  {
+   "who": "V",
+   "t0": 188.5,
+   "say": "What is it showing?",
+   "heard": "What is it showing?",
+   "scored_words": 1,
+   "recovered_in_order": 1
+  },
+  {
+   "who": "E",
+   "t0": 190.24,
+   "say": "Marching. Drill. Crowds.",
+   "heard": "Arching drill crowds.",
+   "scored_words": 3,
+   "recovered_in_order": 2
+  },
+  {
+   "who": "V",
+   "t0": 199.41,
+   "say": "They do not know they are in a battle.",
+   "heard": "They do not know they are in a battle.",
+   "scored_words": 2,
+   "recovered_in_order": 2
+  },
+  {
+   "who": "V",
+   "t0": 207.34,
+   "say": "Neither do we.",
+   "heard": "do we.",
+   "scored_words": 1,
+   "recovered_in_order": 0
+  },
+  {
+   "who": "F55",
+   "t0": 215.69,
+   "say": "Fifty-five.",
+   "heard": "Fifty -five.",
+   "scored_words": 2,
+   "recovered_in_order": 2
+  }
+ ],
+ "recogniser": "faster-whisper small.en, int8, CPU, word timestamps; content words = words minus a fixed stop list (chorus lines: all words, since they are numbers); digits read as words; eel mobile -> eelmobile, blow out -> blowout",
+ "casting": {
+  "stats": {
+   "V": {
+    "f0_median": 115.5,
+    "f0_iqr": 25.3,
+    "words_per_s": 3.03,
+    "voiced_frames": 478,
+    "words": 145,
+    "speaking_s": 47.86,
+    "voice": "am_adam speed 0.84 shift -2 st, fx dry"
+   },
+   "E": {
+    "f0_median": 141.0,
+    "f0_iqr": 36.7,
+    "words_per_s": 4.3,
+    "voiced_frames": 652,
+    "words": 156,
+    "speaking_s": 36.28,
+    "voice": "am_puck speed 1.18 shift 1 st, fx tin"
+   }
+  },
+  "gate": {
+   "ok": true,
+   "lower": true,
+   "range_no_wider": true,
+   "rate_ratio": 1.419,
+   "rate_ok": true
+  },
+  "how": "YIN (fmin 60, fmax 400, 2048/512, threshold .15) on each line cut from film.mp4; words per second over the lines' own spoken time"
+ },
+ "audio": "build/tmp/kingdom.wav",
+ "transcript": "Old still, I christened you the eel mobile. Blue and white with my name on its side. Get on, we are going somewhere. I am not getting on. Why not? It has no engine. Nothing on this hill goes anywhere. Things come up the hill and they stay. One. One. Two. Three. Four. Five. Six. Seven. Eight. Nine. Ten. Eleven. Twelve. One for every number all the way up to 99. They have faces. Every stove has a face in its door and a fire in its belly. What do they burn? Whatever comes up the line. Up out of the ground. Out of the ground, up the line, into the belly, nothing to carry, it feeds itself. Then it can stop feeding them, too. Why would it stop? That car, its lamp, keeps its own time. Car 7, number 13, handed its driver something, and the lamp lit by itself. Here comes the driver, with an armful of sticks. The seventh stove is not on the line. And how will it burn? By hand, a stick at a time. Seven. In the Gulf of Mexico, a well has blown out under a drilling rig. Eleven workers were killed. The well is still flowing. Builder has made something new. What is it for? It is a blowout preventer. When the ground pushes, it shuts the line. It does exactly what it was built to do then let us watch it do it Doves count off. Seven. Only seven. The preventer did exactly what it was built to do. It shut the line. Every fire on the line went out. It shut the line. It did not shut the ground. In the seventh. Fed by hand. What is fed from the line dies with the line. What is fed by hand keeps? As long as somebody keeps feeding it. Bateman 5000, a cinema made of steel. What is it showing? Arching drill crowds. They do not know they are in a battle. Neither do we. Fifty-five. John Hilly is all you can be.",
+ "words_heard_inside_held_scene": []
+}

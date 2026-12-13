@@ -27,10 +27,10 @@ def build(sc, caller, adam_t, rng=None):
         k = min(len(x), n - i); S[i:i + k] += g * x[:k]
 
     tt = np.arange(n) / SR
-    air = LM.filt(rng.standard_normal(n).astype(np.float32), 'highpass', 2500, 4) * .02
+    air = LM.filt(rng.standard_normal(n).astype(np.float32), 'lowpass', 180, 4) * .05      # night air, low: no hiss (it would bury the onsets)
     put(0, air, 1.0, 0)
     for k, s in enumerate(sc['sweeps']):
-        put(s - .35, LM.car_pass(1.6, np.random.default_rng(100 + k)), .32)
+        put(s - .35, LM.car_pass(1.6, np.random.default_rng(100 + k), tyre=.04), .32)
     for s in sc['sweeps'][1:3]:
         r = LM.radio(LM.recording('georgia_railroad', 30.0 + s * 2, 1.5), 600, 2600)
         u = np.linspace(0, 1, len(r)); r = r * np.sin(np.pi * u) ** 2

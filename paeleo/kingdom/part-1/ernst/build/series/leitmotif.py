@@ -224,12 +224,13 @@ def forge_sequence(d, bpm=56, notes=(0, 7, 3, 7, 10, 7), root=147.0, rng=None):
     return fade(x[:n], .5, 1.5)
 
 
-def car_pass(d=1.6, rng=None, lo=240.0, hi=1600.0):
+def car_pass(d=1.6, rng=None, lo=240.0, hi=1600.0, tyre=.5):
     """a car passing at night: a swell, not a click. Engine below `lo`, tyres above `hi`, a raised-cosine envelope;
-    nothing between, so a telephone's bell or a dial tone stays clear in its own band. Returns stereo, left to right."""
+    nothing between, so a telephone's bell or a dial tone stays clear in its own band. Returns stereo, left to right.
+    tyre=0 leaves only the engine: broadband hiss raises the spectral-flux floor and buries onsets measured against it."""
     rng = rng or np.random.default_rng(); n = int(d * SR); u = np.arange(n) / n
     eng = filt(rng.standard_normal(n).astype(np.float32), 'lowpass', lo, 4) * 3.0
-    tyre = filt(rng.standard_normal(n).astype(np.float32), 'highpass', hi, 4) * .5
+    tyre = filt(rng.standard_normal(n).astype(np.float32), 'highpass', hi, 4) * tyre
     e = (np.sin(np.pi * u) ** 2).astype(np.float32)
     x = (eng + tyre) * e
     pan = u * np.pi / 2

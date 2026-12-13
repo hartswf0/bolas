@@ -42,9 +42,10 @@ These are the parts of the Part III pilot that every later part of *The Mechanic
 
 ## What stays fixed across the parts
 
-- **The double act and its voices:**
-  - the Meteorite Vulture: `am_santa`, speed 0.86, dry, panned left (until pilot round 1 it was `am_onyx`, which is Pugg's voice in the Sixth Sally: do not use it);
-  - the Eelman: `am_puck`, speed 1.06, `tin`, panned right.
+- **The double act and its voices** (as settled in Part II, under the casting rule of `../../../part-4/BRIEF.md`):
+  - the Meteorite Vulture: **`am_liam`, speed 0.8**, dry, panned left. **Recast.** The pilot's `am_santa` (0.86) inverts the casting gate: it is higher and far wider in pitch than the Eelman. `am_echo` (0.8), the first recast, is lower but wider in range on these lines (F0 IQR 42 Hz against the Eelman's 39), so it fails "no wider". `am_liam` at 0.8 passes, and Part IV settled on the same voice. Do not use `am_onyx` (Pugg's voice in the Sixth Sally).
+  - the Eelman: `am_puck`, speed **1.08**, `tin`, panned right.
+  - Measure the casting gate on the film's own audio with `casting.py` (it is in `speech.json`): a recast that passes on dry test lines can fail under the beds.
   - Check that the words a part leans on come back from the recogniser (in Part III: "thirteen", "Sky Saw", "sewn", "soul"); reword ("It was sewn shut", "a soul in it") rather than accept a miss.
 - **Their figures** live in `../lib/kit.py` and `../lib/shots.py`:
   - **The Vulture** is cut from Yarrell's Egyptian Vulture (1843). It sits on a drawn pole. It acts (`shots.vpose`): its bill opens on its voice (the lower mandible is cut from the plate, `kit.vulture_parts`), its head nods, pitches and turns (mirrored through edge-on) on the key lines, it breathes, shrugs and leans to speak, and between close setups it hops to the other pole.
@@ -69,3 +70,17 @@ These are the parts of the Part III pilot that every later part of *The Mechanic
   - Short marker phrases may be quoted, with credit on the end card.
 - **Places:** archive film is always labelled with its own place and year, and no Kingdom heading or year is printed over it. Nothing outside may pass as Druid Hill (DeKalb County, Georgia; not Atlanta).
 - **Held scenes:** a held scene's frames are measured only by its own tool (for PAE-10, the Meter in `paeleo/two-holes/tools/common.py`), on the frames it was given. Nothing else is laid under its sound.
+
+## What Part II added (`part-2/ernst/build/`)
+
+| where | what | call |
+|---|---|---|
+| `series/casting.py` | **The casting gate**: YIN F0 per speaker inside its own line windows on the film's audio; words per second; the gate (Vulture lower, no wider, Eelman at least 1.3x faster). | `speaker_stats(audio, sr, lines)`, `gate(stats)` |
+| `series/leitmotif.py` | **`limit_tp(x, ceiling_db=-2)`**: a true-peak limiter (peaks found on the signal oversampled 4x, as ebur128 finds them), so the delivered AAC stays under -1 dBTP; the pilot's `limit` is a sample-peak limiter and let +0.7 dBTP through. **`surface(x)`**: a 1924 recording heard as a 78 (band 100-5000 Hz, shellac hiss and crackle, the groove's swish) - carried-over rule 4. **`through_wall(x, cutoff)`**: a recording heard through a wall that rises (a time-varying lowpass). **`dial_tone(d)`**: the North American dial tone (350 + 440 Hz), Kingdom Come's chord. | |
+| `series/interlude.py` | **`inside=`**: the interlude's last image, inside the square, is now the part's own (a function `(t, t_on) -> RGB`); without it, the pilot's switchboard. | `Interlude(..., inside=f)` |
+| `lib/world.py` | **`to_rgb(P, night, rust, light, verd)`**: two more inks. `light` prints lit paper, warm and unaffected by the night (a forge, a torch, a lit eye, a light running down a wire); `verd` prints ink and paper grey-green (cast metal: the Vulture, carried-over rule 8). **`ground_clean(w, h)`**: Doré's plain without its bottom rows, where the engravers signed (G. Doré, Quartley) - rule 7. | |
+| `lib/kit2.py` | **The Part II Eelman, `eelman_line(scale)` / `eelman_pose(scale, mouth, rot, flip, wave, eye, phase)`**: the series' Eelman (shade 2, the Conger, the pointed hat, the barbs, the eye) built on the Kingdom II score's drawn line: the line is its back, its first three corners the hat. The Conger's engraving is drawn along the line as a strip, so the body can run in a wave (`wave`, `phase`). The pilot's Eelman (`kit.eelman`) is a straight Conger: later parts may use either, but this one is the one that was cut. Also the Part II objects, each cut from a public-domain trade catalogue or manual: `hand` (Buffalo Forge 1908), `torch` (Satterlee 1920), `forge` (Buffalo Forge 1908), `wall_face_strip` (Fig. 328, Rivington's Notes, 1876), `tpole` (Fig. 296, Miller 1899), `throne` (Baxter C. Swan 1887), `iron_face` (Lavater plate IX), and `metal_man` (Adam and the Metal Men, own drawing). | |
+| `lib/scene2.py` | The held scene, drawn layer by layer with **its label mask built from exactly what is drawn** (the meter's labels 1-9 from the same alphas that are pasted), so `Meter.frame` measures the picture, not a stand-in. | `render(f) -> P, light, verd, rust, labels` |
+| `check.py` | The carried-over rules measured on the film (listeners, reaction close-ups, the Eelman in the frame with what he names, the Vulture's patina, level, size), after Part IV's. | |
+
+**The line, as a motif** (Part II's, for the parts after it): drawn in soapstone, cut, set free (the Eelman), stretched as a mason's line along the wall's courses (Boundary), strung up out of the frame toward the sky (Kingdom Come). In Part III the line the Dogmatizer speaks down is the same wire.

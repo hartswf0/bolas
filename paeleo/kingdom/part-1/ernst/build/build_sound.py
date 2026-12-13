@@ -13,6 +13,7 @@ the Part III pilot's.
 The picture (render.py) reads timing/kingdom.json: nothing is hand-synced."""
 import os, sys, json, math
 import numpy as np
+from scipy.ndimage import uniform_filter1d
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path[:0] = [os.path.join(HERE, 'lib'), os.path.join(HERE, 'series')]
@@ -109,7 +110,7 @@ def main():
             put(t0, S[:i30], 1.0, buf=SB); put(t0 + 30.0, S[i30:], 1.0)      # the tails (dial tone, Adam's ring) run on
             continue
         if name in ('card1', 'card2'):
-            put(t0 + cue['ring']['at'], LM.iron_ring(185.0 if name == 'card1' else 220.0, 4.5), .5)
+            put(t0 + cue['ring']['at'], LM.anvil(880.0 if name == 'card1' else 988.0, 2.4), .45)          # the anvil: Adam's own ring is kept for once
             bed(t0, fadebed(LM.congregation(d, 73.4, parts=(1, 3 / 2, 2), rng=np.random.default_rng(3))), .22, ducked=False)
         if name in ('sky', 'adam', 'men', 'after', 'fall'):
             bed(t0, fadebed(LM.river(d, rng, .5)), .18 if name in ('sky', 'fall') else .22, ducked=False)
@@ -149,7 +150,7 @@ def main():
         if name == 'men':
             mc = cue['men']; ts = np.linspace(mc['at'], mc['to'] - .3, 5)
             for k, tk in enumerate(ts):
-                put(t0 + tk, LM.iron_ring(185.0 * 2 ** ((k + 2) / 12), 1.6, .6), .32, -.5 + .25 * k)
+                put(t0 + tk, LM.rivet_hit(rng, 700.0 + 60 * k, .5), .4, -.5 + .25 * k)
                 put(t0 + tk, LM.click(rng, .15, .5, 100, 3000, .01, thud=.8), .5, -.5 + .25 * k)
         if name == 'after':
             g = cue['grow']
@@ -162,7 +163,7 @@ def main():
             wh = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.clip(u / .4, 0, 1) * .4
             rum = LM.filt(rng.standard_normal(m).astype(np.float32), 'lowpass', 300) * (u / dd) ** 2 * 1.5
             put(t0 + fa['at'], (wh + rum).astype(np.float32), .45, 0)
-            put(t0 + fa['to'], LM.iron_ring(98.0, 5.0, .9), .9, 0)
+            put(t0 + fa['to'], LM.fade(LM.filt(rng.standard_normal(int(3.5 * SR)).astype(np.float32), 'lowpass', 120, 2) * np.exp(-np.arange(int(3.5 * SR)) / SR / .9).astype(np.float32) * 2.5, .005, .5), .9, 0)
             put(t0 + fa['to'], LM.click(rng, .8, 2.0, 40, 3000, .08, thud=2.0), .9, 0)
         if name == 'interlude':
             gr = LM.recording('georgia_railroad', 44.0, d)
@@ -196,7 +197,7 @@ def main():
         i0, i1 = int(sh['t0'] * SR), int((sh['t0'] + sh['d']) * SR)
         sp = np.median([rms(VB_[int((sh['t0'] + l['t0']) * SR):int((sh['t0'] + l['t1']) * SR)]) for l in sh['lines']])
         win = int(.4 * SR); seg = L_[i0:i1]
-        e = np.sqrt(np.convolve((seg ** 2).mean(1), np.ones(win) / win, 'same'))
+        e = np.sqrt(uniform_filter1d((seg ** 2).mean(1), win))
         g = min(1.0, sp * 10 ** (-10 / 20) / max(float(e.max()), 1e-9))
         L_[i0:i1] *= g
     talk = L_ + VB_

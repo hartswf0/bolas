@@ -157,6 +157,14 @@ def paint_line_simple(P, inks, pts, flow=False, t=0.0, w=12):
         P[(inner > .5) & ~dash] = .9
 
 
+def preventer_top(cfg=None):
+    """the top of the preventer's reliquary crown (where the Vulture perches after the shut)"""
+    cfg = cfg or S.PREV; k_ = cfg['h'] / S.PREV['h']
+    wh = K.wellhead(int(64 * k_)); pr = K.press(cfg['h'] - int(30 * k_)); rq = K.reliquary(pr.w * .78)
+    top = cfg['base'] - wh.h * .55 - pr.h
+    return cfg['x'], top + 14 - rq.h * .82
+
+
 # ------------------------------------------------------------------ the stoves, their faces and fires
 def paint_stove(P, inks, lab, glow, i, strength, t, land=1.0, dark=False, pos=None):
     x, y, h = pos or S.stove_pos(i)
@@ -178,7 +186,7 @@ def paint_stove(P, inks, lab, glow, i, strength, t, land=1.0, dark=False, pos=No
     T = tex[fsl[0].start - fy0:fsl[0].stop - fy0, fsl[1].start - x0:fsl[1].stop - x0]
     # inside the door the flame is translucent over the face; above the door it licks up the iron
     inside = np.zeros_like(A); ih = min(dh, A.shape[0]); inside[-ih:] = sub[:ih] if sub.shape[0] >= ih else 0
-    m = A * (.55 + .45 * T) * (1 - .45 * inside)
+    m = A * (.2 + .8 * T ** 1.3) * (1 - .4 * inside)
     P[fsl] = P[fsl] * (1 - m) + .05 * m
     inks['fire'][fsl] = np.maximum(inks['fire'][fsl], m)
     # the face prints over its own fire: Ashton's faces look out of the iron through the flames
