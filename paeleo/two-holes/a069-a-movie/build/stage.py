@@ -26,6 +26,11 @@ HOOK_W, HOOK_H = 0.040, 0.120
 HOOK_BOTTOM_FULL = THIRTEENTH[1] - SOUL_H / 2 - 0.035          # where the hook stops: above the thirteenth
 LINE_REACH = 0.40                                               # how far the bare line comes down before the hook
 
+# the editor's splice table: local seconds of sources/big_ring_sledge.mp4 (source = 283.9 + local) where the smith's sledge lands,
+# read off frame strips by eye (see method.md); D is kept back for the insert at 9.2 s
+IMPACTS = {'A': 2.86, 'B': 3.89, 'C': 5.00, 'D': 6.06, 'E': 7.10}
+STROKE_BLOWS = ['A', 'B', 'C', 'E'] * 3
+
 def smooth(a, b, t):
     if t <= a: return 0.0
     if t >= b: return 1.0

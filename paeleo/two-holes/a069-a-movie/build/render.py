@@ -56,8 +56,7 @@ def flick(key, f, amt=0.05):
     return 1.0 + amt * (math.sin(h * 3.1) * 0.6 + math.sin(h * 1.7 + 2) * 0.4)
 
 # ---------------- the smith (the Sky Saw): twelve blows spliced onto the strokes ----------------
-IMPACTS = {'A': 2.82, 'B': 3.82, 'C': 4.92, 'D': 5.99, 'E': 7.02}     # local seconds of big_ring_sledge.mp4 where the sledge lands
-STROKE_BLOWS = ['A', 'B', 'C', 'E'] * 3                               # D is kept back for the insert at 9.2 s
+IMPACTS, STROKE_BLOWS = S.IMPACTS, S.STROKE_BLOWS
 PRE, POST = 0.35, 0.25
 def saw_local(t, sc):
     for k, s in enumerate(sc['strokes']):

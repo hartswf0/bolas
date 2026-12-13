@@ -4,6 +4,7 @@ function and transforms), edges.json (every apparent causal edge, marked observe
 source: title, maker, year, archive id and URL, PD basis, source seconds used, every transformation). Built from what render.py
 actually drew (build/frames.json), so the record cannot drift from the film."""
 import json, os
+import stage as ST
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 FPS = 24
 
@@ -38,7 +39,7 @@ ROLE = {  # role -> (what it plays in the scene, function, base transforms)
     'stitcher': ('the Sky Stitcher', 'action', ['sepia tone', 'crop x 525-625, bottom-anchored; the crop grows upward with the reach (reveals more of the source frame)', 'red drawn arm and needle', 'loop']),
     'hook': ('the hook', 'action', ['sepia tone', 'tracked crop 124x210 around the shackle (hand keyframes)', 'played x1.2 while descending; freeze frame from 20.0 s', 'matted rectangle moved along the drawn line']),
     'soul_13': ('the thirteenth soul', 'reaction', ['blue tone', 'tracked crop 116x204 around the walker (hand keyframes)', 'slowed x0.5 and looped (jumps back every 7.2 s)', 'matted rectangle moved by the score (rise, own 0.80 Hz sway, descent)']),
-    'insert': ('interruption: the empty slot of the thirteenth stroke', 'action', ['sepia tone', 'full frame 640x480 scaled to 720x540, native speed', 'aligned so the blow at source 289.89 s lands at film 9.2 s', 'no sound']),
+    'insert': ('interruption: the empty slot of the thirteenth stroke', 'action', ['sepia tone', 'full frame 640x480 scaled to 720x540, native speed', 'aligned so the blow at source 289.96 s lands at film 9.2 s', 'no sound']),
     'register': ('final register', 'aftermath', ['sepia tone', 'full frame scaled to 400x300', 'x0.9 speed', 'beside the typed register of sources']),
 }
 for i in range(12): ROLE[f'soul_{i + 1:02d}'] = (f'soul {i + 1} of the twelve', 'reaction', ['sepia tone', 'crop 117x205 around a passing worker', 'own time offset, looped; one common frame for all twelve at 10.92-11.08 s and while in step', 'matted rectangle moved by the score (rise, sway, lock, descent)'])
@@ -101,7 +102,8 @@ def main():
                cut=cut, chain=chain, layers=layers,
                splices=[dict(stroke=k + 1, film=sc['strokes'][k], film_in=round(sc['strokes'][k] - .35, 3), film_out=round(sc['strokes'][k] + .25, 3),
                              blow=b, source_impact=round(seg['big_ring_sledge']['source_in'] + imp, 3))
-                        for k, (b, imp) in enumerate([(x, {'A': 2.82, 'B': 3.82, 'C': 4.92, 'E': 7.02}[x]) for x in ['A', 'B', 'C', 'E'] * 3])])
+                        for k, (b, imp) in enumerate([(x, ST.IMPACTS[x]) for x in ST.STROKE_BLOWS])],
+               insert_blow=dict(blow='D', film=9.2, source_impact=round(seg['big_ring_sledge']['source_in'] + ST.IMPACTS['D'], 3)))
     json.dump(edl, open(os.path.join(ROOT, 'edl.json'), 'w'), indent=1)
     # --- sources.json
     used = {}
@@ -145,7 +147,7 @@ def main():
     e('the twelve blows', 'a rhythm of 0.6 s', 'editorial', 'the smith swings about once a second; the 0.6 s rhythm exists only in the splicing (twelve pieces from five blows, A B C E repeated)', [1.65, 8.85])
     e('a stroke', 'a soul rises out of a car', 'fictional', 'the score\'s event; made visible by juxtaposing a 1904 Pittsburgh smith, 1904 Pittsburgh time-clock workers and 1906 San Francisco street frames that share nothing', [2.0, 9.2], ['Welding the Big Ring 1904', 'Girls Taking Time Checks 1904', 'A Trip Down Market Street 1906'])
     e('a stroke', 'the first hole widens', 'fictional', 'score; the hole is a red-rimmed matte onto the Machine Co. aisle (1904)', [2.0, 9.2])
-    e('the smith\'s next blow (as filmed)', 'no sound, no soul', 'editorial', 'the insert shows the same source at its own speed; the blow at source 289.89 s lands at 9.2 s and the track holds only the motor: the strokes were the track\'s, not the picture\'s', [9.0417, 9.4167])
+    e('the smith\'s next blow (as filmed)', 'no sound, no soul', 'editorial', 'the insert shows the same source at its own speed; the blow at source 289.96 s lands at 9.2 s and the track holds only the motor: the strokes were the track\'s, not the picture\'s', [9.0417, 9.4167])
     e('the twelve sway at their own rates', 'for one moment they swing together', 'fictional', 'score (frequencies chosen to share a phase at 11.0 s); the windows also show one common frame for 4 frames, an editorial sign of the unison', [10.92, 11.08])
     e('the square hole opens and the voice sounds', 'the twelve fall into step', 'fictional', 'score; made visible editorially: each window switches to one common frame of the time-clock line, so the twelve become copies', [15.0, 16.0])
     e('the ladle pours', 'molten iron fills the mould', 'observed', 'within Casting a Guide Box (1904), seen through the square hole', [13.5, 24.4], ['Casting a Guide Box 1904'])

@@ -63,7 +63,9 @@ def frame(f):
     hole, rim = hole1_masks(o1)
     if hole.any():
         shade = np.clip((rnorm / (max(o1, 1e-3) * tr_at)), 0, 1) ** 6          # the paper's thickness shades the beyond near the edge
-        P[hole] = (BEYOND1 * (1 - .35 * shade))[hole]
+        flare = math.exp(-((t - sc['together_t']) / .45) ** 2)                 # the beyond answers the one moment of unison
+        b1 = BEYOND1 * (1 - .35 * shade); b1 = b1 + (1 - b1) * .55 * flare
+        P[hole] = b1[hole]
         P[rim] = 1.0 - .15 * np.clip(fib_noise[rim], 0, 1)                        # the torn edge shows the paper's white core
         lab[hole] = C.HOLE1
     x0, y0, x1, y1 = sq_rect(); o2 = fr['hole2_open']; side = x1 - x0
@@ -117,9 +119,10 @@ def frame(f):
 
 def to_rgb(P, f):
     """one paper, one ink: every fragment is printed on the same sheet (the seam is a cut, never a change of paper)"""
-    paper = np.array([238, 230, 212], np.float32); ink = np.array([28, 24, 22], np.float32)
+    paper = np.array([244, 238, 222], np.float32); ink = np.array([16, 14, 14], np.float32)
     g = PL.GRAIN
-    v = np.clip(P + g, 0, 1)
+    v = np.clip(P + g, 0, 1) ** 1.15
+    v = np.where(PL.PLATE_EDGE > 1, 1.0, np.minimum(v, PL.PLATE_EDGE))
     rgb = ink + (paper - ink) * v[..., None]
     return np.clip(rgb * PL.VIGNETTE[..., None], 0, 255).astype(np.uint8)
 

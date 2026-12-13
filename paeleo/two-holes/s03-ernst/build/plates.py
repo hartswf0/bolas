@@ -25,6 +25,11 @@ GRAIN = (E.smooth_noise((H, W), 2, _r, 2) * .018 + E.smooth_noise((H, W), 40, _r
 _v = np.hypot((XX - W / 2) / (W * .62), (YY - H / 2) / (H * .62))
 VIGNETTE = np.clip(1.02 - .22 * _v ** 3, .75, 1.02).astype(np.float32)
 RIVER_TOP = 446
+# the plate's edge: a printed rule inset from the sheet, as on a page of a collage novel
+PLATE_EDGE = np.ones((H, W), np.float32)
+_d = np.minimum(np.minimum(XX - 6, W - 7 - XX), np.minimum(YY - 6, H - 7 - YY))
+PLATE_EDGE[np.abs(_d) < .9] = 0.0
+PLATE_EDGE[_d < -1] = 1.6                                                       # the white margin of the sheet (clipped to paper)
 
 
 # ------------------------------------------------------------------ ground
@@ -42,7 +47,7 @@ def hill_ink(top):
     u = depth * 30.0                                                         # one line per unit: lines follow the crest
     ph = u % 1.0; d = np.minimum(ph, 1 - ph) * (RIVER_TOP - top[None, :]) / 30.0
     light = np.clip(.5 + .5 * np.sin(XX / 140.0 + 1.0), 0, 1) * (1 - depth)
-    tone = np.clip(.15 + .75 * depth ** 1.2 - .25 * light, .05, 1)
+    tone = np.clip(.08 + .85 * depth ** 1.6 - .2 * light, .04, 1)
     ink = np.clip(tone * 2.0 / 2 + .5 - d, 0, 1)
     cross = E.hatch(np.clip(depth - .72, 0, 1) * 2.2, 62, 4.2)
     ink = np.maximum(ink, cross)
@@ -253,7 +258,9 @@ def line_hook(P, fr, t, HILL):
     P[:] = np.minimum(P, 1 - ink * vis)
     out[C.LINE] = lab_line
     if fr['hook_present']:
-        top = LINE_TOP + 6 + fr['hook_depth'] * (S.HOOK_STOP_BOT - HOOK_H - LINE_TOP - 6)
+        u = np.clip((t - C.ev(SC, 'hook_down')) / (C.ev(SC, 'hook_stops') - C.ev(SC, 'hook_down')), 0, 1)
+        depth = u ** 1.3                                                        # it pays out faster and faster, then stops dead
+        top = LINE_TOP + 6 + depth * (S.HOOK_STOP_BOT - HOOK_H - LINE_TOP - 6)
         hx = S.LINE_X + (slack * 9 * math.sin((top - LINE_TOP) / 23 + t * 9) * ((top - LINE_TOP) / full_len))
         Ph = np.ones((H, W), np.float32)
         a = Fg.paste(Ph, HOOK, hx, top + drop)
@@ -339,15 +346,23 @@ def stitcher_neck(P, lab, fr, t):
     reach = fr['stitcher_reach']
     bx, by = NECK_BASE
     x0, y0 = S.HOLE2['cx'] - S.HOLE2['half'], S.HOLE2['cy'] - S.HOLE2['half']; side = 2 * S.HOLE2['half']
-    rest_head = (bx + 20, by - 50)
+    rest_head = (bx + 24, by - 24)                                           # folded, as a heron rests
+    look_head = (bx - 26, by - 6)                                            # it lowers its head toward the thirteenth
     seam = y0 + side * fr['hole2_open'] if fr['hole2_open'] > 0 else y0 + 4
     jab = 0.0
     for ts in SC['stitches']:
         dt = t - ts
         if -.12 < dt < .12: jab = max(jab, 1 - abs(dt) / .12)
     reach_head = (x0 + side + 18 - 22 * jab, seam - 2)
+    t_r = C.ev(SC, 'stitcher_reaches')
+    if t < t_r: Lk = S.ease((t - (t_r - 1.3)) / .7)                        # attention: it looks at the one who will not lock
+    else: Lk = 1 - S.ease((t - 25.2) / 1.0)
+    st_x = rest_head[0] + (look_head[0] - rest_head[0]) * Lk; st_y = rest_head[1] + (look_head[1] - rest_head[1]) * Lk
     e = 1 - (1 - reach) ** 3                                                   # the neck shoots up, then settles
-    hx = rest_head[0] + (reach_head[0] - rest_head[0]) * e; hy = rest_head[1] + (reach_head[1] - rest_head[1]) * e
+    hx = st_x + (reach_head[0] - st_x) * e; hy = st_y + (reach_head[1] - st_y) * e
+    t13 = S.STATION13; ldx, ldy = t13[0] - look_head[0], t13[1] - look_head[1]; ln = math.hypot(ldx, ldy)
+    bdx = .3 + (ldx / ln - .3) * Lk; bdy = -1 + (ldy / ln + 1) * Lk                # beak: up at rest, at the thirteenth while looking
+    bdx = bdx + (-1 - bdx) * e; bdy = bdy + (0 - bdy) * e                     # and into the seam when it sews
     # S-curve control points; extended it straightens toward the target
     c1 = (bx - 30 * (1 - e) - 10 * e, by - 25 - 110 * e)
     c2 = (hx + 35 * (1 - e) + 60 * e, hy + 30 * (1 - e) - 50 * e)
@@ -366,8 +381,7 @@ def stitcher_neck(P, lab, fr, t):
         ticks = np.maximum(ticks, E.polyline([(ax + nx_ * w_, ay + ny_ * w_), (ax + nx_ * w_ * .2 + tx_ / tn * 3, ay + ny_ * w_ * .2 + ty_ / tn * 3)], .8))
     ink = np.maximum(edge, np.maximum(stripe, ticks * .8)) * m
     # the head: an eye, a crest plume, and the beak, which is a needle threaded from the machine's spool
-    dx, dy = -1.0, 0.0
-    if e < .5: dx, dy = .3, -1.0
+    dx, dy = bdx, bdy
     hd = np.hypot((XX - hx) / 1.25, YY - hy) < 6.5
     ink = np.maximum(ink, E.contour(hd, 1.0)); m |= hd
     eye = np.hypot(XX - hx + 1, YY - hy + 1.5) < 1.3; ink[eye] = 1
@@ -454,17 +468,30 @@ def static_front(top):
 
 
 # ------------------------------------------------------------------ the river and the cars
+SEA = None
+
+
 def river(P, t):
-    """the Mechanical River: engraved water under the cars, its ripples drifting; after 28 s they race"""
-    y0 = RIVER_TOP
-    sh = 6 * t if t < 28 else 6 * 28 + 6 * (t - 28) + 60 * (t - 28) ** 2
-    ys = YY[y0:, :]; xs = XX[y0:, :]
-    depth = (ys - y0) / (H - y0)
-    wob = 1.6 * np.sin((xs + sh) / 13 + ys * .7) + 1.0 * np.sin((xs - sh * .6) / 29 + ys * .31)
-    w = .5 + 1.4 * depth + .5 * np.sin((xs + sh * 1.3) / 41 + ys * .2)
-    ink = E.ruled(np.clip(w, 0, 2.4), 3.2, yy=ys + wob * .5)
+    """the Mechanical River: a strip of Doré's moonlit sea (Rime of the Ancient Mariner, 1876) pasted three times,
+    mirrored at each join, sliding under the cars; after 28 s it races"""
+    global SEA
+    y0 = RIVER_TOP; hh = H - y0
+    if SEA is None:
+        if Fg.have('dore_mariner_lonely'):
+            c = Fg.cut('dore_mariner_lonely', (322, 398, 592, 484), height=hh, mode='rect', lo=1, hi=99.6, gamma=.8)
+            tile = 1 - c.ink
+            strip = np.concatenate([tile, tile[:, ::-1]], 1)
+            SEA = np.tile(strip, (1, int(np.ceil(2 * W / strip.shape[1])) + 1))
+        else:
+            ys = YY[y0:, :]; xs = XX[y0:, :]
+            SEA = 1 - E.ruled(np.clip(.5 + 1.4 * (ys - y0) / hh, 0, 2.4), 3.2)
+            SEA = np.tile(SEA, (1, 3))
+    sh = 9 * t if t < 28 else 9 * 28 + 9 * (t - 28) + 90 * (t - 28) ** 2
+    period = SEA.shape[1] // 2
+    off = int(sh) % max(1, period)
+    P[y0:, :] = SEA[:, off:off + W]
     bank = E.polyline([(0, y0), (W, y0)], 1.8)[y0:, :]
-    P[y0:, :] = 1 - np.maximum(ink, bank)
+    P[y0:, :] = np.minimum(P[y0:, :], 1 - bank)
 
 
 def cars():
@@ -517,11 +544,19 @@ FIG_BENT = [(1450, 1250), (1490, 1238), (1520, 1255), (1540, 1300), (1580, 1305)
             (1460, 1495), (1440, 1480), (1450, 1440), (1470, 1390), (1480, 1340), (1455, 1310), (1440, 1280)]
 
 
+FIG_MARINER = [(140, 160), (160, 158), (170, 180), (185, 240), (205, 232), (225, 225), (248, 232), (245, 200), (250, 188), (265, 195),
+               (268, 230), (262, 265), (275, 300), (285, 360), (290, 410), (300, 460), (305, 520), (300, 560), (310, 590), (290, 605),
+               (262, 598), (248, 570), (240, 520), (225, 470), (212, 420), (195, 380), (188, 330), (180, 290), (165, 260), (150, 210)]
+
+
 def souls():
     out = []
     for i in range(12):
         c = Fg.cut('nasmyth_hammer', (235, 920, 405, 1505), height=S.SOUL_H, poly=FIG_STAND, flip=bool(i % 2))
         out.append(c)
-    c = Fg.cut('nasmyth_hammer', (1435, 1232, 1715, 1700), height=S.SOUL_H - 4, poly=FIG_BENT, flip=True)
+    if Fg.have('dore_mariner_lonely'):                                         # the thirteenth: from another plate, at another scale
+        c = Fg.cut('dore_mariner_lonely', (136, 152, 314, 610), height=S.SOUL_H + 8, poly=FIG_MARINER, lo=1, hi=99.5, gamma=.85)
+    else:
+        c = Fg.cut('nasmyth_hammer', (1435, 1232, 1715, 1700), height=S.SOUL_H - 4, poly=FIG_BENT, flip=True)
     out.append(c)
     return out

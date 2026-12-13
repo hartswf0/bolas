@@ -1,0 +1,255 @@
+{
+ "statuses": {
+  "observed": "the cause and effect are both in one source shot, as filmed",
+  "fictional": "the scene (ekphrasis and score) says so; no recording shows it",
+  "editorial": "made by this edit: a cut, a splice, a freeze, a retiming, a matte or a sound placed on a picture"
+ },
+ "edges": [
+  {
+   "cause": "the smith lifts the sledge",
+   "effect": "the sledge lands on the weld",
+   "status": "observed",
+   "how": "within one shot of Welding the Big Ring (1904); the film was shot so",
+   "film": [
+    1.65,
+    8.85
+   ],
+   "sources": [
+    "Welding the Big Ring 1904"
+   ]
+  },
+  {
+   "cause": "the sledge lands",
+   "effect": "a stroke is heard",
+   "status": "editorial",
+   "how": "the film is silent; the blow sound is synthesised and placed on the splice; each piece is cut so the sledge lands on the score's stroke",
+   "film": [
+    2.0,
+    8.6
+   ]
+  },
+  {
+   "cause": "the twelve blows",
+   "effect": "a rhythm of 0.6 s",
+   "status": "editorial",
+   "how": "the smith swings about once a second; the 0.6 s rhythm exists only in the splicing (twelve pieces from five blows, A B C E repeated)",
+   "film": [
+    1.65,
+    8.85
+   ]
+  },
+  {
+   "cause": "a stroke",
+   "effect": "a soul rises out of a car",
+   "status": "fictional",
+   "how": "the score's event; made visible by juxtaposing a 1904 Pittsburgh smith, 1904 Pittsburgh time-clock workers and 1906 San Francisco street frames that share nothing",
+   "film": [
+    2.0,
+    9.2
+   ],
+   "sources": [
+    "Welding the Big Ring 1904",
+    "Girls Taking Time Checks 1904",
+    "A Trip Down Market Street 1906"
+   ]
+  },
+  {
+   "cause": "a stroke",
+   "effect": "the first hole widens",
+   "status": "fictional",
+   "how": "score; the hole is a red-rimmed matte onto the Machine Co. aisle (1904)",
+   "film": [
+    2.0,
+    9.2
+   ]
+  },
+  {
+   "cause": "the smith's next blow (as filmed)",
+   "effect": "no sound, no soul",
+   "status": "editorial",
+   "how": "the insert shows the same source at its own speed; the blow at source 289.96 s lands at 9.2 s and the track holds only the motor: the strokes were the track's, not the picture's",
+   "film": [
+    9.0417,
+    9.4167
+   ]
+  },
+  {
+   "cause": "the twelve sway at their own rates",
+   "effect": "for one moment they swing together",
+   "status": "fictional",
+   "how": "score (frequencies chosen to share a phase at 11.0 s); the windows also show one common frame for 4 frames, an editorial sign of the unison",
+   "film": [
+    10.92,
+    11.08
+   ]
+  },
+  {
+   "cause": "the square hole opens and the voice sounds",
+   "effect": "the twelve fall into step",
+   "status": "fictional",
+   "how": "score; made visible editorially: each window switches to one common frame of the time-clock line, so the twelve become copies",
+   "film": [
+    15.0,
+    16.0
+   ]
+  },
+  {
+   "cause": "the ladle pours",
+   "effect": "molten iron fills the mould",
+   "status": "observed",
+   "how": "within Casting a Guide Box (1904), seen through the square hole",
+   "film": [
+    13.5,
+    24.4
+   ],
+   "sources": [
+    "Casting a Guide Box 1904"
+   ]
+  },
+  {
+   "cause": "the crane lowers the shackle",
+   "effect": "the shackle descends",
+   "status": "observed",
+   "how": "within Assembling a Generator (1904)",
+   "film": [
+    17.5,
+    20.0
+   ],
+   "sources": [
+    "Assembling a Generator 1904"
+   ]
+  },
+  {
+   "cause": "the voice / the square hole",
+   "effect": "the hook comes down the line",
+   "status": "editorial",
+   "how": "the shackle's matte is moved down a drawn red line from the square hole; the shackle and the line never met",
+   "film": [
+    17.5,
+    20.0
+   ]
+  },
+  {
+   "cause": "the hook wants all thirteen",
+   "effect": "the hook stops above the thirteenth",
+   "status": "editorial",
+   "how": "stopping is a freeze frame of the shackle from 20.0 s; the score's guard (all thirteen LOCKED) cannot pass",
+   "film": [
+    20.0,
+    24.4
+   ]
+  },
+  {
+   "cause": "the thirteenth will not fall into step",
+   "effect": "it keeps its own swing",
+   "status": "fictional",
+   "how": "score (0.80 Hz against 0.50 Hz); the picture is a man walking down Market Street in 1906 at his own gait, slowed: his walk is observed, the refusal is ours",
+   "film": [
+    18.0,
+    27.0
+   ],
+   "sources": [
+    "A Trip Down Market Street 1906"
+   ]
+  },
+  {
+   "cause": "the refusal (hoist STALLED)",
+   "effect": "the Stitcher reaches up",
+   "status": "fictional",
+   "how": "score's machine; shown by juxtaposition with a coil-winding woman (1904) whose strip grows upward and a drawn red arm",
+   "film": [
+    21.5,
+    22.0
+   ]
+  },
+  {
+   "cause": "the winder's hands",
+   "effect": "the coil turns",
+   "status": "observed",
+   "how": "within Coil Winding Machines (1904)",
+   "film": [
+    0.0,
+    28.67
+   ],
+   "sources": [
+    "Coil Winding Machines 1904"
+   ]
+  },
+  {
+   "cause": "each stitch",
+   "effect": "the square hole closes by a fifth",
+   "status": "fictional",
+   "how": "drawn: a red seam and a fifth of the matte covered by the sky",
+   "film": [
+    22.0,
+    24.4
+   ]
+  },
+  {
+   "cause": "each stitch",
+   "effect": "the voice loses a fifth of its band",
+   "status": "editorial",
+   "how": "sound: the voice is low-passed one step per stitch and stops at the fifth",
+   "film": [
+    22.0,
+    24.4
+   ]
+  },
+  {
+   "cause": "the square hole is shut",
+   "effect": "the line goes slack and falls",
+   "status": "fictional",
+   "how": "score; drawn line and matted shackle drop together",
+   "film": [
+    24.4,
+    25.0
+   ]
+  },
+  {
+   "cause": "the line falls",
+   "effect": "the twelve drift apart and come home",
+   "status": "fictional",
+   "how": "score; each window returns to its own time offset, one after another",
+   "film": [
+    25.4,
+    28.0
+   ]
+  },
+  {
+   "cause": "the souls are home",
+   "effect": "the river moves on",
+   "status": "editorial",
+   "how": "the strip moves faster (score positions) and the street frames inside it play three times faster; the motor sound speeds up",
+   "film": [
+    28.0,
+    28.67
+   ]
+  },
+  {
+   "cause": "the Saw strikes the sky",
+   "effect": "the first hole opens",
+   "status": "fictional",
+   "how": "Ashton's tower function, staged by this run: the smith works on a ring in a Pittsburgh shop, not on any sky",
+   "film": [
+    2.0,
+    2.6
+   ]
+  },
+  {
+   "cause": "Manhatta's clouds",
+   "effect": "the sky over Druid Hill",
+   "status": "editorial",
+   "how": "a 1921 New York harbour sky is used as the sky of the scene; it is slated as Manhatta, New York 1921 throughout",
+   "film": [
+    0.0,
+    28.67
+   ]
+  },
+  {
+   "cause": "any source",
+   "effect": "any other source",
+   "status": "editorial",
+   "how": "no edge in this film asserts that two sources share a time, a place or an incident: Pittsburgh 1904, San Francisco 1906 and New York 1921 stay separate in every slate and in the register"
+  }
+ ]
+}
