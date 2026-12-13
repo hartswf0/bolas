@@ -73,8 +73,27 @@ def boom(kind, length):
     else:
         poly = [(1790, 850), (1845, 872), (1262, 1842), (1198, 1832)]
         c = F.cut('crane', (1195, 845, 1850, 1848), height=length, poly=poly, lo=1, hi=99, gamma=1.3)
-    c = F.Cut(np.clip(c.ink * 1.15, 0, 1), np.clip(c.ink * 2.6, 0, 1) * (c.alpha > .5))    # the lattice only: sky shows between
+    # round 2 (repair 7): black iron, not a line drawing. The lattice is closed into solid members (the gaps between
+    # the bars filled; only the large openings of the A-frame stay open), inked dark, with the plate's own lattice
+    # printed over it in full black: no sky shows through a member.
+    lat = np.clip(c.ink * 1.15, 0, 1)
+    sol = ndimage.binary_closing(lat > .22, iterations=4)
+    sol = ndimage.binary_fill_holes(sol) if kind != 'frame' else sol | _small_holes(sol, 900)
+    sol = ndimage.binary_opening(sol, iterations=1) & (c.alpha > .5)
+    A = ndimage.gaussian_filter(sol.astype(np.float32), .6)
+    ink = np.maximum(.74 + .1 * _hatch(lat.shape, .6, 60, 2.2), lat) * (A > .02)
+    c = F.Cut(np.clip(ink, 0, 1), np.clip(A, 0, 1))
     c.anchor = (c.w / 2, c.h - 1); return c
+
+
+def _small_holes(m, area):
+    """the holes of mask m smaller than `area` px (to be filled)"""
+    holes = ndimage.binary_fill_holes(m) & ~m
+    lab, n = ndimage.label(holes)
+    if n == 0: return holes
+    sz = ndimage.sum(holes, lab, range(1, n + 1))
+    keep = np.zeros(n + 1, bool); keep[1:] = sz < area
+    return keep[lab]
 
 
 @functools.lru_cache(None)
@@ -97,9 +116,14 @@ def fire_engine(w):
 
 @functools.lru_cache(None)
 def columbian(w):
-    """the Columbian press, the tympan and frisket folded up behind it: a pasted rectangle with its own grey paper
-    levelled to the film's paper"""
-    c = F.cut('columbian', (14, 22, 770, 640), width=w, mode='rect', lo=4, hi=93, gamma=1.25)
+    """the Columbian press, the tympan and frisket folded up behind it, cut along its contour (round 2, repair 7: the
+    plate's own paper rectangle is cut away; the openings of the frisket are cut out too, so the sky shows through)"""
+    c = F.cut('columbian', (14, 22, 770, 640), width=w, mode='fill', thr=.8, close=6, lo=4, hi=93, gamma=1.25)
+    paper = ndimage.binary_opening(c.ink < .12, iterations=2) & (c.alpha > .5)
+    lab, n = ndimage.label(paper)
+    if n:
+        sz = ndimage.sum(paper, lab, range(1, n + 1)); keep = np.zeros(n + 1, bool); keep[1:] = sz > (w / 60.0) ** 2
+        c = F.Cut(c.ink, c.alpha * (1 - ndimage.gaussian_filter(keep[lab].astype(np.float32), .7)))
     return c
 
 
@@ -336,11 +360,12 @@ def pulpit():
         stroke(I, A, [(sx, sy), (sx + 9, sy)], 2.2)
     stroke(I, A, [(x + 34, by + 40), (x + 62, by + 84)], 1.6)
     # the sounding board over the press, a hexagonal hat
-    sb = [(x - 58, 70), (x + 58, 70), (x + 46, 58), (x, 46), (x - 46, 58)]
+    o = -26                                                               # round 2: raised with the press (the stroke is longer)
+    sb = [(x - 58, 70 + o), (x + 58, 70 + o), (x + 46, 58 + o), (x, 46 + o), (x - 46, 58 + o)]
     im = Image.new('L', (W, H), 0); ImageDraw.Draw(im).polygon(sb, 255); m = _arr(im)
     I[:] = np.maximum(I, np.maximum(_hatch((H, W), .6, 30, 2.4) * m, .2 * m)); A[:] = np.maximum(A, m)
-    stroke(I, A, [(x - 60, 71), (x + 60, 71)], 3)
-    stroke(I, A, [(x, 46), (x, 34)], 2); stroke(I, A, [(x - 5, 36), (x + 5, 36)], 2)
+    stroke(I, A, [(x - 60, 71 + o), (x + 60, 71 + o)], 3)
+    stroke(I, A, [(x, 46 + o), (x, 34 + o)], 2); stroke(I, A, [(x - 5, 36 + o), (x + 5, 36 + o)], 2)
     return I, A
 
 
@@ -354,18 +379,20 @@ def superstructure(stage=5):
     aI, aA = arcade(); I[:] = np.maximum(I, aI); A[:] = np.maximum(A, aA); R[:] = np.maximum(R, aA * .35)
     booms = (('frame', 600, 290, 200, 14), ('mast', 640, 292, 230, 9), ('strut', 830, 292, 215, -18),
              ('mast', 790, 292, 205, -14), ('frame', 700, 292, 150, -3))
-    nb = {0: 0, 1: 0, 2: 0, 3: 2, 4: 4, 5: 5}[stage]
+    # round 2 (repair 4): the booms go up first (two in 1998, four in 1999, all five by 2000, when the Vulture counts
+    # them), then the press-pulpit (2001), then the jib and the Terminus (2002)
+    nb = {0: 0, 1: 2, 2: 4, 3: 5, 4: 5, 5: 5}[stage]
     for kind, x, y, L, ang in booms[:nb]:
-        c = F.rotate(boom(kind, L), ang); a = put(I, A, c, x, y); R[:] = np.maximum(R, a * .55)
+        c = F.rotate(boom(kind, L), ang); a = put(I, A, c, x, y); R[:] = np.maximum(R, a * .45)
     if stage >= 5:
         c = F.rotate(boom('jib', 300), 79); a = put(I, A, c, 700, 118); R[:] = np.maximum(R, a * .4)
     if stage >= 2:
-        a = put(I, A, traction(110), 812, 288); R[:] = np.maximum(R, a * .7)
+        a = put(I, A, traction(110), 812, 288); R[:] = np.maximum(R, a * 1.0)       # the boiler and flywheel: rusted
     if stage >= 1:
-        a = put(I, A, drums(74), 578, 288); R[:] = np.maximum(R, a * .6)
-        a = put(I, A, drums(46), 642, 290); R[:] = np.maximum(R, a * .5)
+        a = put(I, A, drums(74), 578, 288); R[:] = np.maximum(R, a * 1.0)
+        a = put(I, A, drums(46), 642, 290); R[:] = np.maximum(R, a * .9)
     if stage >= 4:
         pI, pA = pulpit(); I[:] = I * (1 - pA) + pI * pA; A[:] = np.maximum(A, pA)
-        put(I, A, columbian(116), S.PRESS_X + 22, 120)
-        stroke(I, A, [(S.PRESS_X - 1, 150), (S.PRESS_X - 1, 176)], 3)
+        put(I, A, columbian(116), S.PRESS_X + 22, 88)
+        stroke(I, A, [(S.PRESS_X - 1, 128), (S.PRESS_X - 1, S.PRESS_UP - S.DIE_H)], 3)
     return I, A, R

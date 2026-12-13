@@ -1,0 +1,282 @@
+{
+ "rights_summary": "Everything in the titles is cut from the series' own films (Parts I-V as they exist at build time), made from public-domain engravings published before 1931, or drawn by the kit (cars, marker, emblem, iron, type). The one recording is Georgia Railroad (Tanner and Puckett, Columbia, 1924), public domain under the Music Modernization Act. Voices are Kokoro (Apache-2.0). No WSB-TV, GPB or BooHoo Ramblers material. No engraver signature is visible: the ground plate is cut above 'G. Doré' and 'Quartley'. Clark Ashton is credited in text only (\"after the sculpture environment of Clark Ashton\"); he is never drawn, voiced or imitated, and none of his sculptures is reproduced. The roadside is a generic engraved roadside, not Druid Hill.",
+ "plates": [
+  {
+   "key": "sky_night",
+   "file": "sources/plates/sky_night.jpg",
+   "region": "whole file",
+   "what": "Doré's night sky (Bible Gallery plate 44, the sky band only)",
+   "maker": "Gustave Doré (designer); wood engravings by his engravers (H. Pisan and others, as signed on the plates)",
+   "title": "The Doré Bible Gallery: containing one hundred superb illustrations",
+   "year": "[1890?]",
+   "source": 191,
+   "pd_basis": "published before 1931 (US public domain)",
+   "transformations": [
+    "greyscale",
+    "levels 1.0-99.5 percentile, gamma 1.0",
+    "resized and tiled in card.py",
+    "printed in night ink (and the bank in red-clay ink)"
+   ],
+   "derived": "build/series/card_assets/sky_night.png"
+  },
+  {
+   "key": "river",
+   "file": "sources/plates/dore_mariner_lonely.jpg",
+   "region": [
+    310,
+    430,
+    560,
+    530
+   ],
+   "what": "Doré's sea from 'So lonely' (Rime of the Ancient Mariner, 1876): the Mechanical River",
+   "maker": "Gustave Doré (designer); wood engraving",
+   "title": "File:Dore-So lonely.jpg",
+   "year": "1876",
+   "source": "https://commons.wikimedia.org/wiki/File:Dore-So_lonely.jpg",
+   "pd_basis": "published before 1931 (US public domain)",
+   "transformations": [
+    "greyscale",
+    "levels 1.0-99.6 percentile, gamma 0.62",
+    "resized and tiled in card.py",
+    "printed in night ink (and the bank in red-clay ink)"
+   ],
+   "derived": "build/series/card_assets/river.png"
+  },
+  {
+   "key": "clay",
+   "file": "sources/plates/ground.jpg",
+   "region": [
+    0,
+    0,
+    1365,
+    140
+   ],
+   "what": "the foreground plain of Doré's plate 59, rows 0-140 only: above the signatures 'G. Doré' and 'Quartley' (rows 175-225), so neither is visible",
+   "maker": "Gustave Doré (designer); wood engravings by his engravers (H. Pisan and others, as signed on the plates)",
+   "title": "The Doré Bible Gallery: containing one hundred superb illustrations",
+   "year": "[1890?]",
+   "source": 251,
+   "pd_basis": "published before 1931 (US public domain)",
+   "transformations": [
+    "greyscale",
+    "levels 1.0-99.5 percentile, gamma 1.0",
+    "resized and tiled in card.py",
+    "printed in night ink (and the bank in red-clay ink)"
+   ],
+   "derived": "build/series/card_assets/clay.png"
+  }
+ ],
+ "recording": {
+  "key": "georgia_railroad",
+  "title": "Georgia Railroad",
+  "maker": "Gid Tanner and Riley Puckett (fiddle, guitar, voices); Columbia Records",
+  "recorded": "1924-09-11",
+  "matrix": "140019/1",
+  "archive": "https://archive.org/details/loc-jukebox-674449-georgia-railroad",
+  "loc": "https://www.loc.gov/item/jukebox-674449/",
+  "file": "sources/sound/georgia-railroad_018-066.m4a (seconds 18-66 of the recording, as kept by the series)",
+  "pd_basis": "sound recording first published 1924; public domain in the US under the Music Modernization Act (17 U.S.C. sec. 1401)",
+  "seconds_used": {
+   "titles": "excerpt 0-20.085 s, then 13.572-48.0 s (one half-strain repeated), stopped dead on its last beat",
+   "sting": "recording 62.03-63.639 s"
+  },
+  "transformations": [
+   "decoded to mono 44.1 kHz",
+   "unfiltered: surface noise and strums kept (series rule 4)",
+   "one splice on a beat, 12 ms crossfades",
+   "faded in 0.4 s, stopped with a 15 ms fade"
+  ]
+ },
+ "films": [
+  {
+   "part": "I",
+   "file": "../part-1/ernst/film.mp4",
+   "seconds": [
+    51.883,
+    54.133
+   ],
+   "at_in_titles": 14.167,
+   "shows": "Adam in the headlights: the lamp at his feet, the iron man lit (cam adamlit)",
+   "transformations": [
+    "the running caption cropped off the foot (4.2 % of the frame) and the frame rescaled to 960x540",
+    "cut on the record's beats"
+   ]
+  },
+  {
+   "part": "I",
+   "file": "../part-1/ernst/film.mp4",
+   "seconds": [
+    136.347,
+    138.472
+   ],
+   "at_in_titles": 19.333,
+   "shows": "the Vulture falling as a star across the Metal Men and landing",
+   "transformations": [
+    "the running caption cropped off the foot (4.2 % of the frame) and the frame rescaled to 960x540",
+    "cut on the record's beats"
+   ]
+  },
+  {
+   "part": "II",
+   "file": "../part-2/ernst/film.mp4",
+   "seconds": [
+    42.5,
+    44.542
+   ],
+   "at_in_titles": 24.458,
+   "shows": "the torch drawing the line on the plate",
+   "transformations": [
+    "the running caption cropped off the foot (4.2 % of the frame) and the frame rescaled to 960x540",
+    "cut on the record's beats"
+   ]
+  },
+  {
+   "part": "II",
+   "file": "../part-2/ernst/film.mp4",
+   "seconds": [
+    51.4,
+    53.567
+   ],
+   "at_in_titles": 26.5,
+   "shows": "the eel lifting off the plate",
+   "transformations": [
+    "the running caption cropped off the foot (4.2 % of the frame) and the frame rescaled to 960x540",
+    "cut on the record's beats"
+   ]
+  },
+  {
+   "part": "III",
+   "file": "../part-3/ernst/film.mp4",
+   "seconds": [
+    29.008,
+    31.258
+   ],
+   "at_in_titles": 31.583,
+   "shows": "the Sky Saw turning, cutting the sky",
+   "transformations": [
+    "the running caption cropped off the foot (4.2 % of the frame) and the frame rescaled to 960x540",
+    "cut on the record's beats"
+   ]
+  },
+  {
+   "part": "III",
+   "file": "../part-3/ernst/film.mp4",
+   "seconds": [
+    105.975,
+    108.225
+   ],
+   "at_in_titles": 33.833,
+   "shows": "the souls rising in step, the congregation under the opening sky",
+   "transformations": [
+    "the running caption cropped off the foot (4.2 % of the frame) and the frame rescaled to 960x540",
+    "cut on the record's beats"
+   ]
+  },
+  {
+   "part": "IV",
+   "file": "../part-4/ernst/film.mp4",
+   "seconds": [
+    64.7,
+    66.825
+   ],
+   "at_in_titles": 38.917,
+   "shows": "the Superstructure: booms, boiler, press and the Terminus column",
+   "transformations": [
+    "the running caption cropped off the foot (4.2 % of the frame) and the frame rescaled to 960x540",
+    "cut on the record's beats"
+   ]
+  },
+  {
+   "part": "IV",
+   "file": "../part-4/ernst/film.mp4",
+   "seconds": [
+    144.275,
+    146.442
+   ],
+   "at_in_titles": 41.042,
+   "shows": "the broadcast running again: the hose, the Terminus, the lamps relighting on the river",
+   "transformations": [
+    "the running caption cropped off the foot (4.2 % of the frame) and the frame rescaled to 960x540",
+    "cut on the record's beats"
+   ]
+  },
+  {
+   "part": "IV",
+   "file": "../part-4/ernst/film.mp4",
+   "seconds": [
+    187.436,
+    189.686
+   ],
+   "at_in_titles": 43.208,
+   "shows": "car 7 with the moth, its lamp on its own time",
+   "transformations": [
+    "the running caption cropped off the foot (4.2 % of the frame) and the frame rescaled to 960x540",
+    "cut on the record's beats"
+   ]
+  },
+  {
+   "part": "V",
+   "file": "../part-5/ernst/film.mp4",
+   "seconds": [
+    39.651,
+    41.818
+   ],
+   "at_in_titles": 48.375,
+   "shows": "the stoves in a row, fires in their bellies, counted up the line",
+   "transformations": [
+    "the running caption cropped off the foot (4.2 % of the frame) and the frame rescaled to 960x540",
+    "cut on the record's beats"
+   ]
+  },
+  {
+   "part": "V",
+   "file": "../part-5/ernst/film.mp4",
+   "seconds": [
+    45.61,
+    47.485
+   ],
+   "at_in_titles": 50.542,
+   "shows": "a stove with a face in its door",
+   "transformations": [
+    "the running caption cropped off the foot (4.2 % of the frame) and the frame rescaled to 960x540",
+    "cut on the record's beats"
+   ]
+  }
+ ],
+ "voices": {
+  "engine": "Kokoro-82M v1.0 ONNX (kokoro-v1.0.onnx, voices-v1.0.bin) via kokoro-onnx; Apache-2.0",
+  "cast": {
+   "V": {
+    "name": "The Meteorite Vulture",
+    "voice": "am_liam",
+    "speed": 0.8,
+    "fx": "dry",
+    "pan": -0.3
+   },
+   "E": {
+    "name": "The Eelman",
+    "voice": "am_puck",
+    "speed": 1.0,
+    "pitch": 1.08,
+    "fx": "tin",
+    "pan": 0.3
+   }
+  },
+  "lines": [
+   {
+    "who": "V",
+    "say": "What does it make?"
+   },
+   {
+    "who": "E",
+    "say": "Exactly what it was built to."
+   }
+  ]
+ },
+ "own": [
+  "the marker, its post, the emblem (the pilot's drawing), the raised type and the iron (card.py)",
+  "the cars and their lamps (card.py, after the kit's car)",
+  "every sound but the record and the voices: river, blows, saw ring, passing cars, the congregation chord (leitmotif.py, sting.py)"
+ ],
+ "fonts": "Liberation Serif Bold / Italic / Regular (SIL OFL 1.1)"
+}

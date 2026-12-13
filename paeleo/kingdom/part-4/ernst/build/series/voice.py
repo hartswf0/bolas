@@ -53,8 +53,67 @@ def fx_chain(a, fx):
     return a             # 'dry': close and dry (the Vulture)
 
 
+def _f0_track(x, sr, hop):
+    """YIN F0 every `hop` samples (0 where unvoiced), from series/casting.py"""
+    import casting as CA
+    from scipy.signal import resample_poly
+    x16 = resample_poly(x.astype(np.float64), 16000, sr)
+    f, v = CA.yin(x16, 16000, fmin=60, fmax=400, frame=640, hop=160, thr=.12)
+    f = np.where(v, f, 0.0)
+    t16 = (np.arange(len(f)) * 160 + 320) / 16000.0          # frame centres, s
+    tt = np.arange(0, len(x), hop) / sr
+    k = np.clip(np.searchsorted(t16, tt), 0, max(0, len(f) - 1))
+    return f[k] if len(f) else np.zeros(len(tt))
+
+
+def flatten(x, sr, alpha, ref=None):
+    """Delivery (round 2, Part IV): a drier intonation. TD-PSOLA moves every voiced period so that the F0 contour is
+    pulled toward the speaker's own median in log frequency: f' = med * (f / med) ** alpha (alpha < 1 narrows the
+    range; the median, the formants, the timing and the words stay). Unvoiced stretches pass unchanged."""
+    x = np.asarray(x, np.float64); hop = int(sr * .005)
+    f = _f0_track(x, sr, hop)
+    # bridge one-frame voicing gaps, drop octave spikes against the local median
+    from scipy.ndimage import median_filter
+    fv = f.copy(); fm = median_filter(np.where(f > 0, f, 0), 9)
+    bad = (f > 0) & (fm > 0) & ((f > fm * 1.6) | (f < fm / 1.6)); fv[bad] = fm[bad]
+    voiced = fv > 0
+    if voiced.sum() < 10: return x.astype(np.float32)
+    med = ref or float(np.median(fv[voiced]))
+    ft = np.where(voiced, med * (np.maximum(fv, 1) / med) ** alpha, 0)
+    def at(arr, i): return arr[min(len(arr) - 1, int(i // hop))]
+    # analysis marks: one per period in voiced stretches (at the local peak), every 5 ms elsewhere
+    marks = []; i = 0; n = len(x)
+    while i < n:
+        f0 = at(fv, i)
+        if f0 > 0:
+            P = int(sr / f0); lo, hi = i, min(n, i + P)
+            j = lo + int(np.argmax(np.abs(x[lo:hi]))) if hi > lo else i
+            if marks and j - marks[-1] < P * .6: j = marks[-1] + P
+            marks.append(j); i = j + int(P * .5) + 1 if j >= i else i + P
+            i = max(i, marks[-1] + int(P * .8))
+        else:
+            marks.append(i); i += hop
+    marks = np.array(sorted(set(m for m in marks if 0 <= m < n)))
+    out = np.zeros(n + 2048); wsum = np.zeros(n + 2048)
+    ts = int(marks[0]) if len(marks) else 0
+    while ts < n:
+        k = int(np.argmin(np.abs(marks - ts))); m = int(marks[k])
+        f0, f1 = at(fv, m), at(ft, ts)
+        P = int(sr / f0) if f0 > 0 else hop                  # the grain: two analysis periods, Hann
+        a0, a1 = max(0, m - P), min(n, m + P)
+        g = x[a0:a1] * np.hanning(2 * P + 1)[P - (m - a0):P + (a1 - m)]
+        o0 = ts - (m - a0)
+        if o0 >= 0:
+            out[o0:o0 + len(g)] += g; wsum[o0:o0 + len(g)] += np.hanning(2 * P + 1)[P - (m - a0):P + (a1 - m)]
+        ts += int(sr / f1) if (f0 > 0 and f1 > 0) else hop
+    y = out[:n] / np.maximum(wsum[:n], .5)
+    y = y / (np.abs(y).max() + 1e-9) * np.abs(x).max()
+    return y.astype(np.float32)
+
+
 def render_line(text, member, slower=False):
     a = speak(text, member['voice'], round(member['speed'] * (.95 if slower else 1.0), 3))
+    if member.get('flatten'): a = flatten(a, SR, member['flatten'], member.get('flatten_median'))
     p = member.get('pitch', 1.0)
     if p != 1.0:         # tape-slowed: played back at `pitch` x speed, so pitch, range (Hz) and tempo all scale by it
         from fractions import Fraction

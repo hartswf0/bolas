@@ -275,12 +275,12 @@ def titles_audio(P):
     rv = LM.river(total, rng, 1.0); t = np.arange(len(rv)) / SR
     tt0 = P['title_t0']
     env = np.interp(t, [0, 2.5, tt0, P['cast_t'], P['cast_t'] + 2, total - 2, total], [0, .35, 1.0, .9, .45, .4, 0]).astype(np.float32)
-    put(buf, 0, rv * env, .42)
+    put(buf, 0, rv * env, .24)
     # each intertitle: one blow as it lands, and the car whose lamp passes over the iron
     for s in P['slots']:
         if s['kind'] == 'words':
             a, b = s['f0'] / FPS, s['f1'] / FPS
-            put(buf, a, ST.blow(rng), .75, 0.0)
+            put(buf, a, ST.blow(rng), .95, 0.0)
             put(buf, a - .3, ST.whoosh(b - a + .6, rng), .55)
     # the title: the ring begins to draw; the blow and the ring as the plate is cast; the souls' chord under it
     put(buf, tt0, LM.saw_ring(392.0, 2.0), .35)

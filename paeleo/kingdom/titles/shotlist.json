@@ -69,8 +69,8 @@
    "film": "../part-5/ernst/film.mp4",
    "exists": true,
    "duration": 241.625011,
-   "settled": false,
-   "note": "render log does not end \"done in\" (last: \"frames 5799 of 5799  all_ok True  size 23389162  loudness {'\"): interim film",
+   "settled": true,
+   "note": "no render in progress",
    "timing_matches": true
   }
  },
@@ -414,7 +414,7 @@
     "12",
     "-3.0"
    ],
-   "status": "stoves line 12 -3.00 [interim film]",
+   "status": "stoves line 12 -3.00",
    "at": 48.375,
    "frames": 52
   },
@@ -437,7 +437,7 @@
     "13",
     "0.1"
    ],
-   "status": "stoves line 13 +0.10 [interim film]",
+   "status": "stoves line 13 +0.10",
    "at": 50.542,
    "frames": 45
   },
