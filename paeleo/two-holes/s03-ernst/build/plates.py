@@ -143,6 +143,18 @@ def knife_line(P, dt, rect):
         b = path[-1][1]; m = np.hypot(XX - b[0], YY - b[1]) < 3; P[m] = 1.0
 
 
+def prick(P, t, rect, t0, t1):
+    """after the unison the square is marked out first, pricked like a tailor's pattern, before the knife: the cut is
+    caused, not sudden"""
+    x0, y0, x1, y1 = rect; per = 4 * (x1 - x0); u = np.clip((t - t0) / (t1 - t0), 0, 1)
+    n = int(u * per / 5)
+    for k in range(n):
+        d = k * 5; side_ = d // (x1 - x0); r = d % (x1 - x0)
+        x, y = [(x0 + r, y0), (x1, y0 + r), (x1 - r, y1), (x0, y1 - r)][min(side_, 3)]
+        m = np.hypot(XX[y - 3:y + 4, x - 3:x + 4] - x, YY[y - 3:y + 4, x - 3:x + 4] - y) < 1.1
+        P[y - 3:y + 4, x - 3:x + 4][m] = .1
+
+
 def flap(P, rect, sky_patch):
     """the cut square of sky, hinged at its lower edge, folded back into the hole: seen foreshortened and in shadow"""
     x0, y0, x1, y1 = rect
@@ -159,6 +171,8 @@ def scar(P, rect, stitches, t):
     """the sewn hole: the cut outline stays, and each of the five stitches stays: a suture across the square with its
     two punctures; the third function of the hole (a scar)"""
     x0, y0, x1, y1 = rect; side = x1 - x0
+    for a_, b_ in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
+        P[:] = np.minimum(P, 1 - E.polyline([a_, b_], 1.1) * .9)              # the cut stays: a hairline round the square
     for k in range(stitches):
         yb = y1 - side * (k + 1) / 5 + side / 10                            # the middle of the band this stitch closed
         P[:] = np.minimum(P, 1 - E.polyline([(x0 - 5, yb + 3), (x1 + 5, yb - 3)], 2.0))
@@ -358,13 +372,13 @@ def stitcher_neck(P, lab, fr, t):
     if t < t_r: Lk = S.ease((t - (t_r - 1.3)) / .7)                        # attention: it looks at the one who will not lock
     else: Lk = 1 - S.ease((t - 25.2) / 1.0)
     st_x = rest_head[0] + (look_head[0] - rest_head[0]) * Lk; st_y = rest_head[1] + (look_head[1] - rest_head[1]) * Lk
-    e = 1 - (1 - reach) ** 5                                                   # the neck shoots up, then settles
+    e = 1 - (1 - reach) ** 8                                                   # the neck shoots up, then settles
     hx = st_x + (reach_head[0] - st_x) * e; hy = st_y + (reach_head[1] - st_y) * e
     t13 = S.STATION13; ldx, ldy = t13[0] - look_head[0], t13[1] - look_head[1]; ln = math.hypot(ldx, ldy)
     bdx = .3 + (ldx / ln - .3) * Lk; bdy = -1 + (ldy / ln + 1) * Lk                # beak: up at rest, at the thirteenth while looking
     bdx = bdx + (-1 - bdx) * e; bdy = bdy + (0 - bdy) * e                     # and into the seam when it sews
     # S-curve control points; extended it straightens toward the target
-    c1 = (bx - 30 * (1 - e) - 10 * e, by - 25 - 110 * e)
+    c1 = (bx - 30 * (1 - e) - 10 * e, by - 25 - 140 * e ** .5)
     c2 = (hx + 35 * (1 - e) + 60 * e, hy + 30 * (1 - e) - 50 * e)
     pts = E.bezier((bx, by), c1, c2, (hx, hy), 50)
     m = np.zeros((H, W), bool); wds = []

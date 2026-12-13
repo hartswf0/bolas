@@ -71,6 +71,8 @@ def frame(f):
     x0, y0, x1, y1 = sq_rect(); o2 = fr['hole2_open']; side = x1 - x0
     st = fr['stitches']
     t_cut = C.ev(sc, 'hole2_opens')
+    if sc['together_t'] + .6 <= t < t_cut:
+        PL.prick(P, t, (int(x0), int(y0), int(x1), int(y1)), sc['together_t'] + .6, t_cut - .2)
     if t >= t_cut - 0.02 and (o2 > 0 or st < 5):
         PL.knife_line(P, t - t_cut, (x0, y0, x1, y1))
     if o2 > 0:
@@ -114,6 +116,12 @@ def frame(f):
         bob = .6 * math.sin(t * 2.1 + i * 1.7)
         a = Fg.paste(P, CARS[i], cx, S.ROAD_Y + bob)
         lab[a > .5] = C.CAR + i
+        if fr['souls'][i]['state'] in ('IN_CAR', 'HOME'):                              # a passenger in the window: the soul at home
+            y_ = S.ROAD_Y + bob
+            sl = (slice(int(y_ - 16), int(y_ - 3)), slice(int(cx - 8), int(cx + 9)))
+            hd = np.hypot(XX[sl] - cx, YY[sl] - (y_ - 9.5)) < 2.3
+            sh = (np.hypot((XX[sl] - cx) / 4.2, (YY[sl] - (y_ - 4.6)) / 2.6) < 1) & (YY[sl] < y_ - 4.4)
+            P[sl][hd | sh] = .08
     return P, lab
 
 
