@@ -346,8 +346,8 @@ def stitcher_neck(P, lab, fr, t):
     reach = fr['stitcher_reach']
     bx, by = NECK_BASE
     x0, y0 = S.HOLE2['cx'] - S.HOLE2['half'], S.HOLE2['cy'] - S.HOLE2['half']; side = 2 * S.HOLE2['half']
-    rest_head = (bx + 24, by - 24)                                           # folded, as a heron rests
-    look_head = (bx - 26, by - 6)                                            # it lowers its head toward the thirteenth
+    rest_head = (bx + 22, by - 8)                                            # folded, as a heron rests: head sunk on its shoulders
+    look_head = (bx - 26, by + 2)                                            # it lowers its head toward the thirteenth
     seam = y0 + side * fr['hole2_open'] if fr['hole2_open'] > 0 else y0 + 4
     jab = 0.0
     for ts in SC['stitches']:
@@ -358,7 +358,7 @@ def stitcher_neck(P, lab, fr, t):
     if t < t_r: Lk = S.ease((t - (t_r - 1.3)) / .7)                        # attention: it looks at the one who will not lock
     else: Lk = 1 - S.ease((t - 25.2) / 1.0)
     st_x = rest_head[0] + (look_head[0] - rest_head[0]) * Lk; st_y = rest_head[1] + (look_head[1] - rest_head[1]) * Lk
-    e = 1 - (1 - reach) ** 3                                                   # the neck shoots up, then settles
+    e = 1 - (1 - reach) ** 5                                                   # the neck shoots up, then settles
     hx = st_x + (reach_head[0] - st_x) * e; hy = st_y + (reach_head[1] - st_y) * e
     t13 = S.STATION13; ldx, ldy = t13[0] - look_head[0], t13[1] - look_head[1]; ln = math.hypot(ldx, ldy)
     bdx = .3 + (ldx / ln - .3) * Lk; bdy = -1 + (ldy / ln + 1) * Lk                # beak: up at rest, at the thirteenth while looking
