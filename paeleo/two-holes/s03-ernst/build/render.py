@@ -16,6 +16,7 @@ import fragments as Fg
 import stage as S
 import sound as SND
 import plates as PL
+import ledger as LG
 
 sc = C.score(); FR = sc['frames']; W, H = C.W, C.H
 FAST = '--fast' in sys.argv          # draft: all frames measured, no film written
@@ -161,6 +162,7 @@ def main():
         C.stills(os.path.join(OUT, 'film.mp4'), os.path.join(OUT, 'stills'))
     else:
         snd = C.sound_report(sc, wav); rep = meter.report(snd)
+    json.dump(LG.ledger(), open(os.path.join(OUT, 'sources.json'), 'w'), indent=1, ensure_ascii=False)
     summary(rep)
 
 

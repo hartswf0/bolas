@@ -453,11 +453,15 @@ def static_front(top):
     a = Fg.paste(P, sf, S.SAW['x'], base_y, anchor=(sf.w / 2, sf.h))
     A = np.maximum(A, a); L[a > .5] = C.SAW
     # its nimbus: engraved rays round the cylinder head, the saint in the machine
-    hx, hy = S.SAW['x'] + 4, base_y - sf.h + 14
+    cyl_top = base_y - sf.h + 3; hx = S.SAW['x'] - sf.w * .124; hy = cyl_top - 30      # the nimbus round the saints' heads
     r = np.hypot(XX - hx, YY - hy); ang = np.arctan2(YY - hy, XX - hx)
     ray = ((np.sin(ang * 36) > .6) & (r > 16) & (r < 34)) | (np.abs(r - 15) < .8) | (np.abs(r - 34) < .6)
     behind = ray & (a < .5)
     P[behind] = np.minimum(P[behind], .15); A[behind] = 1; L[behind] = C.SAW
+    if Fg.have('dore_paradiso31'):                                             # the saint: Dante and Beatrice, cut from the plate
+        st_ = Fg.cut('dore_paradiso31', (386, 700, 456, 824), height=46, poly=FIG_PILGRIMS, lo=1, hi=99, gamma=1.0)   # the hole shows
+        a2 = Fg.paste(P, st_, hx, cyl_top + 4, anchor=(st_.w / 2, st_.h))
+        A = np.maximum(A, a2); L[a2 > .5] = C.SAW
     SAW_TARGET = (S.HOLE1['cx'] - S.HOLE1['rx'] * .62, S.HOLE1['cy'] + S.HOLE1['ry'] * .62)
     globals()['SAW_RAM'] = (S.SAW['x'] + 10, base_y - sf.h * .3)
     # the Control Tower
@@ -492,17 +496,21 @@ def river(P, t):
     y0 = RIVER_TOP; hh = H - y0
     if SEA is None:
         if Fg.have('dore_mariner_lonely'):
-            c = Fg.cut('dore_mariner_lonely', (322, 398, 592, 484), height=hh, mode='rect', lo=1, hi=99.6, gamma=.8)
-            tile = 1 - c.ink
-            strip = np.concatenate([tile, tile[:, ::-1]], 1)
-            SEA = np.tile(strip, (1, int(np.ceil(2 * W / strip.shape[1])) + 1))
+            # two strips of the same sea, joined by feathered seams (the join is hidden: water on water)
+            ta = 1 - Fg.cut('dore_mariner_lonely', (322, 398, 592, 484), height=hh, mode='rect', lo=1, hi=99.6, gamma=.62).ink
+            tb = 1 - Fg.cut('dore_mariner_lonely', (330, 300, 600, 386), height=hh, mode='rect', lo=1, hi=99.6, gamma=.62).ink
+            ov = 48; ramp = np.linspace(0, 1, ov)[None, :]
+            pieces = [ta, tb] * 6; strip = pieces[0]
+            for q in pieces[1:]:
+                strip = np.concatenate([strip[:, :-ov], strip[:, -ov:] * (1 - ramp) + q[:, :ov] * ramp, q[:, ov:]], 1)
+            SEA = strip.astype(np.float32)
         else:
             ys = YY[y0:, :]; xs = XX[y0:, :]
             SEA = 1 - E.ruled(np.clip(.5 + 1.4 * (ys - y0) / hh, 0, 2.4), 3.2)
             SEA = np.tile(SEA, (1, 3))
     sh = 9 * t if t < 28 else 9 * 28 + 9 * (t - 28) + 90 * (t - 28) ** 2
-    period = SEA.shape[1] // 2
-    off = int(sh) % max(1, period)
+    period = 2 * (ta_w := (SEA.shape[1] + 11 * 48) // 12) - 2 * 48
+    off = period + int(sh) % max(1, period)                                  # never the first piece: every join is feathered
     P[y0:, :] = SEA[:, off:off + W]
     bank = E.polyline([(0, y0), (W, y0)], 1.8)[y0:, :]
     P[y0:, :] = np.minimum(P[y0:, :], 1 - bank)
@@ -563,13 +571,17 @@ FIG_MARINER = [(140, 160), (160, 158), (170, 180), (185, 240), (205, 232), (225,
                (262, 598), (248, 570), (240, 520), (225, 470), (212, 420), (195, 380), (188, 330), (180, 290), (165, 260), (150, 210)]
 
 
+FIG_PILGRIMS = [(390, 760), (398, 735), (405, 712), (412, 707), (418, 712), (420, 725), (425, 712), (432, 705), (440, 708), (445, 722),
+                (448, 760), (452, 790), (452, 822), (392, 822), (390, 790)]
+
+
 def souls():
     out = []
     for i in range(12):
         c = Fg.cut('nasmyth_hammer', (235, 920, 405, 1505), height=S.SOUL_H, poly=FIG_STAND, flip=bool(i % 2))
         out.append(c)
     if Fg.have('dore_mariner_lonely'):                                         # the thirteenth: from another plate, at another scale
-        c = Fg.cut('dore_mariner_lonely', (136, 152, 314, 610), height=S.SOUL_H + 8, poly=FIG_MARINER, lo=1, hi=99.5, gamma=.85)
+        c = Fg.cut('dore_mariner_lonely', (136, 152, 314, 610), height=S.SOUL_H + 14, poly=FIG_MARINER, lo=1, hi=99.5, gamma=.85)
     else:
         c = Fg.cut('nasmyth_hammer', (1435, 1232, 1715, 1700), height=S.SOUL_H - 4, poly=FIG_BENT, flip=True)
     out.append(c)
