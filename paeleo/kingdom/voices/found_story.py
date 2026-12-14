@@ -37,7 +37,9 @@ def choose():
     for c, sid, k in cand:
         if c < MIN or sid in pick: continue
         a = byid[sid]['answers'][k]; key = (a['clip'], a['p'])
-        if key in used or a['said'].strip() in BAD or any(f in (a['title'] or '') for f in EXCLUDE_FILMS): continue
+        said = a['said'].strip()
+        broken = not re.search(r'[.!?]$', said) or re.search(r'(^|\s)-\w', said)    # cut off, or a word lost ('-eyed')
+        if key in used or said in BAD or broken or any(f in (a['title'] or '') for f in EXCLUDE_FILMS): continue
         used.add(key); pick[sid] = a
     return S, pick
 
