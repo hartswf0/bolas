@@ -472,20 +472,21 @@ def river_view(shot, t, lit_from=0.0, two=True, own7=None, count=None):
     boxes = []
     for i in range(12):
         cx = 54 + i * 77.5 + 3.0 * math.sin(.35 * t + i * .9); cc = K.car(i, 72)     # round 2: all twelve in frame
-        boxes.append([round(cx - cc.anchor[0]), round(S.ROAD_Y + 10 - cc.anchor[1]) - 44, round(cx - cc.anchor[0] + cc.w), round(S.ROAD_Y + 10 - cc.anchor[1] + cc.h)])
-        F.paste(P, cc, cx, S.ROAD_Y + 10)
-        wx = cx - cc.anchor[0] + cc.window[0]; wy = S.ROAD_Y + 10 - cc.anchor[1] + cc.window[1]
+        ry = S.ROAD_Y + 10 + 3.0 * math.sin(2 * math.pi * .5 * t + 1.3 * i)          # each car floats on the river (round 2, repair 6)
+        boxes.append([round(cx - cc.anchor[0]), round(ry - cc.anchor[1]) - 47, round(cx - cc.anchor[0] + cc.w), round(ry - cc.anchor[1] + cc.h)])
+        F.paste(P, cc, cx, ry)
+        wx = cx - cc.anchor[0] + cc.window[0]; wy = ry - cc.anchor[1] + cc.window[1]
         F.paste(P, K.soul_in_window(i, 16), wx, wy)
         l = lit
         if own7 is not None and i == 7:
             l = t >= own7 and ((t - own7) * .62) % 1.0 < .35 * .62; F.paste(P, I_.moth(13), wx + 13, wy - 1)
         c, g = big_lamp(bool(l), 6)
-        F.paste(P, c, cx + 2, S.ROAD_Y + 10 - 36)
+        F.paste(P, c, cx + 2, ry - 36)
         if g is not None:
-            a = F.paste(np.ones((H, W), np.float32), g, cx + 2, S.ROAD_Y + 10 - 36); P[a > .2] = np.maximum(P[a > .2], a[a > .2])
+            a = F.paste(np.ones((H, W), np.float32), g, cx + 2, ry - 36); P[a > .2] = np.maximum(P[a > .2], a[a > .2])
         if count is not None:
             k = count.get(i)
-            if k is not None: ink(P, text_mask(str(k[0]), cx + 2, S.ROAD_Y - 52, 22) * k[1])
+            if k is not None: ink(P, text_mask(str(k[0]), cx + 2, ry - 62, 22) * k[1])
     LAST['cars'] = boxes
     if two:
         vulture(P, shot, t, 90, 400, 170); eelman(P, shot, t, 700, 120, 250)

@@ -182,3 +182,25 @@ def limit(x, ceiling=.89, look=.005):
     L = max(1, int(look * SR))
     g = minimum_filter1d(g, 2 * L + 1); g = uniform_filter1d(g, L)
     return (x * (g[:, None] if x.ndim == 2 else g)).astype(np.float32)
+
+
+def true_peak(x, os_=4):
+    """the true peak (dBTP) of x, by 4x polyphase oversampling, as BS.1770 measures it"""
+    from scipy.signal import resample_poly
+    y = resample_poly(np.asarray(x, np.float64), os_, 1, axis=0)
+    return 20 * np.log10(float(np.abs(y).max()) + 1e-12)
+
+
+def limit_tp(x, ceiling=.70, look=.005, os_=4):
+    """(Prologue) a look-ahead limiter on the TRUE peak: the gain follows the inter-sample peaks found by 4x
+    oversampling, so a transient whose samples sit under the ceiling but whose waveform crosses it is held down too.
+    A sample-peak limiter at -3.1 dBFS left a steam-hammer crack at -0.7 dBTP after AAC once the scene moved 1.25 s."""
+    from scipy.signal import resample_poly
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    y = resample_poly(np.asarray(x, np.float64), os_, 1, axis=0)
+    pk = np.abs(y).max(1) if y.ndim == 2 else np.abs(y)
+    n = len(x); pk = pk[:n * os_].reshape(n, os_).max(1)
+    g = np.minimum(1.0, ceiling / np.maximum(pk, 1e-9))
+    L = max(1, int(look * SR))
+    g = minimum_filter1d(g, 2 * L + 1); g = uniform_filter1d(g, L)
+    return (x * (g[:, None] if x.ndim == 2 else g)).astype(np.float32)

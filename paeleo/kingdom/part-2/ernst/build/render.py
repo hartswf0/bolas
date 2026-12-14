@@ -24,7 +24,7 @@ sys.path[:0] = [os.path.join(HERE, 'lib'), os.path.join(HERE, 'series'), TOOLS, 
 TMP = os.path.join(HERE, 'tmp'); os.makedirs(TMP, exist_ok=True)
 FPS = 24
 CRF = 27
-WORKERS = 2
+WORKERS = 1                     # round 2: the machine is shared; one worker, run under nice -n 10
 
 # the held scene's caption: the Kingdom II ekphrasis (part-2/EKPHRASIS.txt), sentence by sentence, at its events
 EKPHRASIS = [

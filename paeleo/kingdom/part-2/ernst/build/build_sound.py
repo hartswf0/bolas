@@ -29,6 +29,7 @@ CAST, SCRIPT = DATA['CAST'], DATA['SCRIPT']
 ROOM = {'card': (0.0, 0.0), 'night': (1.1, 0.12), 'dawn': (0.6, 0.08), 'day': (0.45, 0.06), 'dusk': (0.9, 0.1)}
 CEIL_DB = -2.0
 ANSWER = 'Is anybody on the line?'          # what comes back down the line: the Eelman's own words, late and thin
+ANS_T = []                                   # (start, duration) of the answer in the film, written to the timing
 
 
 def resolve(spec, lines, d):
@@ -43,6 +44,29 @@ def resolve(spec, lines, d):
 def frames(d): return int(round(d * FPS))
 
 
+_WM = []
+
+
+def word_times(a, say, phrases):
+    """when, in a line's own audio, each phrase begins (seconds from the line's start): the recogniser's word timestamps
+    on the isolated line (faster-whisper small.en, one thread); if a phrase is not found, its place by characters"""
+    out = []
+    try:
+        from faster_whisper import WhisperModel
+        from scipy.signal import resample_poly
+        if not _WM: _WM.append(WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=1))
+        x = resample_poly(a.astype(np.float64), 16000, SR).astype(np.float32)
+        segs, _ = _WM[0].transcribe(x, language='en', word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+        ws = [(w.word.strip().strip('.,!?').lower(), float(w.start)) for sg in segs for w in (sg.words or [])]
+    except Exception:
+        ws = []
+    for ph in phrases:
+        first = V.words(ph)[0]
+        hit = [t for w, t in ws if w == first]
+        out.append(hit[0] if hit else len(a) / SR * say.index(ph) / len(say))
+    return out
+
+
 def timing():
     shots = []; f = 0
     for s in SCRIPT:
@@ -53,8 +77,9 @@ def timing():
             st = ln['at'] if 'at' in ln else cur + ln.get('pre', .6); d = len(a) / SR
             hop = SR // FPS; envl = [float(np.sqrt(np.mean(a[i:i + hop] ** 2))) for i in range(0, len(a), hop)]
             emax = max(envl) or 1
+            extra = {'turn_at': [round(st + x, 3) for x in word_times(a, ln['say'], ln['turn'])]} if ln.get('turn') else {}
             sh['lines'].append(dict(who=ln['who'], say=ln['say'], t0=round(st, 3), t1=round(st + d, 3), line=bool(ln.get('line')),
-                                    cam=ln.get('cam'), key=bool(ln.get('key')),
+                                    cam=ln.get('cam'), key=bool(ln.get('key')), **extra,
                                     env=[round(min(1, (v / emax) ** .7), 2) for v in envl], _a=a))
             cur = st + d
         d = s['d'] if 'd' in s else cur + s.get('tail', 1.5)
@@ -107,6 +132,9 @@ def main():
     for sh in shots:
         for ln in sh['lines']:
             a_, b_ = int((sh['t0'] + ln['t0'] - .25) * SR), int((sh['t0'] + ln['t1'] + .2) * SR); duck[max(0, a_):b_] = .32
+        for c in sh['cues']:
+            if c['k'] == 'answer':                                        # the quiet the answer comes out of
+                a_, b_ = int((sh['t0'] + c['at'] - 1.2) * SR), int((sh['t0'] + c['at'] + 1.8) * SR); duck[max(0, a_):b_] = .12
     duck = LM.filt(duck, 'lowpass', 4)
 
     def bed(t0, x, g, p=0.0, ducked=True):
@@ -158,8 +186,11 @@ def main():
                 put(t0 + tk, LM.needle_tick(rng, .08) * 1.5 + LM.derrick_thump(180.0, .08)[:int(.08 * SR)] * .3, .3, rng.uniform(-.5, .5))
             # the vultures take their poles: one clank for each, cast iron on iron
             o0, o1 = cue['others']['at'], cue['others']['to']
-            for k, tk in enumerate(np.linspace(o0 + .3, o1 - .3, 4)):
-                put(t0 + tk, scene_sound2.clang(rng, 290.0 + 30 * k, 1.2) * .25, 1.0, -.6 + .4 * k)
+            # (round 2: the window opens 2.4 s before "More vultures" and the clanks are short and lower, so they do not
+            # run into the line: in round 1 they lay on it, and the recogniser heard "Where vultures")
+            for k, tk in enumerate(np.linspace(o0 + .2, o1 - .2, 4)):
+                c_ = scene_sound2.clang(rng, 290.0 + 30 * k, .7) * np.linspace(1, 0, int(.7 * SR)) ** 2
+                put(t0 + tk, c_.astype(np.float32) * .14, 1.0, -.6 + .4 * k)
         if name == 'kingdom':
             bed(t0, fadebed(wind(d, rng, 150, 700)), .3)
             bed(t0, fadebed(crickets(d, rng, .8)), .04)
@@ -174,12 +205,16 @@ def main():
             put(t0 + a, LM.dial_tone(b - a), .2, 0)
             a2, b2 = cue['tone2']['at'], cue['tone2']['to']
             put(t0 + a2, LM.dial_tone(b2 - a2), .14, 0)
-            # the answer: the Eelman's own last words come back down the line, late, thin and far: an echo, not a voice
-            # of anyone (not God, not a person)
+            # the answer: the Eelman's own last words come back down the line, late and thin: an echo, not a voice of
+            # anyone (not God, not a person). Round 2: it is heard. It comes out of the quiet after his call (the dial
+            # tone stops when he hangs on the line, and comes back after the answer), in the telephone band (300-3400 Hz),
+            # with a short reverb only, laid on the voice buffer (round 1 laid it on the bed, whose gain is set 10 dB
+            # under the speech, which buried it 1.5 dB over the gap)
             ans = V.render_line(ANSWER, CAST['E'])
-            ans = LM.filt(LM.filt(ans, 'highpass', 500, 4), 'lowpass', 2600, 4)
-            ans = np.tanh(ans * 2.0).astype(np.float32) * .6
-            put(t0 + cue['answer']['at'], LM.reverb(ans, 1.6, .45), .32, 0)
+            ans = LM.filt(LM.filt(ans, 'highpass', 300, 4), 'lowpass', 3400, 4)
+            ans = (np.tanh(ans * 1.4) / np.tanh(1.4)).astype(np.float32)
+            ANS_T.append((t0 + cue['answer']['at'], len(ans) / SR))
+            put(t0 + cue['answer']['at'], LM.reverb(ans, .5, .18), .55, 0, buf=VB)
         if name == 'interlude':
             # toward Part III: the projector's gate, and the congregation of Faith in Industry coming up under the square
             m = int(d * SR); proj = np.zeros(m, np.float32)
@@ -232,7 +267,7 @@ def main():
     scene = next(s for s in shots if s['shot'] == 'scene')
     assert scene['nf'] == 720
     out = dict(fps=FPS, frames=NF, duration=TOTAL, scene_start_frame=scene['f0'], scene_start_s=scene['t0'], cast=CAST, shots=shots,
-               answer=ANSWER)
+               answer=ANSWER, answer_at=[round(a, 3) for a, d in ANS_T], answer_d=[round(d, 3) for a, d in ANS_T])
     os.makedirs(os.path.join(ROOT, 'timing'), exist_ok=True)
     json.dump(out, open(os.path.join(ROOT, 'timing', 'kingdom.json'), 'w'))
     print(f'kingdom II: {TOTAL:.2f} s, {NF} frames, scene at frame {scene["f0"]} ({scene["t0"]:.3f} s)')

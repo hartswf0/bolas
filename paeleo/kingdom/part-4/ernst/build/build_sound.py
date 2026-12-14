@@ -95,9 +95,12 @@ def main():
         i = int(t0 * SR); x = x * (duck[i:i + len(x)][:len(x)] if ducked else 1)
         put(t0, x, g, p)
 
-    def blows(t0, a, b, period=1.0, g=.35, p=.2):
-        """the press at work, off screen or on: a blow every period s, a chirp after each as the bulb goes up"""
+    def blows(t0, a, b, period=1.0, g=.35, p=.2, quiet=()):
+        """the press at work, off screen or on: a blow every period s, a chirp after each as the bulb goes up. quiet: spans
+        (shot s) with no blow (round 2: while the Dogmatizer speaks down the line, the press is off screen and silent, so no
+        blow masks his words)"""
         for tk in np.arange(a, b, period):
+            if any(q0 <= tk <= q1 for q0, q1 in quiet): continue
             dk = float(duck[min(len(duck) - 1, int((t0 + tk) * SR))])          # under a line: further off
             put(t0 + tk, scene_sound.blow(rng), g * dk, p); put(t0 + tk + .12, scene_sound.chirp(), g * .12 * dk, p + .2)
 
@@ -125,7 +128,7 @@ def main():
             m = int(d * SR); hs = LM.filt(rng.standard_normal(m).astype(np.float32), 'bandpass', [2500, 9000]) * .3
             bed(t0, LM.fade(hs, 1.0, 1.0), .25, -.2)
         if name == 'machine':
-            blows(t0, .8, d - 1.0, 1.0, .28)
+            blows(t0, .8, d - 1.0, 1.0, .28, quiet=[(l['t0'] - .15, l['t1'] + .1) for l in sh['lines'] if l['who'] == 'D'])
             put(t0 + cue['lamps']['at'], LM.bell_chord(523.3, 2.5), .14, .3)
         if name == 'thirteen':
             jh = LM.recording('john_henry', 3.0, d)

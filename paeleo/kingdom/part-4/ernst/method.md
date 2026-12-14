@@ -43,6 +43,12 @@ One **character crosses between engravings**. Number 13 (Doré's Amos, plate 53:
 
 Each label of the meter is the mask of the drawn thing itself, rendered with the frame.
 
+**Round 2: the law on screen.** The scene was restaged inside its 720 frames so that the image, not the caption, carries the turn:
+- **The blow lands.** Each blow before 12.0 lands on a blank bulb standing on the bed (the die's bottom edge on the bulb's top, 0 px), prints its serial black on the pale globe (digits 15–18 px tall), and the bulb climbs the Terminus with its number. The die's own number wheels turn to the next serial. At 12.0 the die stops at the score's 0.72 and hangs far above that landing height, with the moth flat on the bed in the gap; its wheels stand still.
+- **Fig. 2.** A detail inset, drawn in the plate's manner (double rule, dotted source box and leader lines, legend "FIG. 2. THE DIE AND THE BED"), shows the die and the bed at 2.2× throughout, so the bulb, its number, the moth and the gap read at phone size with no cut. The 720 frames stay contiguous.
+- **Dark reads as a change.** The car windows go black for the whole emergency (12.0–21.0), and car 7's stays black once it has the moth; the lamps are three times the area, with rays. The alarm is a 40 px red beacon whose beam turns.
+- **Repair 2's lamp clause conflicts with the meter.** The score fixes the lit window at blow + 0.4 to + 0.7 s (30 %), and K2 asks for a correlation ≥ 0.7 with it. A lamp lit ≥ 50 % of every second cannot pass (the most a superset can be lit is about 46.7 %). The film keeps the score and reports the conflict (`repairs.json`).
+
 **Sound.**
 - The voices are Kokoro.
 - The held scene's sound is synthesised from the score's clock (`lib/scene_sound.py`):
@@ -58,9 +64,11 @@ Each label of the meter is the mask of the drawn thing itself, rendered with the
   - *Georgia Railroad* (the road's tune) under the Sewer Brick Road and the end credits;
   - *John Henry* (Number 13's theme, the steel-driving man) on the porch, under car 7 driving on, and under the interlude's foundries.
 
-**Archive film.** *Welding the Big Ring* and *Steam Hammer* (G. W. Bitzer, Westinghouse Works, Pittsburgh, 1904). They are the A069 trims, copied with their provenance and labelled with their own place and year.
+**Archive film.** The interlude opens on a furnace the pilot did not use: *Open Hearth Furnace / Scrapping a Ship* (Ford Motor Company, 1926; Ford Film Collection, National Archives; archive.org `fc-fc-1063a-b`), molten metal poured from an open-hearth furnace into a ladle. It is cropped to 4:3 above the transfer's burned-in timecode and labelled "FORD, DEARBORN, MICHIGAN · 1926". The record does not name the plant; Dearborn (the River Rouge plant, where Ford scrapped the Shipping Board's ships and opened its open hearths in 1925–27) is an inference, said so in `sources.json`. Then *Welding the Big Ring* and *Steam Hammer* (G. W. Bitzer, Westinghouse Works, Pittsburgh, 1904), the A069 trims, labelled with their own place and year.
 
-**Dialogue.** The dialogue is in `narration.txt`; the voices are listed under Casting in Measured. Ashton's account is paraphrased briefly ("the hosed become the hosers"; the other hole in the sky, the one that broadcasts) and credited on the end card, which separates his work from this proposal.
+**Dialogue.** The dialogue is in `narration.txt`; the voices are listed under Casting in Measured. Ashton's account is paraphrased briefly ("the hosed become the hosers"; the other hole in the sky, the one that broadcasts; "Put your savings in company stock"). The end card names everything taken from it (the Superstructure, the Super Dogmatizer and its press, the Idea Transmission Terminus, the Sewer Brick Road, the Super Hoser, the recruits who take over the hose, the stock-advice example) and says what is this film's proposal, not his: the serial-number law, and Number 13 bringing an idea from his porch. Round 2 changed three of the Vulture's short hinge lines so the recogniser returns them: "Why a number at all?", "We shall see.", "Nobody did.".
+
+**Round 2: the double act listens.** A listener follows the other's voice (the Vulture bobs, tips its head, parts its bill, turns its head on long lines and leans in; the Eelman swings toward the voice and opens its mouth as if to cut in). After "We shall see" and "On my porch" the film cuts to the Eelman, silent, on the last word: his jaw drops, he turns away (machine) or jerks back (aftermath). The Vulture's delivery is narrowed by TD-PSOLA (`series/voice.flatten`, toward 120 Hz, exponent 0.62), keeping am_liam at 0.8.
 
 ## Measured
 

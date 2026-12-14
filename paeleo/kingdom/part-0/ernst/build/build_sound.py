@@ -31,6 +31,8 @@ DATA = json.load(open(os.path.join(HERE, 'script.json')))
 CAST, SCRIPT = DATA['CAST'], DATA['SCRIPT']
 ROOM = {'card': (0.0, 0.0), 'night': (1.1, 0.12)}
 CEIL = .70                     # -3.1 dBFS sample peak: room for the AAC's inter-sample overshoot
+TP_CEIL = .63                  # -4.0 dBTP before the AAC (Prologue): the held scene's cracks and the final mix are limited on
+                               # their true peak; the AAC's own overshoot of a crack measured up to ~2.4 dB
 
 
 def resolve(spec, lines, d):
@@ -202,10 +204,10 @@ def main():
     sc0 = next(s for s in shots if s['shot'] == 'scene'); i0 = int(sc0['t0'] * SR); i1 = i0 + int(30 * SR)
     gs = 1.0
     for _ in range(4):
-        y = LM.limit(SB_[i0:i1] * gs, CEIL); gs *= 10 ** ((-20.0 - LM.lufs(y)) / 20)
-    SB_[i0:i1] = LM.limit(SB_[i0:i1] * gs, CEIL); SB_[:i0] = 0; SB_[i1:] = 0
-    mix = talk + SB_
-    print(f'  mix: {LM.lufs(mix):.1f} LUFS integrated, peak {20 * np.log10(np.abs(mix).max()):.1f} dBFS; scene {LM.lufs(mix[i0:i1]):.1f} LUFS')
+        y = LM.limit_tp(SB_[i0:i1] * gs, TP_CEIL); gs *= 10 ** ((-20.0 - LM.lufs(y)) / 20)
+    SB_[i0:i1] = LM.limit_tp(SB_[i0:i1] * gs, TP_CEIL); SB_[:i0] = 0; SB_[i1:] = 0
+    mix = LM.limit_tp(talk + SB_, TP_CEIL)          # the whole film once more on its true peak (4x oversampled)
+    print(f'  mix: {LM.lufs(mix):.1f} LUFS integrated, peak {20 * np.log10(np.abs(mix).max()):.1f} dBFS, true peak {LM.true_peak(mix):.1f} dBTP; scene {LM.lufs(mix[i0:i1]):.1f} LUFS')
     mix = np.clip(mix, -1, 1)
     import wave
     with wave.open(os.path.join(TMP, 'kingdom.wav'), 'wb') as w:

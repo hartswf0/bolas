@@ -1,35 +1,35 @@
 {
  "film": "film.mp4",
  "scene": "Kingdom IV \u00b7 The idea with no serial number (held: score frames 0-719)",
- "scene_start_frame": 2961,
- "scene_start_s": 123.375,
+ "scene_start_frame": 3002,
+ "scene_start_s": 125.0833,
  "scene_frames": 720,
  "scene_frames_in_film": [
-  2961,
-  3680
+  3002,
+  3721
  ],
- "frames_expected": 5540,
- "frames_counted": 5540,
+ "frames_expected": 5599,
+ "frames_counted": 5599,
  "frame_count_ok": true,
- "duration_s": 230.83333333333334,
+ "duration_s": 233.29166666666666,
  "video": {
   "codec_name": "h264",
   "width": 960,
   "height": 540,
   "r_frame_rate": "24/1",
-  "nb_read_frames": "5540"
+  "nb_read_frames": "5599"
  },
  "audio": {
   "codec_name": "aac",
   "sample_rate": "44100",
   "channels": 2,
-  "duration": "230.832993"
+  "duration": "233.290998"
  },
- "size_bytes": 34632608,
+ "size_bytes": 36196267,
  "size_ok": true,
  "loudness": {
   "integrated_lufs": -17.2,
-  "true_peak_dbtp": -1.6,
+  "true_peak_dbtp": -1.5,
   "lufs_ok": true,
   "true_peak_ok": true,
   "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
@@ -204,15 +204,15 @@
     {
      "what": "step_3",
      "t": 3.4,
-     "found_at": 3.5,
-     "dt": 0.1,
+     "found_at": 3.4792,
+     "dt": 0.079,
      "ok": true
     },
     {
      "what": "step_4",
      "t": 4.6,
-     "found_at": 4.6042,
-     "dt": 0.004,
+     "found_at": 4.5833,
+     "dt": -0.017,
      "ok": true
     },
     {
@@ -246,8 +246,8 @@
     {
      "what": "enters",
      "t": 9.0,
-     "found_at": 8.75,
-     "dt": -0.25,
+     "found_at": 9.0417,
+     "dt": 0.042,
      "ok": true
     },
     {
@@ -288,8 +288,8 @@
     {
      "what": "exits",
      "t": 18.0,
-     "found_at": 17.9583,
-     "dt": -0.042,
+     "found_at": 18.0,
+     "dt": 0.0,
      "ok": true
     },
     {
@@ -372,7 +372,7 @@
    "spraying_after": 1.0,
    "spraying_in_emergency": 0.0,
    "frames_spray_past_the_gate": 0,
-   "frames_number13_hosed": 100
+   "frames_number13_hosed": 106
   },
   "K4": {
    "ok": true,
@@ -380,7 +380,7 @@
    "present": 1.0,
    "absent_after": true,
    "press_above_idea": 1.0,
-   "idea_never_covered": 0.979,
+   "idea_never_covered": 0.967,
    "carried": 1.0,
    "handed_into_car": true
   },
@@ -391,84 +391,84 @@
      "what": "stamp_1",
      "t": 1.0,
      "onset_at": 0.993,
-     "ratio_to_local_median": 10.62,
+     "ratio_to_local_median": 9.89,
      "ok": true
     },
     {
      "what": "stamp_2",
      "t": 2.0,
      "onset_at": 1.991,
-     "ratio_to_local_median": 10.67,
+     "ratio_to_local_median": 10.63,
      "ok": true
     },
     {
      "what": "stamp_3",
      "t": 3.0,
      "onset_at": 2.99,
-     "ratio_to_local_median": 9.18,
+     "ratio_to_local_median": 9.54,
      "ok": true
     },
     {
      "what": "stamp_4",
      "t": 4.0,
      "onset_at": 3.994,
-     "ratio_to_local_median": 7.68,
+     "ratio_to_local_median": 7.72,
      "ok": true
     },
     {
      "what": "stamp_5",
      "t": 5.0,
      "onset_at": 4.992,
-     "ratio_to_local_median": 8.16,
+     "ratio_to_local_median": 9.68,
      "ok": true
     },
     {
      "what": "stamp_6",
      "t": 6.0,
      "onset_at": 5.991,
-     "ratio_to_local_median": 10.36,
+     "ratio_to_local_median": 10.32,
      "ok": true
     },
     {
      "what": "stamp_7",
      "t": 7.0,
      "onset_at": 6.989,
-     "ratio_to_local_median": 7.52,
+     "ratio_to_local_median": 7.46,
      "ok": true
     },
     {
      "what": "stamp_8",
      "t": 8.0,
      "onset_at": 7.993,
-     "ratio_to_local_median": 8.44,
+     "ratio_to_local_median": 8.47,
      "ok": true
     },
     {
      "what": "stamp_9",
      "t": 9.0,
      "onset_at": 8.992,
-     "ratio_to_local_median": 10.59,
+     "ratio_to_local_median": 10.56,
      "ok": true
     },
     {
      "what": "stamp_10",
      "t": 10.0,
      "onset_at": 9.99,
-     "ratio_to_local_median": 10.12,
+     "ratio_to_local_median": 9.92,
      "ok": true
     },
     {
      "what": "stamp_11",
      "t": 11.0,
      "onset_at": 10.995,
-     "ratio_to_local_median": 7.73,
+     "ratio_to_local_median": 7.67,
      "ok": true
     },
     {
      "what": "stamp_12",
      "t": 21.0,
      "onset_at": 20.991,
-     "ratio_to_local_median": 27.92,
+     "ratio_to_local_median": 47.17,
      "ok": true
     },
     {
@@ -482,111 +482,111 @@
      "what": "stamp_14",
      "t": 23.0,
      "onset_at": 22.994,
-     "ratio_to_local_median": 8.75,
+     "ratio_to_local_median": 8.98,
      "ok": true
     },
     {
      "what": "stamp_15",
      "t": 24.0,
      "onset_at": 23.992,
-     "ratio_to_local_median": 10.08,
+     "ratio_to_local_median": 10.11,
      "ok": true
     },
     {
      "what": "stamp_16",
      "t": 25.0,
      "onset_at": 24.99,
-     "ratio_to_local_median": 10.14,
+     "ratio_to_local_median": 9.89,
      "ok": true
     },
     {
      "what": "stamp_17",
      "t": 26.0,
      "onset_at": 25.995,
-     "ratio_to_local_median": 7.01,
+     "ratio_to_local_median": 7.16,
      "ok": true
     },
     {
      "what": "stamp_18",
      "t": 27.0,
      "onset_at": 26.993,
-     "ratio_to_local_median": 8.78,
+     "ratio_to_local_median": 8.16,
      "ok": true
     },
     {
      "what": "stamp_19",
      "t": 28.0,
      "onset_at": 27.992,
-     "ratio_to_local_median": 10.03,
+     "ratio_to_local_median": 8.37,
      "ok": true
     },
     {
      "what": "stamp_20",
      "t": 29.0,
      "onset_at": 28.99,
-     "ratio_to_local_median": 9.89,
+     "ratio_to_local_median": 9.35,
      "ok": true
     },
     {
      "what": "step_1",
      "t": 1.5,
      "onset_at": 1.498,
-     "ratio_to_local_median": 3.98,
+     "ratio_to_local_median": 3.63,
      "ok": true
     },
     {
      "what": "step_2",
      "t": 2.7,
      "onset_at": 2.694,
-     "ratio_to_local_median": 4.07,
+     "ratio_to_local_median": 4.37,
      "ok": true
     },
     {
      "what": "step_3",
      "t": 3.4,
      "onset_at": 3.396,
-     "ratio_to_local_median": 4.59,
+     "ratio_to_local_median": 4.74,
      "ok": true
     },
     {
      "what": "step_4",
      "t": 4.6,
      "onset_at": 4.598,
-     "ratio_to_local_median": 3.54,
+     "ratio_to_local_median": 3.75,
      "ok": true
     },
     {
      "what": "step_5",
      "t": 5.3,
      "onset_at": 5.294,
-     "ratio_to_local_median": 4.85,
+     "ratio_to_local_median": 5.27,
      "ok": true
     },
     {
      "what": "step_6",
      "t": 6.5,
      "onset_at": 6.496,
-     "ratio_to_local_median": 3.88,
+     "ratio_to_local_median": 4.96,
      "ok": true
     },
     {
      "what": "step_7",
      "t": 7.2,
-     "onset_at": 7.192,
-     "ratio_to_local_median": 4.46,
+     "onset_at": 7.198,
+     "ratio_to_local_median": 4.52,
      "ok": true
     }
    ],
    "no_stamp": {
     "t": 12.0,
-    "peak_vs_median_stamp": 0.015,
-    "ratio_to_local_median": 1.41,
+    "peak_vs_median_stamp": 0.016,
+    "ratio_to_local_median": 1.46,
     "ok": true
    },
    "stopped_grid": [
     {
      "t": 13.0,
-     "peak_vs_median_stamp": 0.014,
+     "peak_vs_median_stamp": 0.015,
      "ok": true
     },
     {
@@ -596,32 +596,32 @@
     },
     {
      "t": 15.0,
-     "peak_vs_median_stamp": 0.019,
-     "ok": true
-    },
-    {
-     "t": 16.0,
-     "peak_vs_median_stamp": 0.013,
-     "ok": true
-    },
-    {
-     "t": 17.0,
-     "peak_vs_median_stamp": 0.019,
-     "ok": true
-    },
-    {
-     "t": 18.0,
-     "peak_vs_median_stamp": 0.013,
-     "ok": true
-    },
-    {
-     "t": 19.0,
      "peak_vs_median_stamp": 0.02,
      "ok": true
     },
     {
+     "t": 16.0,
+     "peak_vs_median_stamp": 0.014,
+     "ok": true
+    },
+    {
+     "t": 17.0,
+     "peak_vs_median_stamp": 0.02,
+     "ok": true
+    },
+    {
+     "t": 18.0,
+     "peak_vs_median_stamp": 0.014,
+     "ok": true
+    },
+    {
+     "t": 19.0,
+     "peak_vs_median_stamp": 0.021,
+     "ok": true
+    },
+    {
      "t": 20.0,
-     "peak_vs_median_stamp": 0.018,
+     "peak_vs_median_stamp": 0.019,
      "ok": true
     }
    ]

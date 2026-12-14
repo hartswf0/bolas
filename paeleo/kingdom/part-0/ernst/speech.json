@@ -1,68 +1,68 @@
 {
  "per_speaker": {
   "V": {
-   "recovered": 51,
-   "content_words": 52,
-   "recall": 0.981
+   "recovered": 49,
+   "content_words": 50,
+   "recall": 0.98
   }
  },
  "overall": {
-  "recovered": 51,
-  "content_words": 52,
-  "recall": 0.981
+  "recovered": 49,
+  "content_words": 50,
+  "recall": 0.98
  },
  "lines": [
   {
    "who": "V",
    "t0": 9.4,
-   "say": "Before the iron, before the road, I was already watching this hill.",
+   "say": "Before the iron. Before the road. I was already watching this hill.",
    "heard": "the iron, before the road, I was already watching this hill.",
    "content_words": 7,
    "recovered_in_order": 6
   },
   {
    "who": "V",
-   "t0": 14.8,
-   "say": "A rise of red clay, beside a path for feet.",
-   "heard": "A rise of red clay beside a path for feet.",
+   "t0": 15.22,
+   "say": "A rise of red clay. Beside it, a path for feet.",
+   "heard": "A rise of red clay beside it a path for feet.",
    "content_words": 6,
    "recovered_in_order": 6
   },
   {
    "who": "V",
-   "t0": 19.74,
-   "say": "Then men came with a chain and a glass, and wrote it down in numbers.",
-   "heard": "Then men came with a chain and a glass and wrote it down in numbers.",
+   "t0": 20.47,
+   "say": "Then men came, with a chain and a glass. They wrote it down, in numbers.",
+   "heard": "Then men came with a chain and a glass. They wrote it down in numbers.",
    "content_words": 7,
    "recovered_in_order": 7
   },
   {
    "who": "V",
-   "t0": 60.98,
-   "say": "Every widening took a little more of the foot.",
-   "heard": "Every widening took a little more of the foot.",
-   "content_words": 6,
-   "recovered_in_order": 6
+   "t0": 62.23,
+   "say": "Each widening took a little more of the foot.",
+   "heard": "Each widening took a little more of the foot.",
+   "content_words": 5,
+   "recovered_in_order": 5
   },
   {
    "who": "V",
-   "t0": 64.95,
-   "say": "It never took the top.",
-   "heard": "It never took the top.",
-   "content_words": 3,
-   "recovered_in_order": 3
+   "t0": 66.08,
+   "say": "Never the top.",
+   "heard": "Never the top.",
+   "content_words": 2,
+   "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 68.29,
-   "say": "First a line that showed the hill. Then a line that cut it. Then a line that owns it.",
-   "heard": "First a line that showed the hill, then a line that cut it, then a line that owns it.",
-   "content_words": 8,
-   "recovered_in_order": 8
+   "t0": 69.11,
+   "say": "First came a line that showed the hill. Then a line that cut it. Then a line that owns it.",
+   "heard": "First came a line that showed the hill, then a line that cut it, then a line that owns it.",
+   "content_words": 9,
+   "recovered_in_order": 9
   },
   {
    "who": "V",
-   "t0": 74.84,
+   "t0": 76.02,
    "say": "Now the river runs below it all night, nose to tail.",
    "heard": "Now, the river runs below it all night, nose to tail.",
    "content_words": 7,
@@ -70,7 +70,7 @@
   },
   {
    "who": "V",
-   "t0": 80.01,
+   "t0": 81.19,
    "say": "What the road left is a found earthwork.",
    "heard": "What the road left is a found earthwork.",
    "content_words": 4,
@@ -78,11 +78,11 @@
   },
   {
    "who": "V",
-   "t0": 84.53,
-   "say": "Something will be built on it. I will keep watching, from up here.",
-   "heard": "Something will be built on it. I will keep watching from up here.",
-   "content_words": 4,
-   "recovered_in_order": 4
+   "t0": 85.7,
+   "say": "Something will be built on it. I will watch, from up here.",
+   "heard": "Something will be built on it. I will watch from up here.",
+   "content_words": 3,
+   "recovered_in_order": 3
   }
  ],
  "gate": {
@@ -90,10 +90,10 @@
   "ok": true
  },
  "narrator": {
-  "recall": 0.981,
-  "f0_median_hz": 135.2,
-  "f0_iqr_hz": 53.9,
-  "words_per_second": 3.097,
+  "recall": 0.98,
+  "f0_median_hz": 119.2,
+  "f0_iqr_hz": 23.5,
+  "words_per_second": 3.003,
   "lines": 9,
   "voice": "am_liam",
   "speed": 0.8
@@ -102,33 +102,33 @@
  "audio": "film.mp4",
  "casting": {
   "narrator": {
-   "median": 135.2,
-   "p25": 113.1,
-   "p75": 167.0,
-   "iqr": 53.9,
-   "voiced_frames": 63,
-   "words": 102,
-   "seconds": 32.94,
-   "words_per_second": 3.097,
+   "median": 119.2,
+   "p25": 112.8,
+   "p75": 136.3,
+   "iqr": 23.5,
+   "voiced_frames": 184,
+   "words": 101,
+   "seconds": 33.63,
+   "words_per_second": 3.003,
    "lines": 9
   },
   "eelman_reference": {
-   "median": 155.8,
-   "p25": 127.2,
-   "p75": 163.9,
-   "iqr": 36.6,
-   "voiced_frames": 241,
-   "words": 102,
-   "seconds": 25.51,
-   "words_per_second": 3.999,
-   "lines": 12
+   "median": 148.5,
+   "p25": 135.2,
+   "p75": 160.1,
+   "iqr": 24.9,
+   "voiced_frames": 452,
+   "words": 166,
+   "seconds": 40.17,
+   "words_per_second": 4.133,
+   "lines": 24
   },
   "gate": {
    "lower": true,
-   "range_no_wider": false,
-   "rate_ratio": 1.291,
-   "rate_ok": false,
-   "ok": false
+   "range_no_wider": true,
+   "rate_ratio": 1.376,
+   "rate_ok": true,
+   "ok": true
   },
   "cast": {
    "name": "The Meteorite Vulture",
@@ -138,47 +138,51 @@
    "pan": 0.0,
    "role": "the narrator: the Vulture before it fell, a star over the hill; the series voice as Part IV recast it (am_liam at 0.8). The only speaker."
   },
-  "how": "YIN (series/casting.py) at 16 kHz. The narrator: on the film audio inside each of his line windows (t0..t1); words per second = words said / seconds of speech. The Eelman: not in this film; rendered alone, dry of any bed, as the series casts him (am_puck 1.0, pitch 1.08, tin), saying twelve of his Part IV lines, measured the same way.",
+  "how": "YIN (series/casting.py) at 16 kHz. The narrator: on the film audio inside each of his line windows (t0..t1); words per second = words said / seconds of speech. The Eelman: not in this film; rendered alone, dry of any bed, as the series casts him (am_puck 1.0, pitch 1.08, tin), saying all 24 of his Part IV lines (his whole part), measured the same way.",
   "note": "The casting rule is a two-voice rule and the Prologue has one voice. Checked here against the rendered Eelman reference, so it shows the narrator is still the series Vulture (lower, no wider, slower); it is not the gate on a film where both speak.",
   "narrator_voice_alone": {
    "stats": {
-    "median": 118.9,
-    "p25": 108.6,
-    "p75": 140.8,
-    "iqr": 32.2,
-    "voiced_frames": 197,
-    "words": 102,
-    "seconds": 32.94,
-    "words_per_second": 3.097,
+    "median": 119.2,
+    "p25": 112.8,
+    "p75": 136.1,
+    "iqr": 23.2,
+    "voiced_frames": 186,
+    "words": 101,
+    "seconds": 33.63,
+    "words_per_second": 3.003,
     "lines": 9
    },
    "gate": {
     "lower": true,
     "range_no_wider": true,
-    "rate_ratio": 1.291,
-    "rate_ok": false,
-    "ok": false
+    "rate_ratio": 1.376,
+    "rate_ok": true,
+    "ok": true
    },
    "note": "for comparison: the narrator stem before the beds"
   },
   "part_iv_film_for_comparison": {
    "V": {
-    "median": 118.6,
-    "p25": 111.0,
-    "p75": 133.5,
-    "iqr": 22.5,
-    "voiced_frames": 393,
-    "words": 151,
-    "seconds": 59.27,
-    "words_per_second": 2.548,
+    "median": 118.8,
+    "p25": 112.4,
+    "p75": 129.7,
+    "iqr": 17.3,
+    "iqr_st": 2.48,
+    "p10_p90_st": 6.12,
+    "voiced_frames": 812,
+    "words": 154,
+    "seconds": 60.26,
+    "words_per_second": 2.555,
     "lines": 23
    },
    "E": {
-    "median": 152.2,
-    "p25": 137.5,
-    "p75": 162.9,
-    "iqr": 25.4,
-    "voiced_frames": 380,
+    "median": 150.8,
+    "p25": 126.2,
+    "p75": 162.8,
+    "iqr": 36.6,
+    "iqr_st": 4.41,
+    "p10_p90_st": 8.97,
+    "voiced_frames": 690,
     "words": 166,
     "seconds": 40.17,
     "words_per_second": 4.133,
@@ -187,6 +191,6 @@
    "note": "read from part-4/ernst/speech.json as it stood when this was built (Part IV was re-rendering)"
   }
  },
- "transcript": "Before the iron, before the road, I was already watching this hill. A rise of red clay beside a path for feet. Then men came with a chain and a glass and wrote it down in numbers. Every widening took a little more of the foot. It never took the top. First a line that showed the hill, then a line that cut it, then a line that owns it. Now, the river runs below it all night, nose to tail. What the road left is a found earthwork. Something will be built on it. I will keep watching from up here. Thanks for watching!",
+ "transcript": "Before the iron, before the road, I was already watching this hill. A rise of red clay beside it a path for feet. Then men came with a chain and a glass. They wrote it down in numbers. Each widening took a little more of the foot. Never the top. First came a line that showed the hill, then a line that cut it, then a line that owns it. Now, the river runs below it all night, nose to tail. What the road left is a found earthwork. Something will be built on it. I will watch from up here.",
  "words_heard_inside_held_scene": []
 }

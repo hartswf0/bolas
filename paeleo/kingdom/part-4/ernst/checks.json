@@ -1,144 +1,255 @@
 {
+ "film_frames_decoded": 5599,
  "listeners": {
   "ok": true,
-  "n": 15,
-  "lines": [
+  "n": 13,
+  "two_shots": [
    {
     "shot": "building",
-    "speaker": "E",
-    "listener": "V",
-    "say": "Look! Behind the houses. The builder is making the",
     "cam": "yard",
-    "moving": 0.013,
-    "ok": true
+    "film_s": [
+     6.0,
+     12.21
+    ],
+    "listener": "V",
+    "best": 0.0167,
+    "ok": true,
+    "lines": [
+     {
+      "say": "Look! Behind the houses. The builder is making the",
+      "t0": 8.38,
+      "moving": 0.0167
+     }
+    ]
    },
    {
     "shot": "building",
-    "speaker": "E",
-    "listener": "V",
-    "say": "Whatever it is told.",
     "cam": "yard",
-    "moving": 0.0129,
-    "ok": true
+    "film_s": [
+     18.42,
+     25.12
+    ],
+    "listener": "V",
+    "best": 0.0132,
+    "ok": true,
+    "lines": [
+     {
+      "say": "Whatever it is told.",
+      "t0": 18.58,
+      "moving": 0.0132
+     }
+    ]
    },
    {
     "shot": "building",
-    "speaker": "V",
+    "cam": "yard",
+    "film_s": [
+     18.42,
+     25.12
+    ],
     "listener": "E",
-    "say": "A boiler. Gears. Flywheels. Five booms, leaning on",
-    "cam": "yard",
-    "moving": 0.0438,
-    "ok": true
+    "best": 0.1159,
+    "ok": true,
+    "lines": [
+     {
+      "say": "A boiler. Gears. Flywheels. Five booms, leaning on",
+      "t0": 20.33,
+      "moving": 0.1159
+     }
+    ]
    },
    {
     "shot": "building",
-    "speaker": "E",
-    "listener": "V",
-    "say": "Finished! The Superstructure!",
     "cam": "yard",
-    "moving": 0.0221,
-    "ok": true
+    "film_s": [
+     29.58,
+     31.38
+    ],
+    "listener": "V",
+    "best": 0.0265,
+    "ok": true,
+    "lines": [
+     {
+      "say": "Finished! The Superstructure!",
+      "t0": 29.75,
+      "moving": 0.0265
+     }
+    ]
    },
    {
     "shot": "road",
-    "speaker": "V",
-    "listener": "E",
-    "say": "And there is the road to it. The Sewer Brick Road.",
     "cam": "road",
-    "moving": 0.0637,
-    "ok": true
+    "film_s": [
+     34.58,
+     46.75
+    ],
+    "listener": "E",
+    "best": 0.1314,
+    "ok": true,
+    "lines": [
+     {
+      "say": "And there is the road to it. The Sewer Brick Road.",
+      "t0": 36.17,
+      "moving": 0.1314
+     },
+     {
+      "say": "And the Super Hoser sprays everyone who walks on i",
+      "t0": 42.88,
+      "moving": 0.1286
+     }
+    ]
    },
    {
     "shot": "road",
-    "speaker": "E",
+    "cam": "road",
+    "film_s": [
+     34.58,
+     46.75
+    ],
     "listener": "V",
-    "say": "Every cover is cast in iron, with its year on it.",
-    "cam": "road",
-    "moving": 0.0201,
-    "ok": true
-   },
-   {
-    "shot": "road",
-    "speaker": "V",
-    "listener": "E",
-    "say": "And the Super Hoser sprays everyone who walks on i",
-    "cam": "road",
-    "moving": 0.0527,
-    "ok": true
+    "best": 0.0164,
+    "ok": true,
+    "lines": [
+     {
+      "say": "Every cover is cast in iron, with its year on it.",
+      "t0": 39.96,
+      "moving": 0.0164
+     }
+    ]
    },
    {
     "shot": "machine",
-    "speaker": "E",
-    "listener": "V",
-    "say": "And every lamp on the river lights up at once!",
     "cam": "river",
-    "moving": 0.0228,
-    "ok": true
+    "film_s": [
+     74.96,
+     81.88
+    ],
+    "listener": "V",
+    "best": 0.0168,
+    "ok": true,
+    "lines": [
+     {
+      "say": "And every lamp on the river lights up at once!",
+      "t0": 75.12,
+      "moving": 0.0168
+     }
+    ]
    },
    {
     "shot": "machine",
-    "speaker": "V",
-    "listener": "E",
-    "say": "All of them believing the same thing, at the same ",
     "cam": "river",
-    "moving": 0.0534,
-    "ok": true
-   },
-   {
-    "shot": "thirteen",
-    "speaker": "V",
+    "film_s": [
+     74.96,
+     81.88
+    ],
     "listener": "E",
-    "say": "Do you remember Number Thirteen?",
-    "cam": "porch",
-    "moving": 0.0468,
-    "ok": true
+    "best": 0.1321,
+    "ok": true,
+    "lines": [
+     {
+      "say": "All of them believing the same thing, at the same ",
+      "t0": 77.79,
+      "moving": 0.1321
+     }
+    ]
    },
    {
     "shot": "thirteen",
-    "speaker": "E",
+    "cam": "porch",
+    "film_s": [
+     100.08,
+     113.38
+    ],
+    "listener": "E",
+    "best": 0.109,
+    "ok": true,
+    "lines": [
+     {
+      "say": "Do you remember Number Thirteen?",
+      "t0": 101.88,
+      "moving": 0.109
+     },
+     {
+      "say": "That was seven years ago. He is older now. He sits",
+      "t0": 107.33,
+      "moving": 0.1062
+     }
+    ]
+   },
+   {
+    "shot": "thirteen",
+    "cam": "porch",
+    "film_s": [
+     100.08,
+     113.38
+    ],
     "listener": "V",
-    "say": "The loose one. He broke the line and went home.",
-    "cam": "porch",
-    "moving": 0.0236,
-    "ok": true
-   },
-   {
-    "shot": "thirteen",
-    "speaker": "V",
-    "listener": "E",
-    "say": "That was seven years ago. He is older now. He sits",
-    "cam": "porch",
-    "moving": 0.0458,
-    "ok": true
+    "best": 0.0182,
+    "ok": true,
+    "lines": [
+     {
+      "say": "The loose one. He broke the line and went home.",
+      "t0": 104.67,
+      "moving": 0.0182
+     }
+    ]
    },
    {
     "shot": "aftermath",
-    "speaker": "V",
-    "listener": "E",
-    "say": "Nobody sent it, so it had no number. The press cou",
     "cam": "two",
-    "moving": 0.0611,
-    "ok": true
+    "film_s": [
+     165.0,
+     171.96
+    ],
+    "listener": "E",
+    "best": 0.1347,
+    "ok": true,
+    "lines": [
+     {
+      "say": "Nobody sent it, so it had no number. The press cou",
+      "t0": 165.17,
+      "moving": 0.1347
+     }
+    ]
    },
    {
     "shot": "aftermath",
-    "speaker": "E",
+    "cam": "two",
+    "film_s": [
+     165.0,
+     171.96
+    ],
     "listener": "V",
-    "say": "Then it cannot go up the line.",
-    "cam": "two",
-    "moving": 0.0474,
-    "ok": true
+    "best": 0.0209,
+    "ok": true,
+    "lines": [
+     {
+      "say": "Then it cannot go up the line.",
+      "t0": 170.25,
+      "moving": 0.0209
+     }
+    ]
    },
    {
     "shot": "aftermath",
-    "speaker": "V",
-    "listener": "E",
-    "say": "Slower. On its own time.",
     "cam": "two",
-    "moving": 0.0569,
-    "ok": true
+    "film_s": [
+     179.38,
+     181.96
+    ],
+    "listener": "E",
+    "best": 0.1485,
+    "ok": true,
+    "lines": [
+     {
+      "say": "Slower. On its own time.",
+      "t0": 179.54,
+      "moving": 0.1485
+     }
+    ]
    }
-  ]
+  ],
+  "how": "240x135 area, grey, > 12 levels, caption excluded; per two-shot run, the best of the other's lines"
  },
  "reactions": {
   "ok": true,
@@ -161,7 +272,7 @@
    },
    {
     "shot": "thirteen",
-    "say": "Nobody.",
+    "say": "Nobody did.",
     "speaker": "V",
     "close_up": "E",
     "cut_at": 0.15,
@@ -172,7 +283,7 @@
     "say": "On my porch.",
     "speaker": "N",
     "close_up": "E",
-    "cut_at": 0.2,
+    "cut_at": -1.0,
     "ok": true
    },
    {
@@ -183,6 +294,43 @@
     "cut_at": 0.15,
     "ok": true
    }
+  ],
+  "listener_closeups": [
+   {
+    "shot": "machine",
+    "say": "We shall see.",
+    "line_film_s": [
+     96.72,
+     98.16
+    ],
+    "listener": "E",
+    "closeup_s_within_1_5_after_start": 0.79,
+    "closeup_s_within_1_5_after_end": 1.46,
+    "pose_change": 0.467,
+    "ok": true
+   },
+   {
+    "shot": "aftermath",
+    "say": "On my porch.",
+    "line_film_s": [
+     160.53,
+     162.27
+    ],
+    "listener": "E",
+    "closeup_s_within_1_5_after_start": 0.75,
+    "closeup_s_within_1_5_after_end": 1.46,
+    "pose_change": 0.437,
+    "ok": true
+   }
+  ]
+ },
+ "alive": {
+  "ok": false,
+  "min_6s_window": 0.0021,
+  "at_film_s": 183.21,
+  "range_s": [
+   7.0,
+   196.29
   ]
  },
  "eelman_with_machines": {
@@ -276,49 +424,50 @@
   ]
  },
  "patina": {
-  "ok": false,
-  "green_minus_red_in_vulture_box": [
-   -5.0,
-   -5.0,
-   -4.8,
-   -4.4,
-   -4.2,
-   -4.4,
-   -3.6,
-   -3.4,
-   -2.7,
-   -2.5,
-   -2.1,
-   -1.7,
-   -1.2,
-   -0.5,
+  "ok": true,
+  "green_minus_red_on_vulture": [
+   -2.4,
+   -2.3,
+   -0.9,
+   -0.4,
    -0.3,
-   0.3,
-   0.2,
-   0.4,
-   0.7,
-   0.7,
-   1.2,
-   0.3,
+   -0.4,
    0.9,
-   0.6,
-   0.9
+   1.5,
+   3.7,
+   4.0,
+   3.6,
+   4.5,
+   5.5,
+   6.2,
+   6.3,
+   7.5,
+   7.6,
+   9.9,
+   10.8,
+   11.1,
+   11.8,
+   10.2,
+   11.9,
+   11.8,
+   12.0
   ],
-  "note": "mean G - R (8-bit) over the inked pixels of the Vulture box; the rest of the film is one ink on one paper (G - R < 0)"
+  "median": 5.5,
+  "note": "mean G - R (8-bit) on the film over the Vulture's own pixels (its alpha > .6, re-drawn from the build), one frame a second; round 1 measured its whole box, sky included, which is warm paper (G - R < 0)"
  },
  "red": {
   "ok": false,
   "red_px_unlit_max": 8,
-  "red_px_lit_median": 29
+  "red_px_lit_median": 207
  },
  "level": {
   "integrated_lufs": -17.2,
-  "true_peak_dbtp": -1.6,
+  "true_peak_dbtp": -1.5,
   "lufs_ok": true,
   "true_peak_ok": true,
   "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
  },
- "size_bytes": 34632608,
+ "size_bytes": 35983931,
  "size_ok": true,
  "all_ok": false
 }

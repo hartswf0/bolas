@@ -20,14 +20,14 @@
   "lines": 9,
   "words_per_line": [
    12,
-   10,
+   11,
    15,
    9,
-   5,
-   19,
+   3,
+   20,
    11,
    8,
-   13
+   12
   ]
  },
  "held_quiet": {
@@ -37,17 +37,17 @@
  },
  "held_frames": {
   "ok": true,
-  "start_frame": 657,
+  "start_frame": 687,
   "frames": 720
  },
  "level": {
-  "integrated_lufs": -17.7,
-  "true_peak_dbtp": -1.9,
+  "integrated_lufs": -17.8,
+  "true_peak_dbtp": -3.4,
   "lufs_ok": true,
   "true_peak_ok": true,
   "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
  },
- "size_bytes": 18456944,
+ "size_bytes": 18573729,
  "size_ok": true,
  "frame_count_ok": true,
  "all_ok": true,

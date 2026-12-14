@@ -14,7 +14,7 @@ made, while build/tmp still holds boxes.json (the double act's boxes in every fr
   eelman       every Eelman line that names a machine is said with the Eelman in the frame with that machine
   patina       the Vulture prints grey-green (G above R) in the building passage, measured on the film over the Vulture's
                own pixels (its alpha, re-drawn from the build), not its box (round 2: the box held the warm sky)
-  red          the alarm's red appears in the held scene only while the alarm is lit
+  red          the alarm's red (R - G > 90: not the rust) appears only in the held scene while the alarm is lit
   level        integrated loudness and true peak of the film (from invariants.json)
 Judged, not measured here (method.md): signatures cropped away; whatever is named is wholly in frame."""
 import os, sys, json, subprocess
@@ -172,12 +172,24 @@ def main():
                          median=round(float(np.median(P)), 1) if P else None,
                          note=('mean G - R (8-bit) on the film over the Vulture\'s own pixels (its alpha > .6, re-drawn from the build), one '
                                'frame a second; round 1 measured its whole box, sky included, which is warm paper (G - R < 0)'))
-    # the alarm's red: only while lit
+    # the alarm's red: only while lit. Round 2: the red is told from the rust by R - G > 90, midway between the rust ink
+    # (120, 62, 34: R - G = 58, decoded up to ~65 through chroma subsampling) and the alarm's red (168, 36, 28: 132). Round 1
+    # counted R - G > 60, which took in the rust of Number 13's head and the Terminus faces: those were its 8 "unlit" pixels.
     sc = T['scene_start_s']; g = decode(480, 270, sc, 720, rgb=True)
-    red = ((g[..., 0] - g[..., 1]) > 60).reshape(len(g), -1).sum(1)
+    red = ((g[..., 0] - g[..., 1]) > 90).reshape(len(g), -1).sum(1)
+    rust_like = (((g[..., 0] - g[..., 1]) > 45) & ((g[..., 0] - g[..., 1]) <= 90)).reshape(len(g), -1).sum(1)
     import scene as SN
     lit = np.array([bool(SN.FR[k]['alarm']) for k in range(len(g))])
-    out['red'] = dict(ok=bool(red[~lit].max() < 3) and bool(np.median(red[lit]) > 10), red_px_unlit_max=int(red[~lit].max()), red_px_lit_median=int(np.median(red[lit])))
+    sweep = subprocess.run(['ffmpeg', '-v', 'error', '-i', FILM, '-vf', 'fps=4,scale=480:270:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                           capture_output=True, check=True).stdout
+    sw = np.frombuffer(sweep, np.uint8).reshape(-1, 270, 480, 3).astype(np.int16)
+    hot = [round(k / 4, 2) for k in range(len(sw)) if ((sw[k, ..., 0] - sw[k, ..., 1]) > 90).sum() > 2]
+    lit_film = [(sc + a_ / FPS, sc + (b_ + 1) / FPS) for a_, b_ in [(np.nonzero(lit)[0].min(), np.nonzero(lit)[0].max())]]
+    outside = [t for t in hot if not any(a_ - .25 <= t <= b_ + .25 for a_, b_ in lit_film)]
+    out['red'] = dict(ok=bool(red[~lit].max() < 3) and bool(np.median(red[lit]) > 10) and not outside, threshold='R - G > 90 at 480x270',
+                      red_px_unlit_max=int(red[~lit].max()), red_px_lit_median=int(np.median(red[lit])),
+                      rust_px_median=int(np.median(rust_like)), film_sweep_4fps_red_outside_alarm_s=outside,
+                      note='round 1 failed on rust (R - G 58-65), not on red; the picture was right, the check measured the wrong pixels')
     inv = json.load(open(os.path.join(ROOT, 'invariants.json')))
     out['level'] = inv.get('loudness'); out['size_bytes'] = inv['size_bytes']; out['size_ok'] = inv['size_bytes'] < 45 * 1024 * 1024
     out['all_ok'] = bool(all(out[k]['ok'] for k in ('listeners', 'reactions', 'alive', 'eelman_with_machines', 'patina', 'red')) and \

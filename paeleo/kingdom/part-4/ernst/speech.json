@@ -1,19 +1,19 @@
 {
  "per_speaker": {
   "E": {
-   "recovered": 79,
+   "recovered": 80,
    "content_words": 83,
-   "recall": 0.952
+   "recall": 0.964
   },
   "V": {
-   "recovered": 69,
-   "content_words": 76,
-   "recall": 0.908
+   "recovered": 76,
+   "content_words": 77,
+   "recall": 0.987
   },
   "D": {
-   "recovered": 6,
+   "recovered": 5,
    "content_words": 6,
-   "recall": 1.0
+   "recall": 0.833
   },
   "I": {
    "recovered": 2,
@@ -32,9 +32,9 @@
   }
  },
  "overall": {
-  "recovered": 158,
-  "content_words": 169,
-  "recall": 0.935
+  "recovered": 165,
+  "content_words": 170,
+  "recall": 0.971
  },
  "lines": [
   {
@@ -129,9 +129,9 @@
    "who": "E",
    "t0": 39.98,
    "say": "Every cover is cast in iron, with its year on it.",
-   "heard": "Every cover is cast in iron with its ear on it.",
+   "heard": "Every cover is cast in iron with its year on it.",
    "content_words": 5,
-   "recovered_in_order": 4
+   "recovered_in_order": 5
   },
   {
    "who": "V",
@@ -185,7 +185,7 @@
    "who": "V",
    "t0": 57.59,
    "say": "So the hosed become the hosers.",
-   "heard": "Now, so the hosed become the hosers.",
+   "heard": "So the hosed become the hosers.",
    "content_words": 3,
    "recovered_in_order": 3
   },
@@ -200,22 +200,22 @@
   {
    "who": "V",
    "t0": 68.31,
-   "say": "Why a number?",
-   "heard": "Zuaya numbers.",
+   "say": "Why a number at all?",
+   "heard": "Why a number at all?",
    "content_words": 2,
-   "recovered_in_order": 0
+   "recovered_in_order": 2
   },
   {
    "who": "E",
-   "t0": 70.17,
+   "t0": 70.66,
    "say": "Only a numbered idea can be sent. Up the Terminus, and out along the lines.",
-   "heard": "Only a numbered idea can be sent, up the terminus and out along the lines. In",
+   "heard": "Only a numbered idea can be sent up the terminus and out along the lines. In",
    "content_words": 8,
    "recovered_in_order": 8
   },
   {
    "who": "E",
-   "t0": 74.64,
+   "t0": 75.13,
    "say": "And every lamp on the river lights up at once!",
    "heard": "In every lamp on the river lights up at once.",
    "content_words": 5,
@@ -223,7 +223,7 @@
   },
   {
    "who": "V",
-   "t0": 77.32,
+   "t0": 77.81,
    "say": "All of them believing the same thing, at the same moment.",
    "heard": "All of them believing the same thing at the same moment.",
    "content_words": 5,
@@ -231,7 +231,7 @@
   },
   {
    "who": "E",
-   "t0": 81.57,
+   "t0": 82.06,
    "say": "Listen. He speaks to them himself.",
    "heard": "Listen, he speaks to them himself.",
    "content_words": 3,
@@ -239,15 +239,15 @@
   },
   {
    "who": "D",
-   "t0": 83.71,
+   "t0": 84.19,
    "say": "Is this on? Good morning. Put your savings in company stock.",
-   "heard": "this on good morning put your savings in company stock",
+   "heard": "this on good morning but your savings in company stock",
    "content_words": 6,
-   "recovered_in_order": 6
+   "recovered_in_order": 5
   },
   {
    "who": "E",
-   "t0": 88.57,
+   "t0": 89.06,
    "say": "Good advice. It has a number.",
    "heard": "advice it has a number",
    "content_words": 4,
@@ -255,7 +255,7 @@
   },
   {
    "who": "V",
-   "t0": 90.69,
+   "t0": 91.17,
    "say": "What happens to an idea with no number?",
    "heard": "happens to an idea with no number",
    "content_words": 3,
@@ -263,7 +263,7 @@
   },
   {
    "who": "E",
-   "t0": 94.51,
+   "t0": 95.0,
    "say": "There is no such thing.",
    "heard": "is no such thing",
    "content_words": 2,
@@ -271,31 +271,31 @@
   },
   {
    "who": "V",
-   "t0": 96.24,
-   "say": "We will see.",
-   "heard": "we will say",
-   "content_words": 1,
-   "recovered_in_order": 0
+   "t0": 96.72,
+   "say": "We shall see.",
+   "heard": "we shall see",
+   "content_words": 2,
+   "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 100.55,
+   "t0": 101.88,
    "say": "Do you remember Number Thirteen?",
-   "heard": "you remember number 13s",
+   "heard": "you remember number 13 the",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "E",
-   "t0": 103.34,
+   "t0": 104.68,
    "say": "The loose one. He broke the line and went home.",
-   "heard": "the loose one he broke the line and went home",
+   "heard": "loose one he broke the line and went home",
    "content_words": 5,
    "recovered_in_order": 5
   },
   {
    "who": "V",
-   "t0": 106.03,
+   "t0": 107.36,
    "say": "That was seven years ago. He is older now. He sits on his porch.",
    "heard": "was Just seven years ago, he is older now. He sits on his porch.",
    "content_words": 7,
@@ -303,7 +303,7 @@
   },
   {
    "who": "E",
-   "t0": 113.32,
+   "t0": 114.65,
    "say": "What has he got?",
    "heard": "What has he got?",
    "content_words": 2,
@@ -311,15 +311,15 @@
   },
   {
    "who": "V",
-   "t0": 114.66,
+   "t0": 116.0,
    "say": "An idea.",
-   "heard": "Rene ideas.",
+   "heard": "An idea.",
    "content_words": 1,
-   "recovered_in_order": 0
+   "recovered_in_order": 1
   },
   {
    "who": "E",
-   "t0": 116.52,
+   "t0": 117.85,
    "say": "Who sent it?",
    "heard": "Who sent it?",
    "content_words": 1,
@@ -327,15 +327,15 @@
   },
   {
    "who": "V",
-   "t0": 117.9,
-   "say": "Nobody.",
-   "heard": "Nobody's.",
+   "t0": 119.23,
+   "say": "Nobody did.",
+   "heard": "Nobody did.",
    "content_words": 1,
-   "recovered_in_order": 0
+   "recovered_in_order": 1
   },
   {
    "who": "E",
-   "t0": 119.79,
+   "t0": 121.51,
    "say": "Then it has no number.",
    "heard": "Then it is no number.",
    "content_words": 2,
@@ -343,15 +343,15 @@
   },
   {
    "who": "I",
-   "t0": 154.38,
+   "t0": 156.08,
    "say": "So, where did you get it?",
-   "heard": "where did you get it?",
+   "heard": "So, where did you get it?",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "J",
-   "t0": 156.47,
+   "t0": 158.18,
    "say": "Who gave it to you?",
    "heard": "Who gave it to you?",
    "content_words": 1,
@@ -359,7 +359,7 @@
   },
   {
    "who": "N",
-   "t0": 158.82,
+   "t0": 160.53,
    "say": "On my porch.",
    "heard": "On my porch.",
    "content_words": 1,
@@ -367,7 +367,7 @@
   },
   {
    "who": "E",
-   "t0": 161.26,
+   "t0": 163.72,
    "say": "On his porch?",
    "heard": "On his porch.",
    "content_words": 1,
@@ -375,102 +375,106 @@
   },
   {
    "who": "V",
-   "t0": 162.72,
+   "t0": 165.17,
    "say": "Nobody sent it, so it had no number. The press could not stamp it.",
-   "heard": "Nobody sent it so it had no number. The press could not stamp it",
+   "heard": "Nobody sent it so it had no number. The press could not stamp it.",
    "content_words": 7,
    "recovered_in_order": 7
   },
   {
    "who": "E",
-   "t0": 167.81,
+   "t0": 170.27,
    "say": "Then it cannot go up the line.",
-   "heard": "then it cannot go up the line",
+   "heard": "Then it cannot go up the line.",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 169.69,
+   "t0": 172.14,
    "say": "No. It cannot be broadcast. It can only be handed on.",
-   "heard": "No, it cannot be broadcast. It can only be handed on",
+   "heard": "No, it cannot be broadcast. It can only be handed on.",
    "content_words": 4,
    "recovered_in_order": 4
   },
   {
    "who": "E",
-   "t0": 174.43,
+   "t0": 176.88,
    "say": "From one car to one car? That is so slow!",
-   "heard": "From one car to one car that is so slow",
+   "heard": "From one car to one car, that is so slow.",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "V",
-   "t0": 177.1,
+   "t0": 179.56,
    "say": "Slower. On its own time.",
-   "heard": "slower on its own time",
+   "heard": "Slower on its own time.",
    "content_words": 3,
    "recovered_in_order": 3
   },
   {
    "who": "E",
-   "t0": 182.81,
+   "t0": 185.27,
    "say": "Eleven.",
-   "heard": "11",
+   "heard": "Eleven.",
    "content_words": 1,
    "recovered_in_order": 1
   },
   {
    "who": "V",
-   "t0": 183.94,
+   "t0": 186.4,
    "say": "Eleven. And one with no number.",
-   "heard": "11 and one with no numbers.",
+   "heard": "Eleven and one with no numbers.",
    "content_words": 2,
    "recovered_in_order": 1
   },
   {
    "who": "E",
-   "t0": 187.39,
+   "t0": 189.84,
    "say": "Where is it going?",
-   "heard": "Where is it going",
+   "heard": "Where is it going?",
    "content_words": 2,
    "recovered_in_order": 2
   },
   {
    "who": "V",
-   "t0": 188.74,
+   "t0": 191.19,
    "say": "Where it was going before.",
-   "heard": "it was going before?",
+   "heard": "Where it was going before.",
    "content_words": 3,
-   "recovered_in_order": 2
+   "recovered_in_order": 3
   }
  ],
  "gate": {
   "threshold": 0.9,
-  "ok": true
+  "ok": false
  },
  "recogniser": "faster-whisper small.en, int8, CPU, word timestamps; content words = words minus a fixed stop list; digits read as words",
  "audio": "film.mp4",
  "casting": {
   "per_speaker": {
    "D": {
-    "median": 161.2,
-    "p25": 159.6,
-    "p75": 421.8,
-    "iqr": 262.2,
-    "voiced_frames": 22,
+    "median": 160.1,
+    "p25": 147.8,
+    "p75": 162.3,
+    "iqr": 14.5,
+    "iqr_st": 1.62,
+    "p10_p90_st": 19.08,
+    "voiced_frames": 34,
     "words": 11,
     "seconds": 4.26,
     "words_per_second": 2.582,
     "lines": 1
    },
    "E": {
-    "median": 152.2,
-    "p25": 137.5,
-    "p75": 162.9,
-    "iqr": 25.4,
-    "voiced_frames": 380,
+    "median": 150.8,
+    "p25": 126.2,
+    "p75": 162.8,
+    "iqr": 36.6,
+    "iqr_st": 4.41,
+    "p10_p90_st": 8.97,
+    "voiced_frames": 690,
     "words": 166,
     "seconds": 40.17,
     "words_per_second": 4.133,
@@ -481,6 +485,8 @@
     "p25": null,
     "p75": null,
     "iqr": null,
+    "iqr_st": null,
+    "p10_p90_st": null,
     "voiced_frames": 0,
     "words": 6,
     "seconds": 1.3,
@@ -488,66 +494,89 @@
     "lines": 1
    },
    "J": {
-    "median": null,
-    "p25": null,
-    "p75": null,
-    "iqr": null,
-    "voiced_frames": 1,
+    "median": 149.4,
+    "p25": 145.2,
+    "p75": 156.1,
+    "iqr": 10.9,
+    "iqr_st": 1.25,
+    "p10_p90_st": 5.51,
+    "voiced_frames": 22,
     "words": 5,
     "seconds": 1.55,
     "words_per_second": 3.226,
     "lines": 1
    },
    "N": {
-    "median": 177.2,
-    "p25": 169.3,
-    "p75": 182.0,
-    "iqr": 12.7,
-    "voiced_frames": 9,
+    "median": 170.3,
+    "p25": 162.2,
+    "p75": 179.4,
+    "iqr": 17.2,
+    "iqr_st": 1.74,
+    "p10_p90_st": 4.0,
+    "voiced_frames": 22,
     "words": 3,
     "seconds": 1.74,
     "words_per_second": 1.726,
     "lines": 1
    },
    "V": {
-    "median": 118.6,
-    "p25": 111.0,
-    "p75": 133.5,
-    "iqr": 22.5,
-    "voiced_frames": 393,
-    "words": 151,
-    "seconds": 59.27,
-    "words_per_second": 2.548,
+    "median": 118.8,
+    "p25": 112.4,
+    "p75": 129.7,
+    "iqr": 17.3,
+    "iqr_st": 2.48,
+    "p10_p90_st": 6.12,
+    "voiced_frames": 812,
+    "words": 154,
+    "seconds": 60.26,
+    "words_per_second": 2.555,
     "lines": 23
    }
   },
   "gate": {
    "lower": true,
+   "median_hz": [
+    118.8,
+    150.8
+   ],
    "range_no_wider": true,
-   "rate_ratio": 1.622,
+   "iqr_st": [
+    2.48,
+    4.41
+   ],
+   "iqr_margin_st": 1.93,
+   "p10_p90_st": [
+    6.12,
+    8.97
+   ],
+   "rate_ratio": 1.618,
    "rate_ok": true,
    "ok": true
   },
-  "how": "YIN (series/casting.py) on the film audio at 16 kHz inside each line window (t0..t1); words per second = words said / seconds of speech (the sum of the speaker's line durations)",
+  "how": "YIN at threshold 0.1 (series/casting.py) on the film audio at 16 kHz, over the word spans the recogniser aligned to each line (as the critic measures); IQR and p10-p90 in semitones; words per second = words said / seconds of speech (the sum of the speaker's line durations)",
   "voices_alone": {
    "per_speaker": {
     "V": {
-     "median": 118.4,
-     "p25": 110.6,
-     "p75": 131.7,
-     "iqr": 21.1,
-     "voiced_frames": 421,
-     "words": 151,
-     "seconds": 59.27,
-     "words_per_second": 2.548,
+     "median": 119.6,
+     "p25": 113.5,
+     "p75": 130.5,
+     "iqr": 17.0,
+     "iqr_st": 2.42,
+     "p10_p90_st": 5.32,
+     "voiced_frames": 799,
+     "words": 154,
+     "seconds": 60.26,
+     "words_per_second": 2.555,
      "lines": 23
     },
     "E": {
-     "median": 148.2,
-     "p25": 135.2,
-     "p75": 160.0,
-     "iqr": 24.8,
-     "voiced_frames": 443,
+     "median": 144.5,
+     "p25": 121.8,
+     "p75": 159.8,
+     "iqr": 38.0,
+     "iqr_st": 4.7,
+     "p10_p90_st": 8.06,
+     "voiced_frames": 718,
      "words": 166,
      "seconds": 40.17,
      "words_per_second": 4.133,
@@ -556,20 +585,1774 @@
    },
    "gate": {
     "lower": true,
+    "median_hz": [
+     119.6,
+     144.5
+    ],
     "range_no_wider": true,
-    "rate_ratio": 1.622,
+    "iqr_st": [
+     2.42,
+     4.7
+    ],
+    "iqr_margin_st": 2.28,
+    "p10_p90_st": [
+     5.32,
+     8.06
+    ],
+    "rate_ratio": 1.618,
     "rate_ok": true,
     "ok": true
    },
    "note": "for comparison only: the same measure on the voice stem before the beds; the gate is the film's"
   }
  },
- "transcript": "Look behind the houses, the builder is making the other hole in the sky. It looks like a crane. It is the one that broadcasts. Broadcasts what? Whatever it is told. A boiler gears flywheels, five booms leaning on each other. Every year higher. Is every year a different pole? Finish the superstructure. And already rusting. And there is the road to it, the sewer brick road. Every cover is cast in iron with its ear on it. And the super hoser sprays everyone who walks on it. It keeps the road clean. It keeps the people wet. They come to the gate with their diplomas. And the ones who get in. They get to hold the hose. Now, so the hosed become the hosers. Inside is the super dogmatizer. Every idea goes under the press and comes out with a number. Zuaya numbers. Only a numbered idea can be sent, up the terminus and out along the lines. In every lamp on the river lights up at once. All of them believing the same thing at the same moment. Listen, he speaks to them himself. is this on good morning put your savings in company stock good advice it has a number what happens to an idea with no number there is no such thing well we will say do you remember number 13s the loose one he broke the line and went home that was Just seven years ago, he is older now. He sits on his porch. What has he got? Rene ideas. Who sent it? Nobody's. Then it is no number. So, where did you get it? Who gave it to you? On my porch. On his porch. Nobody sent it so it had no number. The press could not stamp it then it cannot go up the line No, it cannot be broadcast. It can only be handed on From one car to one car that is so slow slower on its own time 11 11 and one with no numbers. Where is it going where it was going before? Oh, in love, there was a crime. But am I feeling this love me for love? Am I feeling this love me? I'm feeling this love. I've got drunk and feared and good, he's cordial, he hold on down, I've got drunk but I know...",
- "words_heard_inside_held_scene": [
+ "words": [
+  [
+   "Look",
+   7.88,
+   8.44
+  ],
+  [
+   "behind",
+   8.44,
+   9.0
+  ],
+  [
+   "the",
+   9.0,
+   9.14
+  ],
+  [
+   "houses,",
+   9.14,
+   9.48
+  ],
+  [
+   "the",
+   9.82,
+   9.88
+  ],
+  [
+   "builder",
+   9.88,
+   10.06
+  ],
+  [
+   "is",
+   10.06,
+   10.32
+  ],
+  [
+   "making",
+   10.32,
+   10.52
+  ],
+  [
+   "the",
+   10.52,
+   10.74
+  ],
+  [
+   "other",
+   10.74,
+   10.92
+  ],
+  [
+   "hole",
+   10.92,
+   11.14
+  ],
+  [
+   "in",
+   11.14,
+   11.32
+  ],
+  [
+   "the",
+   11.32,
+   11.42
+  ],
+  [
+   "sky.",
+   11.42,
+   11.7
+  ],
+  [
+   "It",
+   12.54,
+   12.54
+  ],
+  [
+   "looks",
+   12.54,
+   12.82
+  ],
+  [
+   "like",
+   12.82,
+   13.12
+  ],
+  [
+   "a",
+   13.12,
+   13.28
+  ],
+  [
+   "crane.",
+   13.28,
+   13.76
+  ],
+  [
+   "It",
+   14.62,
+   14.78
+  ],
+  [
+   "is",
+   14.78,
+   14.88
+  ],
+  [
+   "the",
+   14.88,
+   14.96
+  ],
+  [
+   "one",
+   14.96,
+   15.06
+  ],
+  [
+   "that",
+   15.06,
+   15.22
+  ],
+  [
+   "broadcasts.",
+   15.22,
+   15.64
+  ],
+  [
+   "Broadcasts",
+   16.68,
+   17.16
+  ],
+  [
+   "what?",
+   17.16,
+   17.68
+  ],
+  [
+   "Whatever",
+   18.44,
+   18.84
+  ],
+  [
+   "it",
+   18.84,
+   19.0
+  ],
+  [
+   "is",
+   19.0,
+   19.16
+  ],
+  [
+   "told.",
+   19.16,
+   19.38
+  ],
+  [
+   "A",
+   20.34,
+   20.54
+  ],
+  [
+   "boiler",
+   20.54,
+   20.92
+  ],
+  [
+   "gears",
+   20.92,
+   21.44
+  ],
+  [
+   "flywheels,",
+   21.44,
+   22.34
+  ],
+  [
+   "five",
+   22.84,
+   23.04
+  ],
+  [
+   "booms",
+   23.04,
+   23.62
+  ],
+  [
+   "leaning",
+   23.62,
+   23.9
+  ],
+  [
+   "on",
+   23.9,
+   24.12
+  ],
+  [
+   "each",
+   24.12,
+   24.28
+  ],
+  [
+   "other.",
+   24.28,
+   24.62
+  ],
+  [
+   "Every",
+   25.32,
+   25.48
+  ],
+  [
+   "year",
+   25.48,
+   25.64
+  ],
+  [
+   "higher.",
+   25.64,
+   25.94
+  ],
+  [
+   "Is",
+   26.76,
+   26.86
+  ],
+  [
+   "every",
+   26.86,
+   27.14
+  ],
+  [
+   "year",
+   27.14,
+   27.52
+  ],
+  [
+   "a",
+   27.52,
+   27.78
+  ],
+  [
+   "different",
+   27.78,
+   28.14
+  ],
+  [
+   "pole?",
+   28.14,
+   28.54
+  ],
+  [
+   "Finish",
+   29.42,
+   29.94
+  ],
+  [
+   "the",
+   29.94,
+   30.2
+  ],
+  [
+   "superstructure.",
+   30.2,
+   30.88
+  ],
+  [
+   "And",
+   31.76,
+   31.76
+  ],
+  [
+   "already",
+   31.76,
+   32.22
+  ],
+  [
+   "rusting.",
+   32.22,
+   33.44
+  ],
+  [
+   "And",
+   36.26,
+   36.42
+  ],
+  [
+   "there",
+   36.42,
+   36.64
+  ],
+  [
+   "is",
+   36.64,
+   36.86
+  ],
+  [
+   "the",
+   36.86,
+   37.02
+  ],
+  [
+   "road",
+   37.02,
+   37.32
+  ],
+  [
+   "to",
+   37.32,
+   37.6
+  ],
+  [
+   "it,",
+   37.6,
+   37.82
+  ],
+  [
+   "the",
+   38.04,
+   38.1
+  ],
+  [
+   "sewer",
+   38.1,
+   38.4
+  ],
+  [
+   "brick",
+   38.4,
+   38.7
+  ],
+  [
+   "road.",
+   38.7,
+   39.22
+  ],
+  [
+   "Every",
+   40.04,
+   40.22
+  ],
+  [
+   "cover",
+   40.22,
+   40.42
+  ],
+  [
+   "is",
+   40.42,
+   40.66
+  ],
+  [
+   "cast",
+   40.66,
+   40.86
+  ],
+  [
+   "in",
+   40.86,
+   41.08
+  ],
+  [
+   "iron",
+   41.08,
+   41.32
+  ],
+  [
+   "with",
+   41.32,
+   41.56
+  ],
+  [
+   "its",
+   41.56,
+   41.7
+  ],
+  [
+   "year",
+   41.7,
+   41.84
+  ],
+  [
+   "on",
+   41.84,
+   42.06
+  ],
+  [
+   "it.",
+   42.06,
+   42.48
+  ],
+  [
+   "And",
+   42.92,
+   43.08
+  ],
+  [
+   "the",
+   43.08,
+   43.22
+  ],
+  [
+   "super",
+   43.22,
+   43.54
+  ],
+  [
+   "hoser",
+   43.54,
+   43.94
+  ],
+  [
+   "sprays",
+   43.94,
+   44.56
+  ],
+  [
+   "everyone",
+   44.56,
+   45.14
+  ],
+  [
+   "who",
+   45.14,
+   45.42
+  ],
+  [
+   "walks",
+   45.42,
+   45.76
+  ],
+  [
+   "on",
+   45.76,
+   46.08
+  ],
+  [
+   "it.",
+   46.08,
+   46.44
+  ],
+  [
+   "It",
+   46.92,
+   47.06
+  ],
+  [
+   "keeps",
+   47.06,
+   47.18
+  ],
+  [
+   "the",
+   47.18,
+   47.34
+  ],
+  [
+   "road",
+   47.34,
+   47.54
+  ],
+  [
+   "clean.",
+   47.54,
+   47.86
+  ],
+  [
+   "It",
+   48.62,
+   48.82
+  ],
+  [
+   "keeps",
+   48.82,
+   49.12
+  ],
+  [
+   "the",
+   49.12,
+   49.4
+  ],
+  [
+   "people",
+   49.4,
+   49.82
+  ],
+  [
+   "wet.",
+   49.82,
+   50.26
+  ],
+  [
+   "They",
+   51.14,
+   51.34
+  ],
+  [
+   "come",
+   51.34,
+   51.5
+  ],
+  [
+   "to",
+   51.5,
+   51.64
+  ],
+  [
+   "the",
+   51.64,
+   51.74
+  ],
+  [
+   "gate",
+   51.74,
+   51.9
+  ],
+  [
+   "with",
+   51.9,
+   52.08
+  ],
+  [
+   "their",
+   52.08,
+   52.2
+  ],
+  [
+   "diplomas.",
+   52.2,
+   52.72
+  ],
+  [
+   "And",
+   53.42,
+   53.68
+  ],
+  [
+   "the",
+   53.68,
+   53.8
+  ],
+  [
+   "ones",
+   53.8,
+   54.06
+  ],
+  [
+   "who",
+   54.06,
+   54.44
+  ],
+  [
+   "get",
+   54.44,
+   54.64
+  ],
+  [
+   "in.",
+   54.64,
+   54.94
+  ],
+  [
+   "They",
+   55.42,
+   55.8
+  ],
+  [
+   "get",
+   55.8,
+   55.9
+  ],
+  [
+   "to",
+   55.9,
+   56.0
+  ],
+  [
+   "hold",
+   56.0,
+   56.1
+  ],
+  [
+   "the",
+   56.1,
+   56.24
+  ],
+  [
+   "hose.",
+   56.24,
+   56.5
+  ],
+  [
+   "So",
+   57.22,
+   57.74
+  ],
+  [
+   "the",
+   57.74,
+   57.98
+  ],
+  [
+   "hosed",
+   57.98,
+   58.44
+  ],
+  [
+   "become",
+   58.44,
+   58.88
+  ],
+  [
+   "the",
+   58.88,
+   59.16
+  ],
+  [
+   "hosers.",
+   59.16,
+   59.98
+  ],
+  [
+   "Inside",
+   62.84,
+   63.14
+  ],
+  [
+   "is",
+   63.14,
+   63.44
+  ],
+  [
+   "the",
+   63.44,
+   63.62
+  ],
+  [
+   "super",
+   63.62,
+   63.9
+  ],
+  [
+   "dogmatizer.",
+   63.9,
+   64.68
+  ],
+  [
+   "Every",
+   65.1,
+   65.24
+  ],
+  [
+   "idea",
+   65.24,
+   65.64
+  ],
+  [
+   "goes",
+   65.64,
+   65.9
+  ],
+  [
+   "under",
+   65.9,
+   66.08
+  ],
+  [
+   "the",
+   66.08,
+   66.2
+  ],
+  [
+   "press",
+   66.2,
+   66.44
+  ],
+  [
+   "and",
+   66.44,
+   66.68
+  ],
+  [
+   "comes",
+   66.68,
+   66.88
+  ],
+  [
+   "out",
+   66.88,
+   67.1
+  ],
+  [
+   "with",
+   67.1,
+   67.26
+  ],
+  [
+   "a",
+   67.26,
+   67.38
+  ],
+  [
+   "number.",
+   67.38,
+   67.62
+  ],
+  [
+   "Why",
+   68.42,
+   68.66
+  ],
+  [
+   "a",
+   68.66,
+   68.92
+  ],
+  [
+   "number",
+   68.92,
+   69.18
+  ],
+  [
+   "at",
+   69.18,
+   69.46
+  ],
+  [
+   "all?",
+   69.46,
+   69.76
+  ],
+  [
+   "Only",
+   70.4,
+   70.92
+  ],
+  [
+   "a",
+   70.92,
+   71.08
+  ],
+  [
+   "numbered",
+   71.08,
+   71.36
+  ],
+  [
+   "idea",
+   71.36,
+   71.72
+  ],
+  [
+   "can",
+   71.72,
+   71.94
+  ],
+  [
+   "be",
+   71.94,
+   72.06
+  ],
+  [
+   "sent",
+   72.06,
+   72.3
+  ],
+  [
+   "up",
+   72.3,
+   72.64
+  ],
+  [
+   "the",
+   72.64,
+   72.8
+  ],
+  [
+   "terminus",
+   72.8,
+   73.26
+  ],
+  [
+   "and",
+   73.26,
+   73.42
+  ],
+  [
+   "out",
+   73.42,
+   73.62
+  ],
+  [
+   "along",
+   73.62,
+   73.88
+  ],
+  [
+   "the",
+   73.88,
+   74.04
+  ],
+  [
+   "lines.",
+   74.04,
+   74.4
+  ],
+  [
+   "In",
+   75.14,
+   75.22
+  ],
+  [
+   "every",
+   75.22,
+   75.48
+  ],
+  [
+   "lamp",
+   75.48,
+   75.72
+  ],
+  [
+   "on",
+   75.72,
+   75.9
+  ],
+  [
+   "the",
+   75.9,
+   76.0
+  ],
+  [
+   "river",
+   76.0,
+   76.16
+  ],
+  [
+   "lights",
+   76.16,
+   76.4
+  ],
+  [
+   "up",
+   76.4,
+   76.58
+  ],
+  [
+   "at",
+   76.58,
+   76.68
+  ],
+  [
+   "once.",
+   76.68,
+   77.02
+  ],
+  [
+   "All",
+   77.82,
+   78.1
+  ],
+  [
+   "of",
+   78.1,
+   78.24
+  ],
+  [
+   "them",
+   78.24,
+   78.44
+  ],
+  [
+   "believing",
+   78.44,
+   78.82
+  ],
+  [
+   "the",
+   78.82,
+   79.18
+  ],
+  [
+   "same",
+   79.18,
+   79.48
+  ],
+  [
+   "thing",
+   79.48,
+   79.88
+  ],
+  [
+   "at",
+   79.88,
+   80.2
+  ],
+  [
+   "the",
+   80.2,
+   80.38
+  ],
+  [
+   "same",
+   80.38,
+   80.68
+  ],
+  [
+   "moment.",
+   80.68,
+   81.26
+  ],
+  [
+   "Listen,",
+   82.12,
+   82.28
+  ],
+  [
+   "he",
+   82.42,
+   82.52
+  ],
+  [
+   "speaks",
+   82.52,
+   82.72
+  ],
+  [
+   "to",
+   82.72,
+   82.88
+  ],
+  [
+   "them",
+   82.88,
+   83.0
+  ],
+  [
+   "himself.",
+   83.0,
+   83.36
+  ],
+  [
+   "is",
+   83.36,
+   84.32
+  ],
+  [
+   "this",
+   84.32,
+   84.54
+  ],
+  [
+   "on",
+   84.54,
+   84.96
+  ],
+  [
+   "good",
+   84.96,
+   85.56
+  ],
+  [
+   "morning",
+   85.56,
+   86.0
+  ],
+  [
+   "but",
+   86.0,
+   86.38
+  ],
+  [
+   "your",
+   86.38,
+   86.54
+  ],
+  [
+   "savings",
+   86.54,
+   87.02
+  ],
+  [
+   "in",
+   87.02,
+   87.28
+  ],
+  [
+   "company",
+   87.28,
+   87.72
+  ],
+  [
+   "stock",
+   87.72,
+   88.2
+  ],
+  [
+   "good",
+   88.2,
+   89.18
+  ],
+  [
+   "advice",
+   89.18,
+   89.52
+  ],
+  [
+   "it",
+   89.52,
+   89.78
+  ],
+  [
+   "has",
+   89.78,
+   89.88
+  ],
+  [
+   "a",
+   89.88,
+   89.98
+  ],
+  [
+   "number",
+   89.98,
+   90.5
+  ],
+  [
+   "what",
+   90.5,
+   91.42
+  ],
+  [
+   "happens",
+   91.42,
+   91.82
+  ],
+  [
+   "to",
+   91.82,
+   92.14
+  ],
+  [
+   "an",
+   92.14,
+   92.24
+  ],
+  [
+   "idea",
+   92.24,
+   92.74
+  ],
+  [
+   "with",
+   92.74,
+   93.02
+  ],
+  [
+   "no",
+   93.02,
+   93.36
+  ],
+  [
+   "number",
+   93.36,
+   93.86
+  ],
+  [
+   "there",
+   93.86,
+   95.12
+  ],
+  [
+   "is",
+   95.12,
+   95.2
+  ],
+  [
+   "no",
+   95.2,
+   95.36
+  ],
+  [
+   "such",
+   95.36,
+   95.6
+  ],
+  [
+   "thing",
+   95.6,
+   96.12
+  ],
+  [
+   "well",
+   96.12,
+   96.88
+  ],
+  [
+   "we",
+   96.88,
+   97.02
+  ],
+  [
+   "shall",
+   97.02,
+   97.3
+  ],
+  [
+   "see",
+   97.3,
+   97.84
+  ],
+  [
+   "do",
+   100.84,
+   101.52
+  ],
+  [
+   "you",
+   101.52,
+   102.2
+  ],
+  [
+   "remember",
+   102.2,
+   102.66
+  ],
+  [
+   "number",
+   102.66,
+   103.0
+  ],
+  [
+   "13",
+   103.0,
+   103.72
+  ],
+  [
+   "the",
+   103.72,
+   104.76
+  ],
+  [
+   "loose",
+   104.76,
+   104.98
+  ],
+  [
+   "one",
+   104.98,
+   105.26
+  ],
+  [
+   "he",
+   105.26,
+   105.5
+  ],
+  [
+   "broke",
+   105.5,
+   105.68
+  ],
+  [
+   "the",
+   105.68,
+   105.84
+  ],
+  [
+   "line",
+   105.84,
+   106.04
+  ],
+  [
+   "and",
+   106.04,
+   106.16
+  ],
+  [
+   "went",
+   106.16,
+   106.28
+  ],
+  [
+   "home",
+   106.28,
+   106.68
+  ],
+  [
+   "that",
+   106.68,
+   107.6
+  ],
+  [
+   "was",
+   107.6,
+   107.74
+  ],
+  [
+   "Just",
+   107.74,
+   107.82
+  ],
+  [
+   "seven",
+   107.82,
+   108.16
+  ],
+  [
+   "years",
+   108.16,
+   108.42
+  ],
+  [
+   "ago,",
+   108.42,
+   108.82
+  ],
+  [
+   "he",
+   108.82,
+   109.08
+  ],
+  [
+   "is",
+   109.08,
+   109.24
+  ],
+  [
+   "older",
+   109.24,
+   109.56
+  ],
+  [
+   "now.",
+   109.56,
+   109.98
+  ],
+  [
+   "He",
+   110.46,
+   110.56
+  ],
+  [
+   "sits",
+   110.56,
+   110.74
+  ],
+  [
+   "on",
+   110.74,
+   110.96
+  ],
+  [
+   "his",
+   110.96,
+   111.12
+  ],
+  [
+   "porch.",
+   111.12,
+   111.48
+  ],
+  [
+   "What",
+   114.68,
+   114.76
+  ],
+  [
+   "has",
+   114.76,
+   114.86
+  ],
+  [
+   "he",
+   114.86,
+   114.96
+  ],
+  [
+   "got?",
+   114.96,
+   115.24
+  ],
+  [
+   "An",
+   116.22,
+   116.3
+  ],
+  [
+   "idea.",
+   116.3,
+   116.9
+  ],
+  [
+   "Who",
+   117.58,
+   117.96
+  ],
+  [
+   "sent",
+   117.96,
+   118.16
+  ],
+  [
+   "it?",
+   118.16,
+   118.44
+  ],
+  [
+   "Nobody",
+   119.3,
+   119.86
+  ],
+  [
+   "did.",
+   119.86,
+   120.42
+  ],
+  [
+   "Then",
+   121.4,
+   121.62
+  ],
+  [
+   "it",
+   121.62,
+   121.68
+  ],
+  [
+   "is",
+   121.68,
+   121.8
+  ],
+  [
+   "no",
+   121.8,
+   121.96
+  ],
+  [
+   "number.",
+   121.96,
+   122.28
+  ],
   [
    "So,",
-   152.5,
-   153.06
+   155.78,
+   156.3
+  ],
+  [
+   "where",
+   156.48,
+   156.58
+  ],
+  [
+   "did",
+   156.58,
+   156.72
+  ],
+  [
+   "you",
+   156.72,
+   156.86
+  ],
+  [
+   "get",
+   156.86,
+   157.06
+  ],
+  [
+   "it?",
+   157.06,
+   157.32
+  ],
+  [
+   "Who",
+   158.16,
+   158.42
+  ],
+  [
+   "gave",
+   158.42,
+   158.68
+  ],
+  [
+   "it",
+   158.68,
+   158.9
+  ],
+  [
+   "to",
+   158.9,
+   159.12
+  ],
+  [
+   "you?",
+   159.12,
+   159.46
+  ],
+  [
+   "On",
+   160.62,
+   160.76
+  ],
+  [
+   "my",
+   160.76,
+   161.06
+  ],
+  [
+   "porch.",
+   161.06,
+   161.58
+  ],
+  [
+   "On",
+   163.3,
+   163.82
+  ],
+  [
+   "his",
+   163.82,
+   163.96
+  ],
+  [
+   "porch.",
+   163.96,
+   164.3
+  ],
+  [
+   "Nobody",
+   165.04,
+   165.58
+  ],
+  [
+   "sent",
+   165.58,
+   166.12
+  ],
+  [
+   "it",
+   166.12,
+   166.34
+  ],
+  [
+   "so",
+   166.34,
+   166.52
+  ],
+  [
+   "it",
+   166.52,
+   166.62
+  ],
+  [
+   "had",
+   166.62,
+   166.82
+  ],
+  [
+   "no",
+   166.82,
+   167.12
+  ],
+  [
+   "number.",
+   167.12,
+   167.56
+  ],
+  [
+   "The",
+   167.92,
+   168.08
+  ],
+  [
+   "press",
+   168.08,
+   168.34
+  ],
+  [
+   "could",
+   168.34,
+   168.56
+  ],
+  [
+   "not",
+   168.56,
+   168.86
+  ],
+  [
+   "stamp",
+   168.86,
+   169.26
+  ],
+  [
+   "it.",
+   169.26,
+   169.72
+  ],
+  [
+   "Then",
+   170.18,
+   170.38
+  ],
+  [
+   "it",
+   170.38,
+   170.48
+  ],
+  [
+   "cannot",
+   170.48,
+   170.68
+  ],
+  [
+   "go",
+   170.68,
+   170.86
+  ],
+  [
+   "up",
+   170.86,
+   170.96
+  ],
+  [
+   "the",
+   170.96,
+   171.08
+  ],
+  [
+   "line.",
+   171.08,
+   171.28
+  ],
+  [
+   "No,",
+   172.18,
+   172.52
+  ],
+  [
+   "it",
+   172.66,
+   172.78
+  ],
+  [
+   "cannot",
+   172.78,
+   173.02
+  ],
+  [
+   "be",
+   173.02,
+   173.28
+  ],
+  [
+   "broadcast.",
+   173.28,
+   173.78
+  ],
+  [
+   "It",
+   174.38,
+   174.48
+  ],
+  [
+   "can",
+   174.48,
+   174.62
+  ],
+  [
+   "only",
+   174.62,
+   174.94
+  ],
+  [
+   "be",
+   174.94,
+   175.1
+  ],
+  [
+   "handed",
+   175.1,
+   175.44
+  ],
+  [
+   "on.",
+   175.44,
+   175.76
+  ],
+  [
+   "From",
+   176.44,
+   176.98
+  ],
+  [
+   "one",
+   176.98,
+   177.18
+  ],
+  [
+   "car",
+   177.18,
+   177.4
+  ],
+  [
+   "to",
+   177.4,
+   177.56
+  ],
+  [
+   "one",
+   177.56,
+   177.74
+  ],
+  [
+   "car,",
+   177.74,
+   178.04
+  ],
+  [
+   "that",
+   178.08,
+   178.22
+  ],
+  [
+   "is",
+   178.22,
+   178.34
+  ],
+  [
+   "so",
+   178.34,
+   178.52
+  ],
+  [
+   "slow.",
+   178.52,
+   178.88
+  ],
+  [
+   "Slower",
+   179.94,
+   180.1
+  ],
+  [
+   "on",
+   180.1,
+   180.4
+  ],
+  [
+   "its",
+   180.4,
+   180.54
+  ],
+  [
+   "own",
+   180.54,
+   180.8
+  ],
+  [
+   "time.",
+   180.8,
+   181.48
+  ],
+  [
+   "Eleven.",
+   185.08,
+   185.56
+  ],
+  [
+   "Eleven",
+   186.36,
+   186.86
+  ],
+  [
+   "and",
+   186.86,
+   187.3
+  ],
+  [
+   "one",
+   187.3,
+   187.58
+  ],
+  [
+   "with",
+   187.58,
+   187.84
+  ],
+  [
+   "no",
+   187.84,
+   188.16
+  ],
+  [
+   "numbers.",
+   188.16,
+   188.62
+  ],
+  [
+   "Where",
+   189.68,
+   189.96
+  ],
+  [
+   "is",
+   189.96,
+   190.04
+  ],
+  [
+   "it",
+   190.04,
+   190.14
+  ],
+  [
+   "going?",
+   190.14,
+   190.4
+  ],
+  [
+   "Where",
+   191.18,
+   191.46
+  ],
+  [
+   "it",
+   191.46,
+   191.66
+  ],
+  [
+   "was",
+   191.66,
+   191.82
+  ],
+  [
+   "going",
+   191.82,
+   192.22
+  ],
+  [
+   "before.",
+   192.22,
+   192.82
+  ],
+  [
+   "4th.",
+   192.82,
+   194.82
   ]
- ]
+ ],
+ "transcript": "Look behind the houses, the builder is making the other hole in the sky. It looks like a crane. It is the one that broadcasts. Broadcasts what? Whatever it is told. A boiler gears flywheels, five booms leaning on each other. Every year higher. Is every year a different pole? Finish the superstructure. And already rusting. And there is the road to it, the sewer brick road. Every cover is cast in iron with its year on it. And the super hoser sprays everyone who walks on it. It keeps the road clean. It keeps the people wet. They come to the gate with their diplomas. And the ones who get in. They get to hold the hose. So the hosed become the hosers. Inside is the super dogmatizer. Every idea goes under the press and comes out with a number. Why a number at all? Only a numbered idea can be sent up the terminus and out along the lines. In every lamp on the river lights up at once. All of them believing the same thing at the same moment. Listen, he speaks to them himself. is this on good morning but your savings in company stock good advice it has a number what happens to an idea with no number there is no such thing well we shall see do you remember number 13 the loose one he broke the line and went home that was Just seven years ago, he is older now. He sits on his porch. What has he got? An idea. Who sent it? Nobody did. Then it is no number. So, where did you get it? Who gave it to you? On my porch. On his porch. Nobody sent it so it had no number. The press could not stamp it. Then it cannot go up the line. No, it cannot be broadcast. It can only be handed on. From one car to one car, that is so slow. Slower on its own time. Eleven. Eleven and one with no numbers. Where is it going? Where it was going before. 4th.",
+ "words_heard_inside_held_scene": []
 }

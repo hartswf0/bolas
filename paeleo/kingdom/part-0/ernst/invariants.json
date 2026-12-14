@@ -2,36 +2,36 @@
  "film": "film.mp4",
  "scene": "Kingdom Prologue \u00b7 The found earthwork (held: score frames 0-719)",
  "meter": "part-0/tools/meter.py (unchanged; proved by part-0/tools/meter_check.py)",
- "scene_start_frame": 657,
- "scene_start_s": 27.375,
+ "scene_start_frame": 687,
+ "scene_start_s": 28.625,
  "scene_frames": 720,
  "scene_frames_in_film": [
-  657,
-  1376
+  687,
+  1406
  ],
- "frames_expected": 3162,
- "frames_counted": 3162,
+ "frames_expected": 3178,
+ "frames_counted": 3178,
  "frame_count_ok": true,
- "duration_s": 131.75,
+ "duration_s": 132.41666666666666,
  "frames_equal_duration_x24": true,
  "video": {
   "codec_name": "h264",
   "width": 960,
   "height": 540,
   "r_frame_rate": "24/1",
-  "nb_read_frames": "3162"
+  "nb_read_frames": "3178"
  },
  "audio": {
   "codec_name": "aac",
   "sample_rate": "44100",
   "channels": 2,
-  "duration": "131.750000"
+  "duration": "132.416009"
  },
- "size_bytes": 18456944,
+ "size_bytes": 18573729,
  "size_ok": true,
  "loudness": {
-  "integrated_lufs": -17.7,
-  "true_peak_dbtp": -1.9,
+  "integrated_lufs": -17.8,
+  "true_peak_dbtp": -3.4,
   "lufs_ok": true,
   "true_peak_ok": true,
   "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
@@ -182,43 +182,43 @@
      "what": "widen_1",
      "t": 9.0,
      "onset_at": 8.992,
-     "ratio_to_local_median": 91.38,
+     "ratio_to_local_median": 106.6,
      "ok": true
     },
     {
      "what": "widen_2",
      "t": 13.0,
      "onset_at": 12.992,
-     "ratio_to_local_median": 29.52,
+     "ratio_to_local_median": 28.47,
      "ok": true
     },
     {
      "what": "widen_3",
      "t": 17.0,
      "onset_at": 16.991,
-     "ratio_to_local_median": 23.49,
+     "ratio_to_local_median": 20.92,
      "ok": true
     },
     {
      "what": "widen_4",
      "t": 21.0,
-     "onset_at": 20.997,
-     "ratio_to_local_median": 29.33,
+     "onset_at": 20.991,
+     "ratio_to_local_median": 26.56,
      "ok": true
     },
     {
      "what": "staked",
      "t": 26.0,
      "onset_at": 25.995,
-     "ratio_to_local_median": 31.28,
+     "ratio_to_local_median": 25.32,
      "ok": true
     }
    ],
    "hum_db_by_era": [
-    -32.0,
-    -28.8,
-    -25.1,
-    -21.5
+    -31.7,
+    -28.4,
+    -24.8,
+    -21.2
    ],
    "hum_steps_db": [
     3.3,
