@@ -1,7 +1,7 @@
 {
  "listeners": {
   "ok": true,
-  "n": 13,
+  "n": 14,
   "lines": [
    {
     "shot": "meeting",
@@ -9,7 +9,16 @@
     "listener": "V",
     "say": "Good morning! Allow me. I am a line, a steel line.",
     "cam": "two",
-    "moving": 0.0294,
+    "moving": 0.1347,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "speaker": "E",
+    "listener": "V",
+    "say": "And then I got up, all by myself. Nobody drew that",
+    "cam": "two",
+    "moving": 0.1408,
     "ok": true
    },
    {
@@ -18,7 +27,7 @@
     "listener": "E",
     "say": "You were drawn to lie on that plate.",
     "cam": "two",
-    "moving": 0.1535,
+    "moving": 0.1201,
     "ok": true
    },
    {
@@ -27,7 +36,7 @@
     "listener": "V",
     "say": "And here I am, at the foot of your pole. Who are y",
     "cam": "two",
-    "moving": 0.0334,
+    "moving": 0.1261,
     "ok": true
    },
    {
@@ -36,7 +45,7 @@
     "listener": "E",
     "say": "You look like an eel in a hat.",
     "cam": "two",
-    "moving": 0.1293,
+    "moving": 0.1056,
     "ok": true
    },
    {
@@ -45,7 +54,7 @@
     "listener": "V",
     "say": "And one day I will go up there, and see.",
     "cam": "two",
-    "moving": 0.0324,
+    "moving": 0.1474,
     "ok": true
    },
    {
@@ -54,7 +63,7 @@
     "listener": "V",
     "say": "Look! A string, pulled tight between two stakes. H",
     "cam": "wall",
-    "moving": 0.0462,
+    "moving": 0.1403,
     "ok": true
    },
    {
@@ -63,7 +72,7 @@
     "listener": "E",
     "say": "That is a mason's line. He means to build a wall o",
     "cam": "wall",
-    "moving": 0.1479,
+    "moving": 0.1145,
     "ok": true
    },
    {
@@ -72,7 +81,7 @@
     "listener": "V",
     "say": "A wall! A good, straight wall. What does it keep o",
     "cam": "wall",
-    "moving": 0.0485,
+    "moving": 0.1279,
     "ok": true
    },
    {
@@ -81,7 +90,7 @@
     "listener": "V",
     "say": "More vultures. One on every pole!",
     "cam": "poles",
-    "moving": 0.0491,
+    "moving": 0.1467,
     "ok": true
    },
    {
@@ -90,7 +99,7 @@
     "listener": "E",
     "say": "Every pole gets one. That is the arrangement.",
     "cam": "poles",
-    "moving": 0.1142,
+    "moving": 0.0899,
     "ok": true
    },
    {
@@ -99,7 +108,7 @@
     "listener": "V",
     "say": "He has built a chair, and turned it to face the sk",
     "cam": "kc",
-    "moving": 0.0198,
+    "moving": 0.0924,
     "ok": true
    },
    {
@@ -108,7 +117,7 @@
     "listener": "V",
     "say": "And a pole, strung all the way up!",
     "cam": "kc",
-    "moving": 0.0233,
+    "moving": 0.0904,
     "ok": true
    },
    {
@@ -117,10 +126,256 @@
     "listener": "E",
     "say": "Kingdom Come, he calls it.",
     "cam": "kc",
-    "moving": 0.1203,
+    "moving": 0.0974,
     "ok": true
    }
   ]
+ },
+ "listeners_critic_measure": {
+  "ok": true,
+  "n": 17,
+  "lines": [
+   {
+    "shot": "meeting",
+    "t0": 64.6,
+    "t1": 70.91,
+    "speaker": "E",
+    "listener": "V",
+    "say": "Good morning! Allow me. I am a line, a steel line.",
+    "cams": [
+     "two"
+    ],
+    "frames": 150,
+    "moving": 0.0488,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "t0": 72.97,
+    "t1": 76.0,
+    "speaker": "E",
+    "listener": "V",
+    "say": "And then I got up, all by myself. Nobody drew that",
+    "cams": [
+     "two"
+    ],
+    "frames": 72,
+    "moving": 0.0528,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "t0": 76.6,
+    "t1": 79.03,
+    "speaker": "V",
+    "listener": "E",
+    "say": "You were drawn to lie on that plate.",
+    "cams": [
+     "two"
+    ],
+    "frames": 57,
+    "moving": 0.0463,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "t0": 79.48,
+    "t1": 81.86,
+    "speaker": "E",
+    "listener": "V",
+    "say": "And here I am, at the foot of your pole. Who are y",
+    "cams": [
+     "two"
+    ],
+    "frames": 56,
+    "moving": 0.0455,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "t0": 93.18,
+    "t1": 95.44,
+    "speaker": "V",
+    "listener": "E",
+    "say": "You look like an eel in a hat.",
+    "cams": [
+     "E",
+     "two"
+    ],
+    "frames": 53,
+    "moving": 0.0665,
+    "ok": true
+   },
+   {
+    "shot": "meeting",
+    "t0": 97.41,
+    "t1": 99.03,
+    "speaker": "E",
+    "listener": "V",
+    "say": "And one day I will go up there, and see.",
+    "cams": [
+     "two"
+    ],
+    "frames": 38,
+    "moving": 0.0528,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "t0": 106.37,
+    "t1": 110.29,
+    "speaker": "E",
+    "listener": "V",
+    "say": "Look! A string, pulled tight between two stakes. H",
+    "cams": [
+     "wall"
+    ],
+    "frames": 93,
+    "moving": 0.0499,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "t0": 110.89,
+    "t1": 114.78,
+    "speaker": "V",
+    "listener": "E",
+    "say": "That is a mason's line. He means to build a wall o",
+    "cams": [
+     "wall"
+    ],
+    "frames": 92,
+    "moving": 0.0464,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "t0": 120.78,
+    "t1": 123.31,
+    "speaker": "E",
+    "listener": "V",
+    "say": "A wall! A good, straight wall. What does it keep o",
+    "cams": [
+     "wall"
+    ],
+    "frames": 60,
+    "moving": 0.046,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "t0": 127.66,
+    "t1": 129.73,
+    "speaker": "V",
+    "listener": "E",
+    "say": "Them. Look at the faces.",
+    "cams": [
+     "faces"
+    ],
+    "frames": 49,
+    "moving": 0.0512,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "t0": 133.57,
+    "t1": 136.98,
+    "speaker": "V",
+    "listener": "E",
+    "say": "They were here before the wall. Now they have a wi",
+    "cams": [
+     "faces"
+    ],
+    "frames": 81,
+    "moving": 0.0518,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "t0": 139.38,
+    "t1": 141.1,
+    "speaker": "E",
+    "listener": "V",
+    "say": "More vultures. One on every pole!",
+    "cams": [
+     "poles"
+    ],
+    "frames": 40,
+    "moving": 0.056,
+    "ok": true
+   },
+   {
+    "shot": "boundary",
+    "t0": 141.8,
+    "t1": 144.96,
+    "speaker": "V",
+    "listener": "E",
+    "say": "Every pole gets one. That is the arrangement.",
+    "cams": [
+     "poles"
+    ],
+    "frames": 75,
+    "moving": 0.0411,
+    "ok": true
+   },
+   {
+    "shot": "kingdom",
+    "t0": 148.78,
+    "t1": 151.22,
+    "speaker": "E",
+    "listener": "V",
+    "say": "He has built a chair, and turned it to face the sk",
+    "cams": [
+     "kc"
+    ],
+    "frames": 58,
+    "moving": 0.0178,
+    "ok": true
+   },
+   {
+    "shot": "kingdom",
+    "t0": 154.29,
+    "t1": 155.88,
+    "speaker": "E",
+    "listener": "V",
+    "say": "And a pole, strung all the way up!",
+    "cams": [
+     "kc"
+    ],
+    "frames": 38,
+    "moving": 0.0207,
+    "ok": true
+   },
+   {
+    "shot": "kingdom",
+    "t0": 156.59,
+    "t1": 158.75,
+    "speaker": "V",
+    "listener": "E",
+    "say": "Kingdom Come, he calls it.",
+    "cams": [
+     "kc"
+    ],
+    "frames": 50,
+    "moving": 0.026,
+    "ok": true
+   },
+   {
+    "shot": "kingdom",
+    "t0": 176.48,
+    "t1": 177.96,
+    "speaker": "V",
+    "listener": "E",
+    "say": "Something did.",
+    "cams": [
+     "E"
+    ],
+    "frames": 29,
+    "moving": 0.0376,
+    "ok": true
+   }
+  ],
+  "how": "240x135 area, |diff| > 12 grey levels, rows >= 130 dropped, mean over the frames the listener is in"
  },
  "reactions": {
   "ok": true,
@@ -282,116 +537,118 @@
     "green_minus_red": [
      21.7,
      21.7,
+     21.3,
+     21.3,
+     21.5,
+     21.5,
+     21.7,
      21.9,
-     21.9,
-     21.9,
-     22.2,
-     22.9,
-     22.7,
-     23.1,
+     21.8,
      24.2,
-     23.7,
-     22.9,
-     22.3,
-     22.9,
-     22.7,
-     23.2,
-     23.1,
-     24.0,
      23.8,
-     23.9,
-     23.6,
-     24.0,
-     24.1,
-     23.8,
-     24.0,
-     22.7,
-     22.6,
+     21.8,
+     21.8,
+     21.9,
+     22.5,
+     22.9,
+     22.5,
+     22.0,
+     22.2,
      22.4,
-     23.1,
-     22.7,
-     23.1,
+     24.0,
      23.9,
-     23.8,
      23.7,
+     23.7,
+     23.7,
+     24.0,
+     23.8,
+     24.0,
+     22.9,
+     22.1,
+     21.7,
+     22.6,
+     23.9,
+     23.7,
+     23.6,
      23.9
     ],
-    "median": 23.1,
-    "box_dark_median": 5.8
+    "median": 22.5,
+    "box_dark_median": 6.2
    },
    "boundary": {
     "green_minus_red": [
-     21.7,
      21.8,
-     22.1,
      21.8,
-     21.7,
-     21.8,
-     21.9,
-     21.6,
-     21.2,
-     21.6,
-     21.5,
-     21.9,
-     21.8,
-     22.0,
-     21.9,
-     22.0,
-     21.8,
-     21.6,
-     21.5,
-     21.7,
-     23.8,
-     23.8,
-     21.4,
      21.3,
      21.2,
+     21.0,
+     20.9,
      21.2,
      21.2,
-     21.1
+     21.6,
+     21.4,
+     21.5,
+     21.6,
+     21.8,
+     21.8,
+     22.1,
+     21.9,
+     21.4,
+     21.1,
+     20.7,
+     21.0,
+     23.9,
+     23.7,
+     21.0,
+     21.4,
+     21.0,
+     21.3,
+     21.3,
+     21.4,
+     21.3,
+     21.3,
+     21.4
     ],
-    "median": 21.7,
+    "median": 21.4,
     "box_dark_median": 4.1
    },
    "kingdom": {
     "green_minus_red": [
-     20.7,
-     20.5,
-     20.5,
-     20.3,
-     20.1,
-     22.7,
+     21.2,
+     21.1,
+     19.9,
+     19.6,
+     19.7,
+     22.9,
      22.9,
      22.6,
-     20.7,
-     20.4,
-     20.4,
+     20.0,
+     19.8,
+     20.3,
      20.1,
-     19.7,
-     20.4,
-     19.9,
-     21.6,
-     21.7,
+     20.1,
+     20.1,
+     20.1,
      21.4,
      21.1,
-     21.2,
+     21.1,
      21.3,
      21.3
     ],
     "median": 20.7,
-    "box_dark_median": 5.1
+    "box_dark_median": 4.9
    }
   },
   "note": "mean G - R (8-bit, film) over the pixels the Vulture occupies (mask from a deterministic redraw); box_dark_median: the same over all dark pixels of its bounding box (pole, ground and sky included), for reference. The ordinary ink prints G - R = -5"
  },
  "level": {
-  "integrated_lufs": -17.0,
+  "integrated_lufs": -16.9,
   "true_peak_dbtp": -1.6,
   "lufs_ok": true,
   "true_peak_ok": true,
   "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
  },
- "size_bytes": 19727562,
+ "size_bytes": 19993332,
  "size_ok": true,
  "all_ok": true
 }

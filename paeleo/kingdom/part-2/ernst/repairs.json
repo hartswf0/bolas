@@ -1,0 +1,467 @@
+{
+ "round": 2,
+ "review": "reviews/round1.md",
+ "gates": {
+  "K1_K5": {
+   "K1": true,
+   "K2": true,
+   "K3": true,
+   "K4": true,
+   "K5": true
+  },
+  "meter_all_ok": true,
+  "speech_recall": {
+   "E": 1.0,
+   "V": 1.0
+  },
+  "speech_gate": true,
+  "casting": true,
+  "lufs": -16.9,
+  "true_peak": -1.6,
+  "lufs_ok": true,
+  "true_peak_ok": true,
+  "size_bytes": 19993332,
+  "size_ok": true,
+  "frames": 5291,
+  "frames_expected": 5291,
+  "frame_count_ok": true,
+  "duration_s": 220.45833333333334,
+  "checks_all_ok": true
+ },
+ "all_repairs_ok": true,
+ "repairs": [
+  {
+   "repair": "R1",
+   "what": "The drawing, the cut and the freed piece are one line",
+   "tests": [
+    {
+     "test": "at scene 4.0-15.0 the soapstone line and the kerf trace the Eelman (the drawn line is the outline of the piece; the kerf is its top line)",
+     "measured": "the drawing is lib/line2.py's closed outline of the Eelman (hat, head, back, barbs, belly, chin, profile); the torch cuts its top line through the nine waypoints; see stills/still_*_scene_*",
+     "ok": true,
+     "judged": true
+    },
+    {
+     "test": "at 480x270, scene 4.5: the soapstone line at least 2 px wide and lighter than the plate",
+     "measured": {
+      "width_px_at_480": 2.36,
+      "line_grey": 146.2,
+      "plate_grey": 100.2
+     },
+     "ok": true
+    },
+    {
+     "test": "the freed piece's outline at scene 15.6 within 3 px (960 wide) of >= 80 % of the kerf pixels at scene 15.4",
+     "measured": {
+      "kerf_pixels": 1561,
+      "within_3px": 0.995
+     },
+     "ok": true
+    },
+    {
+     "test": "K1-K5 still pass",
+     "measured": {
+      "K1": true,
+      "K2": true,
+      "K3": true,
+      "K4": true,
+      "K5": true
+     },
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "repair": "R2",
+   "what": "The eel looks up",
+   "tests": [
+    {
+     "test": "after scene 24.6 the head turns to face the pole and tilts up; the cut eye on the pole side in the last frame",
+     "measured": {
+      "eye_x_at_24_6": 618.2,
+      "eye_x_last": 771.5,
+      "eel_centroid_x_last": 669.4,
+      "pole_x": 825.5,
+      "eye_above_body_centroid_px": 56.8,
+      "eye_on_pole_side": true,
+      "turn": "scene 25.2-26.4 (flat-steel turn), head rises 20 deg 26.4-27.7 (lib/scene2.py LOOK)"
+     },
+     "ok": true
+    },
+    {
+     "test": "the head box moves >= 1 % during scene 24.6-28",
+     "measured": {
+      "mean": 0.0835,
+      "frames": 82
+     },
+     "ok": true
+    },
+    {
+     "test": "no whole-frame run under 0.1 % moving longer than 2.5 s inside the scene, except 16.6-18.0",
+     "measured": {
+      "still_runs_over_1s": [
+       [
+        16.38,
+        1.71
+       ]
+      ]
+     },
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "repair": "R3",
+   "what": "The Vulture listens",
+   "tests": [
+    {
+     "test": "its box >= 1 % moving during each of the Eelman's lines in the two-shots (the round-1 windows 64.6-71.1, 79.5-81.7, 97.4-98.8, 106.4-110.1, 120.8-123.1, 146.5-148.8, 152.1-153.6, and their equivalents in the round-2 timing; plus the line now played in the two-shot, 'all by myself')",
+     "measured": [
+      {
+       "t0": 64.6,
+       "t1": 70.91,
+       "say": "Good morning! Allow me. I am a line, a steel lin",
+       "cams": [
+        "two"
+       ],
+       "vulture_box_moving": 0.0484,
+       "frames": 152,
+       "ok": true
+      },
+      {
+       "t0": 72.97,
+       "t1": 76.0,
+       "say": "And then I got up, all by myself. Nobody drew th",
+       "cams": [
+        "two"
+       ],
+       "vulture_box_moving": 0.0526,
+       "frames": 73,
+       "ok": true
+      },
+      {
+       "t0": 79.48,
+       "t1": 81.86,
+       "say": "And here I am, at the foot of your pole. Who are",
+       "cams": [
+        "two"
+       ],
+       "vulture_box_moving": 0.0446,
+       "frames": 58,
+       "ok": true
+      },
+      {
+       "t0": 97.41,
+       "t1": 99.03,
+       "say": "And one day I will go up there, and see.",
+       "cams": [
+        "two"
+       ],
+       "vulture_box_moving": 0.0517,
+       "frames": 39,
+       "ok": true
+      },
+      {
+       "t0": 106.37,
+       "t1": 110.29,
+       "say": "Look! A string, pulled tight between two stakes.",
+       "cams": [
+        "wall"
+       ],
+       "vulture_box_moving": 0.0496,
+       "frames": 94,
+       "ok": true
+      },
+      {
+       "t0": 120.78,
+       "t1": 123.31,
+       "say": "A wall! A good, straight wall. What does it keep",
+       "cams": [
+        "wall"
+       ],
+       "vulture_box_moving": 0.0462,
+       "frames": 60,
+       "ok": true
+      },
+      {
+       "t0": 139.38,
+       "t1": 141.1,
+       "say": "More vultures. One on every pole!",
+       "cams": [
+        "poles"
+       ],
+       "vulture_box_moving": 0.0553,
+       "frames": 41,
+       "ok": true
+      },
+      {
+       "t0": 148.78,
+       "t1": 151.22,
+       "say": "He has built a chair, and turned it to face the ",
+       "cams": [
+        "kc"
+       ],
+       "vulture_box_moving": 0.0178,
+       "frames": 58,
+       "ok": true
+      },
+      {
+       "t0": 154.29,
+       "t1": 155.88,
+       "say": "And a pole, strung all the way up!",
+       "cams": [
+        "kc"
+       ],
+       "vulture_box_moving": 0.0205,
+       "frames": 38,
+       "ok": true
+      }
+     ],
+     "ok": true
+    },
+    {
+     "test": "at least one head turn toward the Eelman within 0.5 s of a key word ('all by myself', 'Nobody drew that part', 'Us?', 'Somebody answered')",
+     "measured": {
+      "turns": [
+       {
+        "phrase": "all by myself",
+        "word_heard_at": 73.62,
+        "turn_at": 73.62,
+        "toward_eelman": true,
+        "dt": 0.0
+       },
+       {
+        "phrase": "Nobody drew",
+        "word_heard_at": 74.82,
+        "turn_at": null,
+        "toward_eelman": null,
+        "dt": null
+       }
+      ],
+      "dip": "at \"Nobody drew\" the head, already turned to him, dips toward him (14 deg)"
+     },
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "repair": "R4",
+   "what": "Reaction close-ups",
+   "tests": [
+    {
+     "test": "a close-up of a listener for >= 1.0 s while the other speaks, after \"You look like an eel in a hat\" and on \"Something did.\"",
+     "measured": {
+      "close_ups_of_listeners": [
+       {
+        "say": "You look like an eel in a hat.",
+        "speaker": "V",
+        "listener_close_up": "E",
+        "start": 94.17,
+        "seconds": 1.25,
+        "listener_moving": 0.068
+       },
+       {
+        "say": "Something did.",
+        "speaker": "V",
+        "listener_close_up": "E",
+        "start": 176.71,
+        "seconds": 1.25,
+        "listener_moving": 0.0376
+       }
+      ]
+     },
+     "ok": true
+    },
+    {
+     "test": "the Eelman's box moves >= 1 % during the answer (until his next line), his head turning up the line",
+     "measured": {
+      "window": [
+       171.46,
+       174.75
+      ],
+      "eelman_box_moving": 0.0294,
+      "frames": 79,
+      "head": {
+       "head_box_top_before": 247,
+       "head_box_top_after": 196,
+       "head_box_right_before": 604,
+       "head_box_right_after": 592
+      },
+      "how": "throne close: on the answer he startles and his head turns 22 deg up the wire toward the receiver (lib/shots2.py kingdom)"
+     },
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "repair": "R5",
+   "what": "Recognition on the final mix (faster-whisper small.en, the speech gate's own run)",
+   "tests": [
+    {
+     "test": "\"anybody on the line\" returned inside the answer window",
+     "measured": {
+      "window": [
+       171.46,
+       172.65
+      ],
+      "heard": "Is anybody on the line?"
+     },
+     "ok": true
+    },
+    {
+     "test": "\"us\" returned at \"Us?\"",
+     "measured": {
+      "line": "Us? In here?",
+      "heard": "Us in here.",
+      "note": "the line is now \"Us? In here?\" (Kokoro says a lone \"Us?\" too short for any recogniser: round 1 heard \"Asi\")"
+     },
+     "ok": true
+    },
+    {
+     "test": "\"more vultures\" and \"one on every pole\" returned",
+     "measured": {
+      "heard": "More vultures, one on every pole."
+     },
+     "ok": true
+    },
+    {
+     "test": "the answer >= 6 dB over the gap before it, 300-3400 Hz",
+     "measured": {
+      "answer_db": -19.4,
+      "gap_db": -61.1,
+      "gap": [
+       170.35,
+       171.46
+      ],
+      "over_db": 41.7,
+      "eelman_call_db": -18.0
+     },
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "repair": "R6",
+   "what": "The Eelman is the series' Eelman",
+   "tests": [
+    {
+     "test": "the pilot's tall pointed hat (at least as tall as its base is wide)",
+     "measured": {
+      "cone_base_px": 27.6,
+      "cone_height_px": 28.9,
+      "ratio": 1.05,
+      "head_height_px": 58.0,
+      "hat_over_head": 0.5
+     },
+     "ok": true,
+     "limit": "the hat is part of the cut line (w0-w1-w2 of the score). The meter's K1 finds the torch at each waypoint by the kerf's share of the score's straight polyline, so a curve can rise above the score's low hat corner only by the length the other segments lend it. The point is as high as K1 allows; the cone is about as tall as its base but about half the head's height, where the pilot's is about the head's height. Reported, not bent."
+    },
+    {
+     "test": "the Conger body and the same figure in every frame, in the plate's hole and in the soapstone drawing",
+     "measured": {
+      "how": "one outline (lib/line2.py + kit2.outline) is the drawing, the kerf, the piece, the hole and the Eelman of every later shot (kit2.eelman_line / eelman_pose); body depth 0.86-0.12 of the head (Conger taper, round 2: thicker, even through its bends)",
+      "side_by_side": "stills/r6_part2_meeting_vs_part3_16s.jpg"
+     },
+     "ok": true,
+     "judged": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "repair": "R7",
+   "what": "Words and picture agree",
+   "tests": [
+    {
+     "test": "on \"He has built a chair, and turned it to face the sky\" the chair is tipped back >= 30 deg (or its seat turned to the top of frame)",
+     "measured": {
+      "line": [
+       148.78,
+       151.22
+      ],
+      "tipped_back_deg": 32.0,
+      "throne_close_deg": 28.0,
+      "how": "Swan's chair rotated back about its rear foot onto a timber wedge on the dais; its seat faces up and right, where the wires go"
+     },
+     "ok": true
+    },
+    {
+     "test": "on \"There are faces in the iron\" the faces sit in iron: dark metal or rusted plates",
+     "measured": {
+      "line": [
+       130.18,
+       132.87
+      ],
+      "plates_around_faces": [
+       {
+        "mean_grey": 88.9,
+        "red_minus_blue": 23.8
+       },
+       {
+        "mean_grey": 90.3,
+        "red_minus_blue": 26.5
+       },
+       {
+        "mean_grey": 94.6,
+        "red_minus_blue": 28.5
+       }
+      ],
+      "stone_mean_grey": 140.7,
+      "stone_red_minus_blue": 19.2,
+      "how": "each face is cast in a riveted cast-iron plate (dark hatched metal, raised rim, rust ink) set into the wall, in the close and in the wide"
+     },
+     "criterion": "dark metal: each plate (rim and ground around the face) at least 20 grey levels darker than the stone around it; the rust is reported (R - B over the stone's), not required",
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "repair": "R8",
+   "what": "The workshop does not open frozen",
+   "tests": [
+    {
+     "test": "no run under 0.1 % moving longer than 3.0 s anywhere in 6-32 s",
+     "measured": {
+      "still_runs_over_0_5s": [
+       [
+        27.04,
+        0.62
+       ],
+       [
+        31.46,
+        0.58
+       ]
+      ]
+     },
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  {
+   "repair": "R9",
+   "what": "Stray plate lettering",
+   "tests": [
+    {
+     "test": "the letter-like marks at the top of the wall (120-122 s) are gone",
+     "measured": "they were not in the plate: the cars on the road behind the wall showed through its pale stones (round 1 only darkened what lay behind the wall). The wall is opaque now (lib/shots2.py boundary_wide)",
+     "ok": true,
+     "judged": true
+    },
+    {
+     "test": "the letter-like marks at the lower left of the Kingdom Come wide (146.0 s) are gone",
+     "measured": "a dark knot of marks at the top left of Dor\u00e9's plain (plate rows 0-40, cols 190-340) is painted out with the plain's own hatching from beside it (lib/world.py ground_clean); noted in sources.json",
+     "ok": true,
+     "judged": true
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "how": "Kingdom II \u00b7 Ernst \u00b7 round 2. Every repair of reviews/round1.md, with its own test, measured on the final film (and,\nwhere a test names what is drawn, on the deterministic redraw of that frame: lib/scene2.py's label masks). Writes\nrepairs.json. Run by render.py after check.py, while build/tmp still holds boxes.json.\n  python3 build/repairs.py\n\nThe critic's motion measure, used throughout: frames area-scaled to 240x135, grey; a pixel moves when it changes by\nmore than 12 grey levels from the frame before; caption rows (>= 130) dropped; a box is scaled by 1/4."
+}

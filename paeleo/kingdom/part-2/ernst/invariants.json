@@ -8,27 +8,27 @@
   768,
   1487
  ],
- "frames_expected": 5237,
- "frames_counted": 5237,
+ "frames_expected": 5291,
+ "frames_counted": 5291,
  "frame_count_ok": true,
- "duration_s": 218.20833333333334,
+ "duration_s": 220.45833333333334,
  "video": {
   "codec_name": "h264",
   "width": 960,
   "height": 540,
   "r_frame_rate": "24/1",
-  "nb_read_frames": "5237"
+  "nb_read_frames": "5291"
  },
  "audio": {
   "codec_name": "aac",
   "sample_rate": "44100",
   "channels": 2,
-  "duration": "218.208005"
+  "duration": "220.458005"
  },
- "size_bytes": 19727562,
+ "size_bytes": 19993332,
  "size_ok": true,
  "loudness": {
-  "integrated_lufs": -17.0,
+  "integrated_lufs": -16.9,
   "true_peak_dbtp": -1.6,
   "lufs_ok": true,
   "true_peak_ok": true,
@@ -43,8 +43,8 @@
     {
      "what": "drawn",
      "t": 4.0,
-     "found_at": 3.875,
-     "dt": -0.125,
+     "found_at": 3.9167,
+     "dt": -0.083,
      "ok": true
     },
     {
@@ -64,50 +64,50 @@
     {
      "what": "torch_at_1",
      "t": 6.25,
-     "found_at": 6.4167,
-     "dt": 0.167,
+     "found_at": 6.375,
+     "dt": 0.125,
      "ok": true
     },
     {
      "what": "torch_at_2",
      "t": 7.5,
-     "found_at": 7.5833,
-     "dt": 0.083,
+     "found_at": 7.2917,
+     "dt": -0.208,
      "ok": true
     },
     {
      "what": "torch_at_3",
      "t": 8.75,
-     "found_at": 8.8333,
-     "dt": 0.083,
+     "found_at": 8.6667,
+     "dt": -0.083,
      "ok": true
     },
     {
      "what": "torch_at_4",
      "t": 10.0,
-     "found_at": 10.0417,
-     "dt": 0.042,
+     "found_at": 9.7917,
+     "dt": -0.208,
      "ok": true
     },
     {
      "what": "torch_at_5",
      "t": 11.25,
-     "found_at": 11.25,
-     "dt": 0.0,
+     "found_at": 11.2083,
+     "dt": -0.042,
      "ok": true
     },
     {
      "what": "torch_at_6",
      "t": 12.5,
-     "found_at": 12.4583,
-     "dt": -0.042,
+     "found_at": 12.5417,
+     "dt": 0.042,
      "ok": true
     },
     {
      "what": "torch_at_7",
      "t": 13.75,
-     "found_at": 13.7083,
-     "dt": -0.042,
+     "found_at": 13.7917,
+     "dt": 0.042,
      "ok": true
     },
     {
@@ -177,7 +177,7 @@
    "ok": true,
    "hand_after_16_6": false,
    "still_before_it_moves": 0.0,
-   "moved_by_itself": 0.597,
+   "moved_by_itself": 0.575,
    "off_the_plate": 1.0,
    "away_from_its_drawing": 1.0
   },
@@ -195,26 +195,26 @@
      "what": "drops_free",
      "t": 15.5,
      "onset_at": 15.494,
-     "ratio_to_local_median": 33.14,
+     "ratio_to_local_median": 33.61,
      "ok": true
     },
     {
      "what": "eye_pierced",
      "t": 16.0,
      "onset_at": 15.993,
-     "ratio_to_local_median": 55.64,
+     "ratio_to_local_median": 53.13,
      "ok": true
     },
     {
      "what": "vulture_lands",
      "t": 24.5,
      "onset_at": 24.497,
-     "ratio_to_local_median": 45.24,
+     "ratio_to_local_median": 45.0,
      "ok": true
     }
    ],
    "line_moves_in_silence": {
-    "max_onset_vs_clang": 0.218,
+    "max_onset_vs_clang": 0.213,
     "ok": true
    },
    "hiss_db_over_silence": 47.7

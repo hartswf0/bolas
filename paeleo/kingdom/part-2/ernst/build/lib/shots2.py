@@ -465,7 +465,8 @@ def boundary(shot, t):
                                             (760, 320, 82), (880, 240, 94), (190, 395, 70), (440, 400, 72), (700, 395, 70)]):
             face_in_iron(fr, fx_, fy_, fs, k)
         vulture(fr, shot, t, 70, 560, 300, pole_on=False, rec=False) if False else None
-        eelman(fr, shot, t, 560, 462, 1.3, rot0=-8.0)
+        a = eelman(fr, shot, t, 560, 462, 1.3, rot0=-8.0)
+        fr.rust[:] *= 1 - a                                            # the plates' rust stays on the plates, not on him
         return fr
     fr = Frame(boundary_back().copy(), 0.0)
     boundary_wide(shot, t, fr)

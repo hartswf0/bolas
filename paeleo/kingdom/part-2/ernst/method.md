@@ -5,6 +5,24 @@ SCION 03, Max Ernst, after Clark Ashton's *Mechanical Riverfront Kingdom* (Druid
 - **Film:** `film.mp4`. 960×540, 24 fps, H.264 (CRF 27, preset slow, tune grain) with AAC stereo 160 kb/s. It runs 218.21 s (3 min 38 s): exactly 5237 frames. The file is 19.7 MB.
 - **Rebuild:** `python3 build/render.py` rebuilds everything from the plates in `sources/`: the voices, timing and sound (`build_sound.py`), the picture (one worker process, 16 segments; round 2 renders under `nice -n 10` on a shared machine), the measurements (`invariants.json`, `speech.json`, `checks.json`, and in round 2 `repairs.json`), the stills, the ledger (`sources.json`) and `narration.txt`. Kokoro is needed the first time; after that the voices come from a cache in `build/tmp/`.
 
+## Round 2
+
+The round-1 film was judged REFERENCE STRONGER (`reviews/round1.md`). Round 2 makes each repair the review asks for, each against its own test, measured on the final film by `build/repairs.py` → `repairs.json` (one entry per repair: the test, the measured result, pass or fail).
+
+| repair | what changed | measured (repairs.json) |
+|---|---|---|
+| R1 the drawing, the cut and the piece are one line | `lib/line2.py`: a curve through the nine waypoints that is the Eelman's outline; the soapstone draws the whole outline (5 px, pale), the torch cuts its top line, the piece is what the outline encloses | soapstone 2.4 px wide at 480×270 and lighter than the plate (146 vs 100); 0.995 of the kerf within 3 px of the piece's outline; K1–K5 pass |
+| R2 the eel looks up | after the Vulture lands the eel turns over (flat steel, edge-on), slides back from the pole and raises its head 20°; the eye ends on the pole side | eye on the pole side, 57 px above the body's centre; head box 8.4 % moving in 24.6–28; longest still run in the scene 1.7 s (16.4–18.1, the brief's "nothing moves") |
+| R3 the Vulture listens | `shots2.vpose`: head cock, bob, lean, a weight shift from foot to foot while the Eelman talks; "And then I got up, all by myself" is played in the two-shot and the Vulture, looking away since "I saw.", snaps round to him on "all by myself" (word time from the recogniser) and dips its head on "Nobody drew"; the Kingdom Come Vulture is larger (92 → 118 px) | box 1.8–5.5 % moving in every Eelman line of the two-shots (critic's measure); the turn lands 0.0 s from "all" as heard |
+| R4 reaction close-ups | cut to the Eelman 1.3 s before the end of "You look like an eel in a hat." and 0.22 s into "Something did."; the Eelman looks up while the Vulture talks; on the answer he startles and turns his head up the wire | 1.25 s and 1.25 s of the listener; the Eelman's box 2.9 % moving during the answer, his head 51 px higher 1.2 s after it |
+| R5 recognition | the answer in the telephone band on the voice buffer, out of a quiet (beds ducked, the dial tone held back); "Us? In here?"; the clanks before "More vultures" short, lower and 0.5 s clear of it | "Is anybody on the line?" heard inside the answer; "Us in here"; "More vultures, one on every pole"; the answer 41.7 dB over the gap before it (300–3400 Hz) |
+| R6 the series' Eelman | the same outline everywhere; the body deeper and even (Conger taper); the hat as tall as K1 allows (see Known limits) | cone 28.9 px tall on a 27.6 px base (1.05); the hat is 0.5 of the head's height; `stills/r6_part2_meeting_vs_part3_16s.jpg` |
+| R7 words and picture | the chair tipped back 32° on a timber wedge (28° in the close); every face cast in a riveted, rusted iron plate | plates 46–52 grey levels darker than the stone around them |
+| R8 the workshop opens moving | the pan runs the whole road shot (6.4–26.7 s), half linear | longest still run in 6–32 s: 0.62 s |
+| R9 stray lettering | the wall is opaque (the marks were cars on the road showing through its pale stones); a letter-like knot at the top left of Doré's plain painted out with its own hatching | judged on the frames; noted in `sources.json` |
+
+`check.py` adds the critic's listener measure (240×135, > 12 grey levels, wherever the listener is in the frame while the other speaks, close-ups included). The picture renders with one worker under `nice -n 10`.
+
 ## Thesis
 
 **A line cut free does not have to follow its drawing.** Everything in the Kingdom before this film does exactly what it was made to do. The Eelman is drawn, cut exactly along the drawing, set free, and then it moves by itself, in silence. Every later part turns on that exception, and Number 13 of Part III is its descendant.

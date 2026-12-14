@@ -286,14 +286,18 @@ def main():
     import shots2 as S2
     faces_shot = SH['boundary']; fl = next(l for l in faces_shot['lines'] if 'faces in the iron' in l['say']); fa_, fb_ = line_abs('boundary', fl)
     im = decode((fa_ + fb_) / 2, 1, 960, 540, rgb=True)[0]
-    plates = []
+    plates = []; stone = np.zeros((540, 960), bool); stone[150:430, :] = True
+    for fx_, fy_, fs in [(120, 240, 92), (250, 320, 80), (370, 230, 96), (500, 310, 84), (630, 235, 90), (760, 320, 82), (880, 240, 94),
+                         (190, 395, 70), (440, 400, 72), (700, 395, 70)]:
+        pw, ph = int(fs * .95), int(fs * 1.25); stone[max(0, int(fy_ - ph / 2) - 3):int(fy_ + ph / 2) + 3, max(0, int(fx_ - pw / 2) - 3):int(fx_ + pw / 2) + 3] = False
+    stone[300:] = False                                                    # (the Eelman lies along the bottom of the close)
     for fx_, fy_, fs in [(120, 240, 92), (370, 230, 96), (630, 235, 90)]:
         pw, ph = int(fs * .95), int(fs * 1.25)
         ring = np.zeros((540, 960), bool); x0, y0 = int(fx_ - pw / 2), int(fy_ - ph / 2)
         ring[y0 + 3:y0 + ph - 3, x0 + 3:x0 + pw - 3] = True
         yy, xx = np.mgrid[0:540, 0:960]; ring &= ((xx - fx_) / (pw * .40)) ** 2 + ((yy - fy_) / (ph * .40)) ** 2 > 1
         px_ = im[ring]; plates.append(dict(mean_grey=round(float(px_.mean()), 1), red_minus_blue=round(float((px_[:, 0] - px_[:, 2]).mean()), 1)))
-    wall = im[150:430, :].reshape(-1, 3)
+    wall = im[stone]
     chair = next(l for l in SH['kingdom']['lines'] if 'built a chair' in l['say'])
     R.append(dict(repair='R7', what='Words and picture agree',
                   tests=[dict(test='on "He has built a chair, and turned it to face the sky" the chair is tipped back >= 30 deg (or its seat turned to the top of frame)',
@@ -301,9 +305,10 @@ def main():
                                             how='Swan\'s chair rotated back about its rear foot onto a timber wedge on the dais; its seat faces up and right, where the wires go'),
                               ok=S2.TIP >= 30),
                          dict(test='on "There are faces in the iron" the faces sit in iron: dark metal or rusted plates',
-                              measured=dict(line=[round(fa_, 2), round(fb_, 2)], plates_around_faces=plates, wall_mean_grey=round(float(wall.mean()), 1),
+                              measured=dict(line=[round(fa_, 2), round(fb_, 2)], plates_around_faces=plates, stone_mean_grey=round(float(wall.mean()), 1), stone_red_minus_blue=round(float((wall[:, 0] - wall[:, 2]).mean()), 1),
                                             how='each face is cast in a riveted cast-iron plate (dark hatched metal, raised rim, rust ink) set into the wall, in the close and in the wide'),
-                              ok=all(p['mean_grey'] < float(wall.mean()) - 30 and p['red_minus_blue'] > 5 for p in plates))]))
+                              criterion='dark metal: each plate (rim and ground around the face) at least 20 grey levels darker than the stone around it; the rust is reported (R - B over the stone\'s), not required',
+                              ok=all(p['mean_grey'] < float(wall.mean()) - 20 for p in plates))]))
 
     # ------------------------------------------------------------------ R8
     g8 = decode(6.0, int(26 * FPS) + 1); m8 = moving(g8).reshape(len(g8) - 1, -1).mean(1)

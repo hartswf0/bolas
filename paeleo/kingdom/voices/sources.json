@@ -1,0 +1,37 @@
+{
+ "note": "Found fragments are cut from the Moving Image Archive clips in the Cineosis Lab's Odyssey collection (cineosis-lab/lab/odyssey/transcripts.json, words timed by the lab's recogniser). The series rule today allows only films before 1931 and sound recordings before 1926; every clip used here is 1930-1963. Adopting found voices would need that rule changed, e.g. to \"public-domain archival films, verified per clip, as the Cineosis Lab uses\". No clip from WSB-TV, GPB or the BooHoo Ramblers; titles with named public figures, newsreels and feature films are excluded.",
+ "models": {
+  "kokoro": {
+   "model": "Kokoro v1.0 (kokoro-onnx 0.6.1), /root/kokoro/kokoro-v1.0.onnx",
+   "licence": "Apache-2.0"
+  },
+  "piper": {
+   "en_US-arctic-medium": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/arctic/medium/",
+    "licence": "CMU ARCTIC (festvox.org/cmu_arctic): rms, awb, bdl, jmk and the other original speakers under the CMU licence, any use"
+   },
+   "en_US-joe-medium": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/joe/medium/",
+    "licence": "OHF-Voice voice-datasets: CC0"
+   },
+   "en_GB-semaine-medium": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/semaine/medium/",
+    "licence": "DFKI SEMAINE (github.com/marytts/dfki-semaine-data): CC BY-NC-SA 4.0, non-commercial"
+   },
+   "en_GB-northern_english_male-medium": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/northern_english_male/medium/",
+    "licence": "OpenSLR 83: CC BY-SA 4.0"
+   }
+  },
+  "piper_measured_not_cast": {
+   "en_US-john-medium": "LibriVox: public domain",
+   "en_US-norman-medium": "LibriVox: public domain",
+   "en_US-ryan-low": "RyanSpeech: CC BY-NC-SA 4.0 (non-commercial)",
+   "en_US-kusal-medium": "MycroftAI mimic2: see its URL",
+   "en_US-lessac-medium": "Blizzard 2013 Lessac: its own licence (restrictive)",
+   "en_GB-alan-low": "Mycroft AI: all rights reserved, not for commercial use",
+   "en_US-libritts_r-medium": "LibriTTS-R: CC BY 4.0"
+  }
+ },
+ "fragments": {}
+}
