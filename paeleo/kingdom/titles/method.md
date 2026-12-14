@@ -72,7 +72,7 @@ When a part is re-rendered with new timing, the build cuts it at the same moment
 
 **How the picks were made:**
 - 2 s ffmpeg sheets of every film, then 0.3–0.6 s sheets around the candidates, and single frames at full size.
-- Part IV and Part I were picked again from their finished re-renders (Part IV: 230.83 s; Part I: 182.46 s).
+- Part IV and Part I were picked again from their re-renders (Part IV: 230.83 s, finished; Part I: 182.46 s, which was being re-rendered again at the last build and is marked interim).
 - In Part IV the brief's "lamps lighting on the river" is taken from the held scene at the moment the eleven lamps relight (scene +20.9 s). That wide also holds the Superstructure, the hose and the Terminus. The `machine` shot's own river close has lamps too small to read at this size.
 - The films' running caption is cropped off the foot of every shot.
 
@@ -80,10 +80,10 @@ When a part is re-rendered with new timing, the build cuts it at the same moment
 
 - ***Georgia Railroad*** (Tanner and Puckett, 1924) carries the cut:
   - **Excerpt:** the series' 48 s excerpt, as recorded, unfiltered, surface noise kept.
-  - **Beats:** the build tracks its beats with a dynamic-programming tracker on spectral flux. The median beat is 0.372 s, about 161 bpm.
+  - **Beats:** the build tracks its beats with a dynamic-programming tracker on spectral flux. The median beat is about 0.36 s, roughly 165 bpm (`shotlist.json` → `record.beat_s`).
   - **Repeat:** a chroma self-similarity peaks at lags of 18 and 36 beats, so the half-strain is 18 beats. To carry the whole cut, the record jumps back one half-strain once, at the beat where the two passages match best on chroma. This happens inside the instrumental stretch, with 12 ms crossfades on the beat.
   - **The grid:** every cut is on a beat. The intro is 8 beats. Each intertitle is 8 beats (about 3.0 s). The shots are 6 beats (about 2.2 s), and the last one is 5.
-  - **The stop:** the title is paced so that the plate is cast on the record's last beat. The record stops dead there.
+  - **The stop:** the title is paced so that the plate is cast on the record's last beat. The record stops dead there (55.44 s in the current cut). The jump is at 20.09 s of the excerpt, back to 13.57 s, with a chroma match of 0.93.
 - **The river's traffic swell** (`leitmotif.river`) rises from silence under the whole montage. It falls back under the title. Its level was set by stems: it sits about 6 dB under the record at its full swell.
 - **One blow per intertitle** lands on the card's first frame, with a car passing on the road below (band noise panned left to right) while its lamp crosses the iron.
 - **The title:**

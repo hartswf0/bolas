@@ -82,17 +82,23 @@ def flatten(x, sr, alpha, ref=None):
     ft = np.where(voiced, med * (np.maximum(fv, 1) / med) ** alpha, 0)
     def at(arr, i): return arr[min(len(arr) - 1, int(i // hop))]
     # analysis marks: one per period in voiced stretches (at the local peak), every 5 ms elsewhere
-    marks = []; i = 0; n = len(x)
+    from scipy.signal import butter, sosfiltfilt
+    xl = sosfiltfilt(butter(2, 900, 'lowpass', fs=sr, output='sos'), x)      # marks follow the fundamental's peaks
+    marks = []; i = 0; n = len(x); prev_v = False
     while i < n:
         f0 = at(fv, i)
         if f0 > 0:
-            P = int(sr / f0); lo, hi = i, min(n, i + P)
-            j = lo + int(np.argmax(np.abs(x[lo:hi]))) if hi > lo else i
-            if marks and j - marks[-1] < P * .6: j = marks[-1] + P
-            marks.append(j); i = j + int(P * .5) + 1 if j >= i else i + P
-            i = max(i, marks[-1] + int(P * .8))
+            P = int(sr / f0)
+            if prev_v and marks:
+                e = marks[-1] + P; lo, hi = max(marks[-1] + P // 2, e - P // 4), min(n, e + P // 4 + 1)
+            else:
+                lo, hi = i, min(n, i + P)
+            if hi <= lo: break
+            j = lo + int(np.argmax(xl[lo:hi])); marks.append(j); i = j + 1; prev_v = True
+            i = max(i, j + P // 2)
         else:
-            marks.append(i); i += hop
+            if prev_v and marks: i = max(i, marks[-1] + hop)
+            marks.append(i); i += hop; prev_v = False
     marks = np.array(sorted(set(m for m in marks if 0 <= m < n)))
     out = np.zeros(n + 2048); wsum = np.zeros(n + 2048)
     ts = int(marks[0]) if len(marks) else 0

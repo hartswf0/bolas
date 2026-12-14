@@ -1,7 +1,7 @@
 {
  "loudness": {
   "integrated_lufs": -16.9,
-  "true_peak_dbtp": -1.9,
+  "true_peak_dbtp": -1.4,
   "ok": true
  },
  "format": {
@@ -68,7 +68,7 @@
     },
     "V": {
      "median": 110.9,
-     "p25": 109.8,
+     "p25": 109.7,
      "p75": 118.8,
      "iqr": 9.0,
      "voiced_frames": 7,
@@ -87,15 +87,15 @@
   "fine_measure": {
    "stats": {
     "V": {
-     "median": 114.3,
-     "iqr": 10.2,
-     "voiced_frames": 60,
+     "median": 114.2,
+     "iqr": 10.5,
+     "voiced_frames": 65,
      "words_per_second": 2.759
     },
     "E": {
-     "median": 138.1,
-     "iqr": 13.2,
-     "voiced_frames": 64,
+     "median": 138.2,
+     "iqr": 14.4,
+     "voiced_frames": 66,
      "words_per_second": 4.187
     }
    },
@@ -106,8 +106,8 @@
     "rate_ok": true,
     "ok": true,
     "margins": {
-     "f0_gap_hz": 23.8,
-     "iqr_spare_hz": 3.0,
+     "f0_gap_hz": 24.0,
+     "iqr_spare_hz": 3.9,
      "rate_spare": 0.218
     }
    }
