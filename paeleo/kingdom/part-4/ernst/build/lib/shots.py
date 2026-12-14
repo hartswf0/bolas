@@ -535,13 +535,13 @@ def aftermath(shot, t):
     if cam in ('V', 'E'): return close(shot, t, 'day', cam, nv), 0.0, None, []
     if cam == 'line': return phone(shot, t, 'IJ')
     if cam == 'n13':
-        P, rust, _ = SN.running(t + 30, spray_on=True, lamps_on=True)
+        P, rust, _ = SN.running(t + 30, spray_on=True, lamps_on=True, own7=True)
         P = zoom(P, N13_BOX); rust = zoom(rust, N13_BOX)
         e = env_smooth(shot, 'N', t, .2)
         n13_porch(P, rust, 420, 400, 150, t, speak=e)
         return P, 0.0, rust, []
     if cam == 'two':
-        P, rust, _ = SN.running(t + 30, spray_on=True, lamps_on=True)
+        P, rust, _ = SN.running(t + 30, spray_on=True, lamps_on=True, own7=True)
         vulture(P, shot, t, 120, 474, 230); eelman(P, shot, t, 330, 120, 300)
         return P, 0.0, rust, []
     own7 = 0.0

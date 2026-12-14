@@ -406,9 +406,10 @@ def hook(h=38):
 
 
 @functools.lru_cache(None)
-def car(i, w=60):
+def car(i, w=60, dark=False):
     """a commuter's car (own drawing, engraved manner): a 1990s sedan in profile, hatched body, glazed cabin, two
-    wheels; the window is left open so the soul inside can be printed into it. Anchor at the middle of the road line."""
+    wheels; the window is left open so the soul inside can be printed into it. Anchor at the middle of the road line.
+    dark (Part IV round 2): the windows black, the broadcast's light gone out of the car."""
     s = SS; h = w * .46; W_, H_ = int(w * s), int(h * s)
     m = Image.new('L', (W_, H_), 0); d = ImageDraw.Draw(m)
     body = [(2 * s, H_ * .50), (W_ * .20, H_ * .42), (W_ * .32, H_ * .12), (W_ * .70, H_ * .10), (W_ * .84, H_ * .40),
@@ -424,7 +425,7 @@ def car(i, w=60):
     dw.polygon([(W_ * .34, H_ * .16), (W_ * .50, H_ * .15), (W_ * .50, H_ * .40), (W_ * .26, H_ * .41)], 255)
     dw.polygon([(W_ * .53, H_ * .15), (W_ * .68, H_ * .14), (W_ * .79, H_ * .40), (W_ * .53, H_ * .40)], 255)
     Wm = _arr(win) > .5
-    ink[Wm] = .08
+    ink[Wm] = .9 if dark else .08
     ink[(np.abs(yy - H_ * .44) < .9 * s) & (M > .5)] = 1
     edge = M - ndimage.binary_erosion(M > .5, iterations=s).astype(np.float32); ink = np.maximum(ink, edge)
     for wx in (W_ * .22, W_ * .78):

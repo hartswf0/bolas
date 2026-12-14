@@ -26,9 +26,9 @@ DIE_W, DIE_H = 64, 28
 FEED_X = 742                  # where the plate sets the idea down, beside the die, before the feed slides it under
 MOTH_W = 46                   # the idea in the wide view (px across)
 # the detail ('Fig. 2'), an engraved enlargement of the die and the bed at INSET_K x, hung in the sky (round 2, repair 2)
-INSET = (196, 16, 446, 196)   # its box on the page
-INSET_K = 2.6                 # its enlargement
-INSET_C = (PRESS_X + 14, 240) # the scene point at its centre
+INSET = (176, 12, 426, 206)   # its box on the page
+INSET_K = 2.2                 # its enlargement
+INSET_C = (PRESS_X + 15, 258) # the scene point at its centre
 SUPER = (538, 97, 864, 378)   # score superstructure box
 GATE_X, GATE_Y0, GATE_Y1, GATE_HALF = 595, 302, 378, 24
 TERMINUS_X, TERMINUS_TOP, TERMINUS_BASE = 768, 16, 108

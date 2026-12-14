@@ -272,7 +272,7 @@ def section_world():
         P[y0:y0 + 120, x:x + w] = np.minimum(top, np.where(tv < .55, tv, 1.0))   # only the hairs' ink above the cut
         P[y0 + 120:y0 + bank_h, x:x + w] = .08 + .92 * tile[120:bank_h, :w]
         bank[y0 + 120:y0 + bank_h, x:x + w] = 1
-        seams.append(x); x += w - 2; k += 1
+        seams.append(x); x += max(w - 2, 3); k += 1
     for sx in seams[1:]:                                   # the pasted strips' seams, shown
         P[y0 + 120:y0 + bank_h, sx:sx + 2] = 1.0
     # the ghosts of the contours the road took, dotted across the bank

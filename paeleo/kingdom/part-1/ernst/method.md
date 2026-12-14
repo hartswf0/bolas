@@ -1,8 +1,8 @@
 # Kingdom I · Adam (1989) · Ernst · method
 
-`film.mp4`: 960×540, 24 fps, @FRAMES@ frames (@DUR@ s), H.264 + AAC stereo, @SIZE@ MB. Rebuild everything with `python3 build/render.py` (deterministic: every random draw is seeded; `--workers 2` at most).
+`film.mp4`: 960×540, 24 fps, 4379 frames (182.458 s), H.264 + AAC stereo, 21.4 MB. Rebuild everything with `python3 build/render.py` (deterministic: every random draw is seeded; `--workers 2` at most).
 
-- **The held scene** starts at film frame **@F0@** (@S0@ s) and runs 720 contiguous frames (score frames 0–719). The caller's five words are its only speech.
+- **The held scene** starts at film frame **1796** (74.833 s) and runs 720 contiguous frames (score frames 0–719). The caller's five words are its only speech.
 
 ## Thesis
 
@@ -37,7 +37,7 @@ What would make it bland: figures that are just silhouettes, light that only dec
 - **Film:** three Westinghouse Works films (Bitzer, 1904), copied from the A069 trims with their provenance.
 - **Music:**
   - *Georgia Railroad* (Tanner and Puckett, 1924) as the road:
-    - faint, through a car radio's band, in `sky` (film @RADIO@);
+    - faint, through a car radio's band, in `sky` (film 15.4–22.6 s);
     - 1.5 s from each of two passing cars in the held scene (sweeps 2 and 3);
     - under the interlude and the end credits.
   - No *John Henry*: its excerpt was removed from this part's sources.
@@ -45,7 +45,7 @@ What would make it bland: figures that are just silhouettes, light that only dec
 - **Voices:** Kokoro-82M (Apache-2.0).
   - **The star** (`am_liam`, 0.8, dry) is the series' Vulture voice as Parts II and IV settled it.
   - **The caller** (`af_sarah`, 0.9, the `line` telephone band) is anonymous. It speaks once, at the score's VOICE: "I know where he is."
-  - **Adam** never speaks. He rings once, at @ADAMT@ s into the held scene, when the last headlights reach the new figure.
+  - **Adam** never speaks. He rings once, at 29.48 s into the held scene, when the last headlights reach the new figure.
 - **Every fragment and its rights:** `sources.json`.
 
 **The shape:**
@@ -68,14 +68,71 @@ What would make it bland: figures that are just silhouettes, light that only dec
 
 All measured on the final `film.mp4` unless marked.
 
-@MEASURED@
+- **Frames:**
+  - ffprobe counts **4379 frames**: duration × 24 = 182.458 × 24 = 4379 exactly.
+  - Format: 960×540, 24/1, H.264, AAC 44.1 kHz stereo.
+  - **Size:** 21,428,605 bytes (20.4 MiB), under 45 MB.
+- **The held scene:** film frames 1796–2515, 74.833 s.
+- **Kingdom I meter** (`invariants.json`): **all K1–K5 pass.** The meter ran on the 720 label masks drawn with the scene frames, at half resolution; rows under the caption strip and outside the printed rule are zeroed.
+  - **K1:**
+    - the 20 sweeps are each found +0.042 s late (one frame);
+    - truck stops 0.000, truck gone −0.083, lifted +0.167, into the truck +0.033, rises +0.042 (all within ±0.25 s).
+  - **K2:** every figure seen 1.00, left to right 1.00.
+  - **K3:**
+    - the taken figure stays gone, and the other five are present 1.00;
+    - Adam's drift is 0.000;
+    - the light crosses the empty place in 1.00 of the sweeps from 12.5 to 25.4;
+    - the place stays empty.
+  - **K4:**
+    - the new figure is absent before 25.4 and present 1.00 after 28.6;
+    - its height is 2.21× the taken figure's;
+    - it stands in the empty place, on the ground;
+    - no truck after 14.2.
+  - **K5:** measured on the scene audio cut from the final film (`ffmpeg -ss 74.8333 -t 30`):
+
+    | event | flux ratio (threshold 3) |
+    |---|---|
+    | slam | 8.43 |
+    | answered | 10.75 |
+    | hung up | 8.18 |
+    | bolts | 11.35, 6.84, 12.35, 7.82 |
+    | rings | 37.9 dB over the pause |
+    | dial tone | 15.6 dB over the quiet |
+
+- **Loudness** (ffmpeg `ebur128=peak=true` on the final AAC):
+  - whole film **−17.2 LUFS, true peak −2.3 dBTP** (LRA 14.5 LU);
+  - the held scene −18.9 LUFS, −2.3 dBTP.
+- **Speech gate** (faster-whisper small.en on the film's audio, in-order recall of content words; `speech.json`):
+  - **the star 0.976** (81/83);
+  - **the caller 1.00** (2/2);
+  - The two misses: "hill" heard as "hills", and "iron" dropped at the end of a line under the forge.
+  - Inside the held scene the recogniser hears only "I know where he is."
+- **The voices** (YIN F0 and words per second; `speech.json` → `casting`):
+  - **The star (`am_liam` 0.8, dry):**
+    - on the film, inside its 19 line windows: median F0 118.2 Hz (IQR 107.3–141.3, 34.0 Hz), 3.02 words/s over 56.6 s of speech;
+    - on the voice alone: 117.2 Hz, IQR 35.2 Hz, 3.02 words/s.
+  - **Reference: the series' Eelman** (`am_puck` 1.06, `tin`) saying the same 19 lines one by one: 123.0 Hz, IQR 32.7 Hz, 4.56 words/s.
+  - **The casting rule against it:**
+    - lower: **yes** (−5.8 Hz);
+    - slower: **yes** (ratio 1.51 ≥ 1.3);
+    - no wider: **no** (35.2 against 32.7 Hz, +2.5 Hz).
+    - See Known limits.
+  - **The caller (`af_sarah` 0.9, `line`):**
+    - 4.15 words/s;
+    - F0 258 Hz (IQR 94) measured before the telephone band;
+    - on the film the band (320–3300 Hz) removes the fundamental, and YIN finds no voiced frames.
+- **What is named is wholly in frame** (structurally verified from the drawing code; not measured):
+  - Adam, whole, on "His name was Adam";
+  - the six on "the Metal Men";
+  - every tower inside the printed rule on "Every tower on that hill";
+  - the star whenever it speaks of itself.
 
 ## Judged, not measured
 
 Nobody here can hear, and no independent critic has seen this film yet (the caller asked for none). These are the builder's own judgements from still frames, and they are weak evidence.
 
 **What a critic should look at:**
-1. **The crossing** (`adam` 0–2.6 s, film @CROSS@): does Adam leaving the forge plate for the hill read as one figure crossing between two engravings, or as a cut-out sliding over the sky?
+1. **The crossing** (`adam` 0–2.6 s, film 43.08–45.68 s): does Adam leaving the forge plate for the hill read as one figure crossing between two engravings, or as a cut-out sliding over the sky?
 2. **The motif:** does the light read as changing its function (sees → crosses the empty place → watches and falls), or only as repeated lighting? Look at `men` (the sweep along the six), the held scene 14.5–16 s (the beam over the gap), and `fall`.
 3. **The held scene at normal speed:**
    - Is the theft legible: the truck stops, two shades climb, he tilts, he is gone, the slam?
@@ -96,7 +153,28 @@ Nobody here can hear, and no independent critic has seen this film yet (the call
 
 ## Known limits
 
-@LIMITS@
+1. **Nobody has watched it at speed.** The film was judged from stills and measured by meters. Its rhythm, the cutting, whether the forge reads as a forge, and whether the light motif lands are all unjudged. That is the first thing a critic should do.
+2. **The casting rule fails on range by 2.5 Hz.**
+   - The star uses the Vulture voice Parts II and IV settled (`am_liam` 0.8), as the caller asked.
+   - On Part I's own lines its F0 IQR is 35.2 Hz against the Eelman reference's 32.7. It is lower and much slower, but not narrower.
+   - `am_echo` 0.82 (107.8 Hz) is also wider on these lines (35.1).
+   - On a 4-line audition `am_echo` was narrower (29.8 against 33.9), so the "no wider" test turns on the text. Part IV's method notes the same sensitivity to the mix.
+   - **The brief may want a tolerance, or a fixed reference text for the IQR test.**
+3. **The iron men are small and dark at night.**
+   - Up close (forge, adam) they read as rusted, riveted plate: weathered, seamed, with faces cut through.
+   - At the stage scale of the held scene (110–160 px) they read as dark red anatomical silhouettes more than as Ashton's crowded iron.
+   - The hill is "crowded" only after the theft (`after`, `fall`).
+4. **Few things move.**
+   - The pages are held tableaux; only light, cars, sparks and one intrusion per shot move (the prompt's section 6 allows this).
+   - The men are set down rather than carried in.
+   - The giants of `after` rise by stretching in place, as the new figure does in the scene.
+5. **The fall shows the star coming down, not landing.** The Vulture lands in Part II, so the impact is a flash beyond the crest.
+6. **The telephone exchange of the interlude is the kit's drawn switchboard, not archive film.** No public-domain exchange film was in reach. The 1904 Westinghouse films carry the forges, the casting and the sledge on the big ring, each labelled with its own place and year.
+7. **The theft's paraphrase** follows the brief's summary of Ashton's account (a figure stolen; a woman's voice telephoned to say where it was, and hung up). No published text of his was consulted in this session.
+8. **K5 and beds.** The meter's onsets are spectral flux against a ±1 s local median. Any broadband bed under the scene (night air, tyre hiss) buries them: in this build it brought four of seven onsets under 3. The scene's bed is narrow in band (low air, tyre-less cars) for that reason. This is right for the meter, but it makes the held scene quieter in texture than the shots around it.
+9. **Brief notes.**
+   - The brief asks Adam to ring "once"; the cards' anvil strikes and the men's clanks are other iron, kept at other pitches.
+   - The BRIEF and K3 are consistent with the score; nothing in them was found wrong. The casting rule's IQR clause is the only place it seems under-specified for a part without the Eelman (item 2).
 
 ## What the series reuses
 

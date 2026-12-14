@@ -138,7 +138,7 @@ def bulb(h=S.BULB_H, number=None):
     """a stamped idea: the pump section of Appletons' fire engine (it reads as a lamp bulb), widened 1.45x so a
     serial fits on its globe; blank until the die strikes it, then with its number printed large on the globe
     (round 2, repair 1: the digits stand at least 10 px tall at the scene's scale)"""
-    c = F.cut('pump_bulb', (20, 10, 560, 1150), height=h, mode='fill', thr=.85, close=5, lo=1, hi=99, gamma=1.1)
+    c = F.cut('pump_bulb', (20, 10, 560, 1150), height=h, mode='fill', thr=.85, close=24, lo=1, hi=99, gamma=1.1)
     c = F.squash(c, 1.45, 1.0)
     c = F.Cut(c.ink * .8, c.alpha); c.anchor = (c.w / 2, c.h - 1)
     if number is not None:

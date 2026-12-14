@@ -366,6 +366,20 @@ def detail(P, fr, t, yb, blist, ip, pp):
     P[ring] = np.minimum(P[ring], Q[ring])
 
 
+def put_mask(dst, m, x0, y0):
+    """lay mask m (its top-left at x0, y0) into dst by max, clipped at the frame's edges"""
+    h, w = m.shape; xs0, ys0 = max(0, -x0), max(0, -y0); xs1, ys1 = min(w, dst.shape[1] - x0), min(h, dst.shape[0] - y0)
+    if xs1 > xs0 and ys1 > ys0:
+        sl = (slice(y0 + ys0, y0 + ys1), slice(x0 + xs0, x0 + xs1)); dst[sl] = np.maximum(dst[sl], m[ys0:ys1, xs0:xs1])
+
+
+def terminus_flare(P):
+    for k in range(6):
+        a_ = k * math.pi / 3 + .3
+        P[:] = np.minimum(P, 1 - E.polyline([(S.TERMINUS_X + 16 * math.cos(a_), S.TERMINUS_TOP + 6 + 9 * math.sin(a_)),
+                                              (S.TERMINUS_X + 30 * math.cos(a_), S.TERMINUS_TOP + 6 + 17 * math.sin(a_))], 1.2))
+
+
 def frame(f):
     """score frame f -> (P, lab, rust, tints)"""
     fr = FR[f]; t = fr['t']
@@ -380,24 +394,21 @@ def frame(f):
     if gap * 2 >= 1:
         m = (np.abs(XX - S.GATE_X) <= gap) & (YY >= g0) & (YY <= g1)
         P[m] = np.maximum(P[m], .78); lab[m] = GATE
-    # the press: the screw, the die on it, the bulbs fed under it and climbing the Terminus
+    # the press: the screw, the die on it; the bulbs fed under it, struck, climbing the Terminus
     yb = die_bottom(fr); d = I_.die()
-    I_m = E.polyline([(S.PRESS_X - 1, 172), (S.PRESS_X - 1, yb - d.h + 2)], 3); P[:] = np.minimum(P, 1 - I_m)
+    P[:] = np.minimum(P, 1 - E.polyline([(S.PRESS_X - 1, 128), (S.PRESS_X - 1, yb - d.h + 2)], 3))
+    blist = bulbs(t)
+    for x, y, n in blist:
+        F.paste(P, I_.bulb(S.BULB_H, n), x, y)
     a = F.paste(P, d, S.PRESS_X, yb); lab[a > .5] = PRESS
-    for x, y, s, n in bulbs(t):
-        F.paste(P, I_.bulb(int(round(23 * s)), n), x, y)
     # the faces in the Terminus flare when the broadcast goes up it
-    if any(s + .4 <= t < s + .7 for s in STAMPS):
-        for k in range(6):
-            a_ = k * math.pi / 3 + .3
-            P[:] = np.minimum(P, 1 - E.polyline([(S.TERMINUS_X + 16 * math.cos(a_), S.TERMINUS_TOP + 6 + 9 * math.sin(a_)),
-                                                  (S.TERMINUS_X + 30 * math.cos(a_), S.TERMINUS_TOP + 6 + 17 * math.sin(a_))], 1.2))
+    if any(s + .4 <= t < s + .7 for s in STAMPS): terminus_flare(P)
     # the collection plate on its pole
     pp = plate_pos(t)
     if pp is not None:
         piv = (S.PRESS_X + 44, S.BED_Y + 2)
         P[:] = np.minimum(P, 1 - E.polyline([piv, pp], 1.6))
-        P[:] = np.minimum(P, 1 - E.polyline([(pp[0] - 7, pp[1] + 2), (pp[0] + 7, pp[1] + 2)], 2.4))
+        P[:] = np.minimum(P, 1 - E.polyline([(pp[0] - 8, pp[1] + 2), (pp[0] + 8, pp[1] + 2)], 2.4))
     # the spray (while the broadcast runs), then the covers over it in the label, so each cover is whole
     if fr['spray']: spray(t, P, lab)
     for k, m in enumerate(cover_masks()): lab[m] = COVER + k
@@ -408,33 +419,37 @@ def frame(f):
         n13, nr = I_.number13(S.N13_H)
         x0, y0 = int(round(x - n13.anchor[0])), int(round(y - lift - n13.anchor[1]))
         a = F.paste(P, n13, x, y - lift); lab[a > .5] = N13
-        hs = (slice(max(0, y0), max(0, y0) + nr.shape[0]), slice(max(0, x0), max(0, x0) + nr.shape[1]))
-        if 0 <= x0 < W - nr.shape[1] and 0 <= y0:
-            rust[hs] = np.maximum(rust[hs], nr[:rust[hs].shape[0], :rust[hs].shape[1]])
+        put_mask(rust, nr, x0, y0)
     # the idea
     ip = idea_xy(fr)
     if ip is not None:
         flap = 1 + .06 * math.sin(2 * math.pi * .7 * t)
-        mc = F.squash(I_.moth(26), flap, 1)
+        mc = F.squash(I_.moth(S.MOTH_W), flap, 1)
         a = F.paste(P, mc, ip[0], ip[1]); P[a > .2] = np.maximum(P[a > .2], .55 + .45 * P[a > .2]); lab[a > .5] = IDEA
-    # the alarm
+    # the detail, Fig. 2 (unlabelled: the meter reads the scene)
+    detail(P, fr, t, yb, blist, ip if (ip is not None and ip[1] < S.INSET_C[1] + 60 and abs(ip[0] - S.INSET_C[0]) < 70) else None, pp)
+    # the alarm, turning
     tints = []
-    bc, glow = beacon(bool(fr['alarm']))
+    bc, glow = beacon(bool(fr['alarm']), int(t * 8) % 8)
     F.paste(P, bc, S.ALARM[0], S.ALARM[1])
     if fr['alarm']:
-        g = np.zeros((H, W), np.float32); P1 = np.ones((H, W), np.float32)
+        P1 = np.ones((H, W), np.float32)
         ga = F.paste(P1, glow, S.ALARM[0], S.ALARM[1]); lab[ga > .5] = ALARM; tints.append((ga, RED))
         P[ga > .3] = np.maximum(P[ga > .3], .9)
-    # the river's cars and their lamps
-    cars(P, lab, t, fr['lamps'], moth_in7=t >= 20.5, rust=rust)
+    # the river's cars and their lamps; the windows black while the broadcast is stopped, car 7's for good once it
+    # has the moth
+    dark = set(range(12)) if 12.0 <= t < 21.0 else set()
+    if t >= 12.0: dark.add(G7)
+    cars(P, lab, t, fr['lamps'], moth_in7=t >= 20.5, rust=rust, dark=dark)
     lab[YY >= H - 18] = 0
     return P, lab, rust, tints
 
 
 # ------------------------------------------------------------------ the works running, for the shots around the scene
-def running(t, spray_on=True, lamps_on=True, stage=5, period=1.0, phase=.8, show_cars=True):
+def running(t, spray_on=True, lamps_on=True, stage=5, period=1.0, phase=.8, show_cars=True, own7=False):
     """the Superstructure at work on its own clock (a blow every `period` s from `phase`), no Number 13, no idea:
-    (P, rust, tints). Lamps light on each blow (+0.4 .. +0.7) as in the score."""
+    (P, rust, tints). Each blow lands on a blank bulb and prints its serial; the lamps light on each blow (+0.4 ..
+    +0.7) as in the score; the cars' windows are lit while it runs."""
     P0, lab0, rust0 = background(stage, stage >= 5); P = P0.copy(); rust = rust0.copy(); lab = np.zeros((H, W), np.uint8)
     Wd.river(P, 7.4 * t)
     gl = I_.gate_leaf(S.GATE_HALF, S.GATE_Y1 - S.GATE_Y0)
@@ -445,25 +460,24 @@ def running(t, spray_on=True, lamps_on=True, stage=5, period=1.0, phase=.8, show
         for s in (s0, s0 + period):
             if s - .3 <= t <= s + .25: dpt = max(dpt, smooth(s - .3, s, t) * (1 - smooth(s, s + .25, t)))
         yb = S.PRESS_UP + (S.PRESS_DOWN - S.PRESS_UP) * dpt; d = I_.die()
-        P[:] = np.minimum(P, 1 - E.polyline([(S.PRESS_X - 1, 172), (S.PRESS_X - 1, yb - d.h + 2)], 3))
-        F.paste(P, d, S.PRESS_X, yb)
+        P[:] = np.minimum(P, 1 - E.polyline([(S.PRESS_X - 1, 128), (S.PRESS_X - 1, yb - d.h + 2)], 3))
         n = int(math.floor((t - phase) / period)) + 1
         for k, s in ((n, s0), (n + 1, s0 + period)):
             if s - 1.0 <= t < s + .05:
-                F.paste(P, I_.bulb(23, k % 100), S.PRESS_X + 70 * (1 - smooth(s - 1.0, s - .55, t)), S.BED_Y)
-            elif s + .05 <= t < s + .42 and stage >= 5:
-                u2 = smooth(s + .05, s + .42, t)
-                p0 = (S.PRESS_X, S.BED_Y - 4); p1 = (S.TERMINUS_X, S.TERMINUS_BASE + 4); p2 = (S.TERMINUS_X, S.TERMINUS_TOP + 6)
-                x, y = lerp(p0, p1, u2 / .45) if u2 < .45 else lerp(p1, p2, (u2 - .45) / .55)
-                F.paste(P, I_.bulb(16, k % 100), x, y)
+                F.paste(P, I_.bulb(S.BULB_H, (k % 100) if t >= s else None), S.PRESS_X + 72 * (1 - smooth(s - 1.0, s - .55, t)), S.BED_Y)
+            elif s + .05 <= t < s + .45 and stage >= 5:
+                u2 = smooth(s + .05, s + .45, t)
+                p0 = (S.PRESS_X, S.BED_Y); p1 = (S.TERMINUS_X, S.TERMINUS_BASE + 12); p2 = (S.TERMINUS_X, S.TERMINUS_TOP + 44)
+                x, y = lerp(p0, p1, u2 / .5) if u2 < .5 else lerp(p1, p2, (u2 - .5) / .5)
+                F.paste(P, I_.bulb(S.BULB_H, k % 100), x, y)
+        F.paste(P, d, S.PRESS_X, yb)
         lit = lamps_on and stage >= 5 and (s0 + .4 <= t < s0 + .7)
-        if lit:
-            for k in range(6):
-                a_ = k * math.pi / 3 + .3
-                P[:] = np.minimum(P, 1 - E.polyline([(S.TERMINUS_X + 16 * math.cos(a_), S.TERMINUS_TOP + 6 + 9 * math.sin(a_)),
-                                                      (S.TERMINUS_X + 30 * math.cos(a_), S.TERMINUS_TOP + 6 + 17 * math.sin(a_))], 1.2))
+        if lit: terminus_flare(P)
     else: lit = False
     if spray_on: spray(t, P, lab)
     bc, _ = beacon(False); F.paste(P, bc, S.ALARM[0], S.ALARM[1])
-    if show_cars: cars(P, lab, t, [lit] * 12)
+    if show_cars:
+        lamps = [lit] * 12; dark = set() if (lamps_on and stage >= 5) else set(range(12))
+        if own7: lamps[G7] = (t * .62) % 1.0 < .35 * .62; dark.add(G7)          # after the scene: car 7 on its own time
+        cars(P, lab, t, lamps, moth_in7=own7, dark=dark, labels=False)
     return P, rust, []
