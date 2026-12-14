@@ -1,0 +1,782 @@
+{
+ "fps": 24,
+ "frames": 4215,
+ "duration": 175.625,
+ "patches": [
+  {
+   "patch_id": "P000",
+   "kind": "card",
+   "location": "title card",
+   "entities": [],
+   "source": null,
+   "rec_in": 0,
+   "rec_out": 144
+  },
+  {
+   "patch_id": "P001",
+   "kind": "driven",
+   "line": "0.3.1",
+   "who": "V",
+   "part": 0,
+   "say": "They wrote it down, in numbers.",
+   "said": "I had all the facts and figures down in black and white.",
+   "title": "Singing Wires",
+   "year": 1951,
+   "clip": "b6100d97-1545-55d8-bb29-ddf9cb418ca7",
+   "location": "night yard (PROLOGUE)",
+   "source": {
+    "file": "b6100d97-1545-55d8-bb29-ddf9cb418ca7.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/d80fe718-b53e-5e77-9485-a86784a8a265/v5-windowed-clip-split-1/clips/b6100d97-1545-55d8-bb29-ddf9cb418ca7.mp4",
+    "t_in": 9.74,
+    "t_out": 17.74
+   },
+   "voice_at": 4.88,
+   "voice_s": 2.82,
+   "carry": 0.57,
+   "gain_db": -3.0,
+   "forces": {
+    "voice_mean": 0.454,
+    "low_mean": 0.426,
+    "high_mean": 0.283,
+    "snaps_s": [
+     0.92,
+     3.79
+    ]
+   },
+   "rec_in": 144,
+   "rec_out": 336
+  },
+  {
+   "patch_id": "P002",
+   "kind": "driven",
+   "line": "2.1.1",
+   "who": "E",
+   "part": 2,
+   "say": "Allow me.",
+   "said": "Hey, that's for me.",
+   "title": "Wheels of Progress",
+   "year": 1950,
+   "clip": "5f0df763-47a2-531e-b5da-a30bd89f6506",
+   "location": "dawn yard (PART II)",
+   "source": {
+    "file": "5f0df763-47a2-531e-b5da-a30bd89f6506.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/56d0bfe7-c67c-5d89-95d2-fda2f1757455/v3-ffmpeg-openclip-1/clips/5f0df763-47a2-531e-b5da-a30bd89f6506.mp4",
+    "t_in": 0.0,
+    "t_out": 8.0
+   },
+   "voice_at": 0.445,
+   "voice_s": 2.005,
+   "carry": 0.553,
+   "gain_db": 0.5,
+   "forces": {
+    "voice_mean": 0.538,
+    "low_mean": 0.299,
+    "high_mean": 0.303,
+    "snaps_s": [
+     2.88,
+     5.62,
+     7.88
+    ]
+   },
+   "rec_in": 336,
+   "rec_out": 528
+  },
+  {
+   "patch_id": "P003",
+   "kind": "driven",
+   "line": "2.2.0",
+   "who": "V",
+   "part": 2,
+   "say": "I saw.",
+   "said": "Yes, I see.",
+   "title": "Going Steady?",
+   "year": 1951,
+   "clip": "e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
+   "location": "dawn yard (PART II)",
+   "source": {
+    "file": "e3bb83b5-32cd-56ae-a49f-b377cc6853f2.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/going-steady/clips/0000591057-0000611344.mp4",
+    "t_in": 4.79,
+    "t_out": 10.79
+   },
+   "voice_at": 1.88,
+   "voice_s": 1.3,
+   "carry": 0.922,
+   "gain_db": 7.7,
+   "forces": {
+    "voice_mean": 0.377,
+    "low_mean": 0.292,
+    "high_mean": 0.219,
+    "snaps_s": [
+     4.46
+    ]
+   },
+   "rec_in": 528,
+   "rec_out": 672
+  },
+  {
+   "patch_id": "P004",
+   "kind": "driven",
+   "line": "2.7.0",
+   "who": "E",
+   "part": 2,
+   "say": "Out of the sky!",
+   "said": "Up, up, high in the air.",
+   "title": "Day At The Fair, A",
+   "year": 1947,
+   "clip": "7ba3cb22-bcc4-52cb-9e76-6f475cd87cde",
+   "location": "dawn yard (PART II)",
+   "source": {
+    "file": "7ba3cb22-bcc4-52cb-9e76-6f475cd87cde.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7737301d-a0e7-50b5-9bb1-dcef1ea19b5d/v4-conditional-luna-1/clips/7ba3cb22-bcc4-52cb-9e76-6f475cd87cde.mp4",
+    "t_in": 8.458,
+    "t_out": 16.458
+   },
+   "voice_at": 0.677,
+   "voice_s": 2.035,
+   "carry": 0.739,
+   "gain_db": 10.8,
+   "forces": {
+    "voice_mean": 0.365,
+    "low_mean": 0.349,
+    "high_mean": 0.197,
+    "snaps_s": [
+     3.67,
+     5.21,
+     6.71
+    ]
+   },
+   "rec_in": 672,
+   "rec_out": 864
+  },
+  {
+   "patch_id": "P005",
+   "kind": "driven",
+   "line": "2.12.1",
+   "who": "V",
+   "part": 2,
+   "say": "Things come down.",
+   "said": "A lot has to be torn down, but right now a lot has to be fixed too.",
+   "title": "Place to Live, A",
+   "year": 1948,
+   "clip": "0845fa68-aebf-5bcd-bd35-636143b3f60d",
+   "location": "dawn yard (PART II)",
+   "source": {
+    "file": "0845fa68-aebf-5bcd-bd35-636143b3f60d.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7f791137-0a84-559e-8495-4714858bf07f/v4-conditional-luna-1/clips/0845fa68-aebf-5bcd-bd35-636143b3f60d.mp4",
+    "t_in": 1.665,
+    "t_out": 10.707
+   },
+   "voice_at": 0.3,
+   "voice_s": 4.045,
+   "carry": 0.595,
+   "gain_db": -0.6,
+   "forces": {
+    "voice_mean": 0.395,
+    "low_mean": 0.39,
+    "high_mean": 0.24,
+    "snaps_s": [
+     5.67,
+     7.79
+    ]
+   },
+   "rec_in": 864,
+   "rec_out": 1081
+  },
+  {
+   "patch_id": "P006",
+   "kind": "driven",
+   "line": "2.29.0",
+   "who": "E",
+   "part": 2,
+   "say": "Somebody answered!",
+   "said": "I've got an answer today.",
+   "title": "Machine : Master or Slave?",
+   "year": 1941,
+   "clip": "e0b30484-8ad0-5b66-be9c-7fb9dc01fed6",
+   "location": "dawn yard (PART II)",
+   "source": {
+    "file": "e0b30484-8ad0-5b66-be9c-7fb9dc01fed6.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/37525f07-f1f2-5805-9ef1-9fb3962046f5/v4-conditional-luna-1/clips/e0b30484-8ad0-5b66-be9c-7fb9dc01fed6.mp4",
+    "t_in": 6.458,
+    "t_out": 14.458
+   },
+   "voice_at": 4.846,
+   "voice_s": 1.15,
+   "carry": 0.752,
+   "gain_db": 15.9,
+   "forces": {
+    "voice_mean": 0.247,
+    "low_mean": 0.229,
+    "high_mean": 0.177,
+    "snaps_s": [
+     3.29,
+     7.96
+    ]
+   },
+   "rec_in": 1081,
+   "rec_out": 1273
+  },
+  {
+   "patch_id": "P007",
+   "kind": "driven",
+   "line": "2.30.0",
+   "who": "V",
+   "part": 2,
+   "say": "Something did.",
+   "said": "Here's what happened.",
+   "title": "Electronics At Work",
+   "year": 1943,
+   "clip": "8241bf4e-4a2f-55fb-9948-e044493d48e7",
+   "location": "dawn yard (PART II)",
+   "source": {
+    "file": "8241bf4e-4a2f-55fb-9948-e044493d48e7.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/18b0ba25-cda7-5764-ab47-e89c0d00327e/v4-conditional-luna-1/clips/8241bf4e-4a2f-55fb-9948-e044493d48e7.mp4",
+    "t_in": 0.0,
+    "t_out": 6.0
+   },
+   "voice_at": 0.295,
+   "voice_s": 1.365,
+   "carry": 0.558,
+   "gain_db": 14.0,
+   "forces": {
+    "voice_mean": 0.591,
+    "low_mean": 0.363,
+    "high_mean": 0.354,
+    "snaps_s": [
+     2.21,
+     5.62
+    ]
+   },
+   "rec_in": 1273,
+   "rec_out": 1417
+  },
+  {
+   "patch_id": "P008",
+   "kind": "driven",
+   "line": "2.31.0",
+   "who": "E",
+   "part": 2,
+   "say": "It said just what I said.",
+   "said": "You heard what I said.",
+   "title": "What to Do on a Date",
+   "year": 1950,
+   "clip": "43199a55-dd24-5876-b88c-1c7fccde47b3",
+   "location": "dawn yard (PART II)",
+   "source": {
+    "file": "43199a55-dd24-5876-b88c-1c7fccde47b3.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/what-to-do-on-a-date/clips/0000081181-0000103303.mp4",
+    "t_in": 7.291,
+    "t_out": 15.291
+   },
+   "voice_at": 2.554,
+   "voice_s": 1.615,
+   "carry": 0.652,
+   "gain_db": 7.7,
+   "forces": {
+    "voice_mean": 0.343,
+    "low_mean": 0.253,
+    "high_mean": 0.168,
+    "snaps_s": [
+     1.62,
+     5.5,
+     7.83
+    ]
+   },
+   "rec_in": 1417,
+   "rec_out": 1609
+  },
+  {
+   "patch_id": "P009",
+   "kind": "driven",
+   "line": "3.1.0",
+   "who": "V",
+   "part": 3,
+   "say": "There it runs.",
+   "said": "Look at them run.",
+   "title": "Fun That Builds Good Health, The",
+   "year": 1950,
+   "clip": "2f69cf12-bcee-5ac2-883f-6501acd48706",
+   "location": "day yard (PART III)",
+   "source": {
+    "file": "2f69cf12-bcee-5ac2-883f-6501acd48706.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7e52beb9-a5c7-5a12-8ebb-a387918419ae/v4-conditional-luna-1/clips/2f69cf12-bcee-5ac2-883f-6501acd48706.mp4",
+    "t_in": 7.192,
+    "t_out": 15.192
+   },
+   "voice_at": 2.918,
+   "voice_s": 0.705,
+   "carry": 0.7,
+   "gain_db": 15.3,
+   "forces": {
+    "voice_mean": 0.393,
+    "low_mean": 0.296,
+    "high_mean": 0.248,
+    "snaps_s": [
+     0.79,
+     6.29
+    ]
+   },
+   "rec_in": 1609,
+   "rec_out": 1801
+  },
+  {
+   "patch_id": "P010",
+   "kind": "driven",
+   "line": "3.12.0",
+   "who": "E",
+   "part": 3,
+   "say": "Exactly!",
+   "said": "But that's a good example of exactly what I mean.",
+   "title": "Don't Be Afraid",
+   "year": 1953,
+   "clip": "ab31f67a-1d31-56b8-94da-8923b7a4080f",
+   "location": "day yard (PART III)",
+   "source": {
+    "file": "ab31f67a-1d31-56b8-94da-8923b7a4080f.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/don-t-be-afraid/clips/0000293860-0000314114.mp4",
+    "t_in": 3.125,
+    "t_out": 11.125
+   },
+   "voice_at": 5.07,
+   "voice_s": 2.34,
+   "carry": 0.599,
+   "gain_db": 3.2,
+   "forces": {
+    "voice_mean": 0.572,
+    "low_mean": 0.307,
+    "high_mean": 0.406,
+    "snaps_s": [
+     0.17,
+     2.38,
+     3.96
+    ]
+   },
+   "rec_in": 1801,
+   "rec_out": 1993
+  },
+  {
+   "patch_id": "P011",
+   "kind": "driven",
+   "line": "3.14.2",
+   "who": "E",
+   "part": 3,
+   "say": "Exactly.",
+   "said": "Just like that.",
+   "title": "Speeding Speech",
+   "year": 1950,
+   "clip": "a381900e-ce2c-5248-8c0d-b40845d65b60",
+   "location": "day yard (PART III)",
+   "source": {
+    "file": "a381900e-ce2c-5248-8c0d-b40845d65b60.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8ce0c21f-93aa-5c89-b2d3-76a2c56de9f3/v5-windowed-clip-split-1/clips/a381900e-ce2c-5248-8c0d-b40845d65b60.mp4",
+    "t_in": 7.773,
+    "t_out": 15.773
+   },
+   "voice_at": 2.882,
+   "voice_s": 0.795,
+   "carry": 0.655,
+   "gain_db": 1.0,
+   "forces": {
+    "voice_mean": 0.381,
+    "low_mean": 0.413,
+    "high_mean": 0.216,
+    "snaps_s": [
+     0.71,
+     2.46,
+     5.25
+    ]
+   },
+   "rec_in": 1993,
+   "rec_out": 2185
+  },
+  {
+   "patch_id": "P012",
+   "kind": "driven",
+   "line": "3.27.1",
+   "who": "E",
+   "part": 3,
+   "say": "A loose part.",
+   "said": "Or rather part of it.",
+   "title": "Good Eating Habits",
+   "year": 1951,
+   "clip": "3af86ca1-3152-5d2f-9664-5dcfc3b396c4",
+   "location": "day yard (PART III)",
+   "source": {
+    "file": "3af86ca1-3152-5d2f-9664-5dcfc3b396c4.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/good-eating-habits/clips/0000134501-0000150684.mp4",
+    "t_in": 9.458,
+    "t_out": 16.166
+   },
+   "voice_at": 3.066,
+   "voice_s": 1.435,
+   "carry": 0.624,
+   "gain_db": 3.2,
+   "forces": {
+    "voice_mean": 0.505,
+    "low_mean": 0.368,
+    "high_mean": 0.262,
+    "snaps_s": [
+     1.38,
+     6.0
+    ]
+   },
+   "rec_in": 2185,
+   "rec_out": 2346
+  },
+  {
+   "patch_id": "P013",
+   "kind": "driven",
+   "line": "3.45.1",
+   "who": "D",
+   "part": 3,
+   "say": "Always on the line.",
+   "said": "Swiftly down toward the finish line.",
+   "title": "Hare and the Tortoise, The",
+   "year": 1947,
+   "clip": "f4b9690b-a28c-504e-95ea-f9b688336c26",
+   "location": "day yard (PART III)",
+   "source": {
+    "file": "f4b9690b-a28c-504e-95ea-f9b688336c26.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/819ef0c5-e35d-5ed4-b787-9081a8bee470/v3-ffmpeg-openclip-1/clips/f4b9690b-a28c-504e-95ea-f9b688336c26.mp4",
+    "t_in": 9.448,
+    "t_out": 15.448
+   },
+   "voice_at": 1.682,
+   "voice_s": 1.795,
+   "carry": 0.741,
+   "gain_db": -2.3,
+   "forces": {
+    "voice_mean": 0.586,
+    "low_mean": 0.344,
+    "high_mean": 0.238,
+    "snaps_s": [
+     0.83,
+     4.71
+    ]
+   },
+   "rec_in": 2346,
+   "rec_out": 2490
+  },
+  {
+   "patch_id": "P014",
+   "kind": "driven",
+   "line": "4.9.0",
+   "who": "E",
+   "part": 4,
+   "say": "Finished!",
+   "said": "No, I guess that's all for today.",
+   "title": "Working Together: A Case History in Labor-Management Cooperation",
+   "year": 1951,
+   "clip": "c41ab87f-d305-57e8-b262-370b59ec4954",
+   "location": "dusk yard (PART IV)",
+   "source": {
+    "file": "c41ab87f-d305-57e8-b262-370b59ec4954.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1f8b859c-c03c-52ca-835b-852a6da7922e/v3-ffmpeg-openclip-1/clips/c41ab87f-d305-57e8-b262-370b59ec4954.mp4",
+    "t_in": 12.042,
+    "t_out": 18.042
+   },
+   "voice_at": 3.038,
+   "voice_s": 1.52,
+   "carry": 0.616,
+   "gain_db": 4.1,
+   "forces": {
+    "voice_mean": 0.54,
+    "low_mean": 0.35,
+    "high_mean": 0.264,
+    "snaps_s": [
+     0.71,
+     2.25,
+     5.04
+    ]
+   },
+   "rec_in": 2490,
+   "rec_out": 2634
+  },
+  {
+   "patch_id": "P015",
+   "kind": "driven",
+   "line": "4.14.0",
+   "who": "E",
+   "part": 4,
+   "say": "It keeps the road clean.",
+   "said": "They are street cleaners inside the city.",
+   "title": "Ant City",
+   "year": 1949,
+   "clip": "13b85f00-d020-51f0-86d4-1441c738780c",
+   "location": "dusk yard (PART IV)",
+   "source": {
+    "file": "13b85f00-d020-51f0-86d4-1441c738780c.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/ant-city/clips/0000245979-0000268168.mp4",
+    "t_in": 9.917,
+    "t_out": 16.375
+   },
+   "voice_at": 4.053,
+   "voice_s": 2.105,
+   "carry": 0.609,
+   "gain_db": 15.8,
+   "forces": {
+    "voice_mean": 0.493,
+    "low_mean": 0.416,
+    "high_mean": 0.304,
+    "snaps_s": [
+     0.12,
+     1.75,
+     3.62
+    ]
+   },
+   "rec_in": 2634,
+   "rec_out": 2789
+  },
+  {
+   "patch_id": "P016",
+   "kind": "driven",
+   "line": "4.26.1",
+   "who": "D",
+   "part": 4,
+   "say": "Good morning.",
+   "said": "Fine morning, good times.",
+   "title": "Valley Town",
+   "year": 1940,
+   "clip": "730d01aa-b9d5-5b3e-b56e-59b702ab72e6",
+   "location": "dusk yard (PART IV)",
+   "source": {
+    "file": "730d01aa-b9d5-5b3e-b56e-59b702ab72e6.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9978c98d-392d-5a2c-bbf4-a2046ac51855/v4-conditional-luna-1/clips/730d01aa-b9d5-5b3e-b56e-59b702ab72e6.mp4",
+    "t_in": 12.595,
+    "t_out": 20.595
+   },
+   "voice_at": 5.935,
+   "voice_s": 1.765,
+   "carry": 0.753,
+   "gain_db": -1.0,
+   "forces": {
+    "voice_mean": 0.429,
+    "low_mean": 0.339,
+    "high_mean": 0.245,
+    "snaps_s": [
+     4.08
+    ]
+   },
+   "rec_in": 2789,
+   "rec_out": 2981
+  },
+  {
+   "patch_id": "P017",
+   "kind": "driven",
+   "line": "4.30.0",
+   "who": "V",
+   "part": 4,
+   "say": "We shall see.",
+   "said": "Let's take the paper up and we see what happens.",
+   "title": "Science in Action: The Flow of Heat (Part I)",
+   "year": 1956,
+   "clip": "cceee71f-97bc-5731-a17c-aa7753e4537e",
+   "location": "dusk yard (PART IV)",
+   "source": {
+    "file": "cceee71f-97bc-5731-a17c-aa7753e4537e.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5de6e2c8-361f-5653-9309-4e80630e55d4/v5-windowed-clip-split-1/clips/cceee71f-97bc-5731-a17c-aa7753e4537e.mp4",
+    "t_in": 18.085,
+    "t_out": 26.085
+   },
+   "voice_at": 2.26,
+   "voice_s": 2.35,
+   "carry": 0.58,
+   "gain_db": -1.1,
+   "forces": {
+    "voice_mean": 0.612,
+    "low_mean": 0.49,
+    "high_mean": 0.229,
+    "snaps_s": [
+     1.5,
+     6.04,
+     7.88
+    ]
+   },
+   "rec_in": 2981,
+   "rec_out": 3173
+  },
+  {
+   "patch_id": "P018",
+   "kind": "driven",
+   "line": "4.33.2",
+   "who": "V",
+   "part": 4,
+   "say": "He sits on his porch.",
+   "said": "He was sitting right there.",
+   "title": "Act Your Age",
+   "year": 1949,
+   "clip": "0dd4bd8d-5d13-52e2-9769-40d64b0cebb1",
+   "location": "dusk yard (PART IV)",
+   "source": {
+    "file": "0dd4bd8d-5d13-52e2-9769-40d64b0cebb1.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/act-your-age/clips/0000431298-0000459960.mp4",
+    "t_in": 0.753,
+    "t_out": 8.753
+   },
+   "voice_at": 2.552,
+   "voice_s": 1.62,
+   "carry": 0.58,
+   "gain_db": 1.4,
+   "forces": {
+    "voice_mean": 0.371,
+    "low_mean": 0.271,
+    "high_mean": 0.108,
+    "snaps_s": [
+     0.75,
+     4.83,
+     7.33
+    ]
+   },
+   "rec_in": 3173,
+   "rec_out": 3365
+  },
+  {
+   "patch_id": "P019",
+   "kind": "driven",
+   "line": "4.35.0",
+   "who": "V",
+   "part": 4,
+   "say": "An idea.",
+   "said": "That's the general idea.",
+   "title": "Dating: Do's and Don'ts",
+   "year": 1949,
+   "clip": "48aeecdd-c206-5c74-bd0a-cdb13416890e",
+   "location": "dusk yard (PART IV)",
+   "source": {
+    "file": "48aeecdd-c206-5c74-bd0a-cdb13416890e.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/dating-do-s-and-don-ts/clips/0000547981-0000576109.mp4",
+    "t_in": 0.0,
+    "t_out": 8.0
+   },
+   "voice_at": 0.755,
+   "voice_s": 1.5,
+   "carry": 0.833,
+   "gain_db": 6.9,
+   "forces": {
+    "voice_mean": 0.428,
+    "low_mean": 0.339,
+    "high_mean": 0.217,
+    "snaps_s": [
+     2.92,
+     4.5,
+     6.25
+    ]
+   },
+   "rec_in": 3365,
+   "rec_out": 3557
+  },
+  {
+   "patch_id": "P020",
+   "kind": "driven",
+   "line": "4.47.0",
+   "who": "V",
+   "part": 4,
+   "say": "Slower.",
+   "said": "Now we'll see the whole operation in slow motion.",
+   "title": "Typesetting: Linotype (Part I)",
+   "year": 1960,
+   "clip": "5119aebf-3367-5acd-9153-b41542ecf6e4",
+   "location": "dusk yard (PART IV)",
+   "source": {
+    "file": "5119aebf-3367-5acd-9153-b41542ecf6e4.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/330108b4-9306-509d-8b62-718c7e2a0dc4/v4-conditional-luna-1/clips/5119aebf-3367-5acd-9153-b41542ecf6e4.mp4",
+    "t_in": 0.0,
+    "t_out": 6.042
+   },
+   "voice_at": 0.18,
+   "voice_s": 2.915,
+   "carry": 0.55,
+   "gain_db": -3.1,
+   "forces": {
+    "voice_mean": 0.544,
+    "low_mean": 0.465,
+    "high_mean": 0.393,
+    "snaps_s": [
+     3.92,
+     5.54
+    ]
+   },
+   "rec_in": 3557,
+   "rec_out": 3702
+  },
+  {
+   "patch_id": "P021",
+   "kind": "driven",
+   "line": "5.2.1",
+   "who": "E",
+   "part": 5,
+   "say": "Get on!",
+   "said": "Hey, let's get a move on.",
+   "title": "Let's Go Bowling (Part I)",
+   "year": 1955,
+   "clip": "3df25ebd-54ef-571f-90cf-7349cfb67236",
+   "location": "night yard (PART V)",
+   "source": {
+    "file": "3df25ebd-54ef-571f-90cf-7349cfb67236.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9019a7b4-17ef-5825-8dcb-266f7b8ff95f/v3-ffmpeg-openclip-1/clips/3df25ebd-54ef-571f-90cf-7349cfb67236.mp4",
+    "t_in": 16.0,
+    "t_out": 23.375
+   },
+   "voice_at": 3.31,
+   "voice_s": 1.68,
+   "carry": 0.895,
+   "gain_db": -4.6,
+   "forces": {
+    "voice_mean": 0.506,
+    "low_mean": 0.271,
+    "high_mean": 0.297,
+    "snaps_s": [
+     0.71,
+     5.42,
+     7.12
+    ]
+   },
+   "rec_in": 3702,
+   "rec_out": 3879
+  },
+  {
+   "patch_id": "P022",
+   "kind": "driven",
+   "line": "5.51.2",
+   "who": "E",
+   "part": 5,
+   "say": "Crowds.",
+   "said": "More groups, more organizations joining in.",
+   "title": "Man of Action",
+   "year": 1955,
+   "clip": "80e7222c-93e9-5794-b7a7-302abd06f115",
+   "location": "night yard (PART V)",
+   "source": {
+    "file": "80e7222c-93e9-5794-b7a7-302abd06f115.mp4",
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/man-of-action/clips/0000632465-0000658925.mp4",
+    "t_in": 8.625,
+    "t_out": 16.625
+   },
+   "voice_at": 4.615,
+   "voice_s": 2.1,
+   "carry": 0.608,
+   "gain_db": -0.5,
+   "forces": {
+    "voice_mean": 0.454,
+    "low_mean": 0.393,
+    "high_mean": 0.296,
+    "snaps_s": [
+     1.12,
+     7.5
+    ]
+   },
+   "rec_in": 3879,
+   "rec_out": 4071
+  },
+  {
+   "patch_id": "P023",
+   "kind": "card",
+   "location": "end card",
+   "entities": [],
+   "source": null,
+   "rec_in": 4071,
+   "rec_out": 4215
+  }
+ ]
+}
