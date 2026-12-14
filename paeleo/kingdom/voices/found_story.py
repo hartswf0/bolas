@@ -51,7 +51,7 @@ def main():
     sys.path.insert(0, H); import build as B
     if os.path.exists(WORK): shutil.rmtree(WORK)
     shutil.copytree(SRC, WORK, ignore=shutil.ignore_patterns('film.mp4', 'tmp', 'stills'))
-    S, pick = choose(); fd = os.path.join(WORK, 'found'); os.makedirs(fd)
+    S, pick = choose(); fd = os.path.join(WORK, 'found'); os.makedirs(fd); os.makedirs(os.path.join(WORK, 'stills'))
     meta = {}
     for sid, a in pick.items():
         x, t0, t1 = B.cut(a['clip'], a['p'], a['n'])
