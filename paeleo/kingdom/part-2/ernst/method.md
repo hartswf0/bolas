@@ -2,7 +2,7 @@
 
 SCION 03, Max Ernst, after Clark Ashton's *Mechanical Riverfront Kingdom* (Druid Hill, DeKalb County, Georgia). Part II is the origin of the double act: the Eelman is cut out of a plate and the Meteorite Vulture takes its pole. It is made after the Part III pilot and alongside Parts IV and V. The pilot's kit is copied into `build/series/` and `build/lib/` and extended. Nothing in another part was edited, and nothing here depends on Parts IV or V at run time.
 
-- **Film:** `film.mp4`. 960×540, 24 fps, H.264 (CRF 27, preset slow, tune grain) with AAC stereo 160 kb/s. It runs 218.21 s (3 min 38 s): exactly 5237 frames. The file is 19.7 MB.
+- **Film:** `film.mp4`. 960×540, 24 fps, H.264 (CRF 27, preset slow, tune grain) with AAC stereo 160 kb/s. It runs 220.46 s (3 min 40 s): exactly 5291 frames. The file is 20.0 MB (19,983,376 bytes).
 - **Rebuild:** `python3 build/render.py` rebuilds everything from the plates in `sources/`: the voices, timing and sound (`build_sound.py`), the picture (one worker process, 16 segments; round 2 renders under `nice -n 10` on a shared machine), the measurements (`invariants.json`, `speech.json`, `checks.json`, and in round 2 `repairs.json`), the stills, the ledger (`sources.json`) and `narration.txt`. Kokoro is needed the first time; after that the voices come from a cache in `build/tmp/`.
 
 ## Round 2
@@ -46,11 +46,11 @@ The viewer's central experience is the held scene's silence: after a minute of n
 | 144–767 | 6.0–32.0 | workshop | Night, Doré's night sky (Bible Gallery plate 44). Adam and the Metal Men (own drawing, flat riveted silhouettes) stand at the edge of the yard from behind, facing the road and its headlights. Nobody talks: the caption says *1993. The yard at night, and the road beyond it. Adam and the Metal Men stand at the edge of the yard, facing the road. Nobody on the hill talks yet.* The camera pans the whole shot (round 2: 6.4–26.7 s; round 1 held still for 7.8 s first) to the workshop: the forge glow, the bench, the plate. At 21 s it cuts to the bench and pushes out to the held scene's framing. |
 | **768–1487** | **32.0–62.0** | **scene** | **The held scene: score frames 0–719, frame for frame, no dialogue.** The hand (a catalogue engraving) draws the line in soapstone. The torch follows it corner to corner. The piece drops free with a clang, the flame pierces the eye, and the hand goes. Then nothing, and then the line lifts its head and slides off the plate, over the bench, to the foot of the pole, in silence. A Vulture falls out of the sky onto the pole. The Eelman's glide is heard for the first time as it looks up. |
 | 1488–2499 | 62.0–104.2 | meeting | Dawn (plate 59). The first conversation in the series, cut between a two-shot (the bench with the eel-shaped hole in its plate, the pole, the two of them) and closes. "Good morning! Allow me. I am a line, a steel line. Last night I was drawn on that plate, and then I was cut out of it." / "I saw." … "The Vulture. I fell out of that sky last night. Nobody drew me." … "You look like an eel in a hat." / "Then I am the Eelman!" … "Nobody goes up. Things come down." |
-| 2500–3458 | 104.2–144.1 | boundary | Day (plate 25). A mason's line between two stakes along the road; the wall (a building-construction plate, de-skewed and laid again course by course) rises during the Vulture's "He means to build a wall on it". "What does it keep out?" / "What does it keep in?" / "Us? In here?" / "Them. Look at the faces." Faces in the iron (Lavater heads, each cast in a riveted, rusted iron plate set into the stone). Four more vultures fall onto their poles: "More vultures. One on every pole!" / "Every pole gets one. That is the arrangement." *Georgia Railroad* plays on the road beyond the wall as a 78, filtered darker as each course goes up. |
-| 3459–4396 | 144.1–183.2 | kingdom | Dusk. A telephone pole (1899 practice manual) strung up out of the frame, a Bishop's chair (1887 church-furniture catalogue) on a drawn dais, tipped back 32° on a timber wedge so its seat faces the sky. The Eelman climbs into it and calls: "Hello? Hello, up there! This is the Eelman, down in the yard. Is anybody on the line?" A dial tone (350 + 440 Hz). Then a light runs down the wire and his own words come back, thin and late. "Somebody answered!" / "Something did." / "It said just what I said." / "Whatever goes up comes down. I did." |
-| 4397–4756 | 183.2–198.2 | interlude | Archive film, each clip labelled with its own year and place only: *Girls Taking Time Checks* and *Steam Hammer* (Westinghouse Works, Pittsburgh, 1904); Strand and Sheeler's *Manhatta* clouds (New York, 1921). The frame draws in to a square at 8.5–11 s; inside it is Kingdom Come at night, and only there does the margin run THE KINGDOM 1995 → 1996. |
-| 4757–4900 | 198.2–204.2 | card3 | III · FAITH IN INDUSTRY · JULY 4, 1996. |
-| 4901–5236 | 204.2–218.2 | end | Two pages of credits. |
+| 2500–3512 | 104.2–146.4 | boundary | Day (plate 25). A mason's line between two stakes along the road; the wall (a building-construction plate, de-skewed and laid again course by course) rises during the Vulture's "He means to build a wall on it". "What does it keep out?" / "What does it keep in?" / "Us? In here?" / "Them. Look at the faces." Faces in the iron (Lavater heads, each cast in a riveted, rusted iron plate set into the stone). Four more vultures fall onto their poles: "More vultures. One on every pole!" / "Every pole gets one. That is the arrangement." *Georgia Railroad* plays on the road beyond the wall as a 78, filtered darker as each course goes up. |
+| 3513–4450 | 146.4–185.5 | kingdom | Dusk. A telephone pole (1899 practice manual) strung up out of the frame, a Bishop's chair (1887 church-furniture catalogue) on a drawn dais, tipped back 32° on a timber wedge so its seat faces the sky. The Eelman climbs into it and calls: "Hello? Hello, up there! This is the Eelman, down in the yard. Is anybody on the line?" A dial tone (350 + 440 Hz). Then a light runs down the wire and his own words come back, thin and late. "Somebody answered!" / "Something did." / "It said just what I said." / "Whatever goes up comes down. I did." |
+| 4451–4810 | 185.5–200.5 | interlude | Archive film, each clip labelled with its own year and place only: *Girls Taking Time Checks* and *Steam Hammer* (Westinghouse Works, Pittsburgh, 1904); Strand and Sheeler's *Manhatta* clouds (New York, 1921). The frame draws in to a square at 8.5–11 s; inside it is Kingdom Come at night, and only there does the margin run THE KINGDOM 1995 → 1996. |
+| 4811–4954 | 200.5–206.5 | card3 | III · FAITH IN INDUSTRY · JULY 4, 1996. |
+| 4955–5290 | 206.5–220.5 | end | Two pages of credits. |
 
 **What answers on the line.** The brief leaves it to the swarm, and forbids a voice of God. What comes back down the wire is the Eelman's own last words, "Is anybody on the line?", in the telephone band (300–3400 Hz), lightly soft-clipped, with a short reverb: an echo of the line. Round 2: it is laid with the voices (round 1 laid it on the bed, whose gain is set 10 dB under the speech, so it sat 1.5 dB over the dial tone and the recogniser missed it), it comes out of the quiet after his call (the beds duck, and the dial tone stops until it has passed), and the Eelman's head turns up the wire as it comes. The Eelman hears an answer; the Vulture hears "Something", and has the last word: what goes up comes down, and the Vulture itself is the proof.
 
@@ -114,47 +114,49 @@ Everything here was measured by `build/render.py` on the final `film.mp4`, excep
 
 | measure | result |
 |---|---|
-| frame count | 5237 counted by `ffprobe -count_frames`; 5237 expected (218.21 s × 24). **ok** |
+| frame count | 5291 counted by `ffprobe -count_frames`; 5291 expected (220.46 s × 24). **ok** |
 | held scene | film frames 768–1487 = score frames 0–719, 720 contiguous frames, start 32.000 s (`invariants.json` → `scene_start_frame` 768) |
-| **K1** (events, ±0.25 s) | ok: 18 of 18. Drawn −0.125 s; torch on 0; the torch at the nine waypoints +0.167, +0.083, +0.083, +0.042, 0, −0.042, −0.042, −0.042 (and 0 at the first); torch off 0; drops free 0; eye pierced 0; hand gone −0.125; first move +0.125; off the plate 0; the Vulture lands 0 |
+| **K1** (events, ±0.25 s) | ok: 18 of 18. Drawn −0.083 s; torch on 0; the torch at the nine waypoints 0, +0.125, −0.208, −0.083, −0.208, −0.042, +0.042, +0.042, −0.042 (round 2: along the Eelman's curved outline, not a zigzag); torch off 0; drops free 0; eye pierced 0; hand gone −0.125; first move +0.125; off the plate 0; the Vulture lands 0 |
 | **K2** (the torch follows the drawing) | ok: torch on the drawing 1.00 of cutting frames; the cut only grows 1.00 |
-| **K3** (the line leaves its drawing) | ok: no hand after 16.6 s; still before it moves (movement 0.0 before 18.0 s); moved by itself 0.597 of the path by 24.0 s; off the plate 1.00 after 21.5 s; away from its drawing 1.00 |
+| **K3** (the line leaves its drawing) | ok: no hand after 16.6 s; still before it moves (movement 0.0 before 18.0 s); moved by itself 0.575 of the path by 24.0 s; off the plate 1.00 after 21.5 s; away from its drawing 1.00 |
 | **K4** (the eye and the meeting) | ok: the eye after the pierce 1.00 and inside the eel 1.00; the Vulture on its pole 1.00 from 24.6 s, absent before 23.0 s; the eel at the foot of the pole at the end |
-| **K5** (heard; `ffmpeg -ss 32.0 -t 30` from film.mp4) | ok: onsets at the clang 15.494 s (33.1× the local median), the pierce 15.993 s (55.6×), the landing 24.497 s (45.2×); **the line moves in silence**: largest onset 17.6–23.8 s is 0.218 of the clang (< 0.4); the hiss is 47.7 dB over the silence (2–8 kHz) |
+| **K5** (heard; `ffmpeg -ss 32.0 -t 30` from film.mp4) | ok: onsets at the clang 15.494 s (33.6× the local median), the pierce 15.993 s (53.1×), the landing 24.497 s (45.0×); **the line moves in silence**: largest onset 17.6–23.8 s is 0.213 of the clang (< 0.4); the hiss is 47.7 dB over the silence (2–8 kHz) |
 | **all_ok** (K1–K5) | **True** |
-| loudness | −17.0 LUFS integrated; true peak −1.6 dBTP (ffmpeg `ebur128=peak=true` on the AAC as delivered) |
-| size | 19.7 MB (< 45 MB) |
+| loudness | −16.9 LUFS integrated; true peak −1.6 dBTP (ffmpeg `ebur128=peak=true` on the AAC as delivered) |
+| size | 20.0 MB (< 45 MB) |
 
 The Meter was fed `lab[::2, ::2]` for the 720 scene frames, the label mask of exactly what is drawn in each frame, with the rows under the caption strip zeroed. `sound_report` was given `ffmpeg -ss 32.0 -t 30` cut from `film.mp4`.
 
 **Speech gate** (faster-whisper small.en on the film's own audio, each line cut out with its timing, ≥ 0.90 of words per speaker; `speech.json`):
 | speaker | content words recovered | recall |
 |---|---|---|
-| the Vulture | 50 / 51 | **0.980** |
-| the Eelman | 71 / 72 | **0.986** |
-| overall | 121 / 123 | 0.984 |
+| the Vulture | 51 / 51 | **1.000** |
+| the Eelman | 72 / 72 | **1.000** |
+| overall | 123 / 123 | 1.000 |
 
-**Passes** (≥ 0.90 each). The two misses: "More vultures. One on every pole!" is heard as "Where vultures went on every pole" (under the road and the clanks of Boundary; heard right on dry test lines), and "Whatever goes up comes down. I did." loses "Whatever". Inside the held scene (57–60 s, under the Eelman's glide and the air of the fall) the recogniser hallucinates "I'll see you in the next video, bye!": there is no voice there; it is Whisper's known hallucination on tonal non-speech, and it is recorded in `speech.json` → `words_heard_inside_held_scene`.
+**Passes** (≥ 0.90 each), every content word in order. The named lines are recovered: "Us in here" at "Us? In here?", "More vultures, one on every pole", and the answer down the line, "Is anybody on the line?", inside its own window (171.46–172.65 s). Inside the held scene (52–54 s, under the scene's sound) the recogniser hallucinates "I'll see you next time.": there is no voice there; it is Whisper's known hallucination on non-speech, recorded in `speech.json` → `words_heard_inside_held_scene`. Every word heard, with its times, is in `speech.json` → `words`.
 
 **Casting gate** (`series/casting.py`: YIN pitch on each speaker's voiced frames in the film's audio, and words per second of speech; `speech.json` → `casting`):
 | speaker | median F0 | F0 IQR | words per second |
 |---|---|---|---|
-| the Vulture (am_liam 0.80) | 119.6 Hz | 35.8 Hz | 2.71 |
-| the Eelman (am_puck 1.08) | 131.2 Hz | 40.7 Hz | 4.42 |
+| the Vulture (am_liam 0.80) | 119.7 Hz | 35.7 Hz | 2.71 |
+| the Eelman (am_puck 1.08) | 131.8 Hz | 39.6 Hz | 4.43 |
 
-**Passes:** the Vulture is lower (119.6 < 131.2 Hz), no wider (35.8 ≤ 40.7 Hz) and slower (the Eelman speaks 1.63× as many words per second; ≥ 1.3 asked).
+**Passes:** the Vulture is lower (119.7 < 131.8 Hz), no wider (35.7 ≤ 39.6 Hz) and slower (the Eelman speaks 1.63× as many words per second; ≥ 1.3 asked).
 
 **Series rules** (`build/check.py` → `checks.json`):
 | rule | result |
 |---|---|
-| listeners react (in the two-shots, during each line, ≥ 1 % of the other's box moves) | ok, 13 lines: the Vulture listening 2.0–4.9 %, the Eelman listening 11.4–15.4 % |
+| listeners react (in the two-shots, during each line, ≥ 1 % of the other's box moves, > 6 grey levels at 960×540) | ok, 14 lines: the Vulture listening 9.0–14.7 %, the Eelman 9.0–12.0 % |
+| listeners, by the critic's measure (240×135, > 12 grey levels, wherever the listener is in frame, close-ups included; new in round 2) | ok, 17 lines: the Vulture 1.8–5.6 %, the Eelman 2.6–6.7 % |
 | reactions (each key line followed within 1.5 s by a cut to the listener's close-up) | ok, 4 key lines: cuts at 0.35, 0.50, 0.40, 0.50 s |
 | the Eelman shares the frame with what he names (plate, pole, string, wall, faces, iron, vultures, chair, sky) | ok, 9 lines, the Eelman in frame 1.00 of each |
-| patina (G − R on the film over the Vulture's own pixels, median > 4) | ok: meeting 23.1, Boundary 21.7, Kingdom Come 20.7 (bounding-box dark pixels, for reference: 5.8, 4.1, 5.1; ordinary ink prints −5) |
-| level | −17.0 LUFS, true peak −1.6 dBTP |
-| size | 19.7 MB |
+| patina (G − R on the film over the Vulture's own pixels, median > 4) | ok: meeting 22.5, Boundary 21.4, Kingdom Come 20.7 (bounding-box dark pixels, for reference: 6.2, 4.1, 4.9; ordinary ink prints −5) |
+| level | −16.9 LUFS, true peak −1.6 dBTP |
+| size | 20.0 MB |
+| repairs (round 2, `repairs.json`) | all nine pass their own tests |
 
-**The numeric invariant** this film protects above all is K3/K5 together: the line is still until 18.0 s and then moves by itself (0.597 of its path by 24.0 s, off the plate after 21.5 s, away from its drawing in 100 % of frames), while no onset between 17.6 and 23.8 s rises above 0.4 of the clang (largest 0.218).
+**The numeric invariant** this film protects above all is K3/K5 together: the line is still until 18.0 s and then moves by itself (0.575 of its path by 24.0 s, off the plate after 21.5 s, away from its drawing in 100 % of frames), while no onset between 17.6 and 23.8 s rises above 0.4 of the clang (largest 0.213).
 
 ## Judged, not measured
 
@@ -186,7 +188,7 @@ The builder cannot judge these. An independent critic (none was run, by instruct
 - **The wall is one plate laid again**: mirrored and feather-joined, so its repeat is visible on a long look.
 - **Stretched skies.** The close-ups enlarge Doré's skies; their ruling goes soft at the Vulture's 370 px close.
 - **The patina check** measures over the Vulture's own pixels, found by redrawing the sampled frames (the build is deterministic), and reads the colour from the film. An earlier version measured the dark pixels of the Vulture's bounding box, which mostly hold the pole, the ground and the sky; that failed although the Vulture itself printed G − R ≈ 13. The verd ink was then also made greener (ink (44, 68, 56), paper (140, 166, 142)), so the Vulture now prints G − R ≈ 21–23. The box figure is still reported for reference.
-- **The rebuild leaves derived files in `build/tmp/`** (voice cache, mix, boxes, labels); they were deleted at the end of this run. `check.py` needs `build/tmp/boxes.json`, which only a render writes.
+- **The rebuild leaves derived files in `build/tmp/`** (voice cache, mix, boxes, labels); they were deleted at the end of this run. `check.py` and `repairs.py` need `build/tmp/boxes.json`, which only a render writes. `build_sound.py` uses faster-whisper (one thread) on the isolated lines marked `turn` in the score, to time the Vulture's head turn to the word.
 - **Not checked by an independent critic** (by instruction). Every judgment above is open.
 
 ## What the series reuses

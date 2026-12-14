@@ -74,7 +74,7 @@ CASTINGS = [
          why="Kokoro's Italian voice reading English, low and level, a Lem-ish Continental deadpan; against a bright "
              "American blend (fenrir's lift, puck's quickness) that sells every machine."),
     dict(slug='2-parlour-78-kokoro', title='Parlour record, 78 rpm',
-         V=dict(engine='kokoro', voice={'im_nicola': 0.6, 'bm_daniel': 0.4}, speed=0.78, flatten=(0.8, None), fx='dry', pan=0.0),
+         V=dict(engine='kokoro', voice={'im_nicola': 0.6, 'bm_daniel': 0.4}, speed=0.74, flatten=(0.8, None), fx='dry', pan=0.0),
          E=dict(engine='kokoro', voice={'bm_fable': 0.6, 'am_santa': 0.4}, speed=1.2, fx='dry', pan=0.0),
          treat='78',
          why='A blended baritone that has lost its accent, against bm_fable\'s wide, sing-song lift brightened with '
@@ -85,23 +85,24 @@ CASTINGS = [
          treat='wireless',
          why='A British-American announcer, dry and level, against a high quick talker; both heard through a carbon '
              'microphone in a small studio, as the Dogmatizer\'s line is heard.'),
-    dict(slug='4-arctic-and-joe-piper', title='Piper: a CMU Arctic baritone and a CC0 talker',
+    dict(slug='4-arctic-and-librivox-piper', title='Piper: a CMU Arctic baritone and a LibriVox talker',
          V=dict(engine='piper', model='en_US-arctic-medium', speaker='rms', length_scale=1.2, fx='dry', pan=-0.35),
-         E=dict(engine='piper', model='en_US-joe-medium', length_scale=0.8, pitch=1.1, fx='tin', pan=0.35),
+         E=dict(engine='piper', model='en_US-libritts_r-medium', speaker='176', length_scale=0.8, pitch=1.06, fx='tin', pan=0.35),
          treat='room',
          why="rms, the deepest and levelest of the 2003 CMU Arctic speakers, slowed: a voice with nothing to prove. "
-             "Joe, whose intonation swoops (the widest range of any voice measured here), quickened and lifted 10 %."),
+             "Against LibriTTS-R reader 176, an amateur LibriVox reader with a wide, eager lilt, quickened."),
     dict(slug='5-gloomy-and-northern-piper', title='Piper: the gloomy Englishman and the northerner',
          V=dict(engine='piper', model='en_GB-semaine-medium', speaker='obadiah', length_scale=1.1, fx='dry', pan=-0.35),
          E=dict(engine='piper', model='en_GB-northern_english_male-medium', length_scale=0.8, pitch=1.04, fx='tin', pan=0.35),
          treat='room',
          why="SEMAINE's Obadiah was recorded acting gloom for an emotion corpus: the only voice here built to be "
              "deadpan. Against a quick northern English man, brighter and higher. Non-commercial licence: see the README."),
-    dict(slug='6-arctic-and-joe-78-piper', title='Piper on a 78',
+    dict(slug='6-baritone-and-reader-78-piper', title='Piper on a 78: the baritone and the reader',
          V=dict(engine='piper', model='en_US-arctic-medium', speaker='rms', length_scale=1.2, fx='dry', pan=0.0),
-         E=dict(engine='piper', model='en_US-joe-medium', length_scale=0.8, pitch=1.1, fx='dry', pan=0.0),
+         E=dict(engine='piper', model='en_US-libritts_r-medium', speaker='2404', length_scale=0.75, pitch=1.06, fx='dry', pan=0.0),
          treat='78',
-         why="Tryout 4 cut to an acoustic 78: the plain Arctic baritone and Joe's swoops under the record's noise."),
+         why="The Arctic baritone (rms) again, against LibriTTS-R reader 2404, a LibriVox volunteer who swoops through "
+             "old books; cut to an acoustic 78. (LibriTTS readers were tried as the Vulture: all too wide and too quick.)"),
 ]
 FOUND = [
     dict(slug='7-found-collage', title='Found voices: the word collage', kind='collage',
@@ -115,7 +116,7 @@ FOUND = [
 # Piper voices: the model card's dataset licence (rhasspy/piper-voices, MODEL_CARD of each)
 PIPER_VOICES = {
     'en_US-arctic-medium': ('en/en_US/arctic/medium', 'CMU ARCTIC (festvox.org/cmu_arctic): rms, awb, bdl, jmk and the other original speakers under the CMU licence, any use'),
-    'en_US-joe-medium': ('en/en_US/joe/medium', 'OHF-Voice voice-datasets: CC0'),
+    'en_US-libritts_r-medium': ('en/en_US/libritts_r/medium', 'LibriTTS-R (openslr.org/141, from LibriVox readings): CC BY 4.0'),
     'en_GB-semaine-medium': ('en/en_GB/semaine/medium', 'DFKI SEMAINE (github.com/marytts/dfki-semaine-data): CC BY-NC-SA 4.0, non-commercial'),
     'en_GB-northern_english_male-medium': ('en/en_GB/northern_english_male/medium', 'OpenSLR 83: CC BY-SA 4.0'),
 }
@@ -123,7 +124,7 @@ PIPER_CONSIDERED = {   # fetched and measured, not cast (licence or casting gate
     'en_US-john-medium': 'LibriVox: public domain', 'en_US-norman-medium': 'LibriVox: public domain',
     'en_US-ryan-low': 'RyanSpeech: CC BY-NC-SA 4.0 (non-commercial)', 'en_US-kusal-medium': 'MycroftAI mimic2: see its URL',
     'en_US-lessac-medium': 'Blizzard 2013 Lessac: its own licence (restrictive)', 
-    'en_GB-alan-low': 'Mycroft AI: all rights reserved, not for commercial use', 'en_US-libritts_r-medium': 'LibriTTS-R: CC BY 4.0',
+    'en_GB-alan-low': 'Mycroft AI: all rights reserved, not for commercial use', 'en_US-joe-medium': 'OHF-Voice: CC0 (creaky; YIN finds too few voiced frames to measure it)',
 }
 
 
@@ -308,6 +309,7 @@ def fetch_clip(cid):
     if os.path.exists(npy): return np.load(npy)
     mp4 = os.path.join(CLIPS, cid + '.mp4')
     if not os.path.exists(mp4):
+        print('   fetch', cid, transcripts()[cid].get('title'), transcripts()[cid].get('year'), flush=True)
         subprocess.run(['curl', '-sfL', '--retry', '3', '-o', mp4 + '.part', transcripts()[cid]['video']], check=True)
         os.replace(mp4 + '.part', mp4)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp4, '-vn', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
@@ -342,7 +344,9 @@ def level(x, target=-23.0):
 
 
 def frag_f0(x):
-    s = CA.f0_stats(resample_poly(x.astype(np.float64), 16000, SR), 16000)
+    y = resample_poly(x.astype(np.float64), 16000, SR)
+    if len(y) < 2400: return None, 0          # too short to measure (the series' YIN needs a frame and a lag)
+    s = CA.f0_stats(y, 16000)
     return s['median'], s['voiced_frames']
 
 
@@ -757,7 +761,7 @@ def write_page(results):
 <p class="note">Every number below is measured on the delivered .m4a: the casting gate with the series' <span class="mono">casting.py</span> (the Vulture's median F0 below the Eelman's, its F0 range in semitones no wider, the Eelman ≥ 1.3× the Vulture's words per second), and recall by faster-whisper small.en. The found voices are 1930–1963 films: outside the series' current sources rule (films before 1931). See <a href="README.md">the README</a> and <a href="sources.json">sources.json</a>.</p>
 <table class="cast"><tr><td>The script</td><td>{'<br>'.join(e(NAME[l['who']] + ': ' + l['say']) for l in SCRIPT)}</td></tr></table>
 {''.join(secs)}
-<h2>Credits</h2><p class="note">Kokoro v1.0 (Apache-2.0). Piper voices (rhasspy/piper-voices): en_US-arctic rms (CMU ARCTIC licence), en_US-joe (CC0), en_GB-semaine obadiah (CC BY-NC-SA 4.0, non-commercial), en_GB-northern_english_male (CC BY-SA 4.0). Found voices: Moving Image Archive clips via the Cineosis Lab's Odyssey collection; every fragment's film, year and URL is in sources.json.</p>
+<h2>Credits</h2><p class="note">Kokoro v1.0 (Apache-2.0). Piper voices (rhasspy/piper-voices): en_US-arctic rms (CMU ARCTIC licence), en_US-libritts_r readers 176, 7704 and 2404 (CC BY 4.0), en_GB-semaine obadiah (CC BY-NC-SA 4.0, non-commercial), en_GB-northern_english_male (CC BY-SA 4.0). Found voices: Moving Image Archive clips via the Cineosis Lab's Odyssey collection; every fragment's film, year and URL is in sources.json.</p>
 </main></body></html>"""
     open(os.path.join(HERE, 'index.html'), 'w').write(doc)
 
