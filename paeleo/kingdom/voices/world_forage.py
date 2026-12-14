@@ -14,7 +14,7 @@ OUT = os.path.join(os.path.dirname(SCR), 'world'); os.makedirs(OUT, exist_ok=Tru
 WORDS = {
     '2.1.0':  ('sun',       'Fine morning, good times.',          ['rising sun trademark', 'sunrise', 'sun rays trademark']),
     '2.1.1':  ('hand',      "Hey, that's for me.",                ['pointing hand trademark', 'hand pointing finger engraving']),
-    '2.2.0':  ('eye',       'Yes, I see.',                        ['eye trademark', 'all seeing eye engraving']),
+    '2.2.0':  ('eye',       'Yes, I see.',                        ['eye study', 'eye trademark']),
     '2.7.0':  ('balloon',   'Up, up, high in the air.',           ['balloon ascension engraving', 'balloon aeronaut']),
     '2.8.0':  ('thermo',    'We know not warmed up yet.',         ['thermometer trademark', 'thermometer']),
     '2.8.1':  ('steps',     'Every step of the way is hard going.', ['mountain climbing', 'alpine climbers', 'stairs']),
