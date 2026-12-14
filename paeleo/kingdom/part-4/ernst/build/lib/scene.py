@@ -7,7 +7,18 @@ state, spray, gate, alarm); the picture decides only how each looks and the few 
 One image causes the next: the die strikes a numbered bulb -> the bulb climbs the Terminus -> the faces in the column
 flare -> every lamp on the river lights together. The moth goes under the die -> the die stops short and hangs -> the
 spray dies, the lamps go dark, the beacon turns red. Number 13 takes it back, walks out, hands it down into car 7 ->
-car 7's lamp lights on its own time, and the other eleven go back to the press's."""
+car 7's lamp lights on its own time, and the other eleven go back to the press's.
+
+Round 2 (critic round 1, repairs 1 and 2): the law is drawn so that it reads at 480x270.
+  - The blow lands. Every blow strikes a blank bulb standing on the bed: the die's lower edge comes down exactly onto
+    its top (stage.PRESS_DOWN), the bulb leaves with its serial printed large on its globe and climbs the Terminus.
+    At 12.0 the die comes down over the moth and stops 29 px above that landing height (59 px above the bed).
+  - A detail ('Fig. 2'), the engraver's enlargement of the die and the bed at 2.2x, drawn at that scale (not
+    enlarged pixels), hangs in the sky for the whole scene with its leader lines to the press. It is not labelled:
+    the meter reads the scene itself.
+  - The lamps are three times the size; the cars' windows are lit while the broadcast runs and black in the
+    emergency (car 7's stays black after the hand-off, the moth pale in it). The alarm is a beacon 40 px across.
+  - Number 13 is 64 px tall, with the hook in his mouth and an eel's tail under his robe."""
 import math, functools, json, os, numpy as np
 from PIL import Image, ImageDraw
 import engrave as E
@@ -210,55 +221,139 @@ def spray(t, P, lab):
 
 
 @functools.lru_cache(None)
-def beacon(lit):
-    s = 3; R = 16; im = Image.new('L', (2 * R * s, 2 * R * s), 0); d = ImageDraw.Draw(im)
+def beacon(lit, phase=0):
+    """the alarm: a revolving lamp on a bracket. Lit, it is a red disc 40 px across with its beam turned toward us
+    (phase 0..7: which way the beam's rays point, so that it turns); unlit, an inked housing."""
+    s = 3; R = 34; im = Image.new('L', (2 * R * s, 2 * R * s), 0); d = ImageDraw.Draw(im)
     c = R * s
-    d.rectangle([c - 5 * s, c + 2 * s, c + 5 * s, c + 7 * s], 255)
-    d.pieslice([c - 6 * s, c - 7 * s, c + 6 * s, c + 5 * s], 180, 360, 255)
+    d.rectangle([c - 9 * s, c + 9 * s, c + 9 * s, c + 15 * s], 255)                  # the base
+    d.rectangle([c - 2 * s, c + 15 * s, c + 2 * s, c + 26 * s], 255)                 # the bracket
+    d.pieslice([c - 11 * s, c - 13 * s, c + 11 * s, c + 9 * s], 180, 360, 255)       # the dome
+    d.rectangle([c - 11 * s, c - 2 * s, c + 11 * s, c + 9 * s], 255)
     m = np.asarray(im, np.float32) / 255
-    ink = m * .85
+    ink = m * .9
     glow = np.zeros_like(m)
     if lit:
         yy, xx = np.mgrid[0:2 * R * s, 0:2 * R * s].astype(np.float32)
-        r = np.hypot(xx - c, yy - (c - 2 * s)); glow = np.clip(1.2 - r / (7.5 * s), 0, 1)
-        for k in range(8):
-            a = k * math.pi / 4; d.line([(c + 8 * s * math.cos(a), c - 2 * s + 8 * s * math.sin(a)), (c + 14 * s * math.cos(a), c - 2 * s + 14 * s * math.sin(a))], 255, s)
-        m2 = np.asarray(im, np.float32) / 255; ink = np.where(glow > .3, 0, np.maximum(ink, m2))
-        m = np.maximum(m2, glow)
+        r = np.hypot(xx - c, yy - (c - 1 * s)); glow = np.clip(1.25 - r / (20 * s), 0, 1)
+        ray = Image.new('L', im.size, 0); dr = ImageDraw.Draw(ray)
+        for k in range(4):
+            a = (k + phase / 8.0) * math.pi / 2 + .4
+            dr.line([(c + 21 * s * math.cos(a), c - s + 21 * s * math.sin(a)), (c + 33 * s * math.cos(a), c - s + 33 * s * math.sin(a))], 255, 2 * s)
+        rr = np.asarray(ray, np.float32) / 255
+        glow = np.maximum(glow, rr)
+        ink = np.where(glow > .25, 0, ink)
+        m = np.maximum(m, glow)
     c_ = F.Cut(ink, m).scaled(1 / s); g = F.Cut(glow, glow).scaled(1 / s)
     return c_, g
 
 
 @functools.lru_cache(None)
 def lamp_cut(lit):
-    s = 4; R = 9; im = Image.new('L', (2 * R * s, 2 * R * s), 0); d = ImageDraw.Draw(im); c = R * s
+    """a car's roof lamp. Lit: a white disc with eight rays, 26 px across (round 2: three times the area); unlit: a
+    small inked dome"""
+    s = 4; R = 14; im = Image.new('L', (2 * R * s, 2 * R * s), 0); d = ImageDraw.Draw(im); c = R * s
     if lit:
-        d.ellipse([c - 4.2 * s, c - 4.2 * s, c + 4.2 * s, c + 4.2 * s], 255)
+        d.ellipse([c - 6.5 * s, c - 6.5 * s, c + 6.5 * s, c + 6.5 * s], 255)
         m = np.asarray(im, np.float32) / 255
         ray = Image.new('L', im.size, 0); dr = ImageDraw.Draw(ray)
         for k in range(8):
-            a = k * math.pi / 4; dr.line([(c + 5.5 * s * math.cos(a), c + 5.5 * s * math.sin(a)), (c + 8.5 * s * math.cos(a), c + 8.5 * s * math.sin(a))], 255, s)
+            a = k * math.pi / 4; dr.line([(c + 8 * s * math.cos(a), c + 8 * s * math.sin(a)), (c + 13 * s * math.cos(a), c + 13 * s * math.sin(a))], 255, int(1.6 * s))
         rr = np.asarray(ray, np.float32) / 255
+        rim = np.clip(m - np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((2 * R * s, 2 * R * s)), np.float32) / 255, 0, 1)
         return F.Cut(rr, np.maximum(m, rr)).scaled(1 / s), F.Cut(m, m).scaled(1 / s)
-    d.pieslice([c - 3 * s, c - 3 * s, c + 3 * s, c + 3 * s], 180, 360, 255); d.rectangle([c - 3 * s, c, c + 3 * s, c + 1 * s], 255)
+    d.pieslice([c - 4 * s, c - 4 * s, c + 4 * s, c + 4 * s], 180, 360, 255); d.rectangle([c - 4 * s, c, c + 4 * s, c + 1.5 * s], 255)
     m = np.asarray(im, np.float32) / 255
-    return F.Cut(m * .9, m).scaled(1 / s), None
+    return F.Cut(m * .92, m).scaled(1 / s), None
 
 
-def cars(P, lab, t, lamps, moth_in7=False, rust=None, w=60):
+def cars(P, lab, t, lamps, moth_in7=False, rust=None, w=60, dark=(), labels=True):
+    """the twelve cars on the river, each with its soul in the window and its roof lamp. dark: the cars whose windows
+    are black (the broadcast's light gone out of them)"""
     for i in range(12):
-        cx = car_px(i, t); cc = K.car(i, w)
-        a = F.paste(P, cc, cx, S.ROAD_Y); lab[a > .5] = CAR + i
+        cx = car_px(i, t); cc = K.car(i, w, i in dark)
+        a = F.paste(P, cc, cx, S.ROAD_Y)
+        if labels: lab[a > .5] = CAR + i
         wx = cx - cc.anchor[0] + cc.window[0]; wy = S.ROAD_Y - cc.anchor[1] + cc.window[1]
-        F.paste(P, K.soul_in_window(i, 13), wx, wy)
+        if i not in dark: F.paste(P, K.soul_in_window(i, 13), wx, wy)
         if i == G7 and moth_in7:
-            F.paste(P, I_.moth(11), wx + 11, wy - 1)
+            mc = I_.moth(15); a2 = F.paste(P, mc, wx + 9, wy - 1); P[a2 > .2] = np.maximum(P[a2 > .2], .6 + .4 * P[a2 > .2])
     for i in range(12):
-        cx = car_px(i, t); lx, ly = cx + 2, S.ROAD_Y - 29
+        cx = car_px(i, t); lx, ly = cx + 2, S.ROAD_Y - 31
         c, glow = lamp_cut(bool(lamps[i]))
         F.paste(P, c, lx, ly)
         if glow is not None:
-            a = F.paste(P, glow, lx, ly); P[a > .2] = np.maximum(P[a > .2], .97 * a[a > .2]); lab[a > .5] = LAMP + i
+            a = F.paste(P, glow, lx, ly); P[a > .2] = np.maximum(P[a > .2], .97 * a[a > .2])
+            if labels: lab[a > .5] = LAMP + i
+
+
+# ------------------------------------------------------------------ the detail: 'Fig. 2', the die and the bed enlarged
+def to_in(x, y):
+    bx0, by0, bx1, by1 = S.INSET; cx, cy = S.INSET_C; k = S.INSET_K
+    return (bx0 + bx1) / 2 + (x - cx) * k, (by0 + by1) / 2 + (y - cy) * k
+
+
+def src_box():
+    bx0, by0, bx1, by1 = S.INSET; cx, cy = S.INSET_C; k = S.INSET_K
+    return cx - (bx1 - bx0) / 2 / k, cy - (by1 - by0) / 2 / k, cx + (bx1 - bx0) / 2 / k, cy + (by1 - by0) / 2 / k
+
+
+@functools.lru_cache(None)
+def detail_back():
+    """the detail's still parts, full frame (ink, alpha): its paper, ruled light; the pulpit's ledge and the top of
+    its tub; the frame (a double rule) and its legend; the leader lines to the press and the dotted box round it"""
+    I, A = I_.layer(); k = S.INSET_K
+    bx0, by0, bx1, by1 = S.INSET
+    box = (XX >= bx0) & (XX <= bx1) & (YY >= by0) & (YY <= by1)
+    A[box] = 1.0; I[box] = E.ruled(np.full((H, W), .35, np.float32), 4.0)[box] * .5
+    x0, y0 = to_in(S.PRESS_X - 46, S.BED_Y); x1, _ = to_in(S.PRESS_X + 48, S.BED_Y)
+    tub = (XX >= x0 + 8) & (XX <= x1 - 8) & (YY >= y0) & box
+    I[tub] = np.maximum(I[tub], np.maximum(I_._hatch((H, W), .45, 90, 2.6 * k)[tub], .2))
+    I_.stroke(I, A, [(x0, y0), (x1, y0)], 4 * k * .8)                      # the ledge = the bed
+    for r, wdt in ((0, 2.4), (5, 1.0)):
+        I_.stroke(I, A, [(bx0 - r, by0 - r), (bx1 + r, by0 - r), (bx1 + r, by1 + r), (bx0 - r, by1 + r), (bx0 - r, by0 - r)], wdt)
+    sx0, sy0, sx1, sy1 = src_box()
+    for a_, b_ in (((sx0, sy0), (sx1, sy0)), ((sx1, sy0), (sx1, sy1)), ((sx1, sy1), (sx0, sy1)), ((sx0, sy1), (sx0, sy0))):
+        n = int(math.hypot(b_[0] - a_[0], b_[1] - a_[1]) / 6)
+        for j in range(n):
+            u0, u1 = j / n, (j + .5) / n
+            I_.stroke(I, A, [lerp(a_, b_, u0), lerp(a_, b_, u1)], .9, .7)
+    I_.stroke(I, A, [(bx1 + 5, by0 - 5), (sx0, sy0)], .8, .55)
+    I_.stroke(I, A, [(bx1 + 5, by1 + 5), (sx0, sy1)], .8, .55)
+    from card import font
+    im = Image.new('L', (W, H), 0); ImageDraw.Draw(im).text((bx0 + 8, by0 + 6), 'FIG. 2.', font=font('mono', 11), fill=255, anchor='lt')
+    tm = np.asarray(im, np.float32) / 255; I[:] = np.maximum(I, tm); A[:] = np.maximum(A, tm)
+    return I, A
+
+
+def detail(P, fr, t, yb, blist, ip, pp):
+    """the detail at t: the screw and the die (its wheels showing the next serial), the bulbs on the bed, the moth
+    (its wings opening and closing), the collection plate. Everything is drawn at the detail's scale."""
+    k = S.INSET_K; bx0, by0, bx1, by1 = S.INSET
+    dI, dA = detail_back()
+    Q = np.ones((H, W), np.float32); Q = Q * (1 - dA) + (1 - dI) * dA
+    serial = '%05d' % min(99999, fr['blows'] + (1 if fr['broadcast'] == 'STAMPING' else 0))
+    d = I_.die(int(S.DIE_W * k), int(S.DIE_H * k), serial)
+    dx, dy = to_in(S.PRESS_X, yb)
+    sx_, _ = to_in(S.PRESS_X - 1, 0)
+    Q[:] = np.minimum(Q, 1 - E.polyline([(sx_, by0 - 2), (sx_, dy - d.h + 4)], 3 * k))
+    F.paste(Q, d, dx, dy)
+    for x, y, n in blist:
+        c = I_.bulb(int(round(S.BULB_H * k)), n)
+        F.paste(Q, c, *to_in(x, y))
+    if pp is not None:
+        piv = to_in(S.PRESS_X + 44, S.BED_Y + 2); q = to_in(*pp)
+        Q[:] = np.minimum(Q, 1 - E.polyline([piv, q], 1.6 * k))
+        Q[:] = np.minimum(Q, 1 - E.polyline([(q[0] - 7 * k, q[1] + 2 * k), (q[0] + 7 * k, q[1] + 2 * k)], 2.4 * k))
+    if ip is not None:
+        flap = .62 + .38 * abs(math.cos(2 * math.pi * .9 * t))
+        mc = F.squash(I_.moth(int(S.MOTH_W * k)), flap, 1)
+        a = F.paste(Q, mc, *to_in(*ip)); Q[a > .2] = np.maximum(Q[a > .2], .5 + .5 * Q[a > .2])
+    box = (slice(by0 - 6, by1 + 7), slice(bx0 - 6, bx1 + 7))
+    inner = np.zeros((H, W), bool); inner[by0:by1 + 1, bx0:bx1 + 1] = True
+    P[inner] = Q[inner]
+    ring = (dA > .05) & ~inner
+    P[ring] = np.minimum(P[ring], Q[ring])
 
 
 def frame(f):

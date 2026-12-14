@@ -134,16 +134,22 @@ def moth(w=26):
 
 
 @functools.lru_cache(None)
-def bulb(h=23, number=None):
-    """a stamped idea: the pump section (a bulb) with its number printed on it"""
+def bulb(h=S.BULB_H, number=None):
+    """a stamped idea: the pump section of Appletons' fire engine (it reads as a lamp bulb), widened 1.45x so a
+    serial fits on its globe; blank until the die strikes it, then with its number printed large on the globe
+    (round 2, repair 1: the digits stand at least 10 px tall at the scene's scale)"""
     c = F.cut('pump_bulb', (20, 10, 560, 1150), height=h, mode='fill', thr=.85, close=5, lo=1, hi=99, gamma=1.1)
-    c.anchor = (c.w / 2, c.h - 1)
+    c = F.squash(c, 1.45, 1.0)
+    c = F.Cut(c.ink * .8, c.alpha); c.anchor = (c.w / 2, c.h - 1)
     if number is not None:
         s = 4; im = Image.new('L', (c.w * s, c.h * s), 0); d = ImageDraw.Draw(im)
         from card import font
-        d.text((c.w * s / 2, c.h * s * .38), str(number), font=font('serif_b', int(c.h * s * .42)), fill=255, anchor='mm')
+        txt = str(number); fs = int(c.h * s * (.52 if len(txt) < 2 else .44))
+        d.text((c.w * s / 2, c.h * s * .33), txt, font=font('serif_b', fs), fill=255, anchor='mm')
         m = np.asarray(im.resize((c.w, c.h), Image.LANCZOS), np.float32) / 255
-        c = F.Cut(np.maximum(c.ink, m * c.alpha), c.alpha, c.anchor)
+        glass = np.zeros_like(c.alpha); glass[:int(c.h * .62)] = 1
+        ink = np.where(glass > 0, c.ink * .35, c.ink)                  # the globe pale, the number black on it
+        c = F.Cut(np.maximum(ink, m * c.alpha), c.alpha, c.anchor)
     return c
 
 
@@ -166,12 +172,37 @@ def number13(h=52, flip=False):
     hs = head[:y1 - hy, :x1 - hx]
     ink[hy:y1, hx:x1] = np.maximum(ink[hy:y1, hx:x1] * (1 - hs), hs)
     al[hy:y1, hx:x1] = np.maximum(al[hy:y1, hx:x1], hs); rust[hy:y1, hx:x1] = hs
+    # round 2 (repair 6): he is still the eel. The swallowed hook at his mouth, its line snapped (three frayed strands),
+    # and an eel's tail out from under the hem of the robe, behind him. Drawn at 4x on a widened canvas.
+    pad = int(round(h * .32)); s4 = 4
+    Wc, Hc = (w + 2 * pad) * s4, h * s4
+    im2 = Image.new('L', (Wc, Hc), 0); d = ImageDraw.Draw(im2)
+    lw = max(1, int(round(h * s4 / 95)))
+    mx, my = (pad + hx + hw * .93) * s4, (hy + hh * .70) * s4                  # the mouth of shade 13 (facing right)
+    u = h * s4 / 100.0
+    d.line([(mx - 2 * u, my), (mx + 4 * u, my + .4 * u)], 255, lw)            # the shank, out of the mouth
+    d.arc([mx + 2 * u, my - 1 * u, mx + 7 * u, my + 4 * u], 300, 160, 255, lw)  # the bend
+    d.polygon([(mx + 2.2 * u, my + 1.6 * u), (mx + 1.2 * u, my + .2 * u), (mx + 3.2 * u, my + 1.0 * u)], 255)   # the barb
+    lx, ly = mx + 4 * u, my - 1.5 * u
+    d.line([(mx + 3.6 * u, my + .2 * u), (lx, ly), (lx + 5 * u, ly - 7 * u)], 255, max(1, lw * 2 // 3))   # the line
+    for k in range(3):                                                         # where it snapped
+        d.line([(lx + 5 * u, ly - 7 * u), (lx + (6 + 1.2 * k) * u, ly - (9.5 - 1.6 * k) * u)], 255, max(1, lw // 2))
+    # the tail: from the back of the hem, along the ground, tapering, with a fin
+    bx, by = (pad + w * .18) * s4, (h * .985) * s4
+    pts = [(bx - (k / 24) * pad * 1.0 * s4, by - math.sin(k / 24 * math.pi * 1.3) * h * .06 * s4) for k in range(25)]
+    for k in range(24):
+        wk = max(1, int(h * s4 * .045 * (1 - k / 24) + 1)); d.line([pts[k], pts[k + 1]], 255, wk)
+    d.polygon([pts[14], (pts[19][0], pts[19][1] - h * .05 * s4), pts[22]], 255)
+    ex = np.asarray(im2.resize((w + 2 * pad, h), Image.LANCZOS), np.float32) / 255
+    ink2 = np.zeros((h, w + 2 * pad), np.float32); al2 = np.zeros_like(ink2); r2 = np.zeros_like(ink2)
+    ink2[:, pad:pad + w] = ink; al2[:, pad:pad + w] = al; r2[:, pad:pad + w] = rust
+    ink = np.maximum(ink2, ex * .92); al = np.maximum(al2, ex); rust = r2; w = w + 2 * pad
     c = F.Cut(ink, al)
     ys, xs = np.nonzero(al > .5)
     c.anchor = (float(xs.mean()), float(ys.max()))
-    c.hand = (w * .80, h * .30)                     # where his hands are folded (the idea is held there)
+    c.hand = (pad + (w - 2 * pad) * .80, h * .30)   # where his hands are folded (the idea is held there)
     if flip:
-        c = c.flip(); rust = rust[:, ::-1].copy(); c.hand = (w - w * .80, h * .30)
+        hx_ = c.hand[0]; c = c.flip(); rust = rust[:, ::-1].copy(); c.hand = (w - hx_, h * .30)
     return c, rust
 
 
@@ -260,7 +291,8 @@ def die(w=S.DIE_W, h=S.DIE_H, number='No.'):
     lm = _arr(lab) > .5; ink[lm] = .12
     from card import font
     dt = ImageDraw.Draw(lab)
-    t = Image.new('L', im.size, 0); ImageDraw.Draw(t).text((w * s / 2, h * s * .67), '8 0 1 3 7', font=font('mono', int(h * s * .36)), fill=255, anchor='mm')
+    digits = ' '.join(number) if (number and number.isdigit()) else '8 0 1 3 7'
+    t = Image.new('L', im.size, 0); ImageDraw.Draw(t).text((w * s / 2, h * s * .67), digits, font=font('mono', int(h * s * .36)), fill=255, anchor='mm')
     ink[_arr(t) > .5] = 1.0
     ink = np.maximum(ink, (m - ndimage.binary_erosion(m > .5, iterations=s)))
     c = F.Cut(ink, m).scaled(1 / s); c.anchor = (c.w / 2, c.h - 1); return c
