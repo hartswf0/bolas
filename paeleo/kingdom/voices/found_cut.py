@@ -223,7 +223,7 @@ def main():
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((M * 32767).astype('<i2').tobytes())
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', ta, '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', MASTER], check=True)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tv, '-i', MASTER, '-map', '0:v', '-map', '1:a', '-c', 'copy',
-                    '-shortest', '-movflags', '+faststart', OUT], check=True)     # the film carries the master itself
+                    '-movflags', '+faststart', OUT], check=True)     # the film carries the master itself
     os.remove(tv); os.replace(ta, '/tmp/claude-0/s/829919379808/scratchpad/found-cut-master.wav')
     json.dump(dict(fps=FPS, frames=frame_at, duration=round(frame_at / FPS, 3), dropped=DROP, patches=patches),
               open(os.path.join(H, 'found-cut.json'), 'w'), indent=1)
