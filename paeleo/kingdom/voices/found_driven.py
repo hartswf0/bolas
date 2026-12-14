@@ -145,7 +145,7 @@ def frame(part, who, shot, t, i, R, cum, va, vs):
     u = SH.ease((t - va + .4) / 1.2) * (1 - SH.ease((t - va - vs - .3) / 1.4))
     hit = float(smooth(R['low_hit'], 2)[i])
     z = 1.05 + .40 * u + .06 * hit
-    tgt = {'V': (650, 60), 'E': (560, 360)}.get(who, (POLE_X - 160, 110))   # the fixed point of the push-in
+    tgt = {'V': (650, 60), 'E': (450, 300)}.get(who, (POLE_X - 160, 110))   # the fixed point of the push-in
     rng = np.random.default_rng(i)
     sh = 7 * low * low + 10 * hit
     c = (480 + (tgt[0] - 480) * u + sh * rng.uniform(-1, 1), 270 + (tgt[1] - 270) * u + sh * rng.uniform(-1, 1))
