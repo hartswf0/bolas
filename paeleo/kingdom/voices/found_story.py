@@ -10,7 +10,7 @@ picture reads the timing; nothing is hand-synced). The archive's voice keeps its
 rooms are laid on top, as for any voice in the Kingdom.
 
 It runs on a copy of the part (WORK), never on the part itself, and writes:
-  voices/found-story/part-N.mp4         the film
+  voices/found-story/part-N.mp4         the film, and a closing card naming who speaks in this version
   voices/found-story/part-N.json        every sentence: who says it in the film (archive film, year, clip, words,
                                          carry; or the Southern respelling and its IPA)
 Usage: python3 found_story.py 2 [MIN] [LEVEL]"""
@@ -63,8 +63,34 @@ def main():
     subprocess.run([sys.executable, __file__, str(PART), str(MIN), LEVEL, '--sound'], check=True)
     r = subprocess.run([sys.executable, 'render.py', '--no-sound'], cwd=os.path.join(WORK, 'build'))
     print('render exit', r.returncode, flush=True)
-    film = os.path.join(WORK, 'film.mp4')
-    if os.path.exists(film): shutil.copy(film, os.path.join(OUTD, f'part-{PART}.mp4'))
+    if os.path.exists(os.path.join(WORK, 'film.mp4')): finish()
+
+
+def finish():
+    """the part's film, then an 8 s card naming who speaks in this version (the part's own credits still name only
+    Kokoro): -> voices/found-story/part-N.mp4"""
+    import numpy as np
+    sys.path.insert(0, H)
+    import found_cut as FC
+    from audition import W, HH, FPS, SERIF, MONO
+    d = json.load(open(os.path.join(OUTD, f'part-{PART}.json')))
+    films = sorted({(r['title'].replace(', A', ''), r['year']) for r in d['record'] if r['voice'] == 'archive'}, key=lambda x: (x[1], x[0]))
+    yrs = [y for _, y in films]
+    fr = FC.card([('VOICES IN THIS VERSION', MONO, 16, (138, 74, 42), 60),
+                  (f"{d['archive']} of the {d['sentences']} sentences are said by voices from the archive, in these films:", SERIF, 19, (80, 70, 58), 74),
+                  (' · '.join(f'{t}, {y}' for t, y in films), SERIF, 15, (80, 70, 58), 104),
+                  (f"The other {d['sentences'] - d['archive']} are the series' Kokoro voices (Apache-2.0), respelled toward Georgia speech in their phonemes (southern.py). "
+                   "The captions keep the series' lines: the story. The archive says it in its own words.", SERIF, 15, (80, 70, 58), 104),
+                  (f"Films of {min(yrs)}-{max(yrs)}: outside the series' sources rule (before 1931); a tryout, not for release.", MONO, 12, (122, 110, 94), 120)], 8.0)
+    card = os.path.join(WORK, 'build', 'tmp', 'voices-card.mp4')
+    p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', str(FPS), '-i', '-',
+                          '-f', 'lavfi', '-t', '8', '-i', 'anullsrc=r=48000:cl=stereo', '-c:v', 'libx264', '-crf', '24', '-pix_fmt', 'yuv420p',
+                          '-c:a', 'aac', '-b:a', '160k', '-shortest', card], stdin=subprocess.PIPE)
+    for f in fr: p.stdin.write(f)
+    p.stdin.close(); p.wait()
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(WORK, 'film.mp4'), '-i', card, '-filter_complex',
+                    '[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]', '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '24', '-preset', 'medium',
+                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', os.path.join(OUTD, f'part-{PART}.mp4')], check=True)
 
 
 def sound():
@@ -127,4 +153,4 @@ def sound():
 
 
 if __name__ == '__main__':
-    sound() if '--sound' in sys.argv else main()
+    sound() if '--sound' in sys.argv else finish() if '--finish' in sys.argv else main()

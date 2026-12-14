@@ -110,9 +110,22 @@ Then the director turned the work in three directions (14 Dec 2026):
 
   The part's `build_sound.py` then times every shot from these voices and takes every line's loudness envelope from them, so the bills, jaws, nods, turns and cuts follow the archive's voices.
 - **Isolation:** it runs on a copy beside the part (`part-N/ernst-found-story/`, git-ignored), never on the part itself.
-- **Part II (The Line), first run:** MIN 0.45, Georgia level; 15 of 58 sentences from the archive.
-- **Rebuild:** `python3 found_story.py 2 0.45 georgia` → `found-story/part-2.mp4` and `found-story/part-2.json` (every sentence: who says it, from which film and clip span, or the IPA it was given).
-- **Results:** see the page and the section added below once the film is checked.
+- **Part II (The Line):** MIN 0.45, Georgia level.
+- **Voices (measured):** 14 of 58 sentences from the archive, from 12 films of 1940–1955; the other 44 are the Georgia-respelled series voices.
+- **Transcript filter:** two answers were broken in the archive's transcript, one apparently cut off ("…they've got to") and one with a word lost ("Here, -eyed sentries…"). The filter now drops sentences without final punctuation, and words that begin with a hyphen. On a closer look the first one was complete, and it stays in.
+- **Picture (structurally verified):** Part II's whole story, every shot and the held scene, retimed by the new voices and re-acted from their loudness envelopes.
+- **Length and sound (measured):** 260.6 s instead of 220.5 s, because the found voices take longer. 6255 frames, all present; −16.9 LUFS, −1.8 dBTP. Part II's own checks pass (listeners, reactions, patina, size).
+- **Words (measured):**
+  - Part II's own speech gate fails, as it must: it scores the *script's* words (0.724 against 0.9), and the archive says its own.
+  - Measured on each archive sentence's own span, Whisper recovers 0.92 of the archive's words. Two short sentences had read as 0 inside their whole line's window, and were heard whole on their own spans.
+  - "Yes, I see." is heard as "Yes, I s-": the cut may be tight.
+- **Gate failures (measured):** the series casting gate fails, because the archive's voices do not keep the Vulture lower and slower than the Eelman. Repair R5 fails, because "line" is heard as "land" and "on" as "in".
+- **Credits:** the part's credits still name only Kokoro, so an 8 s card at the end names who speaks in this version.
+- **Rebuild:** `python3 found_story.py 2 0.45 georgia` → `found-story/part-2.mp4` (4:28) and `found-story/part-2.json`. The json gives every sentence: who says it, from which film and clip span, or the IPA it was given.
+- **Next (proposed):**
+  1. **Words to world.** Where the archive's words say something the series' line does not, a new SCION 03 pass puts it in the world. "A lot has to be torn down, but right now a lot has to be fixed too" is one example. The pass would cut a public-domain engraving for the found sentence's image from the books on archive.org (the series' own `forage.py` method) and act it into the shot.
+  2. **A Georgia found voice.** Tanner and Puckett's 1924 "Arkansaw Traveler", once verified.
+  3. **More of the archive.** Lower MIN, with a listening pass for each answer below 0.45.
 
 ## Reproducibility index
 

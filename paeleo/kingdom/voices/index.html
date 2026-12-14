@@ -21,7 +21,15 @@ audio{width:100%;margin:8px 0}details{margin:6px 0;font-size:15px}summary{cursor
 <h1>Voice tryouts</h1>
 
 <p class="note"><b>Lab notebook:</b> <a href="EXPERIMENTS.md">EXPERIMENTS.md</a>: every experiment in order: what it is made from, the command that rebuilds it, what was measured, the prompts that shaped it, and a reproducibility index. Research: <a href="SOUTHERN-VOICES.md">Southern voices (sources and rights)</a> · <a href="ASHTON-VOICE.md">Clark Ashton's own voice (what exists; permission only)</a>.</p>
-<!--FOUND-STORY-->
+<h2 id="found-story">The Found Story · Part II, The Line (4:28)</h2>
+<p><video controls preload="metadata" src="found-story/part-2.mp4" style="width:100%"></video><br><span class="note">Part II told again through its own pipeline, with its story, staging, cameras, cues, music and held scene unchanged. Only the voices changed:
+<ul>
+<li><b>Archive voices:</b> 14 of its 58 sentences are said by voices from 12 archive films (1940–1955), wherever a found sentence carries the meaning (carry ≥ 0.45, each used once).</li>
+<li><b>Series voices:</b> the other 44 are the series' voices respelled toward Georgia speech.</li>
+<li><b>Timing and acting:</b> the part's timing and its characters' acting (bills, jaws, nods, turns, cuts) are rebuilt from these voices.</li>
+<li><b>Captions:</b> they keep the series' lines, which tell the story; the archive says it in its own words.</li>
+</ul>
+Measured: 6255 + 192 frames; −16.9 LUFS, −1.7 dBTP. Whisper hears 0.92 of the archive's words on each sentence's own span. Part II's own speech gate fails, as it must, because the words differ: 0.72 of the script's words. Who says what: <a href="found-story/part-2.json">part-2.json</a>; method: <a href="found_story.py">found_story.py</a>.</span></p>
 <h2 id="southern">Southern: the series' voices respelled toward Georgia speech</h2>
 <p class="note">Kokoro speaks IPA, so the respelling is in the phonemes, not the spelling. The rules: "I" without its glide ("line" → "lahn"), fronted MOUTH, lowered FACE, fronted GOAT, pin-pen, -in for -ing, a drawl on stressed short a, tempo × 0.88; the old level also drops r. Round 2 dropped the breaking of short e and i ("fell" was heard "fail"). Recall per line: <a href="southern/southern.json">southern.json</a>; method: <a href="southern.py">southern.py</a>. These are the series' characters made Southern, not an imitation of anyone.</p>
 <table class="cast">
