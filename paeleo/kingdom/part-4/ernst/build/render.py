@@ -24,7 +24,7 @@ sys.path[:0] = [os.path.join(HERE, 'lib'), os.path.join(HERE, 'series'), TOOLS, 
 TMP = os.path.join(HERE, 'tmp'); os.makedirs(TMP, exist_ok=True)
 FPS = 24
 CRF = 25
-WORKERS = 4                    # the run lead's limit while Part V renders on the same machine
+WORKERS = 2                    # the run lead's limit: the machine's 4 cores are shared; run under nice -n 5
 lab_shape = (540, 960)
 
 # the held scene's caption: the Kingdom IV ekphrasis (part-4/EKPHRASIS.txt), sentence by sentence, at its events
@@ -50,7 +50,9 @@ END_PAGES = [
      ('body', "after Clark Ashton's Mechanical Riverfront Kingdom, Druid Hill, DeKalb County, Georgia."),
      ('body', 'The sculptures, their names and their mythology are his. This film is a proposal for an adaptation:'),
      ('body', 'it is not his work, it does not show his sculptures, and it is not endorsed by him.'),
-     ('small', 'His account of the Superstructure, the Sewer Brick Road and the Super Hoser is paraphrased here, briefly.'), ('body', ''),
+     ('small', 'After his account, paraphrased briefly: the Superstructure, the Super Dogmatizer and its press, the Idea Transmission'),
+     ('small', 'Terminus, the Sewer Brick Road, the Super Hoser, the recruits who take over the hose, and the stock-advice example.'),
+     ('small', "This film's proposal, not his: the serial-number law, and Number 13 bringing an idea from his porch."), ('body', ''),
      ('head', 'Voices (Kokoro-82M, Apache-2.0)'),
      ('small', 'The Meteorite Vulture: am_liam  ·  The Eelman: am_puck  ·  The Super Dogmatizer: am_michael'),
      ('small', 'The inspectors: am_adam, bm_daniel  ·  Number 13: bm_fable'), ('body', ''),
@@ -66,8 +68,8 @@ END_PAGES = [
      ('small', 'John Henry  ·  Georgia Railroad  ·  Gid Tanner and Riley Puckett, Columbia, 1924'),
      ('small', 'Library of Congress National Jukebox, via the Internet Archive; public domain'),
      ('body', ''), ('head', 'Archive film'),
-     ('small', 'Welding the Big Ring · Steam Hammer'),
-     ('small', 'G. W. Bitzer for American Mutoscope & Biograph, Westinghouse Works, Pittsburgh, 1904'),
+     ('small', 'Open Hearth Furnace / Scrapping a Ship · Ford Motor Company, 1926 · Ford Film Collection, National Archives'),
+     ('small', 'Welding the Big Ring · Steam Hammer · G. W. Bitzer for American Mutoscope & Biograph, Westinghouse Works, Pittsburgh, 1904'),
      ('body', ''), ('head', 'Drawing, sound, synthesis'),
      ('small', 'SCION 03 · Max Ernst · one paper, one ink (and the alarm\'s red) · Python, NumPy, SciPy, Pillow, ffmpeg'),
      ('small', 'Sources, licences and every transformation: sources.json')],
@@ -75,8 +77,9 @@ END_PAGES = [
 
 
 # the interlude's archive film: (clip in sources/film, start in the interlude s, length s or None = to the end, label, offset in clip s)
-INTERLUDE_CLIPS = [('big_ring_sledge', 0.0, 5.6, 'Westinghouse Works, Pittsburgh · 1904', 1.6),
-                   ('steam_hammer', 5.6, None, 'Westinghouse Works, Pittsburgh · 1904', 1.7)]
+INTERLUDE_CLIPS = [('open_hearth', 0.0, 4.4, 'Ford, Dearborn, Michigan · 1926', 0.6),
+                   ('big_ring_sledge', 4.4, 3.6, 'Westinghouse Works, Pittsburgh · 1904', 1.6),
+                   ('steam_hammer', 8.0, None, 'Westinghouse Works, Pittsburgh · 1904', 1.7)]
 
 
 def timing():

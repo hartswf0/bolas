@@ -46,12 +46,7 @@ def _edge(M, s):
     return np.clip(M - ndimage.binary_erosion(M > .5, iterations=max(1, int(s))).astype(np.float32), 0, 1)
 
 
-# ------------------------------------------------------------------ the drawn path (score) in frame pixels
-def path_px():
-    import stage2 as S2
-    return [(x * W, y * H) for x, y in S2.PATH]
-
-
+# ------------------------------------------------------------------ the line (line2.py): drawing, kerf and piece
 def catmull(pts, n=24):
     P = np.asarray(pts, np.float64); P = np.vstack([P[0] * 2 - P[1], P, P[-1] * 2 - P[-2]]); out = []
     for i in range(1, len(P) - 2):
@@ -78,95 +73,149 @@ def conger_strip():
     return out
 
 
-def _body_thick(u):
-    """the body's depth below its back along the line (fraction of the head height): full at the nape, tapering"""
-    return .58 * (1 - u) ** .9 + .07
+def _thick(u):
+    """the body's depth below its back (fraction of the head's height): deep behind the head, tapering to the tail"""
+    return np.interp(u, [0, .10, .30, .60, .88, 1], [.95, .82, .64, .46, .26, .12])
+
+
+@functools.lru_cache(None)
+def _shade_head(hh):
+    """Lavater's shade 2 facing left, hh px high: its mask, and its front profile (leftmost ink per row)"""
+    hm = K.shade_mask(2)[:, ::-1]
+    hw = hm.shape[1] * hh / hm.shape[0]
+    head = np.clip(_resize(hm, hw, hh), 0, 1)
+    return head
+
+
+@functools.lru_cache(None)
+def outline(scale=1.0, wave=0.0, phase=0, ss=4):
+    """the Eelman's whole outline at scale (supersampled by ss), in canvas pixels. Returns dict with the closed
+    outline (top from w0 to w8, then back along the barbs, belly, chin and profile), the parts and the canvas.
+    The top is line2's curve: the line the hand draws first and the torch cuts."""
+    import line2 as L2
+    g = L2.geometry(); kk = g['keys']; w = kk['w']
+    s = ss * scale
+    pad = 70.0
+    allp = np.vstack([g['top'], g['barbs']])
+    x0, y0 = allp[:, 0].min() - pad, allp[:, 1].min() - pad
+    Wc = int((allp[:, 0].max() - x0 + pad) * s); Hc = int((allp[:, 1].max() - y0 + pad + L2.HEAD_H) * s)
+    T = lambda p: (np.asarray(p, float) - [x0, y0]) * s
+    top = T(g['top'])
+    segs = g['segs']; n0, n1 = len(segs[0]), len(segs[1])
+    i_w2 = n0 - 1 + n1 - 1                                  # index of w2 in top
+    i_notch = len(top) - len(L2._line(kk['notch'], w[8]))   # where the upper barb begins
+    hh = L2.HEAD_H * s
+    # the body's back: from w2 (behind the head) to the notch; a travelling wave bends it after freeing
+    body = top[i_w2:i_notch + 1].copy()
+    Lb = L2.arclen(body); ub = Lb / Lb[-1]
+    if wave:
+        d = np.gradient(body, axis=0); nrm = np.stack([-d[:, 1], d[:, 0]], 1) / (np.hypot(d[:, 0], d[:, 1])[:, None] + 1e-9)
+        off = (wave * s * np.sin(2 * math.pi * (ub * 1.3 - phase / 8)) * np.clip((ub - .08) / .2, 0, 1) * ub)[:, None]
+        body = body + nrm * off
+        top = np.vstack([top[:i_w2], body, top[i_notch + 1:] + (body[-1] - top[i_notch])])
+    shift_tail = body[-1] - T(kk['notch'])
+    belly = body + np.stack([np.zeros_like(ub), _thick(ub) * hh], 1)
+    # the head: shade 2, its crown under the brim, its nose just ahead of the brim's front tip
+    head = _shade_head(round(hh, 2)); h_, w_ = head.shape
+    brim_y = lambda x: g['brim'](x / s + x0) * 1.0
+    hx0 = T(w[0])[0] - 4 * s
+    hy0 = (g['brim'](w[0][0] + 30) - y0) * s + 2.0 * s
+    rows = np.arange(h_)
+    prof = []
+    for r in rows:
+        xs = np.nonzero(head[r] > .5)[0]
+        if len(xs): prof.append((hx0 + xs.min(), hy0 + r))
+    prof = np.asarray(prof, float)
+    chin_y = hy0 + h_ - 1
+    bx_end = hx0 + w_ * .82                                  # the back of the chin line, where the throat meets the belly
+    # the barbs at the tail's end (moved with the wave)
+    bb = T(g['barbs']) + shift_tail
+    lower = [bb[0], bb[1], bb[2], bb[3], bb[4], bb[5]]
+    # the belly, from the tail back to the throat, then the chin line, then up the profile, under the brim, to w0
+    keep = belly[:, 0] > bx_end
+    bel = belly[keep][::-1]
+    face = prof[::-1]                                        # chin -> crown
+    under = (T(w[0])[0], T(w[0])[1] + 2.6 * s)
+    face = face[face[:, 1] >= under[1]]
+    low = np.vstack([np.asarray(lower), bel, [[bx_end, chin_y]], [[face[0][0], chin_y]], face, [under]])
+    closed = np.vstack([top, low])
+    return dict(top=top, lower=low, closed=closed, body=body, belly=belly, ub=ub, head=head, hx0=hx0, hy0=hy0, hh=hh,
+                Wc=Wc, Hc=Hc, x0=x0, y0=y0, s=s, T=T, keys=kk, i_w2=i_w2, shift_tail=shift_tail)
+
+
+@functools.lru_cache(None)
+def outline_px():
+    """the whole drawn outline in the held scene's frame pixels (scale 1, at rest), and the index where its top line
+    (w0..w8, the cut) ends"""
+    o = outline(1.0, 0.0, 0, 4)
+    p = o['closed'] / o['s'] + [o['x0'], o['y0']]
+    return p, len(o['top']) - 1
+
+
+def _poly_mask(pts, Wc, Hc):
+    im = Image.new('L', (Wc, Hc), 0); ImageDraw.Draw(im).polygon([tuple(p) for p in pts], 255); return _arr(im)
 
 
 @functools.lru_cache(None)
 def eelman_line(scale=1.0, eye=True, wave=0.0, phase=0):
-    """the Eelman built on the score's drawn line, at `scale` times the scene's size. Returns a Cut whose anchor is the
-    centroid of the waypoints (the score's c0) and with extra attributes: .pts (the waypoints in the cut's pixels),
-    .eye (the eye's centre), .mouth (the lips). mouth 0..6 opens a wedge at the lips. wave (px at scale 1) bends the
-    body in a travelling S, phase 0..7 its eighth of a cycle (both quantised by the caller)."""
-    ss = 4 if scale <= 1.25 else 2                            # supersampling (less for the big close-ups)
-    s = ss * scale
-    P = np.asarray(path_px(), np.float64)
-    c0 = P.mean(0)
-    pad = 60.0
-    x0, y0 = P[:, 0].min() - pad, P[:, 1].min() - pad
-    Q = (P - [x0, y0]) * s                                    # waypoints on the supersampled canvas
-    Wc, Hc = int((P[:, 0].max() - x0 + pad) * s), int((P[:, 1].max() - y0 + pad + 30) * s)
-    ink = np.zeros((Hc, Wc), np.float32); al = np.zeros_like(ink)
-    head_h = 58 * s                                           # the head (Lavater's shade 2), from brim to chin
-    # --- the body: the Conger drawn along the line from the nape (waypoint 3) to the tail (waypoint 8)
-    back = catmull(Q[2:], 40)
-    if wave:
-        L = np.r_[0, np.cumsum(np.hypot(*np.diff(back, axis=0).T))]; u = L / L[-1]
-        d = np.gradient(back, axis=0); nrm = np.stack([-d[:, 1], d[:, 0]], 1) / (np.hypot(d[:, 0], d[:, 1])[:, None] + 1e-9)
-        back = back + nrm * (wave * s * np.sin(2 * math.pi * (u * 1.3 - phase / 8)) * u)[:, None]
-    seg = np.hypot(*np.diff(back, axis=0).T); L = np.r_[0, np.cumsum(seg)]; u = L / L[-1]
-    d = np.gradient(back, axis=0); t = d / (np.hypot(d[:, 0], d[:, 1])[:, None] + 1e-9)
-    nrm = np.tile([[0.0, 1.0]], (len(back), 1))               # the body hangs straight down from its back, as the
-    u3 = u[40]                                                # Conger lies in its plate; deep at the nape, tapering
-    thick = np.interp(u, [0, u3, .55, 1], [.80, .44, .24, .06]) * head_h
-    belly = back + nrm * thick[:, None]
-    poly = [tuple(p) for p in back] + [tuple(p) for p in belly[::-1]]
-    im = Image.new('L', (Wc, Hc), 0); ImageDraw.Draw(im).polygon(poly, 255); M = _arr(im)
-    # texture: inverse map by splatting a dense (u, v) grid from the Conger strip
+    """the Eelman of Part II at `scale` times the scene's size: exactly the region inside the line the hand drew (its
+    top is the kerf). Lavater's shade 2 (sideburns) under a pointed hat on a brim, Yarrell's Conger hanging from the
+    back, three barbs at the tail, an eye cut through. A Cut anchored at the waypoints' centroid (the score's c0),
+    with .pts (waypoints), .eye, .mouth (the lips), .head_h, .eye_r. wave (px at scale 1) and phase 0..7 bend the
+    body in a travelling S."""
+    import line2 as L2
+    ss = 4 if scale <= 1.25 else 2
+    o = outline(round(scale, 3), round(wave, 1), int(phase), ss)
+    Wc, Hc, s, T, kk = o['Wc'], o['Hc'], o['s'], o['T'], o['keys']
+    M = _poly_mask(o['closed'], Wc, Hc)
+    ink = np.zeros((Hc, Wc), np.float32)
+    # --- the body: the Conger's engraving laid along the back, from behind the head to the tail
+    body, ub, hh = o['body'], o['ub'], o['hh']
+    L = L2.arclen(body); thick = _thick(ub) * hh
     tex = conger_strip(); tr, tc = tex.shape
-    nu = int(L[-1] / 1.0) + 2; nv = int(thick.max() / 1.0) + 2
+    nu = int(L[-1]) + 2; nv = int(thick.max()) + 2
     uu = np.linspace(0, 1, nu); vv = np.linspace(0, 1, nv)
-    bx = np.interp(uu, u, back[:, 0]); by = np.interp(uu, u, back[:, 1])
-    nx = np.interp(uu, u, nrm[:, 0]); ny = np.interp(uu, u, nrm[:, 1]); th = np.interp(uu, u, thick)
-    X = bx[:, None] + nx[:, None] * th[:, None] * vv[None, :]; Y = by[:, None] + ny[:, None] * th[:, None] * vv[None, :]
-    T = tex[np.clip((vv[None, :] * (tr - 1)).astype(int), 0, tr - 1), np.clip((uu[:, None] * (tc - 1)).astype(int), 0, tc - 1)]
+    bx = np.interp(uu, ub, body[:, 0]); by = np.interp(uu, ub, body[:, 1]); th = np.interp(uu, ub, thick)
+    X = bx[:, None] + 0 * vv[None, :]; Y = by[:, None] + th[:, None] * vv[None, :]
+    Tx = tex[np.clip((vv[None, :] * (tr - 1)).astype(int), 0, tr - 1), np.clip(((.04 + uu[:, None] * .96) * (tc - 1)).astype(int), 0, tc - 1)]
     acc = np.zeros_like(ink); cnt = np.zeros_like(ink)
     xi = np.clip(X.astype(int), 0, Wc - 1); yi = np.clip(Y.astype(int), 0, Hc - 1)
-    np.add.at(acc, (yi, xi), T); np.add.at(cnt, (yi, xi), 1)
-    filled = cnt > 0; body = np.where(filled, acc / np.maximum(cnt, 1), 0)
+    np.add.at(acc, (yi, xi), Tx); np.add.at(cnt, (yi, xi), 1)
+    filled = cnt > 0; bt = np.where(filled, acc / np.maximum(cnt, 1), 0)
     if (~filled & (M > .5)).any():
         idx = ndimage.distance_transform_edt(~filled, return_distances=False, return_indices=True)
-        body = body[idx[0], idx[1]]
-    body = np.clip(ndimage.median_filter(body, 3) * .92 + .05, 0, 1) * M
-    ink = np.maximum(ink, body); al = np.maximum(al, M)
-    ink = np.maximum(ink, _edge(M, s * .8))                    # the cut edge of the steel
-    # --- the head: shade 2 turned to face left, its crown under the hat, its nape on the line's third segment
-    hm = K.shade_mask(2)[:, ::-1]
-    hw = hm.shape[1] * head_h / hm.shape[0]
-    head = np.clip(_resize(hm, hw, head_h), 0, 1)
-    brim_y = max(Q[0, 1], Q[2, 1]) - 2 * s
-    hx0 = int(Q[2, 0] - hw + 3 * s); hy0 = int(brim_y - .06 * head_h)
-    h_, w_ = head.shape
-    sl = (slice(hy0, hy0 + h_), slice(hx0, hx0 + w_))
-    al[sl] = np.maximum(al[sl], head); ink[sl] = np.maximum(ink[sl], head)
-    # --- the hat: its point is the line's second corner, its brim the first and third
-    hat = Image.new('L', (Wc, Hc), 0); dh = ImageDraw.Draw(hat)
-    b0 = (Q[0, 0] - 8 * s, Q[0, 1] + 3 * s); b1 = (Q[2, 0] + 10 * s, Q[2, 1] + 5 * s)
-    dh.polygon([b0, tuple(Q[1]), b1], 255)
-    dh.line([(b0[0] - 6 * s, b0[1] + 1 * s), (b1[0] + 4 * s, b1[1] + 1 * s)], 255, int(3.2 * s))
-    Hm = _arr(hat)
-    hz = _hatch(Hm.shape, .38, 60, 3.0 * s)
-    ink = np.where(Hm > .5, np.maximum(hz, .22), ink); al = np.maximum(al, Hm)
-    ink = np.maximum(ink, _edge(Hm, s))
-    # --- the barbed tail: three barbs at the line's last corner
-    tl = Image.new('L', (Wc, Hc), 0); dt = ImageDraw.Draw(tl); tx, ty = back[-1]
-    dirn = t[-1]; ang = math.atan2(dirn[1], dirn[0])
-    for da, ln in ((-.75, 22), (0.0, 26), (.75, 22)):
-        a = ang + da; ex, ey = tx + ln * s * math.cos(a), ty + ln * s * math.sin(a)
-        px, py = -math.sin(a) * 3 * s, math.cos(a) * 3 * s
-        dt.polygon([(tx - px - 2 * s * math.cos(a), ty - py - 2 * s * math.sin(a)), (ex, ey), (tx + px, ty + py)], 255)
-    Tm = _arr(tl); ink = np.maximum(ink, Tm); al = np.maximum(al, Tm)
-    # the eye: a hole cut through the steel of the face
-    ex, ey = hx0 + .30 * w_, hy0 + .36 * h_
+        bt = bt[idx[0], idx[1]]
+    ink = np.clip(ndimage.median_filter(bt, 3) * .92 + .05, 0, 1)
+    # --- the head: shade 2, solid as a cut silhouette (as in the pilot)
+    head = o['head']; h_, w_ = head.shape; hx0, hy0 = int(round(o['hx0'])), int(round(o['hy0']))
+    Hm = np.zeros_like(M); Hm[hy0:hy0 + h_, hx0:hx0 + w_] = head[:max(0, min(h_, Hc - hy0)), :max(0, min(w_, Wc - hx0))]
+    ink = np.where(Hm > .5, 1.0, ink)
+    # --- the hat: everything above the brim's underside is hat: the cone hatched, the brim solid
     yy, xx = np.mgrid[0:Hc, 0:Wc].astype(np.float32)
+    w0, w2 = T(kk['w'][0]), T(kk['w'][2])
+    brim_top = w0[1] + (w2[1] - w0[1]) * (xx - w0[0]) / (w2[0] - w0[0])
+    cone = _poly_mask([T(kk['F']), T(kk['T']), T(kk['B'])], Wc, Hc)
+    hz = _hatch(M.shape, .38, 60, 3.0 * s)
+    ink = np.where((cone > .5) & (yy < brim_top - .5 * s), np.maximum(hz, .22), ink)
+    brim = (yy >= brim_top - 1.2 * s) & (yy <= brim_top + 2.6 * s) & (xx >= w0[0] - s) & (xx <= w2[0] + s)
+    ink = np.where(brim, 1.0, ink)
+    ink = np.maximum(ink, _edge(cone * (yy < brim_top), s * .8))
+    # --- the barbs: solid steel
+    bb = T(L2.geometry()['barbs']) + o['shift_tail']
+    for tri in ([T(kk['notch']) + o['shift_tail'], bb[0], bb[1]], [bb[1], bb[2], bb[3]], [bb[3], bb[4], bb[5]]):
+        ink = np.where(_poly_mask(tri, Wc, Hc) > .5, 1.0, ink)
+    ink = np.maximum(ink, _edge(M, s * .8)) * (M > 0)        # the cut edge of the steel
+    al = M.copy()
+    # the eye: a hole cut through the face (where the pilot's is); the mouth's place: the lips
+    ex, ey = hx0 + .30 * w_, hy0 + .38 * h_
     if eye: al[np.hypot(xx - ex, (yy - ey) * 1.15) < 3.4 * s] = 0
-    # the mouth: a wedge at the lips (the face's leftmost point in the lower third of the head)
-    ym = int(hy0 + .70 * h_); row = np.nonzero(al[ym, :int(hx0 + w_)] > .5)[0]; lip = float(row.min()) if len(row) else float(hx0)
-    c = F.Cut(ink, al, ((c0[0] - x0) * s, (c0[1] - y0) * s)).scaled(1 / ss)
-    c.pts = [((x - x0) * scale, (y - y0) * scale) for x, y in P]
-    c.eye = (ex / ss, ey / ss); c.mouth = (lip / ss, ym / ss); c.head_h = head_h / ss
+    ym = int(hy0 + .72 * h_); row = np.nonzero(al[ym, :int(hx0 + w_)] > .5)[0]; lip = float(row.min()) if len(row) else float(hx0)
+    c0 = L2.C0
+    c = F.Cut(ink, al, ((c0[0] - o['x0']) * s, (c0[1] - o['y0']) * s)).scaled(1 / ss)
+    c.pts = [((x - o['x0']) * scale, (y - o['y0']) * scale) for x, y in L2.WAY]
+    c.eye = (ex / ss, ey / ss); c.mouth = (lip / ss, ym / ss); c.head_h = hh / ss
     c.eye_r = 3.4 * scale
+    c.head_box = (hx0 / ss, hy0 / ss, (hx0 + w_) / ss, (hy0 + h_) / ss)
     return c
 
 

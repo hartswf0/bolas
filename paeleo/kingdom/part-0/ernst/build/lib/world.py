@@ -17,6 +17,7 @@ PAPER = np.array([241, 233, 214], np.float32); INK = np.array([22, 17, 15], np.f
 RUST = np.array([120, 62, 34], np.float32)
 CLAY = np.array([150, 62, 38], np.float32)        # the Prologue's second ink: the red clay of the cut bank
 PATINA = np.array([96, 118, 98], np.float32)      # the star's grey-green (the Meteorite Vulture's metal, before it fell)
+PATINA_LIGHT = np.array([196, 222, 196], np.float32)   # the same, as light against the night sky
 
 
 def to_rgb(P, night=0.0, rust=None, tints=()):

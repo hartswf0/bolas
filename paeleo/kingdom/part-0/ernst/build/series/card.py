@@ -86,8 +86,12 @@ def card(numeral, name, date, sub, t, d, paper=(241, 233, 214)):
     txt = Image.new('L', (W, H), 0); dt = ImageDraw.Draw(txt)
     emb = Image.new('L', (W, H), 0); de = ImageDraw.Draw(emb)
     emblem(de, W / 2, my0 + 2, 66, col=255, w=3)
-    dt.text((W / 2, my0 + 118), numeral, font=font('serif_b', 54), fill=255, anchor='mm')
-    dt.text((W / 2, my0 + 186), name, font=font('serif_b', 46 if len(name) < 20 else 38), fill=255, anchor='mm')
+    nsz = 54
+    while nsz > 30 and font('serif_b', nsz).getlength(numeral) > (mx1 - mx0) - 120: nsz -= 2
+    dt.text((W / 2, my0 + 118), numeral, font=font('serif_b', nsz), fill=255, anchor='mm')
+    size = 46 if len(name) < 20 else 38
+    while size > 24 and font('serif_b', size).getlength(name) > (mx1 - mx0) - 50: size -= 2      # Prologue: the name fits the plate
+    dt.text((W / 2, my0 + 186), name, font=font('serif_b', size), fill=255, anchor='mm')
     dt.text((W / 2, my0 + 244), date, font=font('serif_b', 32), fill=255, anchor='mm')
     dt.line([(W / 2 - 90, my0 + 276), (W / 2 + 90, my0 + 276)], fill=255, width=3)
     dt.text((W / 2, my0 + 308), sub, font=font('serif', 19), fill=255, anchor='mm')

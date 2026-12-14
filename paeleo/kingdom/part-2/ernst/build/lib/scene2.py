@@ -15,13 +15,13 @@ import kit as K
 import kit2 as K2
 import world
 import stage2 as S
+import line2 as L2
 
 W, H, FPS = 960, 540, 24
 PLATE, DRAWN, KERF, HAND, FLAME, EEL, EYE, POLE, VULTURE = 1, 2, 3, 4, 5, 6, 7, 8, 9
-PTS = [S.px(p) for p in S.PATH]
 HORIZON = 300
 GROUND = int(S.POLE['base'])                     # the yard's ground line at the pole's foot
-DROP = 3.0                                       # the piece drops this far in its plate when it is free
+DROP = 1.0                                       # the piece drops this far in its plate when it is free
 NIGHT = .50
 YY, XX = E.YY, E.XX
 
@@ -32,11 +32,41 @@ def smooth(a, b, t): return S.smooth(a, b, t)
 def lerp(a, b, u): return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
 
 
-def pts_upto(u):
-    """the score's path up to index-fraction u, in pixels (the polyline the hand and the torch follow)"""
-    if u <= 0: return [PTS[0]]
-    k = min(int(u * (len(PTS) - 1)), len(PTS) - 2)
-    return PTS[:k + 1] + [S.px(S.along(u))]
+def stroke(pts, width, ss=4):
+    """an anti-aliased stroke along a polyline (frame pixels), rasterised at ss x and reduced: a full-frame mask"""
+    from PIL import Image as _I, ImageDraw as _D
+    p = np.asarray(pts, float)
+    out = np.zeros((H, W), np.float32)
+    if len(p) < 1: return out
+    m = width + 3
+    x0, y0 = int(max(0, p[:, 0].min() - m)), int(max(0, p[:, 1].min() - m))
+    x1, y1 = int(min(W, p[:, 0].max() + m + 1)), int(min(H, p[:, 1].max() + m + 1))
+    if x1 <= x0 or y1 <= y0: return out
+    im = _I.new('L', ((x1 - x0) * ss, (y1 - y0) * ss), 0); d = _D.Draw(im)
+    q = [((x - x0) * ss, (y - y0) * ss) for x, y in p]
+    r = width * ss / 2
+    if len(q) > 1: d.line(q, 255, int(round(width * ss)), joint='curve')
+    for x, y in (q[0], q[-1]): d.ellipse([x - r, y - r, x + r, y + r], 255)
+    a = np.asarray(im.resize((x1 - x0, y1 - y0), _I.BOX), np.float32) / 255
+    out[y0:y1, x0:x1] = a
+    return out
+
+
+@functools.lru_cache(None)
+def drawing():
+    """the soapstone's line: the Eelman's whole outline (kit2.outline_px), its arc length, and where its top (the cut
+    line, w0..w8) ends"""
+    p, k = K2.outline_px()
+    p = np.vstack([p, p[:1]])
+    return p, L2.arclen(p), k
+
+
+def drawn_upto(u):
+    p, L, _ = drawing(); return L2.upto(p, L, u * L[-1])
+
+
+def soap_tip(u):
+    p, L, _ = drawing(); return tuple(L2.point_at(p, L, u * L[-1])[0])
 
 
 # ------------------------------------------------------------------ the static ground
@@ -102,18 +132,22 @@ def plate_steel():
 @functools.lru_cache(None)
 def soap_tex():
     r = np.random.default_rng(5)
-    return np.clip(.75 + .35 * E.smooth_noise((H, W), 2, r, 1), .35, 1).astype(np.float32)
+    return np.clip(.9 + .18 * E.smooth_noise((H, W), 2, r, 1), .6, 1).astype(np.float32)
 
 
-@functools.lru_cache(None)
+SOAP_W = 5.0                                     # the soapstone line: broad and pale, so it reads at phone size
+KERF_W = 3.6
+
+
+@functools.lru_cache(maxsize=8)
 def drawn_mask(q):
-    """the soapstone line drawn up to index-fraction q/400"""
-    return E.polyline(pts_upto(q / 400), 2.6)
+    """the soapstone line drawn up to fraction q/600 of the whole outline"""
+    return stroke(drawn_upto(q / 600), SOAP_W)
 
 
-@functools.lru_cache(None)
-def kerf_mask(q):
-    return E.polyline(pts_upto(q / 400), 3.6)
+def kerf_mask(t):
+    """the kerf at time t: the top line cut so far (line2: the torch at each waypoint at the score's time)"""
+    return stroke(L2.kerf_pts(t), KERF_W)
 
 
 # ------------------------------------------------------------------ the piece (the Eelman of Part II)
@@ -140,6 +174,7 @@ def eel_state(t):
 
 
 # ------------------------------------------------------------------ the hand and its tools
+WAYPX = [tuple(p) for p in L2.WAY]
 OFF = (-160.0, -230.0)                                       # where the hand goes when it leaves (its tool's tip)
 
 
@@ -149,16 +184,16 @@ def ease(u): return u * u * (3 - 2 * u)
 def hand_state(t):
     """(tool, tip (x, y), flame on) or None. tool: 'soap' or 'torch'."""
     if t < 0.0 or t >= 16.5: return None
-    p0 = PTS[0]
+    p0 = WAYPX[0]
     eye = eye_at_rest()
     if t < 0.5: return 'soap', lerp(OFF, p0, ease(t / .5)), False
-    if t < 4.0: return 'soap', S.px(S.along((t - .5) / 3.5)), False
+    if t < 4.0: return 'soap', soap_tip((t - .5) / 3.5), False
     rest = S.px(S.STAGE['hand_rest'])
-    if t < 4.5: return 'soap', lerp(PTS[-1], rest, ease((t - 4.0) / .5)), False
+    if t < 4.5: return 'soap', lerp(p0, rest, ease((t - 4.0) / .5)), False
     if t < 5.0: return 'torch', lerp(rest, p0, ease((t - 4.5) / .5)), False
-    if t < 15.0: return 'torch', S.px(S.along(S.torch_u(t))), True
+    if t < 15.0: return 'torch', L2.torch_xy(t), True
     if t < 15.8:
-        u = ease((t - 15.0) / .8); x, y = lerp(PTS[-1], eye, u); return 'torch', (x, y - 40 * math.sin(math.pi * u)), False
+        u = ease((t - 15.0) / .8); x, y = lerp(WAYPX[-1], eye, u); return 'torch', (x, y - 40 * math.sin(math.pi * u)), False
     if t < 15.85: return 'torch', eye, False
     if t < 16.1: return 'torch', (eye[0] + 2, eye[1] - 6), True        # the flame's edge on the eye: it is seen opening
     u = (t - 16.1) / .35; u = u * u
@@ -264,14 +299,14 @@ def render(f):
     # the line: drawn, then cut
     hs = hand_state(t)
     if not free:
-        dq = int(round(400 * min(1, max(0, (t - S.DRAW[0]) / (S.DRAW[1] - S.DRAW[0])))))
+        dq = int(round(600 * min(1, max(0, (t - S.DRAW[0]) / (S.DRAW[1] - S.DRAW[0])))))
         if dq > 0:
             dm = drawn_mask(dq)
-            P = np.maximum(P, dm * soap_tex() * .95 + P * (1 - dm))
+            P = P * (1 - dm) + dm * soap_tex() * .97
+            light = np.maximum(light, dm * .28)                 # chalk catches the forge light
             lab[dm > .45] = DRAWN
         if t >= S.CUT[0]:
-            ku = 1.0 if t >= S.CUT[1] else S.torch_u(t)
-            km = kerf_mask(int(round(400 * ku)))
+            km = kerf_mask(min(t, S.CUT[1]))
             P = P * (1 - km) + .02 * km
             lab[km > .45] = KERF
             # the cut glows behind the torch, cooling
@@ -279,7 +314,7 @@ def render(f):
                 for back in np.linspace(0, .9, 10):
                     tb = t - back
                     if tb < S.CUT[0] or tb > S.CUT[1]: continue
-                    x, y = S.px(S.along(S.torch_u(tb)))
+                    x, y = L2.torch_xy(tb)
                     d = np.hypot(XX - x, YY - y)
                     light = np.maximum(light, km * np.exp(-(d / 5) ** 2) * (1 - back / .9) * .95)
     # the piece, free

@@ -331,9 +331,16 @@ def detail_back():
     I_.stroke(I, A, [(bx1 + 5, by0 - 5), (sx0, sy0)], .8, .55)
     I_.stroke(I, A, [(bx1 + 5, by1 + 5), (sx0, sy1)], .8, .55)
     from card import font
-    im = Image.new('L', (W, H), 0); ImageDraw.Draw(im).text((bx0 + 8, by0 + 6), 'FIG. 2.', font=font('mono', 11), fill=255, anchor='lt')
+    im = Image.new('L', (W, H), 0); ImageDraw.Draw(im).text((bx0 - 4, by1 + 10), 'FIG. 2.  THE DIE AND THE BED', font=font('mono', 10), fill=255, anchor='lt')
     tm = np.asarray(im, np.float32) / 255; I[:] = np.maximum(I, tm); A[:] = np.maximum(A, tm)
     return I, A
+
+
+def serial_at(fr):
+    """the number wheels on the die's face: the serial of the bulb under it; they turn on just after each blow, and
+    stand still while the press is halted"""
+    t = fr['t']; last = max([s_ for s_ in STAMPS if s_ <= t], default=-9)
+    return '%05d' % (fr['blows'] + (0 if (t - last < .35 or fr['broadcast'] != 'STAMPING') else 1))
 
 
 def detail(P, fr, t, yb, blist, ip, pp):
@@ -342,8 +349,7 @@ def detail(P, fr, t, yb, blist, ip, pp):
     k = S.INSET_K; bx0, by0, bx1, by1 = S.INSET
     dI, dA = detail_back()
     Q = np.ones((H, W), np.float32); Q = Q * (1 - dA) + (1 - dI) * dA
-    serial = '%05d' % min(99999, fr['blows'] + (1 if fr['broadcast'] == 'STAMPING' else 0))
-    d = I_.die(int(S.DIE_W * k), int(S.DIE_H * k), serial)
+    d = I_.die(int(S.DIE_W * k), int(S.DIE_H * k), serial_at(fr))
     dx, dy = to_in(S.PRESS_X, yb)
     sx_, _ = to_in(S.PRESS_X - 1, 0)
     Q[:] = np.minimum(Q, 1 - E.polyline([(sx_, by0 - 2), (sx_, dy - d.h + 4)], 3 * k))
@@ -358,7 +364,7 @@ def detail(P, fr, t, yb, blist, ip, pp):
     if ip is not None:
         flap = .62 + .38 * abs(math.cos(2 * math.pi * .9 * t))
         mc = F.squash(I_.moth(int(S.MOTH_W * k)), flap, 1)
-        a = F.paste(Q, mc, *to_in(*ip)); Q[a > .2] = np.maximum(Q[a > .2], .5 + .5 * Q[a > .2])
+        F.paste(Q, mc, *to_in(*ip))
     box = (slice(by0 - 6, by1 + 7), slice(bx0 - 6, bx1 + 7))
     inner = np.zeros((H, W), bool); inner[by0:by1 + 1, bx0:bx1 + 1] = True
     P[inner] = Q[inner]
@@ -395,7 +401,7 @@ def frame(f):
         m = (np.abs(XX - S.GATE_X) <= gap) & (YY >= g0) & (YY <= g1)
         P[m] = np.maximum(P[m], .78); lab[m] = GATE
     # the press: the screw, the die on it; the bulbs fed under it, struck, climbing the Terminus
-    yb = die_bottom(fr); d = I_.die()
+    yb = die_bottom(fr); d = I_.die(S.DIE_W, S.DIE_H, serial_at(fr))
     P[:] = np.minimum(P, 1 - E.polyline([(S.PRESS_X - 1, 128), (S.PRESS_X - 1, yb - d.h + 2)], 3))
     blist = bulbs(t)
     for x, y, n in blist:
@@ -425,9 +431,9 @@ def frame(f):
     if ip is not None:
         flap = 1 + .06 * math.sin(2 * math.pi * .7 * t)
         mc = F.squash(I_.moth(S.MOTH_W), flap, 1)
-        a = F.paste(P, mc, ip[0], ip[1]); P[a > .2] = np.maximum(P[a > .2], .55 + .45 * P[a > .2]); lab[a > .5] = IDEA
+        a = F.paste(P, mc, ip[0], ip[1]); P[a > .2] = np.maximum(P[a > .2], .15 + .85 * P[a > .2]); lab[a > .5] = IDEA
     # the detail, Fig. 2 (unlabelled: the meter reads the scene)
-    detail(P, fr, t, yb, blist, ip if (ip is not None and ip[1] < S.INSET_C[1] + 60 and abs(ip[0] - S.INSET_C[0]) < 70) else None, pp)
+    detail(P, fr, t, yb, blist, ip if (ip is not None and ip[1] < S.INSET_C[1] + 50 and abs(ip[0] - S.INSET_C[0]) < 44) else None, pp)
     # the alarm, turning
     tints = []
     bc, glow = beacon(bool(fr['alarm']), int(t * 8) % 8)

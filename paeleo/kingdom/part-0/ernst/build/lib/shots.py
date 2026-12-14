@@ -111,7 +111,7 @@ def put_patch(P, ink, al, cx, cy):
 
 # ------------------------------------------------------------------ NIGHT: the rise under the star
 RISE_C, RISE_BASE, RISE_TOP, RISE_W = 1120.0, 840.0, 668.0, 360.0     # 2x coordinates
-STAR_N = (380.0, 210.0, 92.0)
+STAR_N = (380.0, 230.0, 150.0)
 
 
 def rise_y(x): return RISE_BASE - (RISE_BASE - RISE_TOP) * np.exp(-((x - RISE_C) / RISE_W) ** 2)
@@ -127,7 +127,7 @@ def night_world():
     prof = rise_y(XX2[0])
     inside = YY2 >= prof[None, :]
     hill = inside & (YY2 < 900)
-    hat = E.hatch(np.full((H2, W2), .42, np.float32), 168, 5.0, xx=XX2, yy=YY2 + 6 * np.sin(XX2 / 90))
+    hat = E.hatch(np.full((H2, W2), .42, np.float32), 168, 9.0, xx=XX2, yy=YY2 + 6 * np.sin(XX2 / 90))
     P[hill] = np.minimum(1 - hat[hill] * .8, .9)
     crest = curve2(prof, 3.2)
     P = np.minimum(P, 1 - crest)
@@ -146,7 +146,7 @@ def night_world():
         tx = RISE_C - 300 + 75 * k
         rays = np.maximum(rays, poly2([(sx + 20, sy + 40), (tx, rise_y(tx) - 4)], 1.4) * .32)
     P = np.minimum(P, 1 - rays)
-    clay = (hill & (YY2 > prof[None, :] + 4)).astype(np.float32)
+    clay = (hill & (YY2 > prof[None, :] + 4) & (prof[None, :] < RISE_BASE - 3)).astype(np.float32)
     return P, ndimage.gaussian_filter(clay, 1.0)
 
 
@@ -155,8 +155,8 @@ def night_frame(rect, t):
     P = view(P2, rect); cl = view(clay, rect)
     sx, sy, sr = STAR_N; X, Y = to_screen(rect, sx / 2, sy / 2); z = W / (rect[2] - rect[0])
     ink, al = star_patch(int(sr / 2 * z), SN.star_tw(t))
-    a = put_patch(P, ink, al, X, Y)
-    return P, .42, None, [(np.clip(cl, 0, 1) * .62, Wd.CLAY), (a * .88, Wd.PATINA)]
+    a = put_patch(P, ink * .45, al, X, Y)                  # against the night the star is light, its edges inked
+    return P, .42, None, [(np.clip(cl, 0, 1) * .5, Wd.CLAY), (a * .9, Wd.PATINA_LIGHT)]
 
 
 NIGHT_CAMS = {'sky': rect_of(480, 270, 1.0), 'rise': rect_of(560, 400, 1.75)}
@@ -186,7 +186,7 @@ def table_world():
     # the sheet's shadow, then the sheet (the held scene's own first frame), pinned
     sh = np.zeros((H2, W2), np.float32); sh[int(y0) + 10:int(y1) + 12, int(x0) + 12:int(x1) + 14] = 1
     sh = ndimage.gaussian_filter(sh, 8); P = P * (1 - .55 * sh)
-    sp, star = blank_sheet()
+    sp, star = blank_sheet(); sp = sp.astype(np.float32); star = star.astype(np.float32)
     big = np.asarray(Image.fromarray(sp, 'F').resize((int(x1 - x0), int(y1 - y0)), Image.LANCZOS), np.float32)
     P[int(y0):int(y0) + big.shape[0], int(x0):int(x0) + big.shape[1]] = big
     st = np.zeros((H2, W2), np.float32)
@@ -234,7 +234,7 @@ def hill_y(x):
 
 
 STAKE_X = (232.0, 806.0)
-STAR_S = (150.0, 78.0, 44.0)
+STAR_S = (150.0, 86.0, 58.0)
 
 
 @functools.lru_cache(None)
@@ -246,8 +246,8 @@ def section_world():
     prof = hill_y(xs) * 2
     hill = (YY2 >= prof[None, :]) & (YY2 < CUT_TOP * 2)
     # the hill above the cut: the engraver's ruling, closer toward the top (shade)
-    hat = E.hatch(np.full((H2, W2), .35, np.float32), 90, 6.0, xx=XX2, yy=YY2)
-    P[hill] = 1 - hat[hill] * .5
+    hat = E.hatch(np.full((H2, W2), .22, np.float32), 90, 9.0, xx=XX2, yy=YY2)
+    P[hill] = 1 - hat[hill] * .35
     P[(YY2 >= CUT_TOP * 2) & (YY2 < ROAD_TOP_S * 2)] = 1.0
     P = np.minimum(P, 1 - curve2(prof, 3.4))
     # the contours that are left, as datum lines across the hill, numbered at the left
@@ -256,25 +256,27 @@ def section_world():
         y = ft_y(ft) * 2
         xin = np.nonzero(prof < y - 2)[0]
         if len(xin) < 2: continue
-        ink = np.maximum(ink, poly2([(xin[0], y), (xin[-1], y)], 2.0))
-        lab = SN.text_ink(str(ft), 13, italic=True, xy=(xin[0] / 2 - 18, y / 2), anchor='mm')
-        ink = np.maximum(ink, np.asarray(Image.fromarray(lab, 'F').resize((W2, H2), Image.BILINEAR)))
+        ink = np.maximum(ink, poly2([(xin[0], y), (xin[-1], y)], 2.4))
+        lab = SN.text_ink(str(ft), 12, italic=True, xy=(xin[0] / 2 + 26, y / 2 - 1), anchor='mm')
+        lb = np.asarray(Image.fromarray(lab, 'F').resize((W2, H2), Image.BILINEAR))
+        halo = ndimage.binary_dilation(lb > .1, iterations=5)
+        P = np.where(halo, 1.0, P); ink = np.where(halo, 0, ink); ink = np.maximum(ink, lb)
     P = np.minimum(P, 1 - ink)
     # the bank: Gray's section of the skin, cut in strips, the strips pasted edge to edge, mirrored in turn
-    bank_h = int((ROAD_TOP_S - CUT_TOP) * 2 + 120)       # the hairs stand 120 px (2x) above the cut as turf
-    sk = CU.skin(bank_h)
-    y0 = int(CUT_TOP * 2) - 120; x = 0; k = 0; seams = []
+    bank_h = int((ROAD_TOP_S - CUT_TOP) * 2)
+    turf, sk = CU.skin(bank_h); th = turf.shape[0]
+    y0 = int(CUT_TOP * 2); x = 0; k = 0; seams = []
     bank = np.zeros((H2, W2), np.float32)
     while x < W2:
-        tile = sk if k % 2 == 0 else sk[:, ::-1]
+        tt, tile = (turf, sk) if k % 2 == 0 else (turf[:, ::-1], sk[:, ::-1])
         w = min(tile.shape[1], W2 - x)
-        top = P[y0:y0 + 120, x:x + w]; tv = tile[:120, :w]
-        P[y0:y0 + 120, x:x + w] = np.minimum(top, np.where(tv < .55, tv, 1.0))   # only the hairs' ink above the cut
-        P[y0 + 120:y0 + bank_h, x:x + w] = .08 + .92 * tile[120:bank_h, :w]
-        bank[y0 + 120:y0 + bank_h, x:x + w] = 1
+        top = P[y0 - th:y0, x:x + w]; tv = tt[:, :w]
+        P[y0 - th:y0, x:x + w] = np.minimum(top, np.where(tv < .5, tv, 1.0))       # only the hairs' ink above the cut
+        P[y0:y0 + bank_h, x:x + w] = .08 + .92 * tile[:, :w]
+        bank[y0:y0 + bank_h, x:x + w] = 1
         seams.append(x); x += max(w - 2, 3); k += 1
     for sx in seams[1:]:                                   # the pasted strips' seams, shown
-        P[y0 + 120:y0 + bank_h, sx:sx + 2] = 1.0
+        P[y0:y0 + bank_h, sx:sx + 2] = 1.0
     # the ghosts of the contours the road took, dotted across the bank
     for ft in (976, 980):
         y = ft_y(ft) * 2
@@ -308,7 +310,7 @@ def section_world():
     for p in pts: P = np.minimum(P, 1 - poly2(p, 2.6))
     # the plate's letters a-d, with leader lines, and its key
     letters = [('a', (130, 318), (178, CUT_TOP - 6)), ('b', (330, 300), (352, CUT_TOP + 22)), ('c', (610, 300), (640, 392)),
-               ('d', (880, 452), (848, 462))]
+               ('d', (880, 452), (848, 462)), ('e', (660, 238), (640, 262))]
     for ch, (lx, ly), (tx, ty) in letters:
         P = np.minimum(P, 1 - poly2([(lx * 2 + 10, ly * 2 + 8), (tx * 2, ty * 2)], 1.6))
         t_ = SN.text_ink(ch, 15, italic=True, xy=(lx, ly), anchor='mm')
@@ -324,7 +326,7 @@ def section_world():
     P = np.minimum(P, 1 - box)
     key = np.zeros((H, W), np.float32)
     for s_, y, sz, kind in (('Fig. 2.  The foot of the rise, cut.', 40, 12, 'serif_b'), ('a. the turf    b. the cut', 62, 12, 'serif'),
-                            ('c. the red clay    d. the road', 80, 12, 'serif'), ('(the hill above, in its contours)', 100, 10, 'serif')):
+                            ('c. the red clay    d. the road', 80, 12, 'serif'), ('e. the lot line, staked', 100, 12, 'serif')):
         key = np.maximum(key, SN.text_ink(s_, sz, kind, italic=(kind == 'serif'), xy=((kx0 + kx1) / 2, y)))
     P = np.minimum(P, 1 - np.asarray(Image.fromarray(key, 'F').resize((W2, H2), Image.BILINEAR)))
     # below the road: the plain
@@ -366,8 +368,8 @@ def section_frame(rect, t, night=.36):
     section_traffic(P, rect, t)
     sx, sy, sr = STAR_S; X, Y = to_screen(rect, sx, sy); z = W / (rect[2] - rect[0])
     ink, al = star_patch(int(sr * z), SN.star_tw(t))
-    a = put_patch(P, ink, al, X, Y)
-    return P, night, None, [(np.clip(cl, 0, 1) * .72, Wd.CLAY), (a * .88, Wd.PATINA)]
+    a = put_patch(P, ink * .45, al, X, Y)
+    return P, night, None, [(np.clip(cl, 0, 1) * .72, Wd.CLAY), (a * .9, Wd.PATINA_LIGHT)]
 
 
 SECTION_CAMS = {'section': rect_of(480, 270, 1.0), 'bank': rect_of(430, 395, 1.9), 'crest': rect_of(520, 200, 2.1),

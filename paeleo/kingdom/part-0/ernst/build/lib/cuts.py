@@ -125,11 +125,19 @@ def pen(h, deg=-28.0):
     return F.rotate(c, deg, (c.w / 2, c.h - 1))
 
 
+SKIN_SURFACE, SKIN_DEEP = 220, 650          # plate rows: the epidermis's surface, and how deep the bank shows
+
+
 @functools.lru_cache(None)
-def skin(h):
-    """Gray's sectional view of the skin as paper brightness (1 = paper), h rows: the clay bank's face"""
+def skin(bank_h):
+    """Gray's sectional view of the skin as paper brightness (1 = paper): (turf, bank). The bank is the plate from the
+    epidermis's surface down through the dermis to the top of the fat (rows 220-650), scaled to bank_h rows; the turf
+    is what stands above the surface (the hairs), at the same scale"""
     a = np.asarray(F.plate('skin'), np.float32) / 255
     lo, hi = np.percentile(a, 2), np.percentile(a, 97)
-    v = np.clip((a - lo) / max(1e-3, hi - lo), 0, 1)
-    w = int(v.shape[1] * h / v.shape[0])
-    return np.asarray(Image.fromarray((v * 255).astype(np.uint8)).resize((w, h), Image.LANCZOS), np.float32) / 255
+    v = np.clip((a - lo) / max(1e-3, hi - lo), 0, 1)[:SKIN_DEEP]
+    s = bank_h / (SKIN_DEEP - SKIN_SURFACE)
+    w, h = int(v.shape[1] * s), int(round(SKIN_DEEP * s))
+    r = np.asarray(Image.fromarray((v * 255).astype(np.uint8)).resize((w, h), Image.LANCZOS), np.float32) / 255
+    k = h - bank_h
+    return r[:k], r[k:]

@@ -1,0 +1,81 @@
+{
+ "CAST": {
+  "V": {
+   "name": "The Meteorite Vulture",
+   "voice": "am_liam",
+   "speed": 0.8,
+   "fx": "dry",
+   "pan": 0.0,
+   "role": "the narrator: the Vulture before it fell, a star over the hill; the series voice as Part IV recast it (am_liam at 0.8). The only speaker."
+  }
+ },
+ "SCRIPT": [
+  {
+   "shot": "card0",
+   "d": 6.0,
+   "room": "card",
+   "cues": [{"k": "ring", "at": 0.5}]
+  },
+  {
+   "shot": "sheet",
+   "room": "night",
+   "tail": 3.2,
+   "cam0": "sky",
+   "cues": [
+    {"k": "push", "at": "L2.t1+0.5", "to": "end"},
+    {"k": "pen", "at": "L2.t1-1.2", "to": "end-0.6"}
+   ],
+   "lines": [
+    {"who": "V", "say": "Before the iron, before the road, I was already watching this hill.", "cam": "sky", "pre": 3.4},
+    {"who": "V", "say": "A rise of red clay, beside a path for feet.", "cam": "rise", "pre": 1.4},
+    {"who": "V", "say": "Then men came with a chain and a glass, and wrote it down in numbers.", "cam": "table", "pre": 1.6}
+   ]
+  },
+  {
+   "shot": "scene",
+   "held": true,
+   "d": 30.0,
+   "room": "card"
+  },
+  {
+   "shot": "river",
+   "room": "night",
+   "tail": 4.0,
+   "cam0": "section",
+   "cues": [
+    {"k": "contour", "at": "L2.t0", "to": "L2.t0+1.9"},
+    {"k": "edge", "at": "L2.t0+1.9", "to": "L2.t0+3.6"},
+    {"k": "lot", "at": "L2.t0+3.6", "to": "L2.t1+0.6"}
+   ],
+   "lines": [
+    {"who": "V", "say": "Every widening took a little more of the foot.", "cam": "bank", "pre": 3.6},
+    {"who": "V", "say": "It never took the top.", "cam": "crest", "pre": 0.9},
+    {"who": "V", "say": "First a line that showed the hill. Then a line that cut it. Then a line that owns it.", "cam": "plan", "pre": 1.4, "key": true},
+    {"who": "V", "say": "Now the river runs below it all night, nose to tail.", "cam": "road", "pre": 1.4},
+    {"who": "V", "say": "What the road left is a found earthwork.", "cam": "section", "pre": 1.3},
+    {"who": "V", "say": "Something will be built on it. I will keep watching, from up here.", "cam": "star", "pre": 1.6}
+   ]
+  },
+  {
+   "shot": "interlude",
+   "d": 21.0,
+   "room": "card",
+   "cues": [
+    {"k": "shrink", "at": 12.4, "to": 14.2},
+    {"k": "night", "at": 14.2},
+    {"k": "years", "at": 14.6, "to": 19.6}
+   ]
+  },
+  {
+   "shot": "card1",
+   "d": 6.0,
+   "room": "card",
+   "cues": [{"k": "ring", "at": 0.5}]
+  },
+  {
+   "shot": "end",
+   "d": 12.0,
+   "room": "card"
+  }
+ ]
+}

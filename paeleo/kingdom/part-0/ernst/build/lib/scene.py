@@ -431,7 +431,7 @@ def frame(f, with_pen=True, traffic=True):
             c = pen_cut(pp[2])
             al = F.paste(P, c, pp[0], pp[1])
             lab[al > .5] = 0
-    return P, lab, tints
+    return P.astype(np.float32), lab, tints
 
 
 def scene_rgb(f):

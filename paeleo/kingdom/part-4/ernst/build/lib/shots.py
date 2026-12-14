@@ -101,6 +101,17 @@ SHRUG = ('already rusting', 'people wet', 'We will see', 'own time', 'going befo
 LOOK = (-7.0, 5.0, -3.0, 8.0, -5.0, 3.0)
 
 
+def listening(shot, who, t, pre=.25, post=.45):
+    """(how much `who` is listening at t: 0..1, the other's smoothed voice, the other's current line or None).
+    Round 2 (repair 3): a listener is never idle while the other talks: it follows the voice."""
+    other = 'E' if who == 'V' else 'V'
+    for ln in shot.get('lines', []):
+        if ln['who'] != who and ln['t0'] - pre <= t < ln['t1'] + post:
+            u = min(1.0, (t - ln['t0'] + pre) / .35) * min(1.0, (ln['t1'] + post - t) / .35)
+            return max(0.0, u), env_smooth(shot, ln['who'], t, .3), ln
+    return 0.0, 0.0, None
+
+
 def vpose(shot, t):
     """the Vulture's acting, read from its lines: speech nods and opens the bill; each line has its own look (pitch);
     a question tips the head up; a key line turns the head (mirrored, through edge-on) and back; some lines end in a
@@ -120,8 +131,22 @@ def vpose(shot, t):
         if u >= .5: flips += 1
         if 0 <= u <= 1: sx = min(sx, max(.14, abs(math.cos(math.pi * u))))
     nod = -10.0 * e * math.sin(t * 4.6) - 1.6 * math.sin(t * .7)
-    return dict(e=e, gape=int(round(min(16.0, 20 * e) / 2)) * 2, nod=nod, pitch=pitch, flip=flips % 2 == 1, sx=sx,
-                shrug=shrug, lean=-3.5 * es)
+    # listening: the head bobs with the other's phrases and tips toward the speaker, the body leans in; on a long
+    # line it cocks its head to look with the other eye, and back; the bill parts at the other's loud words
+    li, eo, ln = listening(shot, 'V', t)
+    lgape = 0.0
+    if li > 0:
+        nod += li * (3.2 * math.sin(2 * math.pi * 1.05 * t) + 9.0 * eo * math.sin(2 * math.pi * 2.3 * t))
+        pitch += li * (-6.0 + 5.0 * eo)
+        lgape = li * max(0.0, eo - .45) * 14
+        if ln['t1'] - ln['t0'] > 1.6:
+            for a in (ln['t0'] + .5, ln['t1'] - .25):
+                u = (t - a) / .32
+                if u >= .5: flips += 1
+                if 0 <= u <= 1: sx = min(sx, max(.14, abs(math.cos(math.pi * u))))
+    gape = max(min(16.0, 20 * e), lgape)
+    return dict(e=e, gape=int(round(gape / 2)) * 2, nod=nod, pitch=pitch, flip=flips % 2 == 1, sx=sx,
+                shrug=shrug + .5 * li * eo, lean=-3.5 * es - 4.0 * li)
 
 
 def vulture(P, shot, t, x, foot, height, pole_on=True, shadow=None, up=0.0, rec=True):
@@ -161,11 +186,24 @@ def eelman(P, shot, t, x, y, length, wire_top=0, shadow=None, rec=True):
         flip = u >= .5
         if 0 <= u <= 1: sx = max(.12, abs(math.cos(math.pi * u)))
     lvl = int(round(6 * min(1.0, e * 1.4))) if e > .08 else 0
+    # listening (round 2, repair 3): it swings toward the Vulture's voice, twitches on its stresses, and its mouth
+    # opens as if to cut in
+    li, eo, _ = listening(shot, 'E', t)
+    lsw = li * (5.0 * math.sin(2 * math.pi * .8 * t) + 6.0 * eo * math.sin(2 * math.pi * 3.1 * t))
+    if li > 0 and eo > .5: lvl = max(lvl, int(round(2 + 3 * (eo - .5) * 2)))
+    # reactions (cues 'gape' and 'recoil'): the jaw drops, the body jerks back and tips up, not speaking
+    rec = 0.0
+    g_ = cue(shot, 'gape')
+    if g_ and g_[0] <= t < g_[1] and e < .08:
+        lvl = max(lvl, int(round(6 * ease((t - g_[0]) / .25))))
+    r_ = cue(shot, 'recoil')
+    if r_: rec = bump(t, r_[0], max(.3, r_[1] - r_[0])) if r_[0] <= t < r_[1] else 0.0
     c = K.eelman_mouth(length, lvl, flip)
     if sx < .995: c = F.squash(c, sx, 1)
     x = x - (-1 if flip else 1) * .05 * length * es                       # leans in toward the Vulture to argue
-    ang = 2.4 * math.sin(t * 1.3) + 7.0 * e * math.sin(t * 13.0) + (-1 if flip else 1) * 4.0 * es
-    bob = 3.0 * e * math.sin(t * 17.0) + 1.8 * math.sin(t * .9)
+    x = x + (-1 if flip else 1) * .08 * length * rec                       # and jerks back on a recoil
+    ang = 2.4 * math.sin(t * 1.3) + 7.0 * e * math.sin(t * 13.0) + (-1 if flip else 1) * 4.0 * es + lsw - 9.0 * rec
+    bob = 3.0 * e * math.sin(t * 17.0) + 1.8 * math.sin(t * .9) + li * 3.0 * math.sin(2 * math.pi * 1.3 * t) - .06 * length * rec
     for dx in (-length * .12, length * .16):
         ax = x + dx * math.cos(math.radians(ang)); ay = y + bob - dx * math.sin(math.radians(ang))
         ink(P, E.polyline([(x + dx * 1.3, wire_top), (ax, ay)], max(.9, length / 330)), .85)
@@ -275,6 +313,7 @@ def water(P, src, ends, t, w=1.0, k=.75):
 
 
 # ------------------------------------------------------------------ building: the year counter, 1997 -> 2002
+YEAR_PLATE = (24, 104, 204, 170)              # the hole's cut-out spans x 60-125, y 44-72 (scene.scars)
 VP_X = (64, 150, 236, 322, 108, 194)          # the Vulture's poles: a different one each year
 
 
@@ -286,8 +325,9 @@ def year_of(shot, t):
 
 
 def year_plate(P, year, since):
-    """a cast plate, top left, the year struck into it by the numbering head (the year counter)"""
-    x0, y0, x1, y1 = 26, 26, 206, 92
+    """a cast plate at the left, the year struck into it by the numbering head (the year counter). Round 2 (repair
+    9): below the torn hole and clear of it, which stays open in the sky above"""
+    x0, y0, x1, y1 = YEAR_PLATE
     box = (E.XX >= x0) & (E.XX <= x1) & (E.YY >= y0) & (E.YY <= y1)
     P[box] = np.minimum(P[box], .86)
     ink(P, E.polyline([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], 2.2))
@@ -363,7 +403,7 @@ def road(shot, t):
     return P, 0.0, rust, []
 
 
-GATE_BOX = (420, 200, 740, 380)
+GATE_BOX = (392, 158, 808, 392)          # round 2 (repair 4): wide enough to hold the gallows platform and the gate
 
 
 def gate_view(shot, t):
@@ -379,9 +419,15 @@ def gate_view(shot, t):
     for j in range(5):
         x = gx - 70 - j * 78 + 40 * ((t % 4.0) / 4.0)
         if x < gx - 30: queue_soul(P, j + 3, x, gy - 150 - (gx - x) * .04, 120, t)
+    plat = []
     for j in range(2):                                        # on the platform, holding the hose
-        queue_soul(P, 9 + j, (503 - GATE_BOX[0]) * sc + 26 * j, (220 - GATE_BOX[1]) * sc - 84, 78, t, scroll=False)
-    eelman(P, shot, t, 820, 40, 190)
+        c = K.soul((9 + j) % 12, 70); x = (488 - GATE_BOX[0]) * sc + 34 * j; y = (220 - GATE_BOX[1]) * sc - 74
+        queue_soul(P, 9 + j, x, y, 70, t, scroll=False)
+        plat.append([round(x - c.anchor[0]), round(y - c.anchor[1] - 2), round(x - c.anchor[0] + c.w), round(y - c.anchor[1] + c.h + 2)])
+    hx = (S.HOSER[0] - GATE_BOX[0]) * sc                      # the hose in their fins, down to the nozzle
+    ink(P, E.polyline([((515 - GATE_BOX[0]) * sc, (214 - GATE_BOX[1]) * sc), (plat[1][0] + 10, plat[1][1] + 40), (plat[0][0] + 8, plat[0][1] + 44), (hx + 6, (S.HOSER[1] + 4 - GATE_BOX[1]) * sc)], 4.5))
+    LAST['platform'] = plat
+    eelman(P, shot, t, 840, 60, 170)
     return P, 0.0, rust, []
 
 
@@ -423,8 +469,10 @@ def river_view(shot, t, lit_from=0.0, two=True, own7=None, count=None):
     (a blow every second); car 7 lights on its own time once it has the moth (own7 = the hand-off time)"""
     P = river_back().copy(); Wd.river(P, 9 * t)
     u = ((t - .8) % 1.0); lit = t >= lit_from and .4 <= u < .7
+    boxes = []
     for i in range(12):
-        cx = 40 + i * 80 + 3 * t; cc = K.car(i, 72)
+        cx = 54 + i * 77.5 + 3.0 * math.sin(.35 * t + i * .9); cc = K.car(i, 72)     # round 2: all twelve in frame
+        boxes.append([round(cx - cc.anchor[0]), round(S.ROAD_Y + 10 - cc.anchor[1]) - 44, round(cx - cc.anchor[0] + cc.w), round(S.ROAD_Y + 10 - cc.anchor[1] + cc.h)])
         F.paste(P, cc, cx, S.ROAD_Y + 10)
         wx = cx - cc.anchor[0] + cc.window[0]; wy = S.ROAD_Y + 10 - cc.anchor[1] + cc.window[1]
         F.paste(P, K.soul_in_window(i, 16), wx, wy)
@@ -438,6 +486,7 @@ def river_view(shot, t, lit_from=0.0, two=True, own7=None, count=None):
         if count is not None:
             k = count.get(i)
             if k is not None: ink(P, text_mask(str(k[0]), cx + 2, S.ROAD_Y - 52, 22) * k[1])
+    LAST['cars'] = boxes
     if two:
         vulture(P, shot, t, 90, 400, 170); eelman(P, shot, t, 700, 120, 250)
     return P
@@ -482,25 +531,39 @@ def porch_back():
 N13_PORCH = (360, 500, 150)       # feet x, y, height on the veranda
 
 
-def n13_porch(P, rust, x, y, h, t, speak=0.0):
+def n13_porch(P, rust, x, y, h, t, speak=0.0, sway=0.0):
+    """Number 13 at (x, y) feet, h tall; speak tips him forward, sway (degrees) rocks him on his feet. His head is
+    printed in rust in every pose, at any size, cut at the frame's edge (round 2, repair 6)"""
     c, r = I_.number13(h); hand = (c.hand[0] - c.anchor[0], c.hand[1] - c.anchor[1])
-    if speak > .05: c = F.rotate(c, -3 * speak, c.anchor); r = None
+    deg = -3 * speak + sway
+    rc = F.Cut(r, r, c.anchor)
+    if abs(deg) > .05:
+        c = F.rotate(c, deg, c.anchor); rc = F.rotate(rc, deg, rc.anchor)
+        th = math.radians(deg); hand = (hand[0] * math.cos(th) + hand[1] * math.sin(th), -hand[0] * math.sin(th) + hand[1] * math.cos(th))
     a = F.paste(P, c, x, y)
-    if r is not None:
-        x0, y0 = int(round(x - c.anchor[0])), int(round(y - c.anchor[1]))
-        if 0 <= x0 and x0 + r.shape[1] <= W and 0 <= y0 and y0 + r.shape[0] <= H:
-            rust[y0:y0 + r.shape[0], x0:x0 + r.shape[1]] = np.maximum(rust[y0:y0 + r.shape[0], x0:x0 + r.shape[1]], r)
+    x0, y0 = int(round(x - rc.anchor[0])), int(round(y - rc.anchor[1]))
+    SN.put_mask(rust, rc.alpha, x0, y0)
+    hb = np.nonzero(rc.alpha > .5)
+    if len(hb[0]): LAST['n13head'] = [x0 + int(hb[1].min()), y0 + int(hb[0].min()), x0 + int(hb[1].max()) + 1, y0 + int(hb[0].max()) + 1]
     return (x + hand[0], y + hand[1])
 
 
 def moth_at(shot, t, hand):
+    """the moth: (round 2, repair 6) from cue 'moth_circle' it circles the veranda's lamp, then (cue 'moth') it comes
+    down onto his hand"""
     a, b = cue(shot, 'moth')
-    if t < a: return None, 1.0
+    c0 = cue(shot, 'moth_circle')
+    def circ(tt):
+        ph = 2 * math.pi * .45 * (tt - (c0[0] if c0 else a))
+        return (640 + 70 * math.cos(ph) + 20 * math.sin(3 * ph), 150 + 36 * math.sin(ph))
+    flap = .35 + .65 * abs(math.cos(t * 22))
+    if t < a:
+        return (circ(t), flap) if (c0 and t >= c0[0]) else (None, 1.0)
     if t >= b: return hand, 1.0
-    u = (t - a) / (b - a); s = (1000.0, 90.0); m = (hand[0] + 260, hand[1] - 200)
-    x = (1 - u) ** 2 * s[0] + 2 * u * (1 - u) * m[0] + u * u * hand[0] + 18 * math.sin(9 * u)
-    y = (1 - u) ** 2 * s[1] + 2 * u * (1 - u) * m[1] + u * u * hand[1] + 14 * math.sin(13 * u)
-    return (x, y), .35 + .65 * abs(math.cos(t * 22))
+    u = (t - a) / (b - a); s = circ(a) if c0 else (1000.0, 90.0); m = (hand[0] + 260, hand[1] - 200)
+    x = (1 - u) ** 2 * s[0] + 2 * u * (1 - u) * m[0] + u * u * hand[0] + 18 * math.sin(9 * u) * (1 - u)
+    y = (1 - u) ** 2 * s[1] + 2 * u * (1 - u) * m[1] + u * u * hand[1] + 14 * math.sin(13 * u) * (1 - u)
+    return (x, y), flap
 
 
 def thirteen(shot, t):
@@ -510,8 +573,11 @@ def thirteen(shot, t):
     if cam == 'hand':
         P = zoom(porch_back(), (260, 180, 580, 360)).clip(0, 1)
         P = .35 + .65 * P
-        hx, hy = n13_porch(P, rust, 470, 1150, 1100, t)
-        F.paste(P, F.squash(I_.moth(150), .9 + .1 * math.sin(t * 1.4), 1), hx - 10, hy - 30)
+        hx, hy = n13_porch(P, rust, 470, 1150, 1100, t, sway=.6 * math.sin(t * 1.1))
+        fl = .5 + .5 * abs(math.cos(2 * math.pi * .85 * t))                 # its wings open and close
+        mc = F.squash(I_.moth(150), fl, 1); mx, my = hx - 10 + 12 * math.sin(t * .9), hy - 30 + 4 * math.sin(t * 1.7)
+        F.paste(P, mc, mx, my)
+        LAST['moth'] = [round(mx - 75), round(my - mc.h / 2), round(mx + 75), round(my + mc.h / 2)]
         return P, 0.0, rust, []
     P = porch_back().copy()
     x, y, h = N13_PORCH
@@ -519,7 +585,9 @@ def thirteen(shot, t):
     if st and t >= st[0]:
         u = (t - st[0]) / max(.1, st[1] - st[0]); x = x + 700 * ease(u * 1.15); y = y + 14 * ease(u * 3)
         y -= limp(t)
-    hand = n13_porch(P, rust, x, y, h, t)
+    rock = 0.0 if (st and t >= st[0]) else 1.6 * math.sin(2 * math.pi * .55 * t) + .8 * math.sin(2 * math.pi * 1.1 * t)
+    y = y - (2.0 * abs(math.sin(math.pi * 1.1 * t)) if not (st and t >= st[0]) else 0.0)
+    hand = n13_porch(P, rust, x, y, h, t, sway=rock)
     mp, fl = moth_at(shot, t, (hand[0] - 2, hand[1] - 6))
     if mp is not None: F.paste(P, F.squash(I_.moth(30), fl, 1), mp[0], mp[1])
     vulture(P, shot, t, 70, 520, 160); eelman(P, shot, t, 770, 54, 200)

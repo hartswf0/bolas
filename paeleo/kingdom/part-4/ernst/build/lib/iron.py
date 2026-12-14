@@ -77,8 +77,16 @@ def boom(kind, length):
     # the bars filled; only the large openings of the A-frame stay open), inked dark, with the plate's own lattice
     # printed over it in full black: no sky shows through a member.
     lat = np.clip(c.ink * 1.15, 0, 1)
-    sol = ndimage.binary_closing(lat > .22, iterations=4)
-    sol = ndimage.binary_fill_holes(sol) if kind != 'frame' else sol | _small_holes(sol, 900)
+    if kind != 'frame':
+        sol = ndimage.binary_fill_holes(ndimage.binary_closing(lat > .22, iterations=4))
+    else:                     # the A-frame tower: its two legs and four ties are iron; the inside is open
+        al = c.alpha > .5; hh, ww = al.shape; sol = np.zeros_like(al)
+        wl = max(4, int(ww * .085)); yy = np.arange(hh)
+        for y in range(hh):
+            xs = np.nonzero(al[y])[0]
+            if len(xs) < 2: continue
+            sol[y, xs[0]:xs[0] + wl] = True; sol[y, max(xs[0], xs[-1] - wl + 1):xs[-1] + 1] = True
+            if any(abs(y - f * hh) < max(2, hh * .013) for f in (.03, .3, .55, .8)): sol[y, xs[0]:xs[-1] + 1] = True
     sol = ndimage.binary_opening(sol, iterations=1) & (c.alpha > .5)
     A = ndimage.gaussian_filter(sol.astype(np.float32), .6)
     ink = np.maximum(.74 + .1 * _hatch(lat.shape, .6, 60, 2.2), lat) * (A > .02)
@@ -140,11 +148,19 @@ def bulb(h=S.BULB_H, number=None):
     (round 2, repair 1: the digits stand at least 10 px tall at the scene's scale)"""
     c = F.cut('pump_bulb', (20, 10, 560, 1150), height=h, mode='fill', thr=.85, close=24, lo=1, hi=99, gamma=1.1)
     c = F.squash(c, 1.45, 1.0)
-    c = F.Cut(c.ink * .8, c.alpha); c.anchor = (c.w / 2, c.h - 1)
+    # the globe's outline is too faint on the right for the scissors: the globe is cut along its convex hull
+    from scipy.spatial import ConvexHull
+    ys, xs = np.nonzero((c.ink > .2) & (np.arange(c.h)[:, None] < c.h * .66))
+    A = c.alpha.copy()
+    if len(xs) > 8:
+        pts = np.stack([xs, ys], 1).astype(np.float32); hull = pts[ConvexHull(pts).vertices]
+        im = Image.new('L', (c.w * 4, c.h * 4), 0); ImageDraw.Draw(im).polygon([(x * 4 + 2, y * 4 + 2) for x, y in hull], 255)
+        A = np.maximum(A, np.asarray(im.resize((c.w, c.h), Image.LANCZOS), np.float32) / 255)
+    c = F.Cut(c.ink * .8, A); c.anchor = (c.w / 2, c.h - 1)
     if number is not None:
         s = 4; im = Image.new('L', (c.w * s, c.h * s), 0); d = ImageDraw.Draw(im)
         from card import font
-        txt = str(number); fs = int(c.h * s * (.52 if len(txt) < 2 else .44))
+        txt = str(number); fs = int(c.h * s * (.6 if len(txt) < 2 else .5))
         d.text((c.w * s / 2, c.h * s * .33), txt, font=font('serif_b', fs), fill=255, anchor='mm')
         m = np.asarray(im.resize((c.w, c.h), Image.LANCZOS), np.float32) / 255
         glass = np.zeros_like(c.alpha); glass[:int(c.h * .62)] = 1
@@ -415,7 +431,7 @@ def superstructure(stage=5):
     # them), then the press-pulpit (2001), then the jib and the Terminus (2002)
     nb = {0: 0, 1: 2, 2: 4, 3: 5, 4: 5, 5: 5}[stage]
     for kind, x, y, L, ang in booms[:nb]:
-        c = F.rotate(boom(kind, L), ang); a = put(I, A, c, x, y); R[:] = np.maximum(R, a * .45)
+        c = F.rotate(boom(kind, L), ang); a = put(I, A, c, x, y); R[:] = np.maximum(R, a * .3)
     if stage >= 5:
         c = F.rotate(boom('jib', 300), 79); a = put(I, A, c, 700, 118); R[:] = np.maximum(R, a * .4)
     if stage >= 2:
