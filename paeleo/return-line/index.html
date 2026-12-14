@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Return Line • PAELEO</title>
+<meta name="description" content="Twenty animated fables from Druid Hill, three cuts, an opening and a study. A film archive after Clark Ashton’s Mechanical Riverfront Kingdom.">
+<meta name="theme-color" content="#0e1b29"><link rel="stylesheet" href="screen.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 2 22 12 5 22Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M2 5h9v4H2zM15 5h7v4h-7zM2 15h5v4H2zM11 15h11v4H11z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="dial" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="currentColor" stroke="none"/><circle cx="22" cy="22" r="15" stroke="#101c29" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="0.2 9.22"/><circle cx="22" cy="22" r="7" stroke="#101c29" stroke-width="3"/><path d="M28 26 43 30" stroke="#101c29" stroke-width="3"/></symbol>
+</defs></svg>
+<header id="top"><div class="wrap"><nav><a class="brand" href="../"><svg><use href="#dial"/></svg>PAELEO</a>
+<div class="menu"><a href="#cuts">Cuts</a><a href="#series">Episodes</a><a href="#extras">Extras</a><a href="#about">About</a></div></nav>
+<div class="hero"><div class="intro"><div class="eyebrow"><i></i> Druid Hill &nbsp; / &nbsp; Film archive</div>
+<h1>The Return<br><span>Line</span><svg viewBox="0 0 195 61" aria-hidden="true"><path d="M2 46h39C69 46 65 15 95 15H186M2 54h39c36 0 33-31 54-31h91" stroke="currentColor" stroke-width="2"/><circle cx="115" cy="19" r="12" fill="#101c29" stroke-width="2"/><path d="M110 19h10" stroke-width="2"/><path d="m168 35 2 9 9 2-9 2-2 9-2-9-9-2 9-2Z" fill="currentColor" stroke="none"/></svg></h1>
+<p>Twenty fables from Druid Hill</p>
+<div class="by">After Clark Ashton’s <a style="text-decoration:underline;text-underline-offset:3px" href="../kingdom/#pPrologue"><em>Mechanical Riverfront Kingdom</em></a></div></div>
+<button class="lead" data-open="hard" aria-label="Watch The Hard Cut, 3 minutes 35 seconds"><img src="posters/lead.jpg" alt="A jointed iron man balancing on a telephone wire among engraved trees"><span class="watch"><b><svg><use href="#play"/></svg></b>Play the hard cut <small>03:35</small></span></button>
+</div></div></header>
+<main class="wrap"><div id="portable"></div>
+<section id="cuts"><div class="bar"><h2>Three cuts</h2><button class="plain" id="compare"><svg><use href="#map"/></svg>Compare cuts</button></div><div class="grid cuts" id="edits"></div></section>
+<section id="series"><div class="bar"><div><h2>Twenty episodes</h2><p class="subtitle">Opening + episodes 01–20 · 1 h 06 min</p></div><div class="tools"><label class="search"><svg><use href="#search"/></svg><input id="filter" type="search" placeholder="Find a film" aria-label="Search episodes"></label><button class="plain" id="marathon"><svg><use href="#play"/></svg>Play series</button></div></div>
+<div class="grid" id="episodes"></div><p hidden id="empty">No matches. <button class="plain" id="clear">Clear search</button></p>
+</section>
+<section id="extras"><div class="bar"><h2>Opening &amp; study</h2></div><div class="grid extras" id="bonus"></div></section>
+<footer id="about"><div><div class="eyebrow">About the films</div><p><em>The Return Line</em> draws on Clark Ashton’s Mechanical Riverfront Kingdom in Georgia. Archival films, photographs, old recordings and drawn machinery share a fictional hill. The voices and roles assigned to people in historical footage belong to the fables.</p></div>
+<div><div class="eyebrow">Archive &amp; credits</div><p>Open a film for its source records and editing notes. Episode editions include chapter controls and, where available, interactive scenes. The three cuts include timecoded maps. Rights vary by source. The study uses supplied photographs and artwork. Check permissions before exhibition.</p>
+<a href="../kingdom/#pPrologue">The Mechanical Riverfront Kingdom</a> &nbsp; <a href="#top">Top ↑</a></div></footer>
+</main>
+<dialog id="theater" aria-labelledby="ftitle"><div class="line"><span class="eyebrow" id="flabel"></span><button aria-label="Close film" class="close"><svg><use href="#close"/></svg></button></div>
+<div class="stage"><video id="video" preload="none" controls playsinline></video><div id="lost" hidden></div></div>
+<div class="info"><h2 id="ftitle"></h2><p id="fdesc"></p><div class="actions"><a class="plain primary" id="save"></a><a class="plain" id="book" target="_blank" rel="noopener">Read notes</a><a class="plain" id="edition" target="_blank" rel="noopener">Edition</a><a class="plain" id="zip" download>Files ↓</a><button class="plain" id="share">Copy link</button></div>
+<div class="sequence"><button class="plain" id="prev">← Previous</button><label><input type="checkbox" id="auto"> Play next</label><button class="plain" id="next">Next →</button></div>
+<details id="cross"><summary id="crosslabel">Find a scene</summary><div id="refs"></div></details></div></dialog>
+<dialog id="comparison" aria-labelledby="ctitle"><div class="line"><span class="eyebrow">Edit map &nbsp; / &nbsp; 16 fps</span><button aria-label="Close comparison" class="close"><svg><use href="#close"/></svg></button></div>
+<div class="info"><h2 id="ctitle">Compare cuts</h2><p>Each row follows one piece of footage. Choose a time to play it. A dash means the picture was dropped. Times start at the matching action when the short cut trims a shot.</p>
+<div class="actions" id="modes"><button class="plain" data-mode="hard" aria-pressed="true">Hard cut · 28</button><button class="plain" data-mode="timing">Timing test · 59</button><button class="plain" data-mode="original">Original · 101</button></div><div id="compareRows"></div></div></dialog>
+<script src="reels.js"></script><script src="delivery.js"></script><script src="catalog.js"></script><script src="player.js"></script></body></html>

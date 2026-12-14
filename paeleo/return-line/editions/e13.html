@@ -1,0 +1,236 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Thirteenth Morning</title>
+<script src="../reels.js"></script><script src="../delivery.js"></script><style>
+*{box-sizing:border-box}body{background:#0f232b;color:#fff0cb;margin:auto;padding:18px 14px 80px;max-width:820px;font:17px/1.45 system-ui}header,.bar,button,small{font:13px/1.45 monospace}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}header{letter-spacing:.09em;margin:0 0 15px;color:#ffc447}h1{font:italic clamp(24px,5vw,44px) Georgia;margin:22px 0 8px}a{color:#ffb22f;text-underline-offset:4px}video{display:block;width:100%;aspect-ratio:4/3;max-height:74svh;background:#080909}button,summary{color:inherit;background:none;border:1px solid #49877a;cursor:pointer;min-height:44px;padding:9px}button[aria-pressed=true],button.active{background:#fff0cb;color:#0f232b}.bar{margin:6px 0}.bar span{flex:1;text-align:center;min-height:3em;display:grid;place-items:center}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0}nav button{text-align:left}details{margin:14px 0}summary{font-weight:bold}article{padding:10px 0 18px;border-bottom:1px solid #51493e}p,h3{margin:9px 0}small{display:block;overflow-wrap:anywhere;color:#a2e0cb}@media(max-width:490px){nav{grid-template-columns:repeat(2,1fr)}}
+</style><a href="../index.html#e13" style="display:inline-block;background:#101c29;color:#fff2d4;font:14px system-ui;padding:10px 14px;margin:10px 0;border-radius:4px">← The Return Line · Film archive</a><header><b>THE RETURN LINE &nbsp; / &nbsp; XIII</b><span>DRUID HILL</span></header>
+<video controls playsinline preload="metadata" poster="../posters/e13.jpg" data-reel="e13"></video>
+<div class="bar"><button id="cc" aria-pressed="true" aria-label="Sound captions">CC</button><span id="sound"></span><button id="again">Replay</button></div>
+<h1>The Thirteenth Morning</h1><small>03:24 &nbsp; / &nbsp; A fable after Clark Ashton’s Mechanical Riverfront Kingdom</small>
+<nav><button value="0">00:00 &nbsp;The other half</button><button value="16">00:16 &nbsp;Six o’clock</button><button value="30">00:30 &nbsp;One crumb</button><button value="48">00:48 &nbsp;The record</button><button value="68">01:08 &nbsp;Thirteen tries</button><button value="80">01:20 &nbsp;Twelve days</button><button value="92">01:32 &nbsp;Day thirteen</button><button value="107">01:47 &nbsp;A full day</button><button value="130">02:10 &nbsp;The last crumb</button><button value="144">02:24 &nbsp;Flight</button><button value="158">02:38 &nbsp;Three taps</button><button value="181">03:01 &nbsp;Early</button><button value="189">03:09 &nbsp;Credits</button></nav>
+<style>
+#window{border:1px solid #468378;padding:12px;margin-bottom:22px}#window h2{font:italic 31px Georgia;margin:0}
+#stage{width:100%;display:block;cursor:pointer;touch-action:manipulation}
+#window button{font-size:15px;touch-action:manipulation;min-height:48px}
+#pads{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:10px 0}
+#tap{background:#ffc447;color:#121928;border-color:#ffc447;font-weight:bold;user-select:none}
+#tap:active{background:#fff0cb}
+#trace{color:#a2e0cb;font-size:16px;margin:6px 0;min-height:3em}
+</style>
+<section id="window">
+<h2>At your window</h2>
+<p>Tap three times at your own pace. Listen for the pigeon’s answer. Try again with the key on the sill.</p>
+<canvas id="stage" width="960" height="545" aria-label="A pigeon on Thirteen’s windowsill. Three lights show the beat."></canvas>
+<div id="pads"><button id="tap">Tap the glass</button><button id="reset">Clear</button>
+<button id="place" aria-pressed="false">Put out the key</button><button id="example">Hear 13</button></div>
+<p id="trace" role="status">The window is open. Three taps to go.</p>
+</section>
+<script>
+;(()=>{
+const $=id=>document.getElementById(id),c=$('stage').getContext('2d'),video=document.querySelector('video')
+const W=960,H=720,K='#171714',P='#f9eace',O='#e24225',B='#285752',L='#b5d8c0',M='#844132',pi=Math.PI,D=pi*2,{sin,cos}=Math
+const sat=x=>Math.max(0,Math.min(x,1)),smooth=x=>(x=sat(x),x*x*(3-2*x)),lerp=(a,b,v)=>a+(b-a)*v
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function text(t,x,y,size,font='Mono',col=P,align='left'){c.fillStyle=col;c.font=size+'px '+font;c.textAlign=align;c.fillText(t,x,y)}
+function mid(t,y,size,font='Mono',col=P){text(t,480,y,size,font,col,'center')}
+function line(x,y,u,v,col=O,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function round(x,y,r,col=P,w=0,a=0,b=D){c.beginPath();c.arc(x,y,r,a,b);if(w){c.strokeStyle=col;c.lineWidth=w;c.stroke()}else{c.fillStyle=col;c.fill()}}
+function poly(points,col){c.beginPath();for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);c.closePath();c.fillStyle=col;c.fill()}
+function alpha(a,fun){c.save();c.globalAlpha*=sat(a);fun();c.restore()}
+function windowBox(x,y,w,h,fun){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();fun();c.restore()}
+function riv(x,y,r,a=0,col=P){
+ round(x,y,r+2,K);round(x,y,r,col);line(x-r*.77*cos(a),y-r*.77*sin(a),x+r*.77*cos(a),y+r*.77*sin(a),K,r*.4)
+}
+function at(x,y,a,f,s=1){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);f();c.restore()}
+function circle(x,y,r,f){c.save();c.beginPath();c.arc(x,y,r,0,D);c.clip();f();c.restore()}
+function curve(n,fun,col,w){
+ c.beginPath();for(let i=0;i<=n;i++){let [x,y]=fun(i/n);if(!i)c.moveTo(x,y);else c.lineTo(x,y)}
+ c.strokeStyle=col;c.lineWidth=w;c.stroke()
+}
+const Y='#ffbc56',V='#4f8878',A='#263734'
+function grade(col=P){c.save();c.globalCompositeOperation='multiply';rect(0,0,W,H,col);c.restore()}
+function grad(a,b,y=720){let g=c.createLinearGradient(0,0,0,y);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function dash(x,y,x2,y2,col,w,size=16,off=0){c.save();c.setLineDash([size,size*.55]);c.lineDashOffset=off;line(x,y,x2,y2,col,w);c.restore()}
+function star(x,y,r,col=P,a=0){at(x,y,a,()=>poly([0,-r,.2*r,-.2*r,r,0,.2*r,.2*r,0,r,-.2*r,.2*r,-r,0,-.2*r,-.2*r],col))}
+function girder(x,y,u,v,w,col=O){
+ let len=Math.hypot(u-x,v-y),n=Math.ceil(len/w)
+ at(x,y,Math.atan2(v-y,u-x),()=>{
+ for(let i=0;i<n;i++){
+ let l=w*.47*(-1)**i
+ line(i*len/n,l,(i+1)*len/n,-l,K,7);line(i*len/n,l,(i+1)*len/n,-l,col,4)
+ }
+ for(let i of [-1,1]){line(0,i*w/2,len,i*w/2,K,10);line(0,i*w/2,len,i*w/2,col,6)}
+ })}
+function oval(x,y,a,b,col,w=0){c.beginPath();c.ellipse(x,y,a,b,0,0,D);if(w){c.lineWidth=w;c.strokeStyle=col;c.stroke()}else{c.fillStyle=col;c.fill()}}
+function halo(x,y,r,col='#ff9a27',v=.7){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00');alpha(v,()=>rect(x-r,y-r,2*r,2*r,g))}
+function spark(t,x,y,r){halo(x,y,r*5,'#ff7b18',.75);round(x,y,r,Y);round(x,y,r*.76,'#fff9de');star(x,y,r*(1.2+.35*cos(t*4)),P,t*.25)}
+const ink='#13152b',vio='#33315e',carbon='#272451',blue='#8ecbe7',copper='#dd6947',rose='#ffae87',gold='#ffcc60',ivory='#fff1cf',water='#447098'
+function zoom(z,x,y,fn){at(x,y,0,()=>{c.translate(-x,-y);fn()},z)}
+function clouds(t,side=1){
+ for(let j=0;j<6;j++){
+ let x=(j*273+t*10*(j%3+1))%1540-300,y=114+((j*157)%360)
+ at(x,y,0,()=>{for(let i=-3;i<5;i++)round(i*29,-13,22+16*(1+cos(i*2)),ivory)
+ rect(-105,-14,240,32,ivory);rect(-93,27,164,3,ivory)},.95)
+ }}
+function sky(t,light=0){
+ rect(0,0,W,H,light?grad('#34638a','#ffac77'):grad('#11152d','#824555'))
+ for(let j=0;j<105;j++)star((j*79)%961,((j*41.31)%560),1.4+1.7*(1+sin(t+j)),j%4?P:gold)
+ alpha(light?.46:.14,()=>clouds(t))
+}
+const carmine='#e34b31',teal='#116066',coal='#0f232b',mint='#a2e0cb',saff='#ffbf35',paper='#fff3cf'
+const navy='#092735',abyss='#081928',sun='#ffbc42',ice='#a7eee2',cherry='#db392c'
+const soot='#11162a',sage='#63b9a2',slate='#395478',cream='#fff3d7',pop='#fa5437'
+function crumb(x,y,s=1,a=0){
+ at(x,y,a,()=>{poly([-10,4,-7,-7,2,-9,11,-3,7,9,-7,9],ink);poly([-9,1,-6,-8,1,-10,10,-4,7,5,-4,7],saff);poly([-6,-7,0,-9,-2,-1],paper)},s)
+}
+function dove(x,y,s,t,face=1,bow=0,fly=0,bread=false){
+ at(x,y,0,()=>{
+ c.scale(face,1)
+ let flap=sin(D*t*3.38),f=fly,h=bow
+ for(let i of [-1,1]){
+ let X=i*10-27*f
+ line(i*12,-32,X,-6-9*f,copper,5)
+ for(let d of [-1,1])line(X,-6-9*f,X+13*d,-2-11*f,pop,3.4)
+ }
+ function spread(k){
+ at(-6,-47,k*(.62+1.31*flap),()=>{
+ for(let j=0;j<8;j++)at(0,0,-.43+j*.092,()=>{
+ let l=109-j*6
+ poly([5,0,-l,-13,-l-12,-3,-l+2,6],k>0?ink:slate)
+ line(-25,0,-l+9,-4,k>0?water:blue,4)})
+ oval(-23,0,43,19,k>0?blue:teal)
+ })
+ }
+ if(f>.05)spread(.82)
+ at(0,-39,.06+h*.32,()=>{
+ poly([-29,-20,-92,-29,-95,-15,-32,10],ink)
+ for(let j=0;j<3;j++)line(-86,j*5-25,-46,j*5-19,slate,2)
+ oval(0,0,50,30,slate);oval(6,-3,44,30,'#b3cdd3')
+ })
+ let X=31+25*h+11*f+sin(t*4)*2,Y=-80+67*h+28*f+sin(t*5)*2
+ line(20,-37,X,Y,slate,36)
+ line(19,-39,X-5,Y,sage,19)
+ oval(29,-43,15,16,teal)
+ at(X,Y,.07+.7*h+.073*sin(3*t),()=>{
+ round(0,0,20,slate);oval(-2,-7,18,13,slate)
+ poly([16,-1,34,5,16,8],ink);oval(19,1,6,4,paper)
+ if(bread)crumb(33,7,.89,.3)
+ round(7,-5,6.4,copper);round(7,-5,4.7,saff)
+ if(t%3.43>.13){round(8,-5,3,ink);round(9,-6,1.15,paper)}
+ else line(2,-5,13,-5,ink,2.3)
+ })
+ if(f>.05)spread(1)
+ else at(-5,-46,.15+.09*sin(t*3),()=>{
+ poly([19,-21,-15,-23,-67,-9,-55,3,-22,17,10,14],slate)
+ poly([18,-18,-18,-21,-62,-10,-22,10,9,11],blue)
+ for(let j=0;j<2;j++)line(-37+14*j,-15,-24+14*j,7,ink,6)
+ for(let j=0;j<6;j++)round(j*5-9,-10+j%2*7,2.8,water)
+ })
+ },s)
+}
+function desk(t,night=false){
+ rect(0,0,W,H,grad(night?abyss:'#377493',night?'#3e4770':'#ffb571',542))
+ round(689,183,110,night?cream:saff)
+ alpha(.29,()=>clouds(t*1.3))
+ for(let j=0;j<22;j++){let x=j*48,y=395+sin(j*131)*42
+ rect(x,y,50,144,slate);for(let i=0;i<4;i++)rect(x+i*11+4,y+11,6,10,j%3?gold:navy)}
+ for(let j=0;j<3;j++)curve(44,q=>[960*q,68+j*27+104*q*(1-q)],ink,3)
+ for(let x of [40,893]){rect(x,0,27,515,ink);rect(x+4,0,4,515,copper)}
+ rect(0,493,W,227,navy);rect(0,503,W,28,'#974732');rect(0,493,W,10,saff)
+ for(let j=0;j<14;j++)riv(j*73+5,516,4,j*.5)
+}
+function key(x,y,z,v=0){
+ at(x,y,0,()=>{
+ rect(-87,-29,174,39,ink);rect(-79,-26,158,24,slate)
+ rect(-24,-77,48,48,ink)
+ rect(-14,-72+v*27,28,43-v*27,copper)
+ rect(-70,-86+v*35,140,23,ink)
+ rect(-66,-84+v*35,132,16,carmine)
+ oval(0,-84+v*35,67,12,ink);oval(0,-85+v*35,62,9,saff)
+ for(let i of [-1,1])riv(i*57,-14,6,.23*i)
+ },z)
+}
+
+let ctx,on=false,times=[],mode='listen',flash=-2000,led=-1,peck=-2000,task=[],req=0,until=0,started=0
+const say=x=>$('trace').textContent=x
+function note(i,echo){
+ try{
+ ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()
+ let f=[659.255,493.88,493.88][i]*(echo?(on?.5:1.5):1)
+ for(let j of [1,2,3.01]){
+ let o=ctx.createOscillator(),g=ctx.createGain(),now=ctx.currentTime
+ o.frequency.value=f*j;o.type=on&&echo?'triangle':'sine'
+ g.gain.setValueAtTime(.00001,now);g.gain.exponentialRampToValueAtTime(.16/j,now+.006)
+ g.gain.exponentialRampToValueAtTime(.0001,now+(on&&echo?.17:.64)/Math.sqrt(j))
+ o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+.68)
+ }
+ }catch{}
+}
+function draw(now){
+ req=0
+ let t=now/1000,p=Math.min(1,Math.max(0,1-(now-peck)/210)),f=sat(1-(now-flash)/290)
+ desk(t)
+ 
+ rect(0,0,454,493,'#d2fff717');line(454,0,454,493,ice,8)
+ if(on)key(441,493,1.44,p)
+ let bx=on?626:613,by=493
+ dove(bx-(on?29:18)*p,by,2.28,t,-1,p*(on?.43:.05),0,!on&&mode!=='done')
+ if(on&&mode==='done'){rect(78,281,254,84,ink);text('PRESENT',205,340,45,'sans-serif',saff,'center')}
+ if(mode==='done'&&!on){crumb(280,481,1.32);saucerMark()}
+ for(let i=0;i<3;i++){
+ let x=138+i*92,y=170
+ round(x,y,33,ink);round(x,y,25,i<times.length?saff:teal)
+ if(led===i&&f>0){round(x,y,24,paper);alpha(f,()=>round(x,y,76-44*f,cream,6))}
+ }
+ if(f>0)alpha(f,()=>round(454,on?392:322,22+106*(1-f),cream,5))
+ if(now<until)req=requestAnimationFrame(draw)
+}
+function saucerMark(){line(218,490,347,490,cream,6)}
+function animate(){until=performance.now()+1100;if(!req)req=requestAnimationFrame(draw)}
+function later(fn,d){task.push(setTimeout(fn,d))}
+function reset(){task.forEach(clearTimeout);task=[];times=[];mode='listen';led=-1;flash=peck=-2000;$('tap').textContent=on?'Tap the key':'Tap the glass';say(on?'The key is on the sill. Three taps to go.':'The window is open. Three taps to go.');animate()}
+function hit(i,echo){
+ led=i;flash=performance.now();if(echo)peck=flash
+ note(i,echo);animate()
+}
+function answer(){
+ mode='echo';say('Listen. She has your rhythm.')
+ let gaps=[0,times[1]-times[0],times[2]-times[0]]
+ for(let i=0;i<3;i++)later(()=>hit(i,true),645+gaps[i])
+ later(()=>{mode='done';let m=gaps.map(Math.round)
+ say((on?'The tower marked you present.':'She left a crumb for you.')+' Your gaps were '+m[1]+' and '+(m[2]-m[1])+' ms.')
+ $('tap').textContent='Tap again';animate()},1000+gaps[2])
+}
+function tap(){
+ if(mode==='echo'||mode==='demo')return
+ if(mode==='done')reset()
+ video.pause()
+ let t=performance.now()
+ if(times.length&&t-times[times.length-1]<85)return
+ if(times.length&&t-times[times.length-1]>5000)reset()
+ hit(times.length,false);times.push(t)
+ if(times.length===3)answer();else say(times.length===1?'Two more taps.':'One more tap.')
+}
+$('tap').onclick=tap;$('stage').onclick=tap
+$('place').onclick=()=>{on=!on;$('place').textContent=on?'Take in the key':'Put out the key';$('place').setAttribute('aria-pressed',String(on));reset()}
+$('reset').onclick=reset
+$('example').onclick=()=>{video.pause();reset();mode='demo';say('Thirteen’s call. Listen for the reply.');times.push(0);hit(0,false)
+ later(()=>{times.push(540);hit(1,false)},540);later(()=>{times.push(810);hit(2,false);answer()},810)}
+video.addEventListener('play',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});reset()
+})()
+</script>
+
+<details><summary>Who taught whom?</summary>
+<p>In <a href="https://www.youtube.com/watch?v=dqHik7WuvMs&amp;t=1432s">the account of Clark Ashton’s Mechanical Riverfront Kingdom</a>, Number 13 breaks loose. In Film X the choir answers his number for him. In Film XII Ruth holds out half a biscuit. This film follows the half that crossed the frame.</p>
+<p>Gorst’s 1915 record supplies every recorded bird call. He whistles them himself. Listen again after the key leaves the sill. The pigeon has found another way to get Thirteen out of bed.</p>
+<p>The disc turns by <a href="https://commons.wikimedia.org/wiki/File:Descriptive_Zoopraxography_Pigeons_Flying_Animated_13.gif">one thirteenth of a revolution per step</a>. The photographic plate is separate. Count the twelve poses along its top row.</p></details>
+<details><summary>Four SCIONs in the cut</summary>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s41">041 · Secondary Dynamics</a> gives the bird weight. Her feet press the key and her head dips as she lands.</p>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s47">047 · Sound-to-Action</a> sets the horn’s rays moving with the breath on Gorst’s record.</p>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s85">085 · Jeanne Dielman</a> holds the morning routine in the same frame until one participant fails to arrive.</p>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s96">096 · BLA BLA</a> hands you the three notes. The ending changes with the object on the sill.</p></details>
+<details><summary>Picture, music and sound credits</summary><p>Excerpts were cut, cropped, tinted, layered and retimed. <i>Pigeons Eating</i> by D V S is adapted under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Work With Sounds recordings are used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edits include trimming, repetition, speed changes, panning and level changes.</p><article><h3><a href="https://commons.wikimedia.org/wiki/File:Charles_Crawford_Gorst_-_Songs_and_Calls_of_Our_Native_Birds,_No._4_(Victor_17735,_1915).wav">Songs and Calls of Our Native Birds, No. 4 ↗</a></h3><small>Charles Crawford Gorst · Victor 17735 · Camden, New Jersey · 1915</small><p>Gorst announces and whistles bird calls. The film borrows his cardinal, mourning dove and western meadowlark. His dove also gives Thirteen a voice.</p><small>US public domain per Commons</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Pigeons_Eating.ogv">Pigeons Eating ↗</a></h3><small>D V S · 2007</small><p>A silent excerpt from the opening 19 seconds, converted to 16 fps, cropped and tinted. The calls on the soundtrack are human imitations recorded in 1915.</p><small>CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Descriptive_Zoopraxography_Pigeons_Flying.jpg">Pigeons Flying ↗</a></h3><small>Eadweard Muybridge · Descriptive Zoopraxography · 1893</small><p>The printed ring becomes the record label and the sky above the hill. Its rotation follows the thirteen-step animation linked below.</p><small>Public domain per Commons</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Pigeon_flying_(rbm-QP301M8-1887-755).jpg">Pigeon flying · plate 755 ↗</a></h3><small>Eadweard Muybridge · Animal Locomotion, 1887 · USC Digital Library</small><p>The red circle reads the top row from left to right. Resized and cropped.</p><small>US public domain per Commons</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Feeding_Pigeons_in_St._Mark%27s_Place,_Venice,_Italy_LOC_4755201714.jpg">Feeding Pigeons in St. Mark’s Place ↗</a></h3><small>Library of Congress · Venice · circa 1890–1900</small><p>The background for the purchase of the record. The shop and the transaction are invented.</p><small>No known restrictions per Library of Congress record on Commons</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:WWS_Manualtelephoneexchange.ogg">Manual telephone exchange ↗</a></h3><small>Work With Sounds · Technical Museum of Slovenia · Dušan Oblak</small><p>Exchange switches supply the tower’s wiring and the sound of the key coming inside.</p><small>CC BY 4.0 https://creativecommons.org/licenses/by/4.0/</small></article><article><h3>Metal face under blue light</h3><small>Photograph supplied for this project</small><p>The blue face from Film X appears inside Thirteen’s brass tag.</p><small>Project reference 1000075917. Confirm rights to the photo and underlying artwork before public release.</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:WWS_Clocking-inmachine.ogg">Manual clocking-in machine ↗</a></h3><small>Work With Sounds · La Fonderie</small><p>The clock supplies the stamp, steps and taps.</p><small>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Pencil_scratchings.ogg">Pencil scratchings ↗</a></h3><small>gypsygirl · PDSounds</small><p>A pencil on paper becomes wings, a moving key and a needle hitting a record.</p><small>Public domain dedication</small></article><article><h3>Forest print</h3><small>Project photograph 1000075920</small><p>Thirteen runs through the same print as the cart in Film XI.</p><small>Project material. Rights in the original photograph and artwork remain with their owners.</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Binging_glass.ogg">Binging glass ↗</a></h3><small>hugh · PDSounds</small><p>The glass answers the bird in the rhythm of the old call.</p><small>Public domain dedication</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Girls_taking_time_checks,_Westinghouse_works_-.webm">Girls Taking Time Checks ↗</a></h3><small>G. W. Bitzer · American Mutoscope and Biograph · Westinghouse Works · 1904</small><p>Thirteen’s day on the books. The queue was filmed at Westinghouse Works in Pennsylvania.</p><small>PD-US per Commons · silent excerpt from 01:21</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:WWS_Alarmclockticking.ogg">Alarm clock ticking ↗</a></h3><small>Work With Sounds · Technical Museum of Slovenia</small><p>The clock measures both mornings and stops at the empty sill.</p><small>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Time_clock,_1909.jpg">Time clock and in-and-out clock cards ↗</a></h3><small>Jerome Lee Nicholson · 1909</small><p>The printed clock cards sit behind the tower’s register.</p><small>PD-US per Commons</small></article></details>
+<script>
+const v=document.querySelector('video'),s=document.querySelector('#sound'),cc=document.querySelector('#cc'),q=[[0, 4.7, "[A lilting piano and low reeds]"], [4.72, 7.6, "[A bright clink of glass]"], [8, 15.9, "[Thirteen clicks over the tune]"], [16, 19.56, "[A switchboard rattles. Three notes.]"], [20, 22.7, "[The three notes repeat]"], [23, 26.28, "[Ticking. The signal again.]"], [26.32, 29.4, "[A mechanical clack. A low reply.]"], [30, 35.1, "[Flutter of wings, then a peck]"], [36, 41.76, "[A man imitates a dove on an old record]"], [43.2, 47.5, "[Two piano notes and a needle scraping]"], [48.02, 50.93, "Kentucky cardinal or redbird."], [51.6, 57.63, "[Gorst whistles a burst of high, quick notes]"], [58.66, 60.47, "Mourning dove."], [61.2, 67.91, "[A wavering coo followed by two low calls]"], [68, 73.7, "[The imitation repeats a little faster]"], [75, 79.16, "[Three notes. Wings approach.]"], [80, 83, "[Three chimes, a clack, a peck]"], [83.1, 91.83, "[The same pattern repeats three times]"], [92.1, 94.8, "[Clock ticks in the dark]"], [95, 98.66, "[The signal sounds]"], [99, 102.47, "[Again, with rapid wingbeats]"], [102.49, 106.68, "[Punch clock stamps. A low note answers.]"], [106.83, 116.87, "[Switchboard chatter and measured steps]"], [117, 122.9, "[Slow ticks and two piano notes]"], [123, 126.72, "[Pencil scratches. A stamp falls.]"], [130, 136.8, "[A mechanical rattle. Scraping. A click.]"], [137, 139.42, "[The clock ticks, then stops]"], [139.6, 143.76, "[Silence]"], [144, 150.77, "[Twelve rising notes with soft scratches]"], [150.82, 157.72, "[A man whistles a western meadowlark call]"], [158, 160.5, "[Rapid flutter]"], [162, 165.9, "[Three taps on glass in the rhythm of the signal]"], [166, 167.77, "[A low reply]"], [167.85, 171.87, "[Quick running steps]"], [172, 177.44, "[The dove imitation returns. Glass chimes.]"], [179, 187.7, "[Piano and reeds pick up the opening tune]"], [187.8, 190.2, "[A soft peck]"], [198.8, 203.95, "[One last peck as the music fades]"]],buttons=[...document.querySelectorAll('nav button')];let on=true;
+function sync(){let a=q.find(x=>v.currentTime>=x[0]&&v.currentTime<x[1]);s.textContent=on&&a?a[2]:'';buttons.forEach((b,i)=>b.classList.toggle('active',v.currentTime>=+b.value&&v.currentTime<+(buttons[i+1]?.value||204)))}
+function go(t){v.currentTime=t;v.play().catch(()=>{});sync()}
+cc.onclick=()=>{on=!on;cc.setAttribute('aria-pressed',String(on));sync()};document.querySelector('#again').onclick=()=>go(0);buttons.forEach(b=>b.onclick=()=>go(+b.value));v.ontimeupdate=sync;sync()
+</script></html>
