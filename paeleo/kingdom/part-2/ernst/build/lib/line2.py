@@ -28,8 +28,12 @@ W, H = 960, 540
 WAY = [(x * W, y * H) for x, y in S.PATH]
 C0 = (sum(p[0] for p in WAY) / len(WAY), sum(p[1] for p in WAY) / len(WAY))
 
-TIP = 15.0          # how far the hat's front edge runs on past w1 to the point (px)
-BODY_SWELL = 0.0    # the back's gentle rise between waypoints (px), to keep each segment's share of the line
+TIP = 10.0          # how far the hat's front edge runs on past w1 to the point (px)
+BRIM_F = 21.0       # the brim ahead of the cone (px from w0)
+NAPE = 16.0         # how far the back of the head swells behind the brim (px)
+BODY_SWELL = (13.0, -13.0, 12.0, -11.0)   # the back rises and sags between waypoints (px): an eel's undulation, and it keeps
+                                      # each segment's share of the whole line close to the score's (K1)
+NOTCH = (17.0, 5.0)  # the notch before the upper barb, from w7
 HEAD_H = 64.0       # Lavater's shade 2, crown to chin
 
 
@@ -57,19 +61,19 @@ def _swell(seg, amp):
     """lift a segment's middle by amp px (perpendicular, upward), ends fixed"""
     if not amp: return seg
     d = seg[-1] - seg[0]; nrm = np.array([d[1], -d[0]]) / (np.hypot(*d) + 1e-9)
-    if nrm[1] > 0: nrm = -nrm
+    if nrm[1] > 0: nrm = -nrm                       # positive amp: upward
     u = np.linspace(0, 1, len(seg))[:, None]
     return seg + nrm * amp * np.sin(np.pi * u)
 
 
 @functools.lru_cache(None)
-def geometry(tip=TIP, swell=BODY_SWELL):
+def geometry(tip=TIP, swell=BODY_SWELL, brim_f=BRIM_F, nape=NAPE, notch_d=NOTCH):
     """the line. Returns dict: segs (8 arrays, segment k from w_k to w_k+1), top (the whole top line), lower (from w8
     back to w0), hat (cone polygon), brim (y of the brim line as a function of x: two points), keys"""
     w = [np.asarray(p, float) for p in WAY]
     # --- the hat: the brim from w0, the cone's front edge through w1 to the point, its back edge down, the brim to w2
     brim = lambda x: w[0][1] + (w[2][1] - w[0][1]) * (x - w[0][0]) / (w[2][0] - w[0][0])
-    fx = w[0][0] + 17.0; F_ = np.array([fx, brim(fx) - 1.0])                  # where the cone stands on the brim
+    fx = w[0][0] + brim_f; F_ = np.array([fx, brim(fx) - 1.0])                  # where the cone stands on the brim
     dr = (w[1] - F_) / np.hypot(*(w[1] - F_))
     T = w[1] + dr * tip                                                      # the point
     bx = w[2][0] - 9.0; B_ = np.array([bx, brim(bx) - 1.0])                  # the cone's back foot
@@ -77,14 +81,14 @@ def geometry(tip=TIP, swell=BODY_SWELL):
     seg1 = np.vstack([_line(w[1], T), _line(T, B_)[1:], _line(B_, w[2])[1:]])
     # --- the back of the head, the nape, down to the back at w3
     a = w[2] + [0.6, 4.0]
-    seg2 = np.vstack([_line(w[2], a), _bez(a, a + [11, 4], (w[3][0] - 24, w[3][1] - 10), (w[3][0] - 17, w[3][1] - 3.5))[1:],
+    seg2 = np.vstack([_line(w[2], a), _bez(a, a + [11 + nape, 3 - nape * .3], (w[3][0] - 24 + nape, w[3][1] - 10 - nape * .6), (w[3][0] - 17, w[3][1] - 3.5))[1:],
                       _bez((w[3][0] - 17, w[3][1] - 3.5), (w[3][0] - 11, w[3][1] - .5), (w[3][0] - 5, w[3][1]), w[3])[1:]])
     # --- the back: a smooth curve through w3..w7, then the tail to a notch and up the upper barb to w8
     back = [w[3], w[4], w[5], w[6], w[7]]
     segs = [seg0, seg1, seg2]
-    for i in range(4): segs.append(_swell(_cat(back, i), swell))
-    notch = w[7] + [13.0, -3.5]
-    seg7 = np.vstack([_bez(w[7], w[7] + [5, -.5], notch + [-5, 1.5], notch, 16), _line(notch, w[8])[1:]])
+    for i in range(4): segs.append(_swell(_cat(back, i), swell[i]))
+    notch = w[7] + list(notch_d)
+    seg7 = np.vstack([_bez(w[7], w[7] + [5, -.5], notch + [-5, -1.0], notch, 16), _line(notch, w[8])[1:]])
     segs.append(seg7)
     top = np.vstack([segs[0]] + [s[1:] for s in segs[1:]])
     # --- the lower outline, from w8 back to w0: the barbs, the belly, the chin, the profile

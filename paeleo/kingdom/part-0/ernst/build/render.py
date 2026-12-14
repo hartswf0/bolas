@@ -57,9 +57,10 @@ END_PAGES = [
      ('small', 'The Meteorite Vulture, before it fell: am_liam'), ('body', ''),
      ('head', 'The held scene'), ('small', 'Kingdom Prologue · The found earthwork · score by SCION, frame for frame')],
     [('head', 'Engravings, cut and pasted'),
-     ('small', 'W. & L. E. Gurley, Manual of the Principal Instruments, Troy 1884: transit, level, rod, chain, pen'),
-     ('small', "H. Gray, Anatomy, Descriptive and Surgical, 1860: a dissection plate's skin, as the cut bank"),
-     ('small', 'R. S. Luqueer, Illustrated Catalogue, 1890: horse, wagon  ·  The Coach-Maker\'s Journal, 1875: coach'),
+     ('small', 'W. & L. E. Gurley, A Manual of the Principal Instruments, Troy 1884: transit, level, rod, chain, pen'),
+     ('small', "H. Gray, Anatomy, Descriptive and Surgical, London 1860: the section of the skin, as the cut bank"),
+     ('small', 'R. S. Luqueer & Co., Illustrated Catalogue, New York [1890]: horse, wagon'),
+     ('small', "I. D. Ware, The Coach-Makers' Illustrated Hand-Book, Philadelphia 1875: the coach"),
      ('small', 'G. D. Hiscox, Horseless Vehicles, New York 1900: trap, runabout'),
      ('small', 'G. Doré, The Doré Bible Gallery, Philadelphia [1890?]: the night sky, the plain; The Rime of the Ancient Mariner: the sea'),
      ('body', ''), ('head', 'Music'),
@@ -88,8 +89,8 @@ def night_inner(t, t_on):
     """inside the interlude's square: Fig. 2 at night, the river running nose to tail under the hill, the star over it"""
     import shots as SH, world as Wd
     u = min(1.0, (t - t_on) / 5.0); u = u * u * (3 - 2 * u)
-    rect = SH.lerp_rect(SH.SECTION_CAMS['section'], SH.SECTION_CAMS['star'], u * .35)
-    P, night, rust, tints = SH.section_frame(rect, t + 40.0, night=.42)
+    rect = fit(SH.lerp_rect(SH.SECTION_CAMS['section'], SH.rect_of(440, 250, 1.12), u))
+    P, night, rust, tints = SH.section_frame(rect, t + 40.0, night=.42, key=False)     # no key: the year sits on the sky
     Wd.plate_edge(P)
     return Wd.to_rgb(P, night, rust, tints).astype(np.float32)
 
@@ -137,14 +138,26 @@ def ease(a, b, t):
     u = min(1.0, max(0.0, (t - a) / max(1e-3, b - a))); return u * u * (3 - 2 * u)
 
 
+def fit(r):
+    """a camera rectangle moved (and if need be shrunk, at 16:9) to lie inside the 960 x 540 world"""
+    w, h = r[2] - r[0], r[3] - r[1]
+    if w > 960 or h > 540: k = min(960 / w, 540 / h); w, h = w * k, h * k
+    cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2
+    cx = min(960 - w / 2, max(w / 2, cx)); cy = min(540 - h / 2, max(h / 2, cy))
+    return (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+
+
+def setup_start(s, t):
+    return max([x for x, c in cuts(s) if x <= t] or [0.0])
+
+
 def sheet_shot(s, t):
     SH = state()['SH']; cam = cam_at(s, t); C = {c['k']: c for c in s['cues']}
     if cam in ('sky', 'rise'):
-        L = s['lines']; i = 0 if cam == 'sky' else 1
-        a = L[i]['t0'] - .2; z = .04 * (t - a)                        # a slow drift in, on the night plate
-        r = SH.NIGHT_CAMS[cam]; cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2 - (6 if cam == 'sky' else 0) * (t - a) / 6
-        w, h = (r[2] - r[0]) / (1 + z * .05), (r[3] - r[1]) / (1 + z * .05)
-        return SH.night_frame((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), t)
+        a = setup_start(s, t); z = 1 + .012 * (t - a)                  # a slow drift in, on the night plate
+        r = SH.NIGHT_CAMS[cam]; cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2
+        w, h = (r[2] - r[0]) / z, (r[3] - r[1]) / z
+        return SH.night_frame(fit((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)), t)
     # the table: the instruments, the blank sheet, then the push into the sheet and the pen coming to its first ring
     u = ease(C['push']['at'], C['push']['to'], t)
     rect = SH.lerp_rect((0.0, 0.0, 960.0, 540.0), SH.SHEET_RECT, u)
@@ -162,9 +175,9 @@ def river_shot(s, t):
             marks.append((w, al))
         return SH.plan_frame(t, marks)
     r = SH.SECTION_CAMS[cam]
-    a = max([x for x, c in cuts(s) if x <= t] or [0.0]); z = 1 + .012 * (t - a)       # each setup drifts in a little
+    a = setup_start(s, t); z = 1 + .012 * (t - a)                      # each setup drifts in a little
     cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2; w, h = (r[2] - r[0]) / z, (r[3] - r[1]) / z
-    return SH.section_frame((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), t)
+    return SH.section_frame(fit((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)), t)
 
 
 def picture(f):
@@ -222,7 +235,6 @@ def still_frames(T):
 
 def segment(args):
     k, a, b = args
-    os.nice(0)
     from PIL import Image
     T = state()['T']; sc0 = T['scene_start_frame']
     out = os.path.join(TMP, f'seg_{k:02d}.v.mp4')
@@ -244,8 +256,10 @@ def segment(args):
 def render_film(workers=WORKERS, nseg=12):
     T = timing(); N = T['frames']
     sd = os.path.join(ROOT, 'stills'); shutil.rmtree(sd, ignore_errors=True); os.makedirs(sd)
-    bounds = np.linspace(0, N, nseg + 1).astype(int)
-    jobs = [(k, int(bounds[k]), int(bounds[k + 1])) for k in range(nseg)]
+    sc0 = T['scene_start_frame']        # the held scene is one segment: the meter's frame-to-frame state runs unbroken
+    bounds = sorted({int(b) for b in np.linspace(0, N, nseg + 1) if not sc0 < b < sc0 + 720} | {sc0, sc0 + 720})
+    nseg = len(bounds) - 1
+    jobs = [(k, bounds[k], bounds[k + 1]) for k in range(nseg)]
     rows = []; segs = {}
     with Pool(workers) as pool:
         for k, out, r, dt in pool.imap_unordered(segment, jobs):

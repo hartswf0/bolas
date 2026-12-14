@@ -75,7 +75,7 @@ def conger_strip():
 
 def _thick(u):
     """the body's depth below its back (fraction of the head's height): deep behind the head, tapering to the tail"""
-    return np.interp(u, [0, .10, .30, .60, .88, 1], [.95, .82, .64, .46, .26, .12])
+    return np.interp(u, [0, .10, .30, .60, .88, 1], [.80, .72, .58, .42, .24, .11])
 
 
 @functools.lru_cache(None)
@@ -190,8 +190,14 @@ def eelman_line(scale=1.0, eye=True, wave=0.0, phase=0):
     head = o['head']; h_, w_ = head.shape; hx0, hy0 = int(round(o['hx0'])), int(round(o['hy0']))
     Hm = np.zeros_like(M); Hm[hy0:hy0 + h_, hx0:hx0 + w_] = head[:max(0, min(h_, Hc - hy0)), :max(0, min(w_, Wc - hx0))]
     ink = np.where(Hm > .5, 1.0, ink)
-    # --- the hat: everything above the brim's underside is hat: the cone hatched, the brim solid
+    # behind the shade's curls, under the brim and down to the nape: the back of the head, in close dark hatching, so
+    # the curls (the sideburns of shade 2) still read against it
     yy, xx = np.mgrid[0:Hc, 0:Wc].astype(np.float32)
+    i_nape = int(np.argmax(o['top'][o['i_w2']:, 1] >= T(kk['w'][3])[1] - 4 * s)) + o['i_w2']
+    xn = o['top'][i_nape, 0]
+    back = (M > .5) & (Hm <= .5) & (xx < xn) & (yy < hy0 + h_)
+    ink = np.where(back, np.maximum(_hatch(M.shape, .82, 45, 2.4 * s), .55), ink)
+    # --- the hat: everything above the brim's underside is hat: the cone hatched, the brim solid
     w0, w2 = T(kk['w'][0]), T(kk['w'][2])
     brim_top = w0[1] + (w2[1] - w0[1]) * (xx - w0[0]) / (w2[0] - w0[0])
     cone = _poly_mask([T(kk['F']), T(kk['T']), T(kk['B'])], Wc, Hc)

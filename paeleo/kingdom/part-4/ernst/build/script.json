@@ -6,7 +6,9 @@
    "speed": 0.8,
    "fx": "dry",
    "pan": -0.35,
-   "role": "the skeptic, the witness; lower, slower and narrower in pitch than the Eelman (casting gate)"
+   "role": "the skeptic, the witness; lower, slower and narrower in pitch than the Eelman (casting gate)",
+   "flatten": 0.62,
+   "flatten_median": 120.0
   },
   "E": {
    "name": "The Eelman",
@@ -220,7 +222,7 @@
   {
    "shot": "machine",
    "room": "hill",
-   "tail": 1.2,
+   "tail": 1.9,
    "cam0": "press",
    "cues": [
     {
@@ -236,6 +238,20 @@
     {
      "k": "lamps",
      "at": "L3.t0+0.3"
+    },
+    {
+     "k": "cut",
+     "at": "L10.t1-0.72",
+     "cam": "E"
+    },
+    {
+     "k": "gape",
+     "at": "L10.t1-0.6",
+     "to": "end"
+    },
+    {
+     "k": "turn",
+     "at": "L10.t1+0.9"
     }
    ],
    "lines": [
@@ -247,7 +263,7 @@
     },
     {
      "who": "V",
-     "say": "Why a number?",
+     "say": "Why a number at all?",
      "cam": "V",
      "pre": 0.5
     },
@@ -303,7 +319,7 @@
     },
     {
      "who": "V",
-     "say": "We will see.",
+     "say": "We shall see.",
      "cam": "V",
      "pre": 0.6
     }
@@ -319,6 +335,10 @@
      "k": "john_henry",
      "at": 0.0,
      "to": "end"
+    },
+    {
+     "k": "moth_circle",
+     "at": "L0.t0"
     },
     {
      "k": "moth",
@@ -385,7 +405,7 @@
     },
     {
      "who": "V",
-     "say": "Nobody.",
+     "say": "Nobody did.",
      "cam": "V",
      "pre": 0.6,
      "key": true
@@ -412,7 +432,7 @@
    "cues": [
     {
      "k": "cut",
-     "at": "L2.t1+0.2",
+     "at": "L2.t1-1.0",
      "cam": "E"
     },
     {
@@ -438,6 +458,16 @@
      "k": "john_henry",
      "at": "L11.t0-0.5",
      "to": "end"
+    },
+    {
+     "k": "gape",
+     "at": "L2.t1-0.9",
+     "to": "L3.t0-0.1"
+    },
+    {
+     "k": "recoil",
+     "at": "L2.t1+0.1",
+     "to": "L2.t1+0.75"
     }
    ],
    "lines": [
@@ -465,7 +495,7 @@
      "who": "E",
      "say": "On his porch?",
      "cam": "E",
-     "pre": 0.7
+     "pre": 1.45
     },
     {
      "who": "V",

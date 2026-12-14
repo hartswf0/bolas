@@ -192,18 +192,18 @@ def eelman(P, shot, t, x, y, length, wire_top=0, shadow=None, rec=True):
     lsw = li * (5.0 * math.sin(2 * math.pi * .8 * t) + 6.0 * eo * math.sin(2 * math.pi * 3.1 * t))
     if li > 0 and eo > .5: lvl = max(lvl, int(round(2 + 3 * (eo - .5) * 2)))
     # reactions (cues 'gape' and 'recoil'): the jaw drops, the body jerks back and tips up, not speaking
-    rec = 0.0
+    rk = 0.0
     g_ = cue(shot, 'gape')
     if g_ and g_[0] <= t < g_[1] and e < .08:
         lvl = max(lvl, int(round(6 * ease((t - g_[0]) / .25))))
     r_ = cue(shot, 'recoil')
-    if r_: rec = bump(t, r_[0], max(.3, r_[1] - r_[0])) if r_[0] <= t < r_[1] else 0.0
+    if r_: rk = bump(t, r_[0], max(.3, r_[1] - r_[0])) if r_[0] <= t < r_[1] else 0.0
     c = K.eelman_mouth(length, lvl, flip)
     if sx < .995: c = F.squash(c, sx, 1)
     x = x - (-1 if flip else 1) * .05 * length * es                       # leans in toward the Vulture to argue
-    x = x + (-1 if flip else 1) * .08 * length * rec                       # and jerks back on a recoil
-    ang = 2.4 * math.sin(t * 1.3) + 7.0 * e * math.sin(t * 13.0) + (-1 if flip else 1) * 4.0 * es + lsw - 9.0 * rec
-    bob = 3.0 * e * math.sin(t * 17.0) + 1.8 * math.sin(t * .9) + li * 3.0 * math.sin(2 * math.pi * 1.3 * t) - .06 * length * rec
+    x = x + (-1 if flip else 1) * .08 * length * rk                       # and jerks back on a recoil
+    ang = 2.4 * math.sin(t * 1.3) + 7.0 * e * math.sin(t * 13.0) + (-1 if flip else 1) * 4.0 * es + lsw - 9.0 * rk
+    bob = 3.0 * e * math.sin(t * 17.0) + 1.8 * math.sin(t * .9) + li * 3.0 * math.sin(2 * math.pi * 1.3 * t) - .06 * length * rk
     for dx in (-length * .12, length * .16):
         ax = x + dx * math.cos(math.radians(ang)); ay = y + bob - dx * math.sin(math.radians(ang))
         ink(P, E.polyline([(x + dx * 1.3, wire_top), (ax, ay)], max(.9, length / 330)), .85)
@@ -548,14 +548,21 @@ def n13_porch(P, rust, x, y, h, t, speak=0.0, sway=0.0):
     return (x + hand[0], y + hand[1])
 
 
+@functools.lru_cache(None)
+def porch_moth():
+    """the moth in the porch wide, printed darker than the plate so it reads against the grey engraving"""
+    m = I_.moth(46)
+    return F.Cut(np.clip(m.ink * 1.5 + .25, 0, 1), m.alpha, m.anchor)
+
+
 def moth_at(shot, t, hand):
-    """the moth: (round 2, repair 6) from cue 'moth_circle' it circles the veranda's lamp, then (cue 'moth') it comes
+    """the moth: (round 2, repair 6) from cue 'moth_circle' it circles in front of the porch, over the pale wall, then (cue 'moth') it comes
     down onto his hand"""
     a, b = cue(shot, 'moth')
     c0 = cue(shot, 'moth_circle')
     def circ(tt):
         ph = 2 * math.pi * .45 * (tt - (c0[0] if c0 else a))
-        return (640 + 70 * math.cos(ph) + 20 * math.sin(3 * ph), 150 + 36 * math.sin(ph))
+        return (480 + 130 * math.cos(ph) + 20 * math.sin(3 * ph), 296 + 26 * math.sin(ph))        # over the pale wall
     flap = .35 + .65 * abs(math.cos(t * 22))
     if t < a:
         return (circ(t), flap) if (c0 and t >= c0[0]) else (None, 1.0)
@@ -589,7 +596,8 @@ def thirteen(shot, t):
     y = y - (2.0 * abs(math.sin(math.pi * 1.1 * t)) if not (st and t >= st[0]) else 0.0)
     hand = n13_porch(P, rust, x, y, h, t, sway=rock)
     mp, fl = moth_at(shot, t, (hand[0] - 2, hand[1] - 6))
-    if mp is not None: F.paste(P, F.squash(I_.moth(30), fl, 1), mp[0], mp[1])
+    if mp is not None:
+        F.paste(P, F.squash(porch_moth(), fl, 1), mp[0], mp[1]); LAST['moth'] = [round(mp[0] - 23), round(mp[1] - 14), round(mp[0] + 23), round(mp[1] + 14)]
     vulture(P, shot, t, 70, 520, 160); eelman(P, shot, t, 770, 54, 200)
     return P, 0.0, rust, []
 

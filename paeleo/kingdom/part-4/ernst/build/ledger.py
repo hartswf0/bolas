@@ -118,11 +118,42 @@ def recordings():
     return [jh, gr]
 
 
+OWN_FILM = {   # round 2 (repair 10): a furnace, not used by the pilot, fetched and trimmed for this film
+    'open_hearth': dict(
+        title='Open Hearth Furnace / Scrapping a Ship', maker='Ford Motor Company (film department); Ford Film Collection, National Archives',
+        year=1926, place=('a Ford plant; not stated in the record. Labelled Dearborn, Michigan by inference: in 1925-27 Ford scrapped the '
+                          "Shipping Board's ships (part b of this reel) and opened its open-hearth steel mill at the River Rouge plant, Dearborn"),
+        as_filmed=('part a: molten metal flowing from the furnace into a huge ladle, the ladle moving away, molten metal showering sparks '
+                   '(the catalog description provided by Ford, quoted on archive.org)'),
+        archive_id='fc-fc-1063a-b', archive_url='https://archive.org/details/fc-fc-1063a-b', file='fc-fc-1063a-b.mp4',
+        catalog='National Archives catalog 7419242 (https://catalog.archives.gov/id/7419242; not reachable from this build machine, so its '
+                'use-restriction field was not read)',
+        pd_basis=('Produced by the Ford Motor Company in 1926 and given by Ford to the National Archives with its film collection (1963) for '
+                  'public use; distributed on archive.org in FedFlix (US government holdings). As a US film of 1926 it is public domain if '
+                  'published; if never published, Ford\'s gift to the public is the basis.'),
+        kept_in='sources/film/open_hearth.mp4 (trimmed for this film: source seconds 142.8-148.8 of fc-fc-1063a-b.mp4)',
+        trim_s=142.8,
+        trim=['decoded from the 720x480 archive.org derivative', 'cropped 528x396 at (60, 0): a 4:3 frame that leaves out the burned-in '
+              'timecode at the bottom of the transfer', 'resampled to 24 fps', 'H.264 CRF 20, no sound']),
+}
+
+
 def footage():
     led = {s['clip']: s for s in json.load(open(A_MOVIE))['sources']}
     out = []
     for key, start, d, label, off in R.INTERLUDE_CLIPS:
-        s = led[key]; dd = d if d is not None else 11.0 - start
+        dd = d if d is not None else 11.0 - start
+        if key in OWN_FILM:
+            o = OWN_FILM[key]; t0 = o['trim_s'] + off
+            out.append(dict(key=key, kind='film', title=o['title'], maker=o['maker'], year=o['year'], place=o['place'], as_filmed=o['as_filmed'],
+                            archive_id=o['archive_id'], url=o['archive_url'], file=o['file'], catalog=o['catalog'], pd_basis=o['pd_basis'],
+                            third_party_transformation='the National Archives transfer (with its burned-in timecode, cropped away here)',
+                            kept_in=o['kept_in'], source_seconds_used=[round(t0, 2), round(t0 + dd, 2)], interlude_seconds=[start, start + dd],
+                            label_printed=label.upper(),
+                            transformations=o['trim'] + ['resampled to 560x420 (Lanczos)', 'levels 3-98 %, gamma 1.1; toned to the film\'s one ink and one paper',
+                                                         'a small gate flicker and 0-2 hairlines per frame', 'set in a ruled frame with its place and year printed under it']))
+            continue
+        s = led[key]
         t0 = s['trimmed_source_seconds'][0] + off
         out.append(dict(key=key, kind='film', title=s['title'], maker=s['maker'], year=s['year'], place=s['place'], as_filmed=s['as_filmed'],
                         archive_id=s['archive_id'], url=s['archive_url'], file=s['file'], loc_mirror=s.get('loc_mirror'), pd_basis=s['pd_basis'],
@@ -142,8 +173,8 @@ def main():
     cast = T['cast']
     doc = dict(
         film='film.mp4 · The Mechanical Riverfront Kingdom · Part IV · The Superstructure (1997-2002) · SCION 03 Ernst',
-        rights_summary=('Every outside picture is an engraving published 1789-[1890?] or a film published in 1904, public domain in the US by '
-                        'publication before 1931 (the engravings published in London are public domain in the US on the same rule, as in the '
+        rights_summary=('Every outside picture is an engraving published 1789-[1890?], a film published in 1904, or a Ford film of 1926 '
+                        'in the National Archives (see its entry), public domain in the US by publication before 1931 (the engravings published in London are public domain in the US on the same rule, as in the '
                         'Part III pilot); the two recordings were published in 1924 and are public domain under the Music Modernization Act. '
                         'The voices are synthesised with Kokoro (Apache-2.0). No CC-BY material is used. Nothing outside is presented as Druid Hill '
                         '(DeKalb County, Georgia), Atlanta or Ashton: the archive film is labelled with its own place and year, and no Kingdom heading '
@@ -153,17 +184,23 @@ def main():
         sound=recordings(),
         voices=dict(engine='Kokoro-82M v1.0 (hexgrad), ONNX build kokoro-v1.0.onnx with voices-v1.0.bin, run with the kokoro-onnx 0.6.1 package',
                     licence='Apache-2.0 (model and voice packs); kokoro-onnx: MIT', model_url='https://huggingface.co/hexgrad/Kokoro-82M',
-                    cast={k: dict(name=v['name'], voice=v['voice'], speed=v['speed'], fx=v['fx'], **({'pitch': v['pitch']} if 'pitch' in v else {})) for k, v in cast.items()},
+                    cast={k: dict(name=v['name'], voice=v['voice'], speed=v['speed'], fx=v['fx'], **{x: v[x] for x in ('pitch', 'flatten', 'flatten_median') if x in v}) for k, v in cast.items()},
                     processing=['resampled 24 kHz -> 44.1 kHz, silence trimmed, peak-normalised', "fx 'tin' (the Eelman): a 3.1 ms comb and a 120 Hz high-pass",
-                                "fx 'line' (the Dogmatizer, the inspectors): band 320-3300 Hz, soft clip", 'room reverbs per shot (synthesised impulse responses)'],
+                                "fx 'line' (the Dogmatizer, the inspectors): band 320-3300 Hz, soft clip", 'room reverbs per shot (synthesised impulse responses)',
+                                "round 2, the Vulture only: its pitch contour flattened by TD-PSOLA (series/voice.flatten): F0 pulled toward 120 Hz in log "
+                                'frequency, f -> 120 (f / 120)^0.62, so its intonation is narrower than the Eelman\'s (casting gate); timbre and timing kept'],
                     note=('Part IV recasts the Vulture as am_liam at 0.8x: the pilot\'s am_santa measured ABOVE the Eelman in F0 (235 Hz against 118 Hz), '
                           'which inverted the casting gate; am_echo (tried first) was lower but its pitch range was wider than the Eelman\'s. The Eelman '
                           'stays am_puck, now spoken at 1.0x and played back 1.08x faster like tape (pitch 1.08: a little higher, quicker, wider), so that '
                           'on the film the Vulture is lower and narrower (series/casting.py; speech.json). am_onyx (Pugg) and bm_lewis (Trurl) are avoided. bm_lewis is avoided (Trurl in the Cyberiad).')),
         words=dict(dialogue='written for this film (build/script.json; narration.txt)',
-                   paraphrased_from_ashton=dict(source="Clark Ashton's account of the Superstructure, the Sewer Brick Road and the Super Hoser (as summarised in paeleo/kingdom/REFERENCE.md and part-4/BRIEF.md)",
-                                                how='paraphrased briefly in the dialogue (the hosed become the hosers; the Superstructure as the other hole that broadcasts); '
-                                                    'credited in the end card; never voiced as Ashton'),
+                   paraphrased_from_ashton=dict(source=("Clark Ashton's account (as summarised in paeleo/kingdom/REFERENCE.md and part-4/BRIEF.md): the "
+                                                        'Superstructure, the Super Dogmatizer and its press, the Idea Transmission Terminus, the Sewer Brick Road, '
+                                                        'the Super Hoser, the recruits who take over the hose, and the stock-advice example'),
+                                                how=('paraphrased briefly in the dialogue (the hosed become the hosers; the Superstructure as the other hole '
+                                                     'that broadcasts; "Put your savings in company stock"); all named on the end card; never voiced as Ashton'),
+                                                this_films_proposal='the serial-number law (an idea with no number cannot be stamped or broadcast, only handed on), '
+                                                                    'and Number 13 bringing an idea from his porch: stated on the end card as this film\'s, not his'),
                    ekphrasis='the Kingdom IV ekphrasis (part-4/EKPHRASIS.txt), printed sentence by sentence in the caption strip during the held scene'),
         fonts=[dict(name='Liberation Serif / Liberation Mono', licence='SIL Open Font License 1.1', use='cards, captions, labels, numerals, credits'),
                dict(name='DejaVu Serif / DejaVu Sans Mono (fallback)', licence='Bitstream Vera licence (DejaVu changes public domain)', use='fallback only')],

@@ -238,7 +238,7 @@ STAR_S = (150.0, 86.0, 58.0)
 
 
 @functools.lru_cache(None)
-def section_world():
+def section_world(key=True):
     P = np.ones((H2, W2), np.float32)
     sky = Wd.plate_v('sky_night', W2, 900, 1.0, 99.5, 1.0)
     P[:900] = .28 + .72 * sky
@@ -318,6 +318,16 @@ def section_world():
         d = ndimage.binary_dilation(t2 > .1, iterations=4)
         P = np.where(d, np.maximum(P, .96), P); P = np.minimum(P, 1 - t2)
     kx0, ky0, kx1, ky1 = 700, 24, 940, 118
+    if key: P = _key_box(P, kx0, ky0, kx1, ky1)
+    # below the road: the plain
+    g = Wd.plate_v('ground', W2, 120, 1.0, 99.5, 1.0)
+    P[int(ROAD_BOT_S * 2) + 4:] = .35 + .65 * g[:H2 - int(ROAD_BOT_S * 2) - 4]
+    clay = ndimage.gaussian_filter(bank, 1.0)
+    return P, clay
+
+
+def _key_box(P, kx0, ky0, kx1, ky1):
+    """Fig. 2's key, boxed, top right"""
     P[ky0 * 2:ky1 * 2, kx0 * 2:kx1 * 2] = np.maximum(P[ky0 * 2:ky1 * 2, kx0 * 2:kx1 * 2], .97)
     box = np.zeros((H2, W2), np.float32)
     for e, wd in ((0, 2.6), (6, 1.3)):
@@ -329,11 +339,7 @@ def section_world():
                             ('c. the red clay    d. the road', 80, 12, 'serif'), ('e. the lot line, staked', 100, 12, 'serif')):
         key = np.maximum(key, SN.text_ink(s_, sz, kind, italic=(kind == 'serif'), xy=((kx0 + kx1) / 2, y)))
     P = np.minimum(P, 1 - np.asarray(Image.fromarray(key, 'F').resize((W2, H2), Image.BILINEAR)))
-    # below the road: the plain
-    g = Wd.plate_v('ground', W2, 120, 1.0, 99.5, 1.0)
-    P[int(ROAD_BOT_S * 2) + 4:] = .35 + .65 * g[:H2 - int(ROAD_BOT_S * 2) - 4]
-    clay = ndimage.gaussian_filter(bank, 1.0)
-    return P, clay
+    return P
 
 
 @functools.lru_cache(None)
@@ -346,7 +352,7 @@ def section_traffic(P, rect, t, lane=LANE_S, top=ROAD_TOP_S, bot=ROAD_BOT_S, vh=
     z = W / (rect[2] - rect[0])
     ya = int(max(0, to_screen(rect, 0, top)[1])); yb = int(min(H, to_screen(rect, 0, bot)[1]))
     if yb > ya:
-        st = road_strip(max(8, yb - ya + 2)); off = 400 + int((t * 34 * z) % 1500)
+        st = road_strip(max(8, yb - ya + 2)); off = int((400 + t * 34 * z) % max(1, st.shape[1] - W))
         seg = st[:yb - ya, off:off + W]
         P[ya:yb, :] = 1 - (1 - seg[:, :W]) * .36
         for yy in (ya, yb - 1):
@@ -362,8 +368,8 @@ def section_traffic(P, rect, t, lane=LANE_S, top=ROAD_TOP_S, bot=ROAD_BOT_S, vh=
         if -c.w < X < W + c.w: F.paste(P, c, X, Y, anchor=c.anchor)
 
 
-def section_frame(rect, t, night=.36):
-    P2, clay = section_world()
+def section_frame(rect, t, night=.36, key=True):
+    P2, clay = section_world(key)
     P = view(P2, rect); cl = view(clay, rect)
     section_traffic(P, rect, t)
     sx, sy, sr = STAR_S; X, Y = to_screen(rect, sx, sy); z = W / (rect[2] - rect[0])
