@@ -30,8 +30,8 @@
    "limiter_ceiling": 0.79
   },
   "spectrum": {
-   "p10_hz": 118,
-   "p90_hz": 1388,
+   "above_3500_db": -16.0,
+   "below_250_db": -4.1,
    "centroid_hz": 658
   },
   "duration_s": 22.91,
@@ -92,52 +92,52 @@
      "id": "E1",
      "who": "E",
      "say": "Good morning! Allow me. I am a line, a steel line.",
-     "heard": "Good morning. Allow me. I am a lion a steel line",
-     "recovered": 5,
+     "heard": "Good morning, allow me, I am a lion, a steel lion.",
+     "recovered": 4,
      "content_words": 6,
-     "recall": 0.83,
+     "recall": 0.67,
      "span": [
-      0.0,
-      2.62
+      0.15,
+      2.57
      ]
     },
     {
      "id": "V1",
      "who": "V",
      "say": "You look like an eel in a hat.",
-     "heard": "You look like an eel in a hat",
+     "heard": "You look like an eel in a hat.",
      "recovered": 4,
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      3.16,
-      5.38
+      3.17,
+      5.35
      ]
     },
     {
      "id": "E2",
      "who": "E",
      "say": "Then I am the Eelman!",
-     "heard": "Then I am the eel man.",
+     "heard": "Then I am the Eelman.",
      "recovered": 1,
      "content_words": 1,
      "recall": 1.0,
      "span": [
-      5.9,
-      7.06
+      6.02,
+      7.02
      ]
     },
     {
      "id": "E3",
      "who": "E",
      "say": "It is the one that broadcasts!",
-     "heard": "It is the one that broadcasts it.",
+     "heard": "It is the one that broadcasts.",
      "recovered": 1,
      "content_words": 1,
      "recall": 1.0,
      "span": [
-      7.5,
-      9.96
+      7.7,
+      8.82
      ]
     },
     {
@@ -149,21 +149,21 @@
      "content_words": 3,
      "recall": 1.0,
      "span": [
-      10.0,
-      11.24
+      9.57,
+      11.11
      ]
     },
     {
      "id": "V3",
      "who": "V",
      "say": "Whatever goes up comes down. I did.",
-     "heard": "Whatever goes up comes down. I did",
+     "heard": "Whatever goes up comes down, I did.",
      "recovered": 4,
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      12.08,
-      14.78
+      12.02,
+      14.68
      ]
     },
     {
@@ -175,16 +175,16 @@
      "content_words": 9,
      "recall": 1.0,
      "span": [
-      15.46,
-      21.54
+      15.44,
+      21.48
      ]
     }
    ],
    "recall": {
-    "E": 0.875,
+    "E": 0.75,
     "V": 1.0,
     "N": 1.0,
-    "all": 0.964
+    "all": 0.929
    },
    "stats": {
     "E": {
@@ -247,7 +247,7 @@
     "rate_ok": true,
     "ok": false
    },
-   "heard": "Good morning. Allow me. I am a lion a steel line You look like an eel in a hat Then I am the eel man. It is the one that broadcasts it. It looks like a crane Whatever goes up comes down. I did Before I fell I was a star every night. I watched this hill and the road below it"
+   "heard": "Good morning, allow me, I am a lion, a steel lion. You look like an eel in a hat. Then I am the Eelman. It is the one that broadcasts. It looks like a crane Whatever goes up comes down, I did. Before I fell I was a star every night. I watched this hill and the road below it"
   },
   "fragments": []
  },
@@ -277,8 +277,8 @@
    "limiter_ceiling": 0.79
   },
   "spectrum": {
-   "p10_hz": 96,
-   "p90_hz": 559,
+   "above_3500_db": -19.0,
+   "below_250_db": -3.2,
    "centroid_hz": 390
   },
   "duration_s": 23.07,
@@ -339,90 +339,90 @@
      "id": "E1",
      "who": "E",
      "say": "Good morning! Allow me. I am a line, a steel line.",
-     "heard": "Good morning. Allow me. I am a line a steel line",
+     "heard": "Good morning, allow me. I am a line, a steel line.",
      "recovered": 6,
      "content_words": 6,
      "recall": 1.0,
      "span": [
-      0.0,
-      2.84
+      0.15,
+      2.69
      ]
     },
     {
      "id": "V1",
      "who": "V",
      "say": "You look like an eel in a hat.",
-     "heard": "You look like an eel in a hat",
+     "heard": "You look like an eel in a hat.",
      "recovered": 4,
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      2.84,
-      5.4
+      3.27,
+      5.37
      ]
     },
     {
      "id": "E2",
      "who": "E",
      "say": "Then I am the Eelman!",
-     "heard": "Then I am the eel man.",
+     "heard": "Then I am the Eelman.",
      "recovered": 1,
      "content_words": 1,
      "recall": 1.0,
      "span": [
-      6.06,
-      7.22
+      6.14,
+      7.18
      ]
     },
     {
      "id": "E3",
      "who": "E",
      "say": "It is the one that broadcasts!",
-     "heard": "It is the one that broadcasts",
+     "heard": "It is the one that broadcasts.",
      "recovered": 1,
      "content_words": 1,
      "recall": 1.0,
      "span": [
-      7.64,
-      9.16
+      7.77,
+      8.93
      ]
     },
     {
      "id": "V2",
      "who": "V",
      "say": "It looks like a crane.",
-     "heard": "if it looks like a crane",
+     "heard": "if it looks like a crane.",
      "recovered": 3,
      "content_words": 3,
      "recall": 1.0,
      "span": [
-      9.16,
-      11.3
+      9.63,
+      11.21
      ]
     },
     {
      "id": "V3",
      "who": "V",
      "say": "Whatever goes up comes down. I did.",
-     "heard": "Whatever goes up comes down. I did",
+     "heard": "Whatever goes up comes down, I did.",
      "recovered": 4,
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      12.26,
-      15.02
+      12.13,
+      14.93
      ]
     },
     {
      "id": "N1",
      "who": "N",
      "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
-     "heard": "Before I fell I was a star every night. I watched this hill and the road below it",
+     "heard": "Before I fell, I was a star. Every night I watched this hill and the road below it.",
      "recovered": 9,
      "content_words": 9,
      "recall": 1.0,
      "span": [
-      15.8,
+      15.66,
       21.68
      ]
     }
@@ -461,13 +461,13 @@
      "lines": 1
     },
     "V": {
-     "median": 110.5,
-     "p25": 99.3,
-     "p75": 115.7,
-     "iqr": 16.4,
-     "iqr_st": 2.64,
-     "p10_p90_st": 6.84,
-     "voiced_frames": 248,
+     "median": 110.8,
+     "p25": 103.9,
+     "p75": 116.2,
+     "iqr": 12.3,
+     "iqr_st": 1.93,
+     "p10_p90_st": 5.97,
+     "voiced_frames": 233,
      "words": 20,
      "seconds": 7.12,
      "words_per_second": 2.81,
@@ -477,24 +477,24 @@
    "gate": {
     "lower": true,
     "median_hz": [
-     110.5,
+     110.8,
      167.3
     ],
     "range_no_wider": true,
     "iqr_st": [
-     2.64,
+     1.93,
      4.37
     ],
-    "iqr_margin_st": 1.73,
+    "iqr_margin_st": 2.44,
     "p10_p90_st": [
-     6.84,
+     5.97,
      6.26
     ],
     "rate_ratio": 1.646,
     "rate_ok": true,
     "ok": true
    },
-   "heard": "Good morning. Allow me. I am a line a steel line You look like an eel in a hat Then I am the eel man. It is the one that broadcasts if it looks like a crane Whatever goes up comes down. I did Before I fell I was a star every night. I watched this hill and the road below it"
+   "heard": "Good morning, allow me. I am a line, a steel line. You look like an eel in a hat. Then I am the Eelman. It is the one that broadcasts. if it looks like a crane. Whatever goes up comes down, I did. Before I fell, I was a star. Every night I watched this hill and the road below it."
   },
   "fragments": []
  },
@@ -524,13 +524,13 @@
   },
   "loudness": {
    "integrated_lufs": -16.9,
-   "true_peak_dbtp": -2.1,
+   "true_peak_dbtp": -1.9,
    "limiter_ceiling": 0.79
   },
   "spectrum": {
-   "p10_hz": 269,
-   "p90_hz": 1248,
-   "centroid_hz": 615
+   "above_3500_db": -28.2,
+   "below_250_db": -13.2,
+   "centroid_hz": 622
   },
   "duration_s": 25.69,
   "lines": [
@@ -590,13 +590,13 @@
      "id": "E1",
      "who": "E",
      "say": "Good morning! Allow me. I am a line, a steel line.",
-     "heard": "Good morning, allow me. I am a line, steel line.",
+     "heard": "Good morning, allow me. I am a line, a steel line.",
      "recovered": 6,
      "content_words": 6,
      "recall": 1.0,
      "span": [
-      0.0,
-      3.14
+      0.15,
+      3.13
      ]
     },
     {
@@ -608,21 +608,21 @@
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      4.0,
-      6.0
+      3.72,
+      6.04
      ]
     },
     {
      "id": "E2",
      "who": "E",
      "say": "Then I am the Eelman!",
-     "heard": "Then I am the eelman.",
-     "recovered": 1,
+     "heard": "Then I am the human.",
+     "recovered": 0,
      "content_words": 1,
-     "recall": 1.0,
+     "recall": 0.0,
      "span": [
-      7.04,
-      8.16
+      6.8,
+      8.08
      ]
     },
     {
@@ -635,90 +635,90 @@
      "recall": 1.0,
      "span": [
       8.86,
-      10.42
+      10.4
      ]
     },
     {
      "id": "V2",
      "who": "V",
      "say": "It looks like a crane.",
-     "heard": "It looks like a crane.",
+     "heard": "if it looks like a crane.",
      "recovered": 3,
      "content_words": 3,
      "recall": 1.0,
      "span": [
-      11.54,
-      13.14
+      11.34,
+      13.12
      ]
     },
     {
      "id": "V3",
      "who": "V",
      "say": "Whatever goes up comes down. I did.",
-     "heard": "Whatever goes up comes down, I did.",
+     "heard": "Whatever goes up comes down. I did",
      "recovered": 4,
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      14.36,
-      17.08
+      14.09,
+      17.05
      ]
     },
     {
      "id": "N1",
      "who": "N",
      "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
-     "heard": "Before I fell, I was a star. Every night I watched this hill and the road below it.",
+     "heard": "But before I fell I was a star, every night I watched this hill and the road below it.",
      "recovered": 9,
      "content_words": 9,
      "recall": 1.0,
      "span": [
-      18.14,
-      24.3
+      17.8,
+      24.28
      ]
     }
    ],
    "recall": {
-    "E": 1.0,
+    "E": 0.875,
     "V": 1.0,
     "N": 1.0,
-    "all": 1.0
+    "all": 0.964
    },
    "stats": {
     "E": {
-     "median": 198.0,
-     "p25": 176.2,
-     "p75": 221.1,
-     "iqr": 44.9,
-     "iqr_st": 3.93,
-     "p10_p90_st": 5.28,
-     "voiced_frames": 37,
+     "median": 221.2,
+     "p25": 187.9,
+     "p75": 339.9,
+     "iqr": 152.0,
+     "iqr_st": 10.26,
+     "p10_p90_st": 14.47,
+     "voiced_frames": 33,
      "words": 22,
      "seconds": 6.28,
      "words_per_second": 3.503,
      "lines": 3
     },
     "N": {
-     "median": 105.5,
-     "p25": 95.2,
-     "p75": 115.8,
-     "iqr": 20.6,
-     "iqr_st": 3.39,
-     "p10_p90_st": 4.93,
-     "voiced_frames": 94,
+     "median": 109.0,
+     "p25": 95.7,
+     "p75": 118.2,
+     "iqr": 22.5,
+     "iqr_st": 3.66,
+     "p10_p90_st": 5.67,
+     "voiced_frames": 96,
      "words": 18,
      "seconds": 6.43,
      "words_per_second": 2.798,
      "lines": 1
     },
     "V": {
-     "median": 119.3,
-     "p25": 112.9,
-     "p75": 127.9,
-     "iqr": 15.0,
-     "iqr_st": 2.16,
-     "p10_p90_st": 16.37,
-     "voiced_frames": 103,
+     "median": 119.8,
+     "p25": 114.0,
+     "p75": 128.9,
+     "iqr": 14.9,
+     "iqr_st": 2.13,
+     "p10_p90_st": 16.39,
+     "voiced_frames": 93,
      "words": 20,
      "seconds": 7.77,
      "words_per_second": 2.573,
@@ -728,24 +728,24 @@
    "gate": {
     "lower": true,
     "median_hz": [
-     119.3,
-     198.0
+     119.8,
+     221.2
     ],
     "range_no_wider": true,
     "iqr_st": [
-     2.16,
-     3.93
+     2.13,
+     10.26
     ],
-    "iqr_margin_st": 1.77,
+    "iqr_margin_st": 8.13,
     "p10_p90_st": [
-     16.37,
-     5.28
+     16.39,
+     14.47
     ],
     "rate_ratio": 1.361,
     "rate_ok": true,
     "ok": true
    },
-   "heard": "Good morning, allow me. I am a line, steel line. You look like an eel in a hat. Then I am the eelman. It is the one that broadcasts. It looks like a crane. Whatever goes up comes down, I did. Before I fell, I was a star. Every night I watched this hill and the road below it."
+   "heard": "Good morning, allow me. I am a line, a steel line. You look like an eel in a hat. Then I am the human. It is the one that broadcasts. if it looks like a crane. Whatever goes up comes down. I did But before I fell I was a star, every night I watched this hill and the road below it."
   },
   "fragments": []
  },
@@ -779,8 +779,8 @@
    "limiter_ceiling": 0.79
   },
   "spectrum": {
-   "p10_hz": 236,
-   "p90_hz": 1012,
+   "above_3500_db": -26.0,
+   "below_250_db": -8.6,
    "centroid_hz": 542
   },
   "duration_s": 24.55,
@@ -846,8 +846,8 @@
      "content_words": 6,
      "recall": 0.83,
      "span": [
-      0.0,
-      3.06
+      0.15,
+      3.03
      ]
     },
     {
@@ -859,21 +859,21 @@
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      3.94,
-      6.02
+      3.59,
+      6.01
      ]
     },
     {
      "id": "E2",
      "who": "E",
      "say": "Then I am the Eelman!",
-     "heard": "Then I am the eelman.",
+     "heard": "Then I am the Eelman.",
      "recovered": 1,
      "content_words": 1,
      "recall": 1.0,
      "span": [
-      6.94,
-      7.92
+      6.71,
+      7.91
      ]
     },
     {
@@ -885,8 +885,8 @@
      "content_words": 1,
      "recall": 1.0,
      "span": [
-      8.58,
-      9.8
+      8.45,
+      9.79
      ]
     },
     {
@@ -898,34 +898,34 @@
      "content_words": 3,
      "recall": 1.0,
      "span": [
-      10.74,
-      12.32
+      10.5,
+      12.26
      ]
     },
     {
      "id": "V3",
      "who": "V",
      "say": "Whatever goes up comes down. I did.",
-     "heard": "Whatever goes up comes down. I did.",
+     "heard": "Whatever goes up comes down. I did",
      "recovered": 4,
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      13.46,
-      16.16
+      13.19,
+      16.11
      ]
     },
     {
      "id": "N1",
      "who": "N",
      "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
-     "heard": "Before I fell, I was a star. Every night I watched this hill and the road below it.",
+     "heard": "Before I fell I was a star, every night I watched this hill and the road below it.",
      "recovered": 9,
      "content_words": 9,
      "recall": 1.0,
      "span": [
-      17.1,
-      23.2
+      16.81,
+      23.15
      ]
     }
    ],
@@ -963,13 +963,13 @@
      "lines": 1
     },
     "V": {
-     "median": 130.5,
-     "p25": 124.2,
-     "p75": 136.3,
-     "iqr": 12.2,
-     "iqr_st": 1.62,
-     "p10_p90_st": 3.27,
-     "voiced_frames": 78,
+     "median": 130.7,
+     "p25": 124.5,
+     "p75": 136.6,
+     "iqr": 12.0,
+     "iqr_st": 1.6,
+     "p10_p90_st": 2.63,
+     "voiced_frames": 74,
      "words": 20,
      "seconds": 7.63,
      "words_per_second": 2.623,
@@ -979,274 +979,24 @@
    "gate": {
     "lower": true,
     "median_hz": [
-     130.5,
+     130.7,
      185.2
     ],
     "range_no_wider": true,
     "iqr_st": [
-     1.62,
+     1.6,
      3.69
     ],
-    "iqr_margin_st": 2.07,
+    "iqr_margin_st": 2.09,
     "p10_p90_st": [
-     3.27,
+     2.63,
      6.51
     ],
     "rate_ratio": 1.544,
     "rate_ok": true,
     "ok": true
    },
-   "heard": "Good morning, allow me. I am a lie in a steel line. You look like an eel in a hat. Then I am the eelman. It is the one that broadcasts. It looks like a crane. Whatever goes up comes down. I did. Before I fell, I was a star. Every night I watched this hill and the road below it."
-  },
-  "fragments": []
- },
- "5-gloomy-and-northern-piper": {
-  "title": "Piper: the gloomy Englishman and the northerner",
-  "why": "SEMAINE's Obadiah was recorded acting gloom for an emotion corpus: the only voice here built to be deadpan. Against a quick northern English man, brighter and higher. Non-commercial licence: see the README.",
-  "recipe": {
-   "V": {
-    "engine": "piper",
-    "model": "en_GB-semaine-medium:obadiah",
-    "length_scale": 1.1,
-    "licence": "DFKI SEMAINE (github.com/marytts/dfki-semaine-data): CC BY-NC-SA 4.0, non-commercial",
-    "fx": "dry",
-    "pan": -0.35
-   },
-   "E": {
-    "engine": "piper",
-    "model": "en_GB-northern_english_male-medium",
-    "length_scale": 0.8,
-    "licence": "OpenSLR 83: CC BY-SA 4.0",
-    "pitch": 1.04,
-    "fx": "tin",
-    "pan": 0.35
-   },
-   "treatment": "room"
-  },
-  "loudness": {
-   "integrated_lufs": -17.0,
-   "true_peak_dbtp": -1.9,
-   "limiter_ceiling": 0.79
-  },
-  "spectrum": {
-   "p10_hz": 107,
-   "p90_hz": 656,
-   "centroid_hz": 419
-  },
-  "duration_s": 25.14,
-  "lines": [
-   {
-    "id": "E1",
-    "who": "E",
-    "say": "Good morning! Allow me. I am a line, a steel line.",
-    "t0": 0.4,
-    "t1": 3.11
-   },
-   {
-    "id": "V1",
-    "who": "V",
-    "say": "You look like an eel in a hat.",
-    "t0": 3.71,
-    "t1": 5.672
-   },
-   {
-    "id": "E2",
-    "who": "E",
-    "say": "Then I am the Eelman!",
-    "t0": 6.272,
-    "t1": 7.074
-   },
-   {
-    "id": "E3",
-    "who": "E",
-    "say": "It is the one that broadcasts!",
-    "t0": 7.674,
-    "t1": 8.959
-   },
-   {
-    "id": "V2",
-    "who": "V",
-    "say": "It looks like a crane.",
-    "t0": 9.559,
-    "t1": 11.672
-   },
-   {
-    "id": "V3",
-    "who": "V",
-    "say": "Whatever goes up comes down. I did.",
-    "t0": 12.272,
-    "t1": 15.952
-   },
-   {
-    "id": "N1",
-    "who": "N",
-    "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
-    "t0": 16.552,
-    "t1": 23.936
-   }
-  ],
-  "measure": {
-   "lines": [
-    {
-     "id": "E1",
-     "who": "E",
-     "say": "Good morning! Allow me. I am a line, a steel line.",
-     "heard": "Good morning. Hello me. Emma, line the steel line.",
-     "recovered": 5,
-     "content_words": 6,
-     "recall": 0.83,
-     "span": [
-      0.0,
-      2.94
-     ]
-    },
-    {
-     "id": "V1",
-     "who": "V",
-     "say": "You look like an eel in a hat.",
-     "heard": "You look like an eel in a hat.",
-     "recovered": 4,
-     "content_words": 4,
-     "recall": 1.0,
-     "span": [
-      3.7,
-      5.2
-     ]
-    },
-    {
-     "id": "E2",
-     "who": "E",
-     "say": "Then I am the Eelman!",
-     "heard": "Then I'm the eelman.",
-     "recovered": 1,
-     "content_words": 1,
-     "recall": 1.0,
-     "span": [
-      6.3,
-      6.92
-     ]
-    },
-    {
-     "id": "E3",
-     "who": "E",
-     "say": "It is the one that broadcasts!",
-     "heard": "It is the one that broadcasts.",
-     "recovered": 1,
-     "content_words": 1,
-     "recall": 1.0,
-     "span": [
-      7.56,
-      8.58
-     ]
-    },
-    {
-     "id": "V2",
-     "who": "V",
-     "say": "It looks like a crane.",
-     "heard": "It looks like a crane.",
-     "recovered": 3,
-     "content_words": 3,
-     "recall": 1.0,
-     "span": [
-      9.68,
-      11.12
-     ]
-    },
-    {
-     "id": "V3",
-     "who": "V",
-     "say": "Whatever goes up comes down. I did.",
-     "heard": "Whatever goes up comes down. I did.",
-     "recovered": 4,
-     "content_words": 4,
-     "recall": 1.0,
-     "span": [
-      12.48,
-      15.56
-     ]
-    },
-    {
-     "id": "N1",
-     "who": "N",
-     "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
-     "heard": "Before I fell, I was a star. every night I watch this hill and the road below it",
-     "recovered": 8,
-     "content_words": 9,
-     "recall": 0.89,
-     "span": [
-      16.74,
-      23.5
-     ]
-    }
-   ],
-   "recall": {
-    "E": 0.875,
-    "V": 1.0,
-    "N": 0.889,
-    "all": 0.929
-   },
-   "stats": {
-    "E": {
-     "median": 132.0,
-     "p25": 118.5,
-     "p75": 141.0,
-     "iqr": 22.5,
-     "iqr_st": 3.01,
-     "p10_p90_st": 5.8,
-     "voiced_frames": 72,
-     "words": 22,
-     "seconds": 4.8,
-     "words_per_second": 4.586,
-     "lines": 3
-    },
-    "N": {
-     "median": 101.6,
-     "p25": 93.7,
-     "p75": 108.1,
-     "iqr": 14.4,
-     "iqr_st": 2.48,
-     "p10_p90_st": 3.94,
-     "voiced_frames": 256,
-     "words": 18,
-     "seconds": 7.38,
-     "words_per_second": 2.438,
-     "lines": 1
-    },
-    "V": {
-     "median": 104.7,
-     "p25": 98.0,
-     "p75": 114.1,
-     "iqr": 16.1,
-     "iqr_st": 2.63,
-     "p10_p90_st": 4.52,
-     "voiced_frames": 179,
-     "words": 20,
-     "seconds": 7.76,
-     "words_per_second": 2.579,
-     "lines": 3
-    }
-   },
-   "gate": {
-    "lower": true,
-    "median_hz": [
-     104.7,
-     132.0
-    ],
-    "range_no_wider": true,
-    "iqr_st": [
-     2.63,
-     3.01
-    ],
-    "iqr_margin_st": 0.38,
-    "p10_p90_st": [
-     4.52,
-     5.8
-    ],
-    "rate_ratio": 1.778,
-    "rate_ok": true,
-    "ok": true
-   },
-   "heard": "Good morning. Hello me. Emma, line the steel line. You look like an eel in a hat. Then I'm the eelman. It is the one that broadcasts. It looks like a crane. Whatever goes up comes down. I did. Before I fell, I was a star. every night I watch this hill and the road below it"
+   "heard": "Good morning, allow me. I am a lie in a steel line. You look like an eel in a hat. Then I am the Eelman. It is the one that broadcasts. It looks like a crane. Whatever goes up comes down. I did Before I fell I was a star, every night I watched this hill and the road below it."
   },
   "fragments": []
  },
@@ -1279,8 +1029,8 @@
    "limiter_ceiling": 0.711
   },
   "spectrum": {
-   "p10_hz": 107,
-   "p90_hz": 990,
+   "above_3500_db": -15.2,
+   "below_250_db": -4.1,
    "centroid_hz": 574
   },
   "duration_s": 23.38,
@@ -1341,13 +1091,13 @@
      "id": "E1",
      "who": "E",
      "say": "Good morning! Allow me. I am a line, a steel line.",
-     "heard": "Good morning. Allow me. I'm a lion. Stay a lion.",
+     "heard": "Good morning, allow me, I'm aligned, stay aligned.",
      "recovered": 3,
      "content_words": 6,
      "recall": 0.5,
      "span": [
-      0.0,
-      2.38
+      0.15,
+      2.35
      ]
     },
     {
@@ -1359,7 +1109,7 @@
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      3.14,
+      2.82,
       5.06
      ]
     },
@@ -1367,13 +1117,13 @@
      "id": "E2",
      "who": "E",
      "say": "Then I am the Eelman!",
-     "heard": "Then I am the eelman.",
-     "recovered": 1,
+     "heard": "Then I'm a human.",
+     "recovered": 0,
      "content_words": 1,
-     "recall": 1.0,
+     "recall": 0.0,
      "span": [
-      5.9,
-      6.62
+      5.64,
+      6.54
      ]
     },
     {
@@ -1385,8 +1135,8 @@
      "content_words": 1,
      "recall": 1.0,
      "span": [
-      7.22,
-      8.22
+      7.13,
+      8.23
      ]
     },
     {
@@ -1398,8 +1148,8 @@
      "content_words": 3,
      "recall": 1.0,
      "span": [
-      9.12,
-      10.42
+      8.89,
+      10.41
      ]
     },
     {
@@ -1411,8 +1161,8 @@
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      11.46,
-      14.38
+      11.16,
+      14.36
      ]
     },
     {
@@ -1424,16 +1174,16 @@
      "content_words": 9,
      "recall": 0.89,
      "span": [
-      15.38,
-      22.04
+      15.12,
+      21.98
      ]
     }
    ],
    "recall": {
-    "E": 0.625,
+    "E": 0.5,
     "V": 1.0,
     "N": 0.889,
-    "all": 0.857
+    "all": 0.821
    },
    "stats": {
     "E": {
@@ -1468,8 +1218,8 @@
      "p75": 106.3,
      "iqr": 11.7,
      "iqr_st": 2.02,
-     "p10_p90_st": 2.93,
-     "voiced_frames": 133,
+     "p10_p90_st": 2.91,
+     "voiced_frames": 136,
      "words": 20,
      "seconds": 7.19,
      "words_per_second": 2.781,
@@ -1489,14 +1239,268 @@
     ],
     "iqr_margin_st": 2.45,
     "p10_p90_st": [
-     2.93,
+     2.91,
      8.64
     ],
     "rate_ratio": 1.922,
     "rate_ok": true,
     "ok": true
    },
-   "heard": "Good morning. Allow me. I'm a lion. Stay a lion. You look like an eel in a hat. Then I am the eelman. It is the one that broadcasts. It looks like a crane. Whatever goes up comes down. I did. Before I fell, I was a star. Every night I watch this hill and the road below it."
+   "heard": "Good morning, allow me, I'm aligned, stay aligned. You look like an eel in a hat. Then I'm a human. It is the one that broadcasts. It looks like a crane. Whatever goes up comes down. I did. Before I fell, I was a star. Every night I watch this hill and the road below it."
+  },
+  "fragments": []
+ },
+ "5-gloomy-and-northern-piper": {
+  "title": "Piper: the gloomy Englishman and the northerner",
+  "why": "SEMAINE's Obadiah was recorded acting gloom for an emotion corpus: the only voice here built to be deadpan. Against a quick northern English man, brighter and higher. Non-commercial licence: see the README.",
+  "recipe": {
+   "V": {
+    "engine": "piper",
+    "model": "en_GB-semaine-medium:obadiah",
+    "length_scale": 1.1,
+    "licence": "DFKI SEMAINE (github.com/marytts/dfki-semaine-data): CC BY-NC-SA 4.0, non-commercial",
+    "flatten": [
+     0.8,
+     null
+    ],
+    "fx": "dry",
+    "pan": -0.35
+   },
+   "E": {
+    "engine": "piper",
+    "model": "en_GB-northern_english_male-medium",
+    "length_scale": 0.8,
+    "licence": "OpenSLR 83: CC BY-SA 4.0",
+    "pitch": 1.04,
+    "fx": "tin",
+    "pan": 0.35
+   },
+   "treatment": "room"
+  },
+  "loudness": {
+   "integrated_lufs": -17.0,
+   "true_peak_dbtp": -1.8,
+   "limiter_ceiling": 0.79
+  },
+  "spectrum": {
+   "above_3500_db": -19.8,
+   "below_250_db": -3.0,
+   "centroid_hz": 418
+  },
+  "duration_s": 25.14,
+  "lines": [
+   {
+    "id": "E1",
+    "who": "E",
+    "say": "Good morning! Allow me. I am a line, a steel line.",
+    "t0": 0.4,
+    "t1": 3.11
+   },
+   {
+    "id": "V1",
+    "who": "V",
+    "say": "You look like an eel in a hat.",
+    "t0": 3.71,
+    "t1": 5.672
+   },
+   {
+    "id": "E2",
+    "who": "E",
+    "say": "Then I am the Eelman!",
+    "t0": 6.272,
+    "t1": 7.074
+   },
+   {
+    "id": "E3",
+    "who": "E",
+    "say": "It is the one that broadcasts!",
+    "t0": 7.674,
+    "t1": 8.959
+   },
+   {
+    "id": "V2",
+    "who": "V",
+    "say": "It looks like a crane.",
+    "t0": 9.559,
+    "t1": 11.672
+   },
+   {
+    "id": "V3",
+    "who": "V",
+    "say": "Whatever goes up comes down. I did.",
+    "t0": 12.272,
+    "t1": 15.952
+   },
+   {
+    "id": "N1",
+    "who": "N",
+    "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
+    "t0": 16.552,
+    "t1": 23.936
+   }
+  ],
+  "measure": {
+   "lines": [
+    {
+     "id": "E1",
+     "who": "E",
+     "say": "Good morning! Allow me. I am a line, a steel line.",
+     "heard": "Good morning. Hello me. I'm Alina Steeline.",
+     "recovered": 2,
+     "content_words": 6,
+     "recall": 0.33,
+     "span": [
+      0.15,
+      2.93
+     ]
+    },
+    {
+     "id": "V1",
+     "who": "V",
+     "say": "You look like an eel in a hat.",
+     "heard": "You look like an eel in a hat.",
+     "recovered": 4,
+     "content_words": 4,
+     "recall": 1.0,
+     "span": [
+      3.52,
+      5.2
+     ]
+    },
+    {
+     "id": "E2",
+     "who": "E",
+     "say": "Then I am the Eelman!",
+     "heard": "Then I'm the human.",
+     "recovered": 0,
+     "content_words": 1,
+     "recall": 0.0,
+     "span": [
+      6.02,
+      6.84
+     ]
+    },
+    {
+     "id": "E3",
+     "who": "E",
+     "say": "It is the one that broadcasts!",
+     "heard": "It is the one that broadcasts.",
+     "recovered": 1,
+     "content_words": 1,
+     "recall": 1.0,
+     "span": [
+      7.42,
+      8.6
+     ]
+    },
+    {
+     "id": "V2",
+     "who": "V",
+     "say": "It looks like a crane.",
+     "heard": "It looks like a crane.",
+     "recovered": 3,
+     "content_words": 3,
+     "recall": 1.0,
+     "span": [
+      9.31,
+      11.11
+     ]
+    },
+    {
+     "id": "V3",
+     "who": "V",
+     "say": "Whatever goes up comes down. I did.",
+     "heard": "Whatever goes up comes down. I dead.",
+     "recovered": 4,
+     "content_words": 4,
+     "recall": 1.0,
+     "span": [
+      12.02,
+      15.52
+     ]
+    },
+    {
+     "id": "N1",
+     "who": "N",
+     "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
+     "heard": "before I fell I was a star every night I watched this hill and the road below it",
+     "recovered": 9,
+     "content_words": 9,
+     "recall": 1.0,
+     "span": [
+      16.36,
+      23.46
+     ]
+    }
+   ],
+   "recall": {
+    "E": 0.375,
+    "V": 1.0,
+    "N": 1.0,
+    "all": 0.821
+   },
+   "stats": {
+    "E": {
+     "median": 133.2,
+     "p25": 121.4,
+     "p75": 141.4,
+     "iqr": 20.0,
+     "iqr_st": 2.64,
+     "p10_p90_st": 5.61,
+     "voiced_frames": 66,
+     "words": 22,
+     "seconds": 4.8,
+     "words_per_second": 4.586,
+     "lines": 3
+    },
+    "N": {
+     "median": 101.8,
+     "p25": 96.0,
+     "p75": 107.1,
+     "iqr": 11.1,
+     "iqr_st": 1.89,
+     "p10_p90_st": 2.93,
+     "voiced_frames": 204,
+     "words": 18,
+     "seconds": 7.38,
+     "words_per_second": 2.438,
+     "lines": 1
+    },
+    "V": {
+     "median": 104.2,
+     "p25": 99.3,
+     "p75": 109.6,
+     "iqr": 10.3,
+     "iqr_st": 1.71,
+     "p10_p90_st": 3.33,
+     "voiced_frames": 130,
+     "words": 20,
+     "seconds": 7.76,
+     "words_per_second": 2.579,
+     "lines": 3
+    }
+   },
+   "gate": {
+    "lower": true,
+    "median_hz": [
+     104.2,
+     133.2
+    ],
+    "range_no_wider": true,
+    "iqr_st": [
+     1.71,
+     2.64
+    ],
+    "iqr_margin_st": 0.93,
+    "p10_p90_st": [
+     3.33,
+     5.61
+    ],
+    "rate_ratio": 1.778,
+    "rate_ok": true,
+    "ok": true
+   },
+   "heard": "Good morning. Hello me. I'm Alina Steeline. You look like an eel in a hat. Then I'm the human. It is the one that broadcasts. It looks like a crane. Whatever goes up comes down. I dead. before I fell I was a star every night I watched this hill and the road below it"
   },
   "fragments": []
  },
@@ -1529,9 +1533,9 @@
    "limiter_ceiling": 0.79
   },
   "spectrum": {
-   "p10_hz": 301,
-   "p90_hz": 1195,
-   "centroid_hz": 667
+   "above_3500_db": -22.2,
+   "below_250_db": -15.6,
+   "centroid_hz": 687
   },
   "duration_s": 23.58,
   "lines": [
@@ -1591,13 +1595,13 @@
      "id": "E1",
      "who": "E",
      "say": "Good morning! Allow me. I am a line, a steel line.",
-     "heard": "Good morning, allow me. I am a lion, a steel lion.",
-     "recovered": 4,
+     "heard": "Good morning. Allow me. I am a line, a steel line.",
+     "recovered": 6,
      "content_words": 6,
-     "recall": 0.67,
+     "recall": 1.0,
      "span": [
-      0.0,
-      2.46
+      0.15,
+      2.45
      ]
     },
     {
@@ -1609,21 +1613,21 @@
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      3.24,
-      5.14
+      2.91,
+      5.13
      ]
     },
     {
      "id": "E2",
      "who": "E",
      "say": "Then I am the Eelman!",
-     "heard": "Then I am the eelman.",
-     "recovered": 1,
+     "heard": "then I am a human.",
+     "recovered": 0,
      "content_words": 1,
-     "recall": 1.0,
+     "recall": 0.0,
      "span": [
-      5.96,
-      6.78
+      5.79,
+      6.67
      ]
     },
     {
@@ -1635,7 +1639,7 @@
      "content_words": 1,
      "recall": 1.0,
      "span": [
-      7.34,
+      7.22,
       8.42
      ]
     },
@@ -1648,8 +1652,8 @@
      "content_words": 3,
      "recall": 1.0,
      "span": [
-      9.3,
-      10.64
+      9.09,
+      10.59
      ]
     },
     {
@@ -1661,65 +1665,65 @@
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      11.64,
-      14.58
+      11.35,
+      14.55
      ]
     },
     {
      "id": "N1",
      "who": "N",
      "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
-     "heard": "Before I fell, I was a star. Every night I watch this hill and the road below it.",
-     "recovered": 8,
+     "heard": "Before I fell, I was a star. Every night I watched this hill and the road below it.",
+     "recovered": 9,
      "content_words": 9,
-     "recall": 0.89,
+     "recall": 1.0,
      "span": [
-      15.58,
-      22.22
+      15.25,
+      22.19
      ]
     }
    ],
    "recall": {
-    "E": 0.75,
+    "E": 0.875,
     "V": 1.0,
-    "N": 0.889,
-    "all": 0.893
+    "N": 1.0,
+    "all": 0.964
    },
    "stats": {
     "E": {
-     "median": 137.0,
-     "p25": 130.3,
-     "p75": 195.7,
-     "iqr": 65.4,
-     "iqr_st": 7.04,
-     "p10_p90_st": 10.43,
-     "voiced_frames": 19,
+     "median": 136.9,
+     "p25": 130.4,
+     "p75": 196.7,
+     "iqr": 66.3,
+     "iqr_st": 7.12,
+     "p10_p90_st": 10.11,
+     "voiced_frames": 21,
      "words": 22,
      "seconds": 4.31,
      "words_per_second": 5.102,
      "lines": 3
     },
     "N": {
-     "median": 98.7,
-     "p25": 90.2,
-     "p75": 106.0,
-     "iqr": 15.9,
-     "iqr_st": 2.81,
-     "p10_p90_st": 4.08,
-     "voiced_frames": 34,
+     "median": 98.6,
+     "p25": 90.0,
+     "p75": 106.2,
+     "iqr": 16.2,
+     "iqr_st": 2.87,
+     "p10_p90_st": 4.11,
+     "voiced_frames": 32,
      "words": 18,
      "seconds": 6.87,
      "words_per_second": 2.619,
      "lines": 1
     },
     "V": {
-     "median": 103.0,
-     "p25": 95.5,
-     "p75": 106.4,
-     "iqr": 10.9,
-     "iqr_st": 1.87,
-     "p10_p90_st": 2.68,
-     "voiced_frames": 44,
+     "median": 104.3,
+     "p25": 100.9,
+     "p75": 105.8,
+     "iqr": 4.9,
+     "iqr_st": 0.82,
+     "p10_p90_st": 1.81,
+     "voiced_frames": 27,
      "words": 20,
      "seconds": 7.19,
      "words_per_second": 2.781,
@@ -1729,26 +1733,29 @@
    "gate": {
     "lower": true,
     "median_hz": [
-     103.0,
-     137.0
+     104.3,
+     136.9
     ],
     "range_no_wider": true,
     "iqr_st": [
-     1.87,
-     7.04
+     0.82,
+     7.12
     ],
-    "iqr_margin_st": 5.17,
+    "iqr_margin_st": 6.3,
     "p10_p90_st": [
-     2.68,
-     10.43
+     1.81,
+     10.11
     ],
     "rate_ratio": 1.835,
     "rate_ok": true,
     "ok": true
    },
-   "heard": "Good morning, allow me. I am a lion, a steel lion. You look like an eel in a hat. Then I am the eelman. It is the one that broadcasts. It looks like a crane. Whatever goes up comes down. I did. Before I fell, I was a star. Every night I watch this hill and the road below it."
+   "heard": "Good morning. Allow me. I am a line, a steel line. You look like an eel in a hat. then I am a human. It is the one that broadcasts. It looks like a crane. Whatever goes up comes down. I did. Before I fell, I was a star. Every night I watched this hill and the road below it."
   },
   "fragments": []
+ },
+ "_archive": {
+  "clips_read": 62
  },
  "7-found-collage-cast": {
   "title": "Found voices: the word collage, cast",
@@ -1764,8 +1771,8 @@
    "limiter_ceiling": 0.79
   },
   "spectrum": {
-   "p10_hz": 86,
-   "p90_hz": 1259,
+   "above_3500_db": -19.6,
+   "below_250_db": -5.4,
    "centroid_hz": 607
   },
   "duration_s": 29.7,
@@ -2004,6 +2011,7 @@
     "t1": 7.24,
     "words": "good",
     "n": 1,
+    "p": 16,
     "tier": 1,
     "f0": 164.5,
     "line": "E1",
@@ -2017,6 +2025,7 @@
     "t1": 25.85,
     "words": "morning,",
     "n": 1,
+    "p": 67,
     "tier": 1,
     "f0": 183.7,
     "line": "E1",
@@ -2030,6 +2039,9 @@
     "t1": 16.258,
     "words": "allowed (cut to \"allow\")",
     "n": 1,
+    "p": 38,
+    "head": 0.82,
+    "tail": 0,
     "tier": 1,
     "part_of": "allowed",
     "f0": 130.5,
@@ -2044,6 +2056,7 @@
     "t1": 2.85,
     "words": "me.",
     "n": 1,
+    "p": 5,
     "tier": 1,
     "f0": 164.7,
     "line": "E1",
@@ -2057,6 +2070,7 @@
     "t1": 5.955,
     "words": "I",
     "n": 1,
+    "p": 0,
     "tier": 1,
     "f0": 129.4,
     "line": "E1",
@@ -2070,6 +2084,7 @@
     "t1": 13.155,
     "words": "am a",
     "n": 2,
+    "p": 33,
     "tier": 2,
     "f0": 179.1,
     "line": "E1",
@@ -2083,6 +2098,7 @@
     "t1": 7.455,
     "words": "line",
     "n": 1,
+    "p": 14,
     "tier": 2,
     "f0": 141.1,
     "line": "E1",
@@ -2096,6 +2112,7 @@
     "t1": 9.185,
     "words": "a",
     "n": 1,
+    "p": 20,
     "tier": 1,
     "f0": 167.5,
     "line": "E1",
@@ -2109,6 +2126,7 @@
     "t1": 1.065,
     "words": "steel",
     "n": 1,
+    "p": 2,
     "tier": 2,
     "f0": 137.6,
     "line": "E1",
@@ -2122,6 +2140,7 @@
     "t1": 7.455,
     "words": "line",
     "n": 1,
+    "p": 14,
     "tier": 2,
     "f0": 141.1,
     "line": "E1",
@@ -2135,6 +2154,7 @@
     "t1": 8.14,
     "words": "you",
     "n": 1,
+    "p": 17,
     "tier": 1,
     "f0": 130.6,
     "line": "V1",
@@ -2148,6 +2168,7 @@
     "t1": 14.81,
     "words": "Look",
     "n": 1,
+    "p": 39,
     "tier": 1,
     "f0": 140.1,
     "line": "V1",
@@ -2161,6 +2182,7 @@
     "t1": 7.815,
     "words": "like",
     "n": 1,
+    "p": 21,
     "tier": 1,
     "f0": 116.7,
     "line": "V1",
@@ -2174,6 +2196,7 @@
     "t1": 0.92,
     "words": "an",
     "n": 1,
+    "p": 3,
     "tier": 1,
     "f0": 115.3,
     "line": "V1",
@@ -2187,6 +2210,9 @@
     "t1": 5.715,
     "words": "steel (cut to \"eel\")",
     "n": 1,
+    "p": 1,
+    "head": 1.0,
+    "tail": 0.36,
     "tier": 2,
     "part_of": "steel",
     "f0": 124.8,
@@ -2201,6 +2227,7 @@
     "t1": 6.4,
     "words": "in a",
     "n": 2,
+    "p": 14,
     "tier": 1,
     "f0": 132.3,
     "line": "V1",
@@ -2214,6 +2241,7 @@
     "t1": 8.67,
     "words": "hat",
     "n": 1,
+    "p": 20,
     "tier": 2,
     "f0": 141.7,
     "line": "V1",
@@ -2227,6 +2255,7 @@
     "t1": 22.46,
     "words": "then",
     "n": 1,
+    "p": 57,
     "tier": 1,
     "f0": 184.2,
     "line": "E2",
@@ -2240,6 +2269,7 @@
     "t1": 14.66,
     "words": "I",
     "n": 1,
+    "p": 37,
     "tier": 2,
     "f0": 194.8,
     "line": "E2",
@@ -2253,6 +2283,7 @@
     "t1": 13.005,
     "words": "am",
     "n": 1,
+    "p": 33,
     "tier": 2,
     "f0": 179.1,
     "line": "E2",
@@ -2266,6 +2297,7 @@
     "t1": 4.48,
     "words": "the",
     "n": 1,
+    "p": 10,
     "tier": 1,
     "f0": 163.3,
     "line": "E2",
@@ -2279,6 +2311,9 @@
     "t1": 1.065,
     "words": "steel (cut to \"eel\")",
     "n": 1,
+    "p": 2,
+    "head": 1.0,
+    "tail": 0.36,
     "tier": 2,
     "part_of": "steel",
     "f0": 137.6,
@@ -2293,6 +2328,7 @@
     "t1": 0.715,
     "words": "man",
     "n": 1,
+    "p": 1,
     "tier": 2,
     "f0": 152.4,
     "line": "E2",
@@ -2306,6 +2342,7 @@
     "t1": 1.91,
     "words": "It is the",
     "n": 3,
+    "p": 0,
     "tier": 2,
     "f0": 191.8,
     "line": "E3",
@@ -2319,6 +2356,7 @@
     "t1": 2.5,
     "words": "one",
     "n": 1,
+    "p": 6,
     "tier": 1,
     "f0": 163.3,
     "line": "E3",
@@ -2332,6 +2370,7 @@
     "t1": 4.865,
     "words": "that",
     "n": 1,
+    "p": 14,
     "tier": 1,
     "f0": 164.8,
     "line": "E3",
@@ -2349,6 +2388,7 @@
     "t1": 1.01,
     "words": "it.",
     "n": 1,
+    "p": 3,
     "tier": 1,
     "f0": 131.3,
     "line": "V2",
@@ -2366,6 +2406,7 @@
     "t1": 12.3,
     "words": "like a",
     "n": 2,
+    "p": 28,
     "tier": 2,
     "f0": 140.2,
     "line": "V2",
@@ -2383,6 +2424,7 @@
     "t1": 11.93,
     "words": "whatever",
     "n": 1,
+    "p": 22,
     "tier": 3,
     "f0": 107.7,
     "line": "V3",
@@ -2396,6 +2438,7 @@
     "t1": 7.58,
     "words": "goes",
     "n": 1,
+    "p": 16,
     "tier": 1,
     "f0": 129.5,
     "line": "V3",
@@ -2409,6 +2452,7 @@
     "t1": 2.635,
     "words": "up.",
     "n": 1,
+    "p": 3,
     "tier": 1,
     "f0": 121.6,
     "line": "V3",
@@ -2422,6 +2466,7 @@
     "t1": 12.185,
     "words": "comes",
     "n": 1,
+    "p": 28,
     "tier": 2,
     "f0": 127.8,
     "line": "V3",
@@ -2435,6 +2480,7 @@
     "t1": 1.375,
     "words": "Down",
     "n": 1,
+    "p": 0,
     "tier": 1,
     "f0": 137.7,
     "line": "V3",
@@ -2448,6 +2494,7 @@
     "t1": 5.54,
     "words": "I",
     "n": 1,
+    "p": 12,
     "tier": 1,
     "f0": 131.5,
     "line": "V3",
@@ -2461,6 +2508,7 @@
     "t1": 23.155,
     "words": "did",
     "n": 1,
+    "p": 50,
     "tier": 1,
     "f0": 106.1,
     "line": "V3",
@@ -2474,6 +2522,7 @@
     "t1": 6.035,
     "words": "Before",
     "n": 1,
+    "p": 0,
     "tier": 2,
     "f0": 138.4,
     "line": "N1",
@@ -2487,6 +2536,7 @@
     "t1": 5.54,
     "words": "I",
     "n": 1,
+    "p": 12,
     "tier": 1,
     "f0": 131.5,
     "line": "N1",
@@ -2504,6 +2554,7 @@
     "t1": 5.54,
     "words": "I",
     "n": 1,
+    "p": 12,
     "tier": 1,
     "f0": 131.5,
     "line": "N1",
@@ -2517,6 +2568,7 @@
     "t1": 12.575,
     "words": "was a",
     "n": 2,
+    "p": 27,
     "tier": 2,
     "f0": 138.2,
     "line": "N1",
@@ -2530,6 +2582,9 @@
     "t1": 11.559,
     "words": "start (cut to \"star\")",
     "n": 1,
+    "p": 24,
+    "head": 0.78,
+    "tail": 0,
     "tier": 1,
     "part_of": "start",
     "f0": 142.5,
@@ -2544,6 +2599,7 @@
     "t1": 0.72,
     "words": "every",
     "n": 1,
+    "p": 1,
     "tier": 2,
     "f0": 130.1,
     "line": "N1",
@@ -2561,6 +2617,7 @@
     "t1": 5.54,
     "words": "I",
     "n": 1,
+    "p": 12,
     "tier": 1,
     "f0": 131.5,
     "line": "N1",
@@ -2578,6 +2635,7 @@
     "t1": 10.66,
     "words": "This",
     "n": 1,
+    "p": 13,
     "tier": 2,
     "f0": 139.7,
     "line": "N1",
@@ -2591,6 +2649,7 @@
     "t1": 3.3,
     "words": "hill, and the",
     "n": 3,
+    "p": 6,
     "tier": 1,
     "f0": 131.3,
     "line": "N1",
@@ -2604,6 +2663,7 @@
     "t1": 8.635,
     "words": "road",
     "n": 1,
+    "p": 20,
     "tier": 2,
     "f0": 132.9,
     "line": "N1",
@@ -2621,6 +2681,7 @@
     "t1": 26.35,
     "words": "It",
     "n": 1,
+    "p": 48,
     "tier": 2,
     "f0": 127.9,
     "line": "N1",
@@ -2640,15 +2701,15 @@
   },
   "loudness": {
    "integrated_lufs": -16.9,
-   "true_peak_dbtp": -1.9,
+   "true_peak_dbtp": -2.2,
    "limiter_ceiling": 0.79
   },
   "spectrum": {
-   "p10_hz": 204,
-   "p90_hz": 1485,
-   "centroid_hz": 708
+   "above_3500_db": -23.5,
+   "below_250_db": -7.6,
+   "centroid_hz": 660
   },
-  "duration_s": 28.26,
+  "duration_s": 28.16,
   "lines": [
    {
     "id": "E1",
@@ -2657,7 +2718,7 @@
     "coverage": 0.909,
     "runs": 7,
     "t0": 0.4,
-    "t1": 6.431
+    "t1": 5.97
    },
    {
     "id": "V1",
@@ -2665,8 +2726,8 @@
     "say": "You look like an eel in a hat.",
     "coverage": 0.875,
     "runs": 5,
-    "t0": 7.031,
-    "t1": 9.116
+    "t0": 6.57,
+    "t1": 8.92
    },
    {
     "id": "E2",
@@ -2674,8 +2735,8 @@
     "say": "Then I am the Eelman!",
     "coverage": 0.833,
     "runs": 6,
-    "t0": 9.716,
-    "t1": 11.635
+    "t0": 9.52,
+    "t1": 11.53
    },
    {
     "id": "E3",
@@ -2683,8 +2744,8 @@
     "say": "It is the one that broadcasts!",
     "coverage": 0.833,
     "runs": 2,
-    "t0": 12.235,
-    "t1": 13.401
+    "t0": 12.13,
+    "t1": 13.295
    },
    {
     "id": "V2",
@@ -2692,8 +2753,8 @@
     "say": "It looks like a crane.",
     "coverage": 1.0,
     "runs": 3,
-    "t0": 14.001,
-    "t1": 15.456
+    "t0": 13.895,
+    "t1": 15.35
    },
    {
     "id": "V3",
@@ -2701,8 +2762,8 @@
     "say": "Whatever goes up comes down. I did.",
     "coverage": 1.0,
     "runs": 6,
-    "t0": 16.056,
-    "t1": 19.031
+    "t0": 15.95,
+    "t1": 18.925
    },
    {
     "id": "N1",
@@ -2710,8 +2771,8 @@
     "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
     "coverage": 0.944,
     "runs": 13,
-    "t0": 19.631,
-    "t1": 27.063
+    "t0": 19.525,
+    "t1": 26.957
    }
   ],
   "measure": {
@@ -2720,176 +2781,177 @@
      "id": "E1",
      "who": "E",
      "say": "Good morning! Allow me. I am a line, a steel line.",
-     "heard": "Good morning. Vanilla. Why? I am a Black Lion. Elder Steel. Black Lion.",
+     "heard": "Commander, you've been a li - Take me! I am a - Last line, Elder Steel. Last line.",
      "recovered": 3,
      "content_words": 6,
      "recall": 0.5,
      "span": [
       0.15,
-      6.37
+      5.91
      ]
     },
     {
      "id": "V1",
      "who": "V",
      "say": "You look like an eel in a hat.",
-     "heard": "Can you look hands like it stays in the bag?",
+     "heard": "Can you look like a face in a bag?",
      "recovered": 2,
      "content_words": 4,
      "recall": 0.5,
      "span": [
-      6.78,
-      8.92
+      6.32,
+      8.74
      ]
     },
     {
      "id": "E2",
      "who": "E",
      "say": "Then I am the Eelman!",
-     "heard": "That's why I'm deaf. That's smart.",
+     "heard": "That's I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I",
      "recovered": 0,
      "content_words": 1,
      "recall": 0.0,
      "span": [
-      9.81,
-      11.57
+      9.97,
+      11.75
      ]
     },
     {
      "id": "E3",
      "who": "E",
      "say": "It is the one that broadcasts!",
-     "heard": "IT IS WONDER",
+     "heard": "It is one that...",
      "recovered": 0,
      "content_words": 1,
      "recall": 0.0,
      "span": [
-      11.98,
-      13.08
+      11.88,
+      13.32
      ]
     },
     {
      "id": "V2",
      "who": "V",
      "say": "It looks like a crane.",
-     "heard": "It looks like a model.",
+     "heard": "It looks like a mobile.",
      "recovered": 2,
      "content_words": 3,
      "recall": 0.67,
      "span": [
-      13.75,
-      15.15
+      13.64,
+      15.02
      ]
     },
     {
      "id": "V3",
      "who": "V",
      "say": "Whatever goes up comes down. I did.",
-     "heard": "What's that scope and that cop is down but I did",
-     "recovered": 1,
+     "heard": "What's that scope and that copy now, but I did",
+     "recovered": 0,
      "content_words": 4,
-     "recall": 0.25,
+     "recall": 0.0,
      "span": [
-      16.05,
-      18.97
+      15.8,
+      18.86
      ]
     },
     {
      "id": "N1",
      "who": "N",
      "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
-     "heard": "But before I first fell, I was built to sleep every night over the day hill, and it broke the light.",
-     "recovered": 5,
+     "heard": "But before I first met, I was built up to raise sleep every night. Oh, the water that I held, and it broke the light.",
+     "recovered": 3,
      "content_words": 9,
-     "recall": 0.56,
+     "recall": 0.33,
      "span": [
-      19.38,
-      26.9
+      19.27,
+      26.79
      ]
     }
    ],
    "recall": {
     "E": 0.375,
-    "V": 0.455,
-    "N": 0.556,
-    "all": 0.464
+    "V": 0.364,
+    "N": 0.333,
+    "all": 0.357
    },
    "stats": {
     "E": {
-     "median": 296.9,
-     "p25": 168.8,
-     "p75": 309.3,
-     "iqr": 140.5,
-     "iqr_st": 10.49,
-     "p10_p90_st": 15.79,
-     "voiced_frames": 74,
+     "median": 249.1,
+     "p25": 170.0,
+     "p75": 307.5,
+     "iqr": 137.5,
+     "iqr_st": 10.26,
+     "p10_p90_st": 14.96,
+     "voiced_frames": 87,
      "words": 22,
-     "seconds": 9.12,
-     "words_per_second": 2.413,
+     "seconds": 8.74,
+     "words_per_second": 2.516,
      "lines": 3
     },
     "N": {
-     "median": 252.0,
-     "p25": 139.4,
-     "p75": 325.4,
-     "iqr": 186.0,
-     "iqr_st": 14.67,
-     "p10_p90_st": 16.66,
-     "voiced_frames": 84,
+     "median": 250.8,
+     "p25": 139.6,
+     "p75": 324.7,
+     "iqr": 185.2,
+     "iqr_st": 14.62,
+     "p10_p90_st": 16.71,
+     "voiced_frames": 82,
      "words": 18,
      "seconds": 7.43,
      "words_per_second": 2.422,
      "lines": 1
     },
     "V": {
-     "median": 139.0,
+     "median": 132.7,
      "p25": 125.1,
-     "p75": 151.4,
-     "iqr": 26.4,
-     "iqr_st": 3.31,
-     "p10_p90_st": 7.63,
-     "voiced_frames": 67,
+     "p75": 146.4,
+     "iqr": 21.3,
+     "iqr_st": 2.72,
+     "p10_p90_st": 7.43,
+     "voiced_frames": 66,
      "words": 20,
-     "seconds": 6.51,
-     "words_per_second": 3.07,
+     "seconds": 6.78,
+     "words_per_second": 2.95,
      "lines": 3
     }
    },
    "gate": {
     "lower": true,
     "median_hz": [
-     139.0,
-     296.9
+     132.7,
+     249.1
     ],
     "range_no_wider": true,
     "iqr_st": [
-     3.31,
-     10.49
+     2.72,
+     10.26
     ],
-    "iqr_margin_st": 7.18,
+    "iqr_margin_st": 7.54,
     "p10_p90_st": [
-     7.63,
-     15.79
+     7.43,
+     14.96
     ],
-    "rate_ratio": 0.786,
+    "rate_ratio": 0.853,
     "rate_ok": false,
     "ok": false
    },
-   "heard": "Good morning. Vanilla. Why? I am a Black Lion. Elder Steel. Black Lion. Can you look hands like it stays in the bag? That's why I'm deaf. That's smart. IT IS WONDER It looks like a model. What's that scope and that cop is down but I did But before I first fell, I was built to sleep every night over the day hill, and it broke the light."
+   "heard": "Commander, you've been a li - Take me! I am a - Last line, Elder Steel. Last line. Can you look like a face in a bag? That's I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I -I It is one that... It looks like a mobile. What's that scope and that copy now, but I did But before I first met, I was built up to raise sleep every night. Oh, the water that I held, and it broke the light."
   },
   "fragments": [
    {
-    "clip": "3040a5ba-43ec-5a22-9a6f-8c17fff6b661",
-    "t0": 19.735,
-    "t1": 20.65,
-    "words": "Good morning.",
+    "clip": "a2d86d1a-83ce-5b02-94ba-7bd4008ac8dd",
+    "t0": 6.865,
+    "t1": 7.32,
+    "words": "Good morning,",
     "n": 2,
+    "p": 3,
     "tier": 1,
     "f0": null,
     "line": "E1",
-    "title": "Broadway Limited",
-    "year": 1941,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/954f92ec-6990-53ae-89de-bf1e021b17a7/v5-windowed-clip-split-1/clips/3040a5ba-43ec-5a22-9a6f-8c17fff6b661.mp4"
+    "title": "Wreckless",
+    "year": 1935,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/a46a460b-3045-5111-bc0e-2339c80c4da0/v4-conditional-luna-1/clips/a2d86d1a-83ce-5b02-94ba-7bd4008ac8dd.mp4"
    },
    {
     "clip": "40ae64f7-cb85-5171-a978-e20683991a66",
@@ -2897,6 +2959,9 @@
     "t1": 8.661,
     "words": "allowed (cut to \"allow\")",
     "n": 1,
+    "p": 22,
+    "head": 0.82,
+    "tail": 0,
     "tier": 1,
     "part_of": "allowed",
     "f0": null,
@@ -2911,6 +2976,7 @@
     "t1": 10.71,
     "words": "me. I",
     "n": 2,
+    "p": 11,
     "tier": 1,
     "f0": null,
     "line": "E1",
@@ -2924,6 +2990,7 @@
     "t1": 13.155,
     "words": "am a",
     "n": 2,
+    "p": 33,
     "tier": 1,
     "f0": null,
     "line": "E1",
@@ -2937,6 +3004,7 @@
     "t1": 6.735,
     "words": "line",
     "n": 1,
+    "p": 11,
     "tier": 1,
     "f0": null,
     "line": "E1",
@@ -2950,6 +3018,7 @@
     "t1": 3.755,
     "words": "a steel",
     "n": 2,
+    "p": 9,
     "tier": 1,
     "f0": null,
     "line": "E1",
@@ -2963,6 +3032,7 @@
     "t1": 6.735,
     "words": "line",
     "n": 1,
+    "p": 11,
     "tier": 1,
     "f0": null,
     "line": "E1",
@@ -2976,6 +3046,7 @@
     "t1": 3.915,
     "words": "you look",
     "n": 2,
+    "p": 11,
     "tier": 1,
     "f0": null,
     "line": "V1",
@@ -2984,17 +3055,18 @@
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/0c43e4ba-6f40-5a5f-a743-819fdcb420a9/v4-conditional-luna-1/clips/3490a0cf-4d3f-5b77-8190-04ba0245e3c3.mp4"
    },
    {
-    "clip": "66e75153-1ec0-532c-abf4-d30d1899eeb5",
-    "t0": 12.13,
-    "t1": 12.575,
-    "words": "like an",
+    "clip": "9d0a6948-9dd7-5b74-b52f-41c0e976b92d",
+    "t0": 28.11,
+    "t1": 28.82,
+    "words": "Like an",
     "n": 2,
+    "p": 43,
     "tier": 1,
     "f0": null,
     "line": "V1",
-    "title": "Back-Room Boy",
+    "title": "White Ammunition",
     "year": 1942,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/de820009-7187-5568-bef3-011c604d19e5/v4-conditional-luna-1/clips/66e75153-1ec0-532c-abf4-d30d1899eeb5.mp4"
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8b2ceba5-081a-597d-8c93-6a0238f4a3d6/v5-windowed-clip-split-1/clips/9d0a6948-9dd7-5b74-b52f-41c0e976b92d.mp4"
    },
    {
     "clip": "b9ae70ca-f54b-52c1-a3ed-86f3a3c79067",
@@ -3002,6 +3074,9 @@
     "t1": 2.06,
     "words": "Steel (cut to \"eel\")",
     "n": 1,
+    "p": 5,
+    "head": 1.0,
+    "tail": 0.36,
     "tier": 1,
     "part_of": "steel",
     "f0": null,
@@ -3016,6 +3091,7 @@
     "t1": 29.22,
     "words": "in a",
     "n": 2,
+    "p": 62,
     "tier": 1,
     "f0": null,
     "line": "V1",
@@ -3029,6 +3105,7 @@
     "t1": 8.67,
     "words": "hat",
     "n": 1,
+    "p": 20,
     "tier": 1,
     "f0": null,
     "line": "V1",
@@ -3042,6 +3119,7 @@
     "t1": 15.035,
     "words": "then",
     "n": 1,
+    "p": 16,
     "tier": 1,
     "f0": null,
     "line": "E2",
@@ -3050,24 +3128,12 @@
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/4079a824-ae53-5811-b199-22c25d02eff0/v4-conditional-luna-1/clips/193dd563-6d6a-54f3-8fe1-355bda3a87a7.mp4"
    },
    {
-    "clip": "66e75153-1ec0-532c-abf4-d30d1899eeb5",
-    "t0": 20.97,
-    "t1": 21.1,
+    "clip": "387f2163-7e71-5be3-8e20-9c47b0ef8805",
+    "t0": 14.385,
+    "t1": 14.66,
     "words": "I",
     "n": 1,
-    "tier": 1,
-    "f0": null,
-    "line": "E2",
-    "title": "Back-Room Boy",
-    "year": 1942,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/de820009-7187-5568-bef3-011c604d19e5/v4-conditional-luna-1/clips/66e75153-1ec0-532c-abf4-d30d1899eeb5.mp4"
-   },
-   {
-    "clip": "387f2163-7e71-5be3-8e20-9c47b0ef8805",
-    "t0": 12.72,
-    "t1": 13.005,
-    "words": "am",
-    "n": 1,
+    "p": 37,
     "tier": 1,
     "f0": null,
     "line": "E2",
@@ -3076,17 +3142,32 @@
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/30b05bb3-3ed7-50a9-82b9-bd80fdc93020/v5-windowed-clip-split-1/clips/387f2163-7e71-5be3-8e20-9c47b0ef8805.mp4"
    },
    {
-    "clip": "3040a5ba-43ec-5a22-9a6f-8c17fff6b661",
-    "t0": 9.56,
-    "t1": 10.05,
-    "words": "the",
+    "clip": "387f2163-7e71-5be3-8e20-9c47b0ef8805",
+    "t0": 12.72,
+    "t1": 13.005,
+    "words": "am",
     "n": 1,
+    "p": 33,
     "tier": 1,
     "f0": null,
     "line": "E2",
-    "title": "Broadway Limited",
-    "year": 1941,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/954f92ec-6990-53ae-89de-bf1e021b17a7/v5-windowed-clip-split-1/clips/3040a5ba-43ec-5a22-9a6f-8c17fff6b661.mp4"
+    "title": "Pick of the Pod",
+    "year": 1939,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/30b05bb3-3ed7-50a9-82b9-bd80fdc93020/v5-windowed-clip-split-1/clips/387f2163-7e71-5be3-8e20-9c47b0ef8805.mp4"
+   },
+   {
+    "clip": "f966b78e-d5d5-5cd8-b8d5-47ab4e1773a2",
+    "t0": 2.96,
+    "t1": 3.395,
+    "words": "The",
+    "n": 1,
+    "p": 0,
+    "tier": 1,
+    "f0": null,
+    "line": "E2",
+    "title": "Preventing the Spread of Disease",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/preventing-the-spread-of-disease/clips/0000564197-0000573873.mp4"
    },
    {
     "clip": "b9ae70ca-f54b-52c1-a3ed-86f3a3c79067",
@@ -3094,6 +3175,9 @@
     "t1": 2.06,
     "words": "Steel (cut to \"eel\")",
     "n": 1,
+    "p": 5,
+    "head": 1.0,
+    "tail": 0.36,
     "tier": 1,
     "part_of": "steel",
     "f0": null,
@@ -3108,6 +3192,7 @@
     "t1": 8.56,
     "words": "man.",
     "n": 1,
+    "p": 29,
     "tier": 1,
     "f0": null,
     "line": "E2",
@@ -3121,6 +3206,7 @@
     "t1": 15.065,
     "words": "it is the",
     "n": 3,
+    "p": 38,
     "tier": 1,
     "f0": null,
     "line": "E3",
@@ -3134,6 +3220,7 @@
     "t1": 11.205,
     "words": "One that",
     "n": 2,
+    "p": 21,
     "tier": 1,
     "f0": null,
     "line": "E3",
@@ -3151,6 +3238,7 @@
     "t1": 18.68,
     "words": "It looks",
     "n": 2,
+    "p": 35,
     "tier": 1,
     "f0": null,
     "line": "V2",
@@ -3164,6 +3252,7 @@
     "t1": 12.3,
     "words": "like a",
     "n": 2,
+    "p": 28,
     "tier": 1,
     "f0": null,
     "line": "V2",
@@ -3177,6 +3266,7 @@
     "t1": 13.92,
     "words": "crane",
     "n": 1,
+    "p": 19,
     "tier": 1,
     "f0": null,
     "line": "V2",
@@ -3190,6 +3280,7 @@
     "t1": 12.215,
     "words": "Whatever",
     "n": 1,
+    "p": 23,
     "tier": 1,
     "f0": null,
     "line": "V3",
@@ -3203,6 +3294,7 @@
     "t1": 4.615,
     "words": "goes",
     "n": 1,
+    "p": 11,
     "tier": 1,
     "f0": null,
     "line": "V3",
@@ -3216,6 +3308,7 @@
     "t1": 25.33,
     "words": "up.",
     "n": 1,
+    "p": 69,
     "tier": 1,
     "f0": null,
     "line": "V3",
@@ -3229,6 +3322,7 @@
     "t1": 10.675,
     "words": "comes",
     "n": 1,
+    "p": 27,
     "tier": 1,
     "f0": null,
     "line": "V3",
@@ -3242,6 +3336,7 @@
     "t1": 26.72,
     "words": "down",
     "n": 1,
+    "p": 38,
     "tier": 1,
     "f0": null,
     "line": "V3",
@@ -3255,6 +3350,7 @@
     "t1": 25.78,
     "words": "I did",
     "n": 2,
+    "p": 54,
     "tier": 1,
     "f0": null,
     "line": "V3",
@@ -3268,6 +3364,7 @@
     "t1": 7.42,
     "words": "before I",
     "n": 2,
+    "p": 14,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3281,6 +3378,7 @@
     "t1": 5.585,
     "words": "fell",
     "n": 1,
+    "p": 14,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3294,6 +3392,7 @@
     "t1": 4.68,
     "words": "I was",
     "n": 2,
+    "p": 8,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3307,6 +3406,7 @@
     "t1": 15.175,
     "words": "a",
     "n": 1,
+    "p": 18,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3320,6 +3420,9 @@
     "t1": 16.088,
     "words": "start. (cut to \"star\")",
     "n": 1,
+    "p": 19,
+    "head": 0.78,
+    "tail": 0,
     "tier": 1,
     "part_of": "start",
     "f0": null,
@@ -3334,6 +3437,7 @@
     "t1": 5.17,
     "words": "every night.",
     "n": 2,
+    "p": 8,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3347,6 +3451,7 @@
     "t1": 0.725,
     "words": "I",
     "n": 1,
+    "p": 1,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3360,6 +3465,7 @@
     "t1": 11.18,
     "words": "watched",
     "n": 1,
+    "p": 21,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3373,6 +3479,7 @@
     "t1": 6.1,
     "words": "this",
     "n": 1,
+    "p": 9,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3386,6 +3493,7 @@
     "t1": 3.3,
     "words": "hill, and the",
     "n": 3,
+    "p": 6,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3399,6 +3507,7 @@
     "t1": 8.635,
     "words": "road",
     "n": 1,
+    "p": 20,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3412,6 +3521,7 @@
     "t1": 13.02,
     "words": "below.",
     "n": 1,
+    "p": 26,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3425,6 +3535,7 @@
     "t1": 26.395,
     "words": "it",
     "n": 1,
+    "p": 37,
     "tier": 1,
     "f0": null,
     "line": "N1",
@@ -3444,15 +3555,15 @@
   },
   "loudness": {
    "integrated_lufs": -17.0,
-   "true_peak_dbtp": -1.7,
-   "limiter_ceiling": 0.79
+   "true_peak_dbtp": -2.4,
+   "limiter_ceiling": 0.711
   },
   "spectrum": {
-   "p10_hz": 129,
-   "p90_hz": 1399,
-   "centroid_hz": 670
+   "above_3500_db": -15.6,
+   "below_250_db": -4.2,
+   "centroid_hz": 664
   },
-  "duration_s": 53.9,
+  "duration_s": 48.02,
   "lines": [
    {
     "id": "E1",
@@ -3464,100 +3575,100 @@
    {
     "id": "E1a",
     "who": "AE",
-    "say": "Fuel is introduced into the compressed air.",
+    "say": "Fine morning, good times.",
     "answer": true,
     "t0": 3.419,
-    "t1": 5.494
+    "t1": 5.184
    },
    {
     "id": "V1",
     "who": "V",
     "say": "You look like an eel in a hat.",
-    "t0": 6.094,
-    "t1": 8.348
+    "t0": 5.784,
+    "t1": 8.038
    },
    {
     "id": "V1a",
     "who": "AV",
-    "say": "And one flock of dark Cornish hatched over 73%.",
+    "say": "You all know what he looks like.",
     "answer": true,
-    "t0": 8.948,
-    "t1": 12.053
+    "t0": 8.638,
+    "t1": 9.983
    },
    {
     "id": "E2",
     "who": "E",
     "say": "Then I am the Eelman!",
-    "t0": 12.653,
-    "t1": 13.672
+    "t0": 10.583,
+    "t1": 11.602
    },
    {
     "id": "E2a",
     "who": "AE",
-    "say": "Any man will admit that's a lot of work when it's called his attention in the right way.",
+    "say": "But these are man -made.",
     "answer": true,
-    "t0": 14.272,
-    "t1": 18.877
+    "t0": 12.202,
+    "t1": 13.502
    },
    {
     "id": "E3",
     "who": "E",
     "say": "It is the one that broadcasts!",
-    "t0": 19.477,
-    "t1": 20.808
+    "t0": 14.102,
+    "t1": 15.434
    },
    {
     "id": "E3a",
     "who": "AE",
     "say": "While this is dragged out, engineers the antenna on top of the truck from which the program will be broadcast.",
     "answer": true,
-    "t0": 21.408,
-    "t1": 27.148
+    "t0": 16.034,
+    "t1": 21.774
    },
    {
     "id": "V2",
     "who": "V",
     "say": "It looks like a crane.",
-    "t0": 27.748,
-    "t1": 29.592
+    "t0": 22.374,
+    "t1": 24.218
    },
    {
     "id": "V2a",
     "who": "AV",
     "say": "The rotation of the cam lifts the end of the frame.",
     "answer": true,
-    "t0": 30.192,
-    "t1": 33.347
+    "t0": 24.818,
+    "t1": 27.973
    },
    {
     "id": "V3",
     "who": "V",
     "say": "Whatever goes up comes down. I did.",
-    "t0": 33.947,
-    "t1": 36.67
+    "t0": 28.573,
+    "t1": 31.295
    },
    {
     "id": "V3a",
     "who": "AV",
-    "say": "The shadows fall and steal a wander from stall to stall.",
+    "say": "You see didn't get up when father first called him.",
     "answer": true,
-    "t0": 37.27,
-    "t1": 41.555
+    "t0": 31.895,
+    "t1": 35.674
    },
    {
     "id": "N1",
     "who": "N",
     "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
-    "t0": 42.155,
-    "t1": 48.278
+    "t0": 36.274,
+    "t1": 42.397
    },
    {
     "id": "N1a",
     "who": "AV",
     "say": "It cannot see over a hillside or beyond the haze of distance.",
     "answer": true,
-    "t0": 48.878,
-    "t1": 52.698
+    "t0": 42.997,
+    "t1": 46.817
    }
   ],
   "measure": {
@@ -3584,8 +3695,8 @@
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      5.84,
-      8.04
+      5.53,
+      7.71
      ]
     },
     {
@@ -3597,8 +3708,8 @@
      "content_words": 1,
      "recall": 1.0,
      "span": [
-      12.4,
-      13.4
+      10.33,
+      11.33
      ]
     },
     {
@@ -3610,8 +3721,8 @@
      "content_words": 1,
      "recall": 1.0,
      "span": [
-      19.29,
-      20.39
+      13.91,
+      15.01
      ]
     },
     {
@@ -3623,8 +3734,8 @@
      "content_words": 3,
      "recall": 1.0,
      "span": [
-      27.5,
-      29.04
+      22.12,
+      23.68
      ]
     },
     {
@@ -3636,62 +3747,62 @@
      "content_words": 4,
      "recall": 1.0,
      "span": [
-      33.7,
-      36.38
+      28.32,
+      30.98
      ]
     },
     {
      "id": "N1",
      "who": "N",
      "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
-     "heard": "Before I fell I was a star, every night I watched this hill and the road below it.",
+     "heard": "Before I fell, I was a star. Every night I watched this hill and the road below it.",
      "recovered": 9,
      "content_words": 9,
      "recall": 1.0,
      "span": [
-      41.9,
-      48.06
+      36.02,
+      42.16
      ]
     },
     {
      "id": "E1a",
      "who": "AE",
-     "say": "Fuel is introduced into the compressed air.",
-     "heard": "Fuel is introduced into the compressed air",
-     "recovered": 5,
-     "content_words": 5,
-     "recall": 1.0,
+     "say": "Fine morning, good times.",
+     "heard": "Fine mornings, good times.",
+     "recovered": 3,
+     "content_words": 4,
+     "recall": 0.75,
      "span": [
       3.17,
-      5.51
+      5.15
      ],
      "answer": true
     },
     {
      "id": "V1a",
      "who": "AV",
-     "say": "And one flock of dark Cornish hatched over 73%.",
-     "heard": "And one flock of dark Cornish hatched over seven.",
-     "recovered": 5,
-     "content_words": 7,
-     "recall": 0.71,
+     "say": "You all know what he looks like.",
+     "heard": "You all know what he looks like.",
+     "recovered": 3,
+     "content_words": 3,
+     "recall": 1.0,
      "span": [
-      9.22,
-      12.06
+      8.45,
+      9.95
      ],
      "answer": true
     },
     {
      "id": "E2a",
      "who": "AE",
-     "say": "Any man will admit that's a lot of work when it's called his attention in the right way.",
-     "heard": "Any man will admit that's a lot of work when it's called his attention in the right way.",
-     "recovered": 11,
-     "content_words": 11,
+     "say": "But these are man -made.",
+     "heard": "But these are man -made",
+     "recovered": 2,
+     "content_words": 2,
      "recall": 1.0,
      "span": [
-      14.1,
-      18.84
+      11.95,
+      13.45
      ],
      "answer": true
     },
@@ -3704,8 +3815,8 @@
      "content_words": 9,
      "recall": 1.0,
      "span": [
-      21.2,
-      26.78
+      15.8,
+      21.4
      ],
      "answer": true
     },
@@ -3718,22 +3829,22 @@
      "content_words": 5,
      "recall": 1.0,
      "span": [
-      30.2,
-      33.22
+      24.81,
+      27.85
      ],
      "answer": true
     },
     {
      "id": "V3a",
      "who": "AV",
-     "say": "The shadows fall and steal a wander from stall to stall.",
-     "heard": "The shadows fall and still they wander from stall to stall.",
-     "recovered": 5,
-     "content_words": 6,
-     "recall": 0.83,
+     "say": "You see didn't get up when father first called him.",
+     "heard": "You see, he didn't get up when father first called him.",
+     "recovered": 7,
+     "content_words": 7,
+     "recall": 1.0,
      "span": [
-      37.02,
-      41.5
+      31.68,
+      35.58
      ],
      "answer": true
     },
@@ -3746,67 +3857,67 @@
      "content_words": 7,
      "recall": 1.0,
      "span": [
-      48.63,
-      52.37
+      42.75,
+      46.51
      ],
      "answer": true
     }
    ],
    "recall": {
     "E": 0.75,
-    "AE": 1.0,
+    "AE": 0.933,
     "V": 1.0,
-    "AV": 0.88,
+    "AV": 1.0,
     "N": 1.0,
-    "all": 0.936
+    "all": 0.954
    },
    "stats": {
     "AE": {
-     "median": 164.6,
-     "p25": 133.1,
-     "p75": 194.0,
-     "iqr": 60.9,
-     "iqr_st": 6.52,
-     "p10_p90_st": 10.31,
-     "voiced_frames": 142,
-     "words": 45,
-     "seconds": 12.42,
-     "words_per_second": 3.623,
+     "median": 196.1,
+     "p25": 186.3,
+     "p75": 209.2,
+     "iqr": 22.9,
+     "iqr_st": 2.0,
+     "p10_p90_st": 5.77,
+     "voiced_frames": 77,
+     "words": 29,
+     "seconds": 8.81,
+     "words_per_second": 3.294,
      "lines": 3
     },
     "AV": {
-     "median": 136.9,
-     "p25": 123.2,
-     "p75": 147.5,
-     "iqr": 24.3,
-     "iqr_st": 3.12,
-     "p10_p90_st": 10.35,
-     "voiced_frames": 106,
-     "words": 44,
-     "seconds": 14.36,
-     "words_per_second": 3.063,
+     "median": 124.8,
+     "p25": 114.1,
+     "p75": 142.6,
+     "iqr": 28.5,
+     "iqr_st": 3.86,
+     "p10_p90_st": 11.95,
+     "voiced_frames": 139,
+     "words": 40,
+     "seconds": 12.1,
+     "words_per_second": 3.306,
      "lines": 4
     },
     "E": {
-     "median": 151.0,
-     "p25": 132.0,
-     "p75": 162.3,
-     "iqr": 30.3,
-     "iqr_st": 3.58,
-     "p10_p90_st": 7.21,
+     "median": 151.1,
+     "p25": 131.0,
+     "p75": 162.1,
+     "iqr": 31.1,
+     "iqr_st": 3.68,
+     "p10_p90_st": 7.22,
      "voiced_frames": 128,
      "words": 22,
      "seconds": 4.77,
-     "words_per_second": 4.613,
+     "words_per_second": 4.612,
      "lines": 3
     },
     "N": {
-     "median": 117.5,
-     "p25": 109.0,
-     "p75": 129.8,
-     "iqr": 20.8,
-     "iqr_st": 3.03,
-     "p10_p90_st": 5.47,
+     "median": 117.3,
+     "p25": 109.7,
+     "p75": 129.2,
+     "iqr": 19.5,
+     "iqr_st": 2.84,
+     "p10_p90_st": 5.36,
      "voiced_frames": 95,
      "words": 18,
      "seconds": 6.12,
@@ -3815,15 +3926,15 @@
     },
     "V": {
      "median": 134.7,
-     "p25": 119.1,
-     "p75": 153.7,
-     "iqr": 34.6,
-     "iqr_st": 4.42,
-     "p10_p90_st": 7.15,
-     "voiced_frames": 62,
+     "p25": 119.6,
+     "p75": 153.2,
+     "iqr": 33.6,
+     "iqr_st": 4.29,
+     "p10_p90_st": 7.09,
+     "voiced_frames": 60,
      "words": 20,
      "seconds": 6.82,
-     "words_per_second": 2.932,
+     "words_per_second": 2.933,
      "lines": 3
     }
    },
@@ -3831,88 +3942,91 @@
     "lower": true,
     "median_hz": [
      134.7,
-     151.0
+     151.1
     ],
     "range_no_wider": false,
     "iqr_st": [
-     4.42,
-     3.58
+     4.29,
+     3.68
     ],
-    "iqr_margin_st": -0.84,
+    "iqr_margin_st": -0.61,
     "p10_p90_st": [
-     7.15,
-     7.21
+     7.09,
+     7.22
     ],
-    "rate_ratio": 1.573,
+    "rate_ratio": 1.572,
     "rate_ok": true,
     "ok": false
    },
-   "heard": "Good morning, allow me. I am a lion, a steel lion. Fuel is introduced into the compressed air You look like an eel in a hat. And one flock of dark Cornish hatched over seven. Then I am the Eelman. Any man will admit that's a lot of work when it's called his attention in the right way. It is the one that broadcasts. While this is dragged out, engineers raise the antenna on top of the truck for which the program will be broadcast. It looks like a crane. The rotation of the cam lifts the end of the frame. Whatever goes up comes down, I did. The shadows fall and still they wander from stall to stall. Before I fell I was a star, every night I watched this hill and the road below it. It cannot see over a hillside or beyond the haze of distance.",
-   "answer_recall": 0.94
+   "heard": "Good morning, allow me. I am a lion, a steel lion. Fine mornings, good times. You look like an eel in a hat. You all know what he looks like. Then I am the Eelman. But these are man -made It is the one that broadcasts. While this is dragged out, engineers raise the antenna on top of the truck for which the program will be broadcast. It looks like a crane. The rotation of the cam lifts the end of the frame. Whatever goes up comes down, I did. You see, he didn't get up when father first called him. Before I fell, I was a star. Every night I watched this hill and the road below it. It cannot see over a hillside or beyond the haze of distance.",
+   "answer_recall": 0.973
   },
   "fragments": [
    {
-    "clip": "61aba83c-4cba-501a-aa4a-c9cc5c1489b4",
-    "t0": 25.49,
-    "t1": 27.565,
-    "words": "Fuel is introduced into the compressed air.",
-    "n": 7,
-    "tier": 1,
-    "f0": 160.1,
+    "clip": "730d01aa-b9d5-5b3e-b56e-59b702ab72e6",
+    "t0": 18.53,
+    "t1": 20.295,
+    "words": "Fine morning, good times.",
+    "n": 4,
+    "p": 10,
+    "tier": 2,
+    "f0": 173.6,
     "answers": "E1",
     "line": "E1",
     "candidates": [
-     "Fuel is introduced into the compressed air.",
-     "It's a solid squall line for miles.",
-     "Swiftly down toward the finish line.",
+     "How do you do?",
      "Fine morning, good times.",
-     "How is it this morning, Bill?"
+     "How is it this morning, Bill?",
+     "And it's just as hard for him to wake up in the morning.",
+     "Well, son, that factory isn't just a building of bricks and steel."
     ],
-    "title": "Diesel Story",
-    "year": 1952,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1c687b86-e01a-51d7-8390-e7db0643dffc/v3-ffmpeg-openclip-1/clips/61aba83c-4cba-501a-aa4a-c9cc5c1489b4.mp4"
+    "title": "Valley Town",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9978c98d-392d-5a2c-bbf4-a2046ac51855/v4-conditional-luna-1/clips/730d01aa-b9d5-5b3e-b56e-59b702ab72e6.mp4"
    },
    {
-    "clip": "2b899969-088b-50ef-abac-ce16937b83a9",
-    "t0": 16.02,
-    "t1": 19.125,
-    "words": "And one flock of dark Cornish hatched over 73%.",
-    "n": 9,
-    "tier": 1,
-    "f0": 136.8,
+    "clip": "80e7222c-93e9-5794-b7a7-302abd06f115",
+    "t0": 23.435,
+    "t1": 24.78,
+    "words": "You all know what he looks like.",
+    "n": 7,
+    "p": 42,
+    "tier": 3,
+    "f0": 136.0,
     "answers": "V1",
     "line": "V1",
     "candidates": [
-     "And you Hampshire flock entered by the Shenandoah commercial hatchery.",
-     "It's an automatic hat -tipper for the lazy lothario.",
-     "And one flock of dark Cornish hatched over 73%.",
-     "This Sparrowhawk has just hatched.",
-     "That does look like me."
+     "The hat is small, but the beard more than makes up for it.",
+     "You all know what he looks like.",
+     "Our ships are in the fish are caught.",
+     "No human hands touch the fish.",
+     "On the subject of food, look at the many pictures that tell about fish and fishing."
     ],
-    "title": "Chicken of Tomorrow, The",
-    "year": 1948,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/be126e6a-2b93-56cd-8528-647902488abf/v4-conditional-luna-1/clips/2b899969-088b-50ef-abac-ce16937b83a9.mp4"
+    "title": "Man of Action",
+    "year": 1955,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/man-of-action/clips/0000632465-0000658925.mp4"
    },
    {
-    "clip": "1d6b8533-082c-53ca-b089-ad137fc54c42",
-    "t0": 12.38,
-    "t1": 16.985,
-    "words": "Any man will admit that's a lot of work when it's called his attention in the right way.",
-    "n": 18,
+    "clip": "c076a40c-1083-5354-9cf3-1bce7c903daf",
+    "t0": 3.84,
+    "t1": 5.14,
+    "words": "But these are man -made.",
+    "n": 5,
+    "p": 10,
     "tier": 2,
-    "f0": 154.8,
+    "f0": 190.0,
     "answers": "E2",
     "line": "E2",
     "candidates": [
      "That's a fancy name that is, but I know better.",
-     "And so the Rangers named this place Wall Street.",
      "But, Poppy, you as good as I could name her.",
      "It's not the real name.",
-     "It's a beautiful name."
+     "It's a beautiful name.",
+     "These things make a man an artist."
     ],
-    "title": "Easy Does It",
-    "year": 1940,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/easy-does-it/clips/0000242743-0000264331.mp4"
+    "title": "Place to Live, A",
+    "year": 1948,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7f791137-0a84-559e-8495-4714858bf07f/v4-conditional-luna-1/clips/c076a40c-1083-5354-9cf3-1bce7c903daf.mp4"
    },
    {
     "clip": "32000291-c330-55ed-8abe-56aff2e3b651",
@@ -3920,6 +4034,7 @@
     "t1": 18.2,
     "words": "While this is dragged out, engineers the antenna on top of the truck from which the program will be broadcast.",
     "n": 20,
+    "p": 24,
     "tier": 2,
     "f0": 188.6,
     "answers": "E3",
@@ -3927,9 +4042,9 @@
     "candidates": [
      "While this is dragged out, engineers the antenna on top of the truck from which the program will be broadcast.",
      "Ultra -high -frequency waves were broadcast into the skies from English Defense stations.",
-     "He's on the radio at nine o 'clock.",
      "Work proceeds rapidly on the antenna.",
-     "These vibrations are similar to those of the transmitter diaphragm."
+     "These vibrations are similar to those of the transmitter diaphragm.",
+     "When you talk, your transmitter diaphragm vibrates correspondingly."
     ],
     "title": "RCA Presentation: Television, An",
     "year": 1939,
@@ -3941,6 +4056,7 @@
     "t1": 4.3,
     "words": "The rotation of the cam lifts the end of the frame.",
     "n": 11,
+    "p": 0,
     "tier": 2,
     "f0": 144.0,
     "answers": "V2",
@@ -3954,25 +4070,26 @@
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/330108b4-9306-509d-8b62-718c7e2a0dc4/v4-conditional-luna-1/clips/304780c1-1fca-57da-a49d-09325bc75a98.mp4"
    },
    {
-    "clip": "5c029106-a742-5ef6-9fa5-36a9980f7428",
-    "t0": 21.14,
-    "t1": 25.425,
-    "words": "The shadows fall and steal a wander from stall to stall.",
-    "n": 11,
+    "clip": "3af86ca1-3152-5d2f-9664-5dcfc3b396c4",
+    "t0": 4.28,
+    "t1": 8.058,
+    "words": "You see didn't get up when father first called him.",
+    "n": 10,
+    "p": 8,
     "tier": 2,
-    "f0": 142.6,
+    "f0": 131.9,
     "answers": "V3",
     "line": "V3",
     "candidates": [
      "Cattle sails are held after round -up, and most ranches in the fall to avoid the winter weather.",
      "Keep your eyes on the falls.",
-     "These two muscles control the up and down motion of the eyeball.",
      "Laird mentioned, the fear of falling?",
-     "The shadows fall and steal a wander from stall to stall."
+     "The first place we think of is the stairs, for falls on stairs account for a big percentage of home accidents.",
+     "These two muscles control the up and down motion of the eyeball."
     ],
-    "title": "Street of Memory",
-    "year": 1937,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/d8a5ec7d-2722-5b72-8d9a-a42f58c868d0/v5-windowed-clip-split-1/clips/5c029106-a742-5ef6-9fa5-36a9980f7428.mp4"
+    "title": "Good Eating Habits",
+    "year": 1951,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/good-eating-habits/clips/0000134501-0000150684.mp4"
    },
    {
     "clip": "f2f24456-40dc-5566-a8d7-f6944c08e752",
@@ -3980,16 +4097,17 @@
     "t1": 10.655,
     "words": "It cannot see over a hillside or beyond the haze of distance.",
     "n": 12,
+    "p": 16,
     "tier": 2,
     "f0": 139.2,
     "answers": "N1",
     "line": "N1",
     "candidates": [
      "Desert night and sky spangled.",
-     "Haven't even started yet.",
-     "I was 13 when I started.",
-     "A few practice approaches will show you where to start from.",
-     "Some start earlier some later."
+     "Take last night, for example.",
+     "For centuries, this lonely stone sentinel has kept watch.",
+     "But he at this territory years ago and he knows every hill and stream.",
+     "And do you remember the Phantom City at night?"
     ],
     "title": "Story of Television, The",
     "year": 1956,

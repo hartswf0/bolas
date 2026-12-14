@@ -15,9 +15,13 @@ archival person really said.
 
 Deterministic: Kokoro and the seeded Piper models give the same samples every run; the period noise is seeded; the
 archive's clips are fetched once (one at a time) and cached; faster-whisper runs greedy at temperature 0 on one thread.
-usage:  nice -n 10 python3 build.py            (from anywhere; one worker; ~15 min cold, ~3 min warm)
+usage:  nice -n 10 python3 build.py            (from anywhere; one worker; ~6 min warm)
+        nice -n 10 python3 build.py --search   (search the archive again for the found tryouts; else selection.json is
+                                                replayed, and only the clips it names are fetched)
+        nice -n 10 python3 build.py <slug> ...  (only those tryouts; the rest of results.json is kept)
         VOICES_SCRATCH=/some/dir to move the cache"""
 import os, sys, re, json, hashlib, subprocess, warnings, html, math
+sys.dont_write_bytecode = True        # import the series kit without writing into Part IV's folder
 warnings.filterwarnings('ignore')
 os.environ.setdefault('OMP_NUM_THREADS', '1')
 import numpy as np
@@ -92,7 +96,7 @@ CASTINGS = [
          why="rms, the deepest and levelest of the 2003 CMU Arctic speakers, slowed: a voice with nothing to prove. "
              "Against LibriTTS-R reader 176, an amateur LibriVox reader with a wide, eager lilt, quickened."),
     dict(slug='5-gloomy-and-northern-piper', title='Piper: the gloomy Englishman and the northerner',
-         V=dict(engine='piper', model='en_GB-semaine-medium', speaker='obadiah', length_scale=1.1, fx='dry', pan=-0.35),
+         V=dict(engine='piper', model='en_GB-semaine-medium', speaker='obadiah', length_scale=1.1, flatten=(0.8, None), fx='dry', pan=-0.35),
          E=dict(engine='piper', model='en_GB-northern_english_male-medium', length_scale=0.8, pitch=1.04, fx='tin', pan=0.35),
          treat='room',
          why="SEMAINE's Obadiah was recorded acting gloom for an emotion corpus: the only voice here built to be "
@@ -235,7 +239,7 @@ def treat(x, kind, seed=1924):
         # the horn (78) or the studio (wireless): a room first, as the microphone hears it
         y = LM.reverb(y.astype(np.float32), .45 if heavy else .55, .14 if heavy else .18)[:n].mean(1)
         lo, hi = (250, 3500) if heavy else (200, 4000)
-        y = bp(bp(y, 'highpass', lo, 4), 'lowpass', hi, 4)
+        y = bp(bp(y, 'highpass', lo, 8 if heavy else 4), 'lowpass', hi, 4)    # 8th order: the 1924 Columbias have almost nothing under 250 Hz
         if heavy:   # a horn resonance near 1.1 kHz
             y = y + .5 * bp(bp(y, 'highpass', 800, 2), 'lowpass', 1500, 2)
         # wow (0.55 Hz) and flutter (6.5 Hz): the turntable
@@ -251,7 +255,7 @@ def treat(x, kind, seed=1924):
             cr = np.zeros(n, np.float32); k = rng.poisson(7 * n / SR)
             for p_, a_ in zip(rng.integers(0, n - 64, k), rng.lognormal(-1.2, .8, k)):
                 cr[p_:p_ + 64] += np.float32(min(a_, 2.5) * rms * .9) * np.exp(-np.arange(64) / 9.0) * rng.choice([-1, 1])
-            noise = noise + bp(cr, 'lowpass', 6000, 2)
+            noise = noise + bp(bp(cr, 'highpass', 300, 2), 'lowpass', 6000, 2)
         y = bp(y + noise, 'lowpass', 6000 if heavy else 7000, 2)
         return np.stack([y, y], 1).astype(np.float32)
     raise ValueError(kind)
@@ -277,7 +281,8 @@ def transcripts():
 BLOCK = re.compile(r'lowell thomas|friendship seven|freedom seven|apollo|eagle has landed|soyuz|command performance|something to sing about|'
                    r'scrooge|gulliver|henry ford|radio dial|story of nbc|back of the mike|fighter for freedom|frederick douglass|belmont|'
                    r'pathe news|leader news|news\b|mr\. bell|president|senator|wsb|gpb|boohoo|lindbergh|federal government|'
-                   r'mooch|hollywood|three little kittens|hi diddle|puppies|billie|andy\'s animal', re.I)
+                   r'mooch|hollywood|three little kittens|hi diddle|puppies|billie|andy\'s animal|'
+                   r'back-room boy|broadway limited|street of memory', re.I)   # feature films with star comedians and actors; an unverifiable studio short
 # the Eelman's films: industry, communications, building and selling
 BOOSTER = re.compile(r'progress|industr|power|oil|highway|road\b|wires|telephone|telegraph|steel|iron|weld|electron|television|radio|'
                      r'plastic|diesel|train|machine|factory|rubber|metal|commun|business|money|corporation|working|aviation|'
@@ -308,8 +313,12 @@ def pools():
     return P, R
 
 
+READ = set()     # every clip this build reads (a cold build fetches exactly these, one at a time)
+
+
 def fetch_clip(cid):
     """the clip's sound, mono at SR, cached; fetched once, one at a time"""
+    READ.add(cid)
     npy = os.path.join(CLIPS, cid + '.npy')
     if os.path.exists(npy): return np.load(npy)
     mp4 = os.path.join(CLIPS, cid + '.mp4')
@@ -442,7 +451,7 @@ class Archive:
                 x, t0, t1 = cut(cid, p, n)
                 if cid not in self.used[who]: self.used[who].append(cid)
                 return dict(clip=cid, t0=round(t0, 3), t1=round(t1, 3), words=' '.join(w[0] for w in transcripts()[cid]['words'][p:p + n]),
-                            n=n, tier=self.P[who][cid], f0=f0), x, n
+                            n=n, p=p, tier=self.P[who][cid], f0=f0), x, n
             tried.add((cid, p))
         w = toks[k]
         for alt, head, tail in PART_WORDS.get(w) or []:
@@ -455,7 +464,7 @@ class Archive:
                 if ok:
                     x, t0, t1 = cut(cid, p, 1, head, tail)
                     return dict(clip=cid, t0=round(t0, 3), t1=round(t1, 3), words=f'{transcripts()[cid]["words"][p][0]} (cut to "{w}")', n=1,
-                                tier=self.P[who][cid], part_of=alt, f0=f0), x, 1
+                                p=p, head=head, tail=tail, tier=self.P[who][cid], part_of=alt, f0=f0), x, 1
                 tried.add((cid, p))
         return dict(gap=w), np.zeros(int(.25 * SR), np.float32), 1
 
@@ -467,23 +476,32 @@ class Archive:
         k = 0; frags = []; xs = []
         while k < len(toks):
             f, x, n = self.word_frag(toks, k, who); frags.append(f); xs.append(level(x) if 'clip' in f else x); k += n
-        sil = np.zeros(int((.14 if who in 'VN' else .02 if who == 'E' else .04) * SR), np.float32)   # the Vulture's words set apart, the Eelman's run together
-        out = np.concatenate([np.concatenate([x, sil]) for x in xs])
-        said = sum(f['n'] for f in frags if 'clip' in f and 'part_of' not in f)
-        return out, frags, round(said / len(toks), 3)
+        return join_frags(xs, who), frags, round(sum(f['n'] for f in frags if 'clip' in f and 'part_of' not in f) / len(toks), 3)
+
+
+def join_frags(xs, who):
+    sil = np.zeros(int((.14 if who in 'VN' else .02 if who == 'E' else .04) * SR), np.float32)   # the Vulture's words set apart, the Eelman's run together
+    return np.concatenate([np.concatenate([x, sil]) for x in xs])
+
+
+def replay(q):
+    """a pinned fragment, cut again from its clip (fetched if not cached)"""
+    if 'gap' in q: return np.zeros(int(.25 * SR), np.float32)
+    return level(cut(q['clip'], q['p'], q['n'], q.get('head', 1.0), q.get('tail', 0.0))[0])
 
 
 # ------------------------------------------------------------------------------------------------ found answers
 STOPW = set(SV.STOP) | {'s', 't', 've', 're', 'll', 'd', 'm', 'o', 'oh'}
-# What each line is about, for the archive to answer: (stem, weight). A stem matches a word that begins with it.
+# What each line is about, for the archive to answer: (word or phrase, weight); a word also matches its plural; 'stem*'
+# matches any word that begins with the stem. The best whole sentence wins; a sentence with figures in it is passed over.
 THEMES = {
-    'E1': [('morning', 3), ('line', 3), ('steel', 3), ('wire', 2), ('allow', 2), ('introduc', 3), ('good morning', 4)],
-    'V1': [('hat', 4), ('fish', 2), ('eel', 4), ('look like', 3), ('looks like', 3), ('snake', 2), ('funny', 1)],
-    'E2': [('name', 3), ('call', 2), ('man', 1), ('i am', 3), ('then', 1)],
-    'E3': [('broadcast', 4), ('radio', 3), ('television', 3), ('air', 2), ('antenna', 3), ('transmit', 3), ('signal', 2), ('station', 2), ('tower', 2), ('message', 2)],
-    'V2': [('crane', 4), ('derrick', 4), ('tower', 3), ('lift', 2), ('hoist', 3), ('boom', 2), ('steel', 1), ('looks like', 2)],
-    'V3': [('come down', 4), ('comes down', 4), ('fall', 3), ('fell', 3), ('down', 2), ('up', 1), ('gravity', 3), ('ground', 2)],
-    'N1': [('star', 4), ('night', 3), ('sky', 3), ('watch', 3), ('hill', 3), ('road', 3), ('below', 2), ('fell', 2), ('every night', 3)],
+    'E1': [('good morning', 5), ('morning', 3), ('allow me', 4), ('how do you do', 4), ('hello', 3), ('steel', 3), ('line', 2), ('introduc*', 2)],
+    'V1': [('hat', 4), ('eel', 4), ('cap', 3), ('costume', 3), ('disguise*', 3), ('look like', 3), ('looks like', 3), ('fish', 2), ('snake', 2), ('dress*', 1), ('funny', 1)],
+    'E2': [('my name', 4), ('call me', 4), ('name', 3), ('i am', 3), ('man', 1)],
+    'E3': [('broadcast*', 4), ('radio', 3), ('television', 3), ('antenna', 3), ('transmit*', 3), ('air', 2), ('signal', 2), ('station', 2), ('tower', 2), ('message', 2)],
+    'V2': [('crane', 4), ('derrick', 4), ('tower', 3), ('hoist*', 3), ('lift*', 2), ('boom', 2), ('looks like', 2), ('steel', 1)],
+    'V3': [('what goes up', 5), ('come down', 4), ('comes down', 4), ('came down', 4), ('fall*', 3), ('fell', 3), ('gravity', 3), ('down', 1), ('up', 1)],
+    'N1': [('star', 4), ('every night', 4), ('night', 3), ('sky', 3), ('watch*', 3), ('hill*', 3), ('road', 3), ('below', 2), ('fell', 2)],
 }
 
 
@@ -506,34 +524,37 @@ def utterances(P):
 
 
 def answer_score(theme, text):
+    if re.search(r'\d', text): return 0.0
     t = ' ' + ' '.join(NORM(w) for w in text.split()) + ' '
     s = 0.0
     for stem, w in theme:
-        if ' ' in stem: s += w * (f' {stem} ' in t)
-        else: s += w * bool(re.search(r' ' + re.escape(stem), t))
+        if stem.endswith('*'): s += w * bool(re.search(r' ' + re.escape(stem[:-1]), t))
+        else: s += w * bool(re.search(r' ' + re.escape(stem) + r's? ', t))
     return s
 
 
 def answers(arch, line):
-    """the archive's answer to a line: the best-scoring whole sentence from the speaker's pool (tiers 1-2), whose voice fits"""
+    """the archive's answer to a line: the best-scoring whole sentence from the speaker's own films (tiers 1-2) whose
+    voice fits; if none fits, from any allowed film (tier 3) in the speaker's pitch range"""
     who = 'V' if line['who'] in 'VN' else 'E'
-    P = {k: t for k, t in arch.P[who].items() if t <= 2}
-    U = arch.U.setdefault(who, utterances(P)); d = transcripts(); th = THEMES[line['id']]
-    cands = []
-    for cid, a, b in U:
-        txt = ' '.join(w[0] for w in d[cid]['words'][a:b]); sc = answer_score(th, txt)
-        if sc <= 0: continue
-        dur = d[cid]['words'][b][1] - d[cid]['words'][a][1]
-        cands.append((-(sc + (.5 if P[cid] == 1 else 0) - .08 * abs(dur - 3.0)), cid, a, txt))
-    cands.sort()
-    for _, cid, a, txt in cands:
-        if any(u['clip'] == cid for u in arch.answered): continue
-        b = next(b for c, a2, b in U if c == cid and a2 == a)
-        ok, f0 = arch.fits(cid, line['who'], a, b - a)
-        if ok:
-            x, t0, t1 = cut(cid, a, b - a)
-            f = dict(clip=cid, t0=round(t0, 3), t1=round(t1, 3), words=txt, n=b - a, tier=P[cid], f0=f0, answers=line['id'])
-            arch.answered.append(f); return f, level(x), [c[3] for c in cands[:5]]
+    d = transcripts(); th = THEMES[line['id']]
+    for tiers in ((1, 2), (3,)):
+        P = {k: t for k, t in arch.P[who].items() if t in tiers}
+        U = arch.U.setdefault((who, tiers), utterances(P))
+        cands = []
+        for cid, a, b in U:
+            txt = ' '.join(w[0] for w in d[cid]['words'][a:b]); sc = answer_score(th, txt)
+            if sc <= 0: continue
+            dur = d[cid]['words'][b][1] - d[cid]['words'][a][1]
+            cands.append((-(sc + (.5 if P[cid] == 1 else 0) - .08 * abs(dur - 3.0)), cid, a, b, txt))
+        cands.sort()
+        for _, cid, a, b, txt in cands:
+            if any(u['clip'] == cid for u in arch.answered): continue
+            ok, f0 = arch.fits(cid, line['who'], a, b - a)
+            if ok:
+                x, t0, t1 = cut(cid, a, b - a)
+                f = dict(clip=cid, t0=round(t0, 3), t1=round(t1, 3), words=txt, n=b - a, p=a, tier=P[cid], f0=f0, answers=line['id'])
+                arch.answered.append(f); return f, level(x), [c[4] for c in cands[:5]]
     return None, np.zeros(1, np.float32), []
 
 
@@ -624,13 +645,16 @@ def measure(path, ents):
 
 
 def spectrum(path):
-    """long-term spectrum summary: the 10th and 90th percentile frequencies of speech energy (Hz), and the spectral centroid"""
+    """long-term spectrum of the louder half of the frames: the share of energy above 3.5 kHz and below 250 Hz (dB of
+    the total; an acoustic 78 has almost nothing outside 250-3500 Hz, a modern TTS voice a great deal above it), and
+    the spectral centroid"""
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32).astype(np.float64)
     n = 4096; fr = np.array([a[i:i + n] * np.hanning(n) for i in range(0, len(a) - n, n // 2)])
     e = (fr ** 2).sum(1); fr = fr[e > np.percentile(e, 50)]
-    P = (np.abs(np.fft.rfft(fr, axis=1)) ** 2).mean(0); f = np.fft.rfftfreq(n, 1 / SR); c = np.cumsum(P) / P.sum()
-    return dict(p10_hz=int(f[np.searchsorted(c, .1)]), p90_hz=int(f[np.searchsorted(c, .9)]), centroid_hz=int((P * f).sum() / P.sum()))
+    P = (np.abs(np.fft.rfft(fr, axis=1)) ** 2).mean(0); f = np.fft.rfftfreq(n, 1 / SR)
+    db = lambda m: round(float(10 * np.log10(P[m].sum() / P.sum() + 1e-12)), 1)
+    return dict(above_3500_db=db(f > 3500), below_250_db=db(f < 250), centroid_hz=int((P * f).sum() / P.sum()))
 
 
 # ------------------------------------------------------------------------------------------------ the tryouts
@@ -647,22 +671,36 @@ def build_casting(c):
     return st, ents, []
 
 
-def build_found(f, arch):
+SELECTION = os.path.join(HERE, 'selection.json')
+
+
+def build_found(f, arch, pins=None):
+    """pins: the fragments a previous search chose (selection.json): replayed as they are, so a rebuild fetches only
+    the clips it uses. Without pins (first build, or `build.py --search`) the archive is searched and the pins written."""
     segs = []; frags = []
     base = CASTINGS[0]
     for ln in SCRIPT:
         if f['kind'] in ('collage', 'collage-open'):
-            x, fr, cov = arch.collage(ln['say'], ln['who'] if f['kind'] == 'collage' else 'A')
-            for q in fr: q['line'] = ln['id']
+            who = ln['who'] if f['kind'] == 'collage' else 'A'
+            if pins is not None:
+                fr = [dict(q) for q in pins if q['line'] == ln['id']]; x = join_frags([replay(q) for q in fr], who)
+                cov = round(sum(q['n'] for q in fr if 'clip' in q and 'part_of' not in q) / max(1, sum(q.get('n', 1) for q in fr)), 3)
+            else:
+                x, fr, cov = arch.collage(ln['say'], who)
+                for q in fr: q['line'] = ln['id']
             frags += fr
             segs.append((x, -.35 if ln['who'] in 'VN' else .35, dict(ln, coverage=cov, runs=len([q for q in fr if 'clip' in q]))))
         else:
             m = base['V'] if ln['who'] in 'VN' else base['E']
             x = render_line(ln['say'], m, slower=ln['who'] == 'N')
             segs.append((x, m.get('pan', 0.0), dict(ln)))
-            q, y, top = answers(arch, ln)
+            if pins is not None:
+                q = next((dict(q) for q in pins if q['line'] == ln['id']), None); y = replay(q) if q else None
+            else:
+                q, y, top = answers(arch, ln)
+                if q: q['line'] = ln['id']; q['candidates'] = top
             if q:
-                q['line'] = ln['id']; q['candidates'] = top; frags.append(q)
+                frags.append(q)
                 segs.append((y, 0.0, dict(id=ln['id'] + 'a', who='A' + ('V' if ln['who'] in 'VN' else 'E'), say=q['words'], answer=True)))
     mono, st, ents = assemble(segs)
     st = np.stack([LM.reverb(st[:, 0], .3, .06)[:len(st)].mean(1), LM.reverb(st[:, 1], .3, .06, seed=6)[:len(st)].mean(1)], 1)
@@ -675,7 +713,9 @@ def clip_meta(cid):
 
 
 def main():
-    only = set(sys.argv[1:])
+    search = '--search' in sys.argv
+    only = set(a for a in sys.argv[1:] if not a.startswith('--'))
+    sel = json.load(open(SELECTION)) if os.path.exists(SELECTION) else {}
     res_p = os.path.join(HERE, 'results.json')
     results = json.load(open(res_p)) if (only and os.path.exists(res_p)) else {}
     arch = None
@@ -683,8 +723,12 @@ def main():
         if only and c['slug'] not in only: continue
         print('…', c['slug'], flush=True)
         if 'kind' in c:
-            if arch is None: arch = Archive(); arch.U = {}; arch.answered = []
-            st, ents, frags = build_found(c, arch)
+            pins = None if (search or c['slug'] not in sel) else sel[c['slug']]
+            if pins is None and arch is None: arch = Archive(); arch.U = {}; arch.answered = []
+            st, ents, frags = build_found(c, arch, pins)
+            if pins is None:
+                sel[c['slug']] = [{k: v for k, v in q.items() if k not in ('title', 'year', 'url')} for q in frags]
+                json.dump(sel, open(SELECTION, 'w'), indent=1)
         else:
             st, ents, frags = build_casting(c)
         path = os.path.join(HERE, 'tryout', c['slug'] + '.m4a')
@@ -696,6 +740,7 @@ def main():
             ms['answer_recall'] = round(sum(r['recovered'] for r in ms['lines'] if r.get('answer')) / max(1, sum(r['content_words'] for r in ms['lines'] if r.get('answer'))), 3)
         for q in frags:
             if 'clip' in q: q.update(clip_meta(q['clip']))
+        if 'kind' in c: results.setdefault('_archive', {})['clips_read'] = len(READ)
         results[c['slug']] = dict(title=c['title'], why=c['why'], recipe=recipe(c), loudness=loud, spectrum=spectrum(path), duration_s=round(len(st) / SR, 2),
                                   lines=ents, measure=ms, fragments=frags)
         g = ms['gate']
@@ -724,10 +769,27 @@ POOL_TEXT = ('Eelman: 1940-1959 films whose titles are industrial, communication
              'is refused if the voice around it, in its clip, measures outside the character\'s range (YIN, which must find at least 25 voiced frames: Vulture 75-145 Hz, Eelman 125-205 Hz), '
              'and films whose voice measures in the character\'s band (Vulture 85-140, Eelman 135-205 Hz) are preferred.')
 
+FOUND_TEXT = {
+    'collage': 'Each line assembled left to right from the longest runs of its own words really said in one clip, from the '
+               'character\'s own films. ' + POOL_TEXT + ' Words the archive never says are cut from words it does (eel from '
+               'steel, star from start, allow from allowed) or left as a short silence. The Vulture\'s words are set 0.14 s apart, '
+               'the Eelman\'s 0.02 s. Each fragment cut at its word starts, moved to the quietest 10 ms nearby, 12 ms fades, level matched, a light room.',
+    'collage-open': 'As the Found Odyssey: the longest runs from any allowed clip (1930-1963, blocked titles excluded), '
+                    'with no pitch check, whoever says them; part-words and gaps as in the cast collage.',
+    'answers': 'Each line in the baseline Kokoro casting (am_liam / am_puck), then the best-scoring whole sentence from the '
+               'speaker\'s films (the cast collage\'s pools and pitch ranges) that echoes the line\'s words and themes.',
+}
+
 TREAT_TEXT = {
     'clean': 'close and dry, no room', 'room': 'a small room (0.32 s, 10 % wet)',
     '78': 'acoustic 78 rpm: carbon-button grit, a 0.45 s room, 250-3500 Hz horn band with a 1.1 kHz resonance, 0.55 Hz wow and 6.5 Hz flutter, surface hiss at -30 dB swishing at 1.3 Hz, crackle; mono',
     'wireless': 'an early broadcast: carbon microphone, a 0.55 s studio, 200-4000 Hz, faint hiss at -40 dB, slight wow; mono',
+}
+
+
+# Films to verify before any use: who is speaking, and whether the film's copyright lapsed (a renewal search)
+VERIFY = {
+    'RCA Presentation: Television, An': 'the 1939 RCA film also has David Sarnoff (a named public figure) speaking; the fragment used is its anonymous narrator, but verify',
 }
 
 
@@ -742,11 +804,13 @@ def write_sources(results):
                     piper={k: dict(url=HF + v[0] + '/', licence=v[1]) for k, v in PIPER_VOICES.items()},
                     piper_measured_not_cast=PIPER_CONSIDERED),
         fragments={})
+    out['clips_read_by_the_build'] = results.get('_archive', {}).get('clips_read')
     for slug, r in results.items():
+        if slug.startswith('_'): continue
         if r['fragments']:
             out['fragments'][slug] = [dict(line=q['line'], words=q.get('words'), gap=q.get('gap'), clip=q.get('clip'), title=q.get('title'), year=q.get('year'),
                                            url=q.get('url'), seconds=[q.get('t0'), q.get('t1')] if 'clip' in q else None, tier=q.get('tier'),
-                                           f0_hz=q.get('f0'), part_of=q.get('part_of'), public_figure=False,
+                                           f0_hz=q.get('f0'), part_of=q.get('part_of'), public_figure=False, verify=VERIFY.get(q.get('title')),
                                            transformations='cut at word starts, trailing silence trimmed, 12 ms fades, level matched, light room')
                                       for q in r['fragments']]
     json.dump(out, open(os.path.join(HERE, 'sources.json'), 'w'), indent=1, ensure_ascii=False)
@@ -761,7 +825,7 @@ def write_page(results):
         g = r['measure']['gate']; st = r['measure']['stats']; lo = r['loudness']; sp = r['spectrum']
         rc = r['measure']['recall']
         if 'kind' in c:
-            rec = f"<tr><td>Recipe</td><td>{e(POOL_TEXT) if c['kind'] == 'collage' else 'Kokoro lines as the baseline casting (am_liam / am_puck); each answered by a whole archival sentence from the speaker’s pool: ' + e(POOL_TEXT)}</td></tr>"
+            rec = f"<tr><td>Recipe</td><td>{e(FOUND_TEXT[c['kind']])}</td></tr>"
         else:
             def m(k):
                 x = r['recipe'][k]
@@ -795,7 +859,7 @@ def write_page(results):
 <tr><td>Casting gate (series rule)</td><td>{gate}</td></tr>
 <tr><td>Vulture · Eelman · star</td><td>{sp_('V')} · {sp_('E')} · {sp_('N')}</td></tr>
 <tr><td>Recogniser recall (faster-whisper small.en)</td><td>Vulture {rc.get('V', 0):.2f} · Eelman {rc.get('E', 0):.2f} · star {rc.get('N', 0):.2f}{(' · answers %.2f' % r['measure']['answer_recall']) if 'answer_recall' in r['measure'] else ''}</td></tr>
-<tr><td>Spectrum (speech energy)</td><td>10–90 % between {sp['p10_hz']} and {sp['p90_hz']} Hz, centroid {sp['centroid_hz']} Hz</td></tr>
+<tr><td>Spectrum (louder half of the frames)</td><td>energy above 3.5 kHz {sp['above_3500_db']} dB, below 250 Hz {sp['below_250_db']} dB, centroid {sp['centroid_hz']} Hz</td></tr>
 <tr><td>Loudness</td><td>{lo['integrated_lufs']} LUFS · true peak {lo['true_peak_dbtp']} dBTP</td></tr></table>
 <details><summary>Line by line: what the recogniser heard</summary><table class="m">{lines}</table></details>{frag}""")
     css = open(os.path.join(K, 'tools', 'page.py')).read()
@@ -805,7 +869,7 @@ def write_page(results):
 <title>Voice tryouts · The Mechanical Riverfront Kingdom</title><style>{css}</style></head><body><main>
 <div class="mono"><a href="../">The Mechanical Riverfront Kingdom</a> · voices · a tryout</div>
 <h1>Voice tryouts</h1>
-<p class="lede">The same three exchanges and the star's line, cast nine ways: other synthetic voices (Kokoro blends, Piper, a 78 and a wireless) and found voices cut from archival film, after the Found Odyssey.</p>
+<p class="lede">The same three exchanges and the star's line, cast ten ways: other synthetic voices (Kokoro blends, Piper, a 78 and a wireless) and found voices cut from archival film, after the Found Odyssey.</p>
 <p class="note">Every number below is measured on the delivered .m4a: the casting gate with the series' <span class="mono">casting.py</span> (the Vulture's median F0 below the Eelman's, its F0 range in semitones no wider, the Eelman ≥ 1.3× the Vulture's words per second), and recall by faster-whisper small.en. The found voices are 1930–1963 films: outside the series' current sources rule (films before 1931). See <a href="README.md">the README</a> and <a href="sources.json">sources.json</a>.</p>
 <table class="cast"><tr><td>The script</td><td>{'<br>'.join(e(NAME[l['who']] + ': ' + l['say']) for l in SCRIPT)}</td></tr></table>
 {''.join(secs)}
