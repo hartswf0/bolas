@@ -1,0 +1,133 @@
+{
+ "recall": 0.959,
+ "last_word_heard": "13/14",
+ "sentences": [
+  {
+   "id": "2.1.0",
+   "said": "Fine morning, good times.",
+   "heard": "Fine mornings, good time.",
+   "recall": 0.5,
+   "last_word": false,
+   "f0": 1550,
+   "f1": 1596
+  },
+  {
+   "id": "2.1.1",
+   "said": "Hey, that's for me.",
+   "heard": "Hey, that's for me!",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 1602,
+   "f1": 1666
+  },
+  {
+   "id": "2.2.0",
+   "said": "Yes, I see.",
+   "heard": "Yes, I see.",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 1823,
+   "f1": 1860
+  },
+  {
+   "id": "2.7.0",
+   "said": "Up, up, high in the air.",
+   "heard": "Up, up, high in the air.",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 2325,
+   "f1": 2378
+  },
+  {
+   "id": "2.8.0",
+   "said": "We know not warmed up yet.",
+   "heard": "We know not warmed up yet",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 2430,
+   "f1": 2497
+  },
+  {
+   "id": "2.8.1",
+   "said": "Every step of the way is hard going.",
+   "heard": "Every step of the way is hard going.",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 2502,
+   "f1": 2561
+  },
+  {
+   "id": "2.12.1",
+   "said": "A lot has to be torn down, but right now a lot has to be fixed too.",
+   "heard": "A lot has to be torn down, but right now a lot has to be fixed too.",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 2831,
+   "f1": 2941
+  },
+  {
+   "id": "2.13.0",
+   "said": "I see right now.",
+   "heard": "I can see right now",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 3032,
+   "f1": 3079
+  },
+  {
+   "id": "2.17.1",
+   "said": "Later, I put it in this notebook.",
+   "heard": "Later, I put it in this notebook.",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 3664,
+   "f1": 3714
+  },
+  {
+   "id": "2.18.0",
+   "said": "We want them to go on with it, but the sake of this all they've got to go on with it.",
+   "heard": "We want them to go on with it. For the sake of us all, they've got to go on with it.",
+   "recall": 0.905,
+   "last_word": true,
+   "f0": 3731,
+   "f1": 3847
+  },
+  {
+   "id": "2.22.1",
+   "said": "That's the general idea.",
+   "heard": "That's the general idea.",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 4329,
+   "f1": 4380
+  },
+  {
+   "id": "2.29.0",
+   "said": "I've got an answer today.",
+   "heard": "I've got an answer today.",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 5194,
+   "f1": 5221
+  },
+  {
+   "id": "2.30.0",
+   "said": "Here's what happened.",
+   "heard": "Here's what happened.",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 5238,
+   "f1": 5271
+  },
+  {
+   "id": "2.31.0",
+   "said": "You heard what I said.",
+   "heard": "You heard what I said.",
+   "recall": 1.0,
+   "last_word": true,
+   "f0": 5283,
+   "f1": 5325
+  }
+ ],
+ "how": "faster-whisper small.en, beam 5, on each sentence's own span in the finished film (f0/24-0.15 s to f1/24+0.35 s)"
+}

@@ -122,10 +122,64 @@ Then the director turned the work in three directions (14 Dec 2026):
 - **Gate failures (measured):** the series casting gate fails, because the archive's voices do not keep the Vulture lower and slower than the Eelman. Repair R5 fails, because "line" is heard as "land" and "on" as "in".
 - **Credits:** the part's credits still name only Kokoro, so an 8 s card at the end names who speaks in this version.
 - **Rebuild:** `python3 found_story.py 2 0.45 georgia` → `found-story/part-2.mp4` (4:28) and `found-story/part-2.json`. The json gives every sentence: who says it, from which film and clip span, or the IPA it was given.
+- **Known fault, fixed in 7:** the archive's sentences were cut short: their last word clipped (see 7).
 - **Next (proposed):**
-  1. **Words to world.** Where the archive's words say something the series' line does not, a new SCION 03 pass puts it in the world. "A lot has to be torn down, but right now a lot has to be fixed too" is one example. The pass would cut a public-domain engraving for the found sentence's image from the books on archive.org (the series' own `forage.py` method) and act it into the shot.
+  1. **Words to world.** Done in 7.
   2. **A Georgia found voice.** Tanner and Puckett's 1924 "Arkansaw Traveler", once verified.
   3. **More of the archive.** Lower MIN, with a listening pass for each answer below 0.45.
+
+### 7 · Words to world, and whole sentences — `words_world.py`, `world_forage.py`, `build.py: cut_whole`
+- **Request:** "Do the words to world SCION passes for Part II. But also know all the archival lines are cut short."
+- **Whole sentences.** The archive's transcripts give only word *starts*, so every cut ended at a guess.
+  - `cut_whole()` re-hears a window around each found sentence with faster-whisper (small.en, word timestamps), finds its first and last words, and cuts at the quiet just after the last one: 10 ms in, 50 ms out.
+  - On Part II's 14 found sentences, Whisper hears the last word in 14 of 14 (12 of 14 before), and recall on the cut rises from 0.939 to 0.961.
+  - The cuts are 0.08 s longer at the head and 0.19 s longer at the tail on average.
+  - One sentence ("I've got an answer today.") is not found in the re-heard window and keeps the old cut.
+  - `found_story.py` and `found_cut.py` now use it.
+- **Words to world.** Each found sentence says the series' line in other words. This pass takes those other words at their word: the thing a found sentence names comes into the shot while it is said, as a cut-out engraving in the Kingdom's ink. That is SCION 03, Max Ernst: collage from catalogues and trade plates. The story, staging, captions and cameras are untouched. The insert is drawn under the running caption.
+
+  | Found words | Plate | Act |
+  |---|---|---|
+  | "Fine morning, good times." | rising sun, trade mark, 1908 | rises off the horizon |
+  | "Hey, that's for me." | pointing hand, stencil trade mark, 1910 | slides in and points at the Eelman |
+  | "Yes, I see." | eye study no. 7, 1840 | opens |
+  | "Up, up, high in the air." | balloon, *Direction des ballons*, 1871 | goes up |
+  | "We know not warmed up yet." | clinical thermometer, trade mark, 1890 | hangs, swaying |
+  | "Every step of the way is hard going." | step ladder, trade mark, 1907 | shakes |
+  | "A lot has to be torn down, but right now a lot has to be fixed too." | dome under scaffolding, section, 1863 | sinks and leans, then stands again |
+  | "I see right now." | telescope, trade mark, 1906 | draws out |
+  | "Later, I put it in this notebook." | scrap book, trade mark, 1902 | opens |
+  | "We want them to go on with it…" | a procession, engraving, 1847 | goes on, across the sky |
+  | "That's the general idea." | an officer's hat, colour print, 1870 (the hat only) | waves |
+  | "I've got an answer today." | envelope, trade mark, 1888 | arrives from the right, under the wire |
+  | "Here's what happened." | a town crier, caricature, 1814 | calls |
+  | "You heard what I said." | ear study no. 1, 1840 | listens |
+- **Sources.** All 14 plates come from the Library of Congress Prints & Photographs online catalogue (`world_forage.py`, its JSON API). Each is dated before 1931 and its rights statement reads "No known restrictions on publication."
+  - Every plate is cropped to the thing alone: no signature, name, address, handwriting, postage head or real person's face. The officer is cut to his hat, the dome to its scaffold, and the envelope loses its stamp.
+  - `world/plates.json` records, for each plate: the LoC item, image URL, title, date, rights statement and search query, the crop box (as fractions and as pixels), the options and the ink treatment.
+  - Contact sheet: `world/plates.jpg`.
+- **Ink treatment.**
+  - Greyscale. Paper is the 88th percentile of the crop and ink its 1.5th; alpha = ((paper − grey)/(paper − ink))^1.15, and values below 0.10 are cleared.
+  - Colour is the Kingdom's ink (22, 17, 15). Whole scenes get an elliptical feather.
+  - Each plate keeps its paper, cut along its outline: the inked area closed, holes filled and grown 3 px; open drawings get paper only under their lines. The paper is laid a little lighter than the ground it lands on (×1.30 + 22, capped at the Kingdom's paper). This was added after the first probe: the plates were too faint on the dark grounds of *The Kingdom*.
+- **Timing.** The sound phase now records where each sentence falls inside its line: the offset from the line's start (sentences joined with 0.22 s gaps) plus the line's `t0` in `timing/kingdom.json` gives frames f0–f1 in `found-story/part-2-world.json`.
+  - The plate comes in 4 frames before the first sound (an 8-frame ease) and leaves over the 8 frames after the last.
+  - Its act runs over the sentence: 0 at its first sound, 1 at its last.
+- **Placement.** `world/place-2.json` holds a centre and a height for each plate. They were chosen by probing the frame at each sentence's middle (`build/render.py --probe`) and putting the plate in the shot's empty sky or ground, clear of the Vulture and the Eelman.
+- **Rebuild:**
+  - `python3 world_forage.py` gathers the candidates (cached).
+  - `python3 words_world.py cut` makes the plates.
+  - `python3 found_story.py 2 0.45 georgia --world` writes `found-story/part-2-world.mp4` and `part-2-world.json`.
+  - `--prep` stops after the sound, for probing.
+- **Results (measured):**
+  - `found-story/part-2-world.mp4`, 4:32: 6344 frames + the 192-frame voices card, all present.
+  - −16.9 LUFS, −1.7 dBTP. Part II's own checks pass (listeners, reactions, patina, size).
+  - On each found sentence's own span in the finished film (`world_heard.py` → `found-story/part-2-world-heard.json`), Whisper recovers 0.959 of the archive's words. Every last word is heard: 13 of 14 exactly, and "good times" is heard as "good time". "Yes, I see.", heard before as "Yes, I s-", is now whole.
+  - Part II's speech gate fails as before (0.73 of the script's words), and so do the casting gate and repair R5 ("line" is heard as "land", "on" as "in"). These failures are the archive's own words and voices, not faults of the cut.
+  - Contact sheet of the 14 inserts, taken from the finished film: `world/part-2-world-contact.jpg`.
+- **Fixed on the way (observed):**
+  - The first probe drew the plates as ink alone, and on *The Kingdom*'s dark grounds they nearly vanished. Each plate now keeps its paper.
+  - In the first full render, the sun's and the ladder's paper filled the gaps between the rays and the rungs, and the sun read as a paper fan. Open drawings now keep paper only under their lines (grown 1 px), and the film was rendered again.
 
 ## Reproducibility index
 
@@ -137,6 +191,8 @@ Then the director turned the work in three directions (14 Dec 2026):
 | `found-driven.mp4` | `found_driven.py` | found-cut.json; clips | bands 300–3000 / 30–160 / 4000–10000 Hz | per-frame rng(i) for camera shake |
 | `southern/*.m4a` | `southern.py` | Kokoro; the seven tryout lines | levels; speed × 0.88 | none |
 | `found-story/part-N.mp4` | `found_story.py N MIN LEVEL` | found-answers.json; part N; Kokoro | MIN, LEVEL, 0.22 s between sentences | the part's own seeds |
+| `world/plates/*.png`, `plates.json` | `world_forage.py`, `words_world.py cut` | LoC P&P JSON API (pre-1931, no known restrictions) | `PLATES`: candidate, crop box, options | none |
+| `found-story/part-N-world.mp4` | `found_story.py N MIN LEVEL --world` | as above + plates + `world/place-N.json` | lead 4 f, tail 8 f; acts in `Inserts.draw` | the part's own seeds |
 
 ## Prompts
 
@@ -146,6 +202,7 @@ The work was directed in plain requests. The ones that shaped it, in order (ligh
 3. "Make the film animations with the lines and the original footage and make a master new cut audio." This came with the CUTBASTARD-1 POML prompt: hostile extraction, the patch law, SMPTE, Olog relations, matrices O, A, B, E, F live and C, D locked.
 4. "Make a version with just audio from the clips and reanimated according to it, so the archival audio drives the animations: see the vision, hear the force." → the Driven Cut, rejected.
 5. "Actually tell the story… by following the archival sound, we can reanimate, do new SCION passes based off of those words to world… consider how to make the voices sound more Southern… look for original audio of Clark Ashton's actual voice… the voice matters more than the world, but you can't leave the world behind… keep updating these experiments on the GitHub page, with documentation of how they were made, what from, the prompts, and reproducibility indexes."
+6. "Do the words to world SCION passes for Part II. But also know all the archival lines are cut short." → experiment 7.
 
 To reuse the method in your own project:
 - Swap in your own script for `our_sentences()` in `found_answers.py`, and your own archive for `transcripts.json`. The archive needs word-start times, which any ASR with word timestamps gives.

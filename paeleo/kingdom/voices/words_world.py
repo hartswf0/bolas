@@ -62,11 +62,11 @@ def ink(im, gamma=1.15, floor=.10, vig=0.0, mask=()):
 
 def paper_of(a, tight=False):
     """the paper the engraving is printed on, cut along its outline (a cut-out keeps its paper): the inked area closed,
-    its holes filled, grown by 3 px, its edge softened by one pixel"""
+    its holes filled, grown by 3 px (tight: the lines alone, grown by 1 px), its edge softened by one pixel"""
     from scipy import ndimage as nd
     if tight: m = a > .15                                       # an open drawing (rays, rungs): paper only under the lines
     else: m = nd.binary_fill_holes(nd.binary_closing(a > .15, iterations=4))
-    m = nd.binary_dilation(m, iterations=3)
+    m = nd.binary_dilation(m, iterations=1 if tight else 3)
     return np.clip(nd.gaussian_filter(m.astype(np.float32), .8), 0, 1)
 
 

@@ -21,7 +21,22 @@ audio{width:100%;margin:8px 0}details{margin:6px 0;font-size:15px}summary{cursor
 <h1>Voice tryouts</h1>
 
 <p class="note"><b>Lab notebook:</b> <a href="EXPERIMENTS.md">EXPERIMENTS.md</a>: every experiment in order: what it is made from, the command that rebuilds it, what was measured, the prompts that shaped it, and a reproducibility index. Research: <a href="SOUTHERN-VOICES.md">Southern voices (sources and rights)</a> · <a href="ASHTON-VOICE.md">Clark Ashton's own voice (what exists; permission only)</a>.</p>
-<h2 id="found-story">The Found Story · Part II, The Line (4:28)</h2>
+<h2 id="words-to-world">Words to world · The Found Story, Part II, with the archive's words in the picture (4:32)</h2>
+<div><video controls preload="metadata" src="found-story/part-2-world.mp4" style="width:100%"></video><div class="note">The Found Story of Part II, rebuilt with whole sentences, and with a new SCION 03 (Max Ernst) pass driven by the archive's own words. Each found sentence says the series' line in other words. While it is said, the thing those words name comes into the shot: a cut-out engraving in the Kingdom's ink, acting what the words say. The story, staging, captions and cameras are Part II's.
+<ul>
+<li><b>Whole sentences:</b> the archive's lines had been cut short, because the transcripts give only where words <i>start</i>. Each found sentence is now re-heard on its own clip (faster-whisper, word timestamps) and cut at the quiet after its last word. In the finished film every found sentence is heard to its end: recall 0.96 on each sentence's own span. "Yes, I see." had been heard as "Yes, I s-".</li>
+<li><b>The plates:</b> 14 Library of Congress prints dated 1814–1910, all marked "No known restrictions on publication." Each is cropped to the thing alone: no signatures, names, handwriting or faces of real people.
+<ul>
+<li>"Fine morning, good times": a rising sun. "Hey, that's for me": a pointing hand. "Yes, I see": an eye. "Up, up, high in the air": a balloon.</li>
+<li>"We know not warmed up yet": a thermometer. "Every step of the way is hard going": a ladder. "A lot has to be torn down, but… fixed too": a dome under scaffolding, which sinks and stands again.</li>
+<li>"I see right now": a telescope. "I put it in this notebook": a scrap book. "We want them to go on with it": a procession. "That's the general idea": an officer's hat, waving.</li>
+<li>"I've got an answer today": an envelope, down the wire. "Here's what happened": a town crier. "You heard what I said": an ear.</li>
+</ul></li>
+<li><b>Timing:</b> each plate enters on its sentence's first sound and leaves after its last, from the frames the sound phase records.</li>
+</ul>
+<img src="world/part-2-world-contact.jpg" alt="Fourteen frames from the film, one for each found sentence, each with its engraving in the shot" style="width:100%;margin:8px 0">
+Measured: 6344 + 192 frames, all present; 4:32; −16.9 LUFS, −1.7 dBTP; Part II's own checks pass (listeners, reactions, patina, size). Whisper recall on the 14 found sentences' own spans in the finished film is 0.96, and every last word is there (13 of 14 exactly; "good times" is heard as "good time"). As before, Part II's speech and casting gates fail, because the archive says its own words in its own voices. Sources, crops and treatment: <a href="world/plates.json">plates.json</a> (<a href="world/plates.jpg">contact sheet</a>); placements: <a href="world/place-2.json">place-2.json</a>; what Whisper heard: <a href="found-story/part-2-world-heard.json">part-2-world-heard.json</a> (<a href="world_heard.py">world_heard.py</a>); method: <a href="words_world.py">words_world.py</a>, <a href="world_forage.py">world_forage.py</a>, notebook experiment 7.</div></div>
+<h2 id="found-story">The Found Story · Part II, The Line (4:28) · first cut, archive lines cut short</h2>
 <div><video controls preload="metadata" src="found-story/part-2.mp4" style="width:100%"></video><div class="note">Part II told again through its own pipeline, with its story, staging, cameras, cues, music and held scene unchanged. Only the voices changed:
 <ul>
 <li><b>Archive voices:</b> 14 of its 58 sentences are said by voices from 12 archive films (1940–1955), wherever a found sentence carries the meaning (carry ≥ 0.45, each used once).</li>
