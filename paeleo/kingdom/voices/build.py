@@ -362,6 +362,63 @@ def cut(cid, p, n, head=1.0, tail=0.0):
     return x, t0, t1
 
 
+_ALIGN = {}
+
+
+def _aligner():
+    if 'm' not in _ALIGN:
+        from faster_whisper import WhisperModel
+        _ALIGN['m'] = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=2)
+        pth = os.path.join(SCR, 'align.json')
+        _ALIGN['cache'] = json.load(open(pth)) if os.path.exists(pth) else {}
+        _ALIGN['path'] = pth
+    return _ALIGN['m'], _ALIGN['cache']
+
+
+def cut_whole(cid, p, n, pad=.10):
+    """words p..p+n-1 of a clip, whole. cut() clips them: it caps the last word at a length estimate and trims 30 dB
+    under the peak, so final words lost their ends ('That's the general idea.' was heard 'That's the general I').
+    The archive's transcripts give word starts only, and energy cannot tell a voice's end from a music bed under it,
+    so the sentence is aligned again: faster-whisper small.en with word timestamps on a window from the previous word
+    to the next (or 2 s past the last), and the sentence's own first and last words are found in it (in order, by
+    spelling). Start: the earlier of the two starts (but at most 0.25 s before the transcript's), then back to the quietest 10 ms within 80 ms. End: the recogniser's
+    end of the last word plus `pad` s of the room, not past the next word's start; then forward to the quietest 10 ms
+    within 60 ms. Falls back to cut() when the words are not found. 10 ms fade in, 50 ms fade out.
+    Alignments are cached in SCR/align.json."""
+    ws = transcripts()[cid]['words']; a = fetch_clip(cid); L = len(a) / SR
+    key = f'{cid}:{p}:{n}'
+    m, cache = _aligner()
+    if key not in cache:
+        w0 = max(0.0, (ws[p - 1][1] if p > 0 else ws[p][1] - .6) - .05)
+        nxt = ws[p + n][1] if p + n < len(ws) else L
+        w1 = min(L, max(nxt + .3, ws[p + n - 1][1] + 1.0), ws[p + n - 1][1] + 2.0)
+        x = resample_poly(a[int(w0 * SR):int(w1 * SR)].astype(np.float64), 16000, SR).astype(np.float32)
+        segs, _ = m.transcribe(x, language='en', word_timestamps=True, beam_size=5, condition_on_previous_text=False)
+        cache[key] = dict(w0=w0, nxt=nxt, words=[(NORM(w.word), round(w0 + w.start, 3), round(w0 + w.end, 3)) for sg in segs for w in (sg.words or [])])
+        json.dump(cache, open(_ALIGN['path'], 'w'))
+    c = cache[key]; hw = [w for w in c['words'] if w[0]]
+    want = [NORM(w) for w, _ in ws[p:p + n]]; want = [w for w in want if w]
+    def find(word, near, after=-1.0):
+        cand = [w for w in hw if w[1] >= after - .05 and (w[0] == word or w[0][:4] == word[:4] or word in w[0] or w[0] in word)]
+        return min(cand, key=lambda w: abs(w[1] - near)) if cand else None
+    f = find(want[0], ws[p][1]) if want else None
+    l = find(want[-1], ws[p + n - 1][1], f[1] if f else -1.0) if want else None
+    if not f or not l:
+        return cut(cid, p, n)
+    h = int(.01 * SR); env = np.sqrt(np.convolve(a.astype(np.float64) ** 2, np.ones(h) / h, 'same'))
+    def valley(t, lo, hi):
+        i0, i1 = max(0, int((t + lo) * SR)), min(len(a) - 1, int((t + hi) * SR))
+        return (i0 + int(np.argmin(env[i0:i1:h // 2])) * (h // 2)) / SR if i1 - i0 > h else t
+    t0 = valley(max(min(f[1], ws[p][1]), ws[p][1] - .25), -.08, 0.0)   # the recogniser starts a word early after silence: at most 0.25 s back
+    t1 = min(l[2] + pad, c['nxt'] if c['nxt'] > l[2] else L, L)
+    t1 = min(valley(t1, 0.0, .06), L)
+    x = a[int(t0 * SR):int(t1 * SR)].astype(np.float32)
+    fi, fo = min(int(.01 * SR), len(x) // 4), min(int(.05 * SR), len(x) // 4)
+    if fi > 0: x[:fi] *= np.linspace(0, 1, fi)
+    if fo > 0: x[-fo:] *= np.linspace(1, 0, fo)
+    return x, t0, t1
+
+
 def context_f0(cid, p, n):
     """the speaker's F0 around a fragment: YIN over the speech from twelve words before to twelve words after it (the
     fragment alone is often too short to measure; the whole clip carries music and other voices)"""

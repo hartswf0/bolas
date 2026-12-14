@@ -152,7 +152,7 @@ def main():
     emit(fr, a, dict(patch_id='P000', kind='card', location='title card', entities=[], source=None))
 
     for k, (o, ans) in enumerate(sel, 1):
-        x, t0, t1 = B.cut(ans['clip'], ans['p'], ans['n'])
+        x, t0, t1 = B.cut_whole(ans['clip'], ans['p'], ans['n'])
         xl = B.level(x); gain = float(np.sqrt(np.mean(xl ** 2)) / (np.sqrt(np.mean(x ** 2)) + 1e-12))
         Ls = len(x) / SR
         # ---- A: the animation

@@ -54,7 +54,7 @@ def main():
     S, pick = choose(); fd = os.path.join(WORK, 'found'); os.makedirs(fd); os.makedirs(os.path.join(WORK, 'stills'))
     meta = {}
     for sid, a in pick.items():
-        x, t0, t1 = B.cut(a['clip'], a['p'], a['n'])
+        x, t0, t1 = B.cut_whole(a["clip"], a["p"], a["n"])
         x = B.level(x); np.save(os.path.join(fd, sid + '.npy'), (x / (np.abs(x).max() + 1e-9) * .9).astype(np.float32))
         meta[sid] = dict(said=a['said'], title=a['title'], year=a['year'], clip=a['clip'], video=a['video'],
                          clip_t0=round(t0, 3), clip_t1=round(t1, 3), carry=a['carry'])
