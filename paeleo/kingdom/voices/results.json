@@ -1750,12 +1750,12 @@
   },
   "fragments": []
  },
- "7-found-collage": {
-  "title": "Found voices: the word collage",
-  "why": "Every word was really said on archival film. The Eelman is cut only from brisk 1940s-50s industrial and booster films; the Vulture and the star only from slower 1930s-40s documentary narration.",
+ "7-found-collage-cast": {
+  "title": "Found voices: the word collage, cast",
+  "why": "Every word was really said on archival film. The Eelman is cut from brisk 1940s-50s industrial and booster films, the Vulture and the star from slower 1930s-40s documentary narration, each kept to its own pitch range.",
   "recipe": {
    "found": "collage",
-   "pools": "Eelman: 1940-1959 films whose titles are industrial, communications, building or booster subjects, clip speaking rate >= 3.5 words/s (tier 1); then any 1930-1963 clip >= 3.4 w/s (2); then any allowed clip (3). Vulture and star: 1930-1949 clips <= 3.2 w/s (1); then any 1930-1963 clip <= 3.5 w/s (2); then any allowed clip (3). Each fragment must also measure in the character's F0 band (Vulture 70-128 Hz, Eelman 105-185 Hz) by YIN on the cut itself.",
+   "pools": "Eelman: 1940-1959 films whose titles are industrial, communications, building or booster subjects, clip speaking rate >= 3.5 words/s (tier 1); then any 1930-1963 clip >= 3.4 w/s (2); then any allowed clip (3). Vulture and star: 1930-1949 clips <= 3.2 w/s (1); then any 1930-1963 clip <= 3.5 w/s (2); then any allowed clip (3). Each fragment is refused if the voice around it, in its clip, measures outside the character's range (YIN, which must find at least 25 voiced frames: Vulture 75-145 Hz, Eelman 125-205 Hz), and films whose voice measures in the character's band (Vulture 85-140, Eelman 135-205 Hz) are preferred.",
    "base": null
   },
   "loudness": {
@@ -1764,56 +1764,56 @@
    "limiter_ceiling": 0.79
   },
   "spectrum": {
-   "p10_hz": 161,
-   "p90_hz": 1356,
-   "centroid_hz": 574
+   "p10_hz": 86,
+   "p90_hz": 1259,
+   "centroid_hz": 607
   },
-  "duration_s": 36.45,
+  "duration_s": 29.7,
   "lines": [
    {
     "id": "E1",
     "who": "E",
     "say": "Good morning! Allow me. I am a line, a steel line.",
-    "coverage": 0.818,
+    "coverage": 0.909,
     "runs": 10,
     "t0": 0.4,
-    "t1": 8.442
+    "t1": 4.368
    },
    {
     "id": "V1",
     "who": "V",
     "say": "You look like an eel in a hat.",
-    "coverage": 0.75,
+    "coverage": 0.875,
     "runs": 7,
-    "t0": 9.042,
-    "t1": 11.341
+    "t0": 4.968,
+    "t1": 8.185
    },
    {
     "id": "E2",
     "who": "E",
     "say": "Then I am the Eelman!",
-    "coverage": 0.667,
-    "runs": 5,
-    "t0": 11.941,
-    "t1": 13.156
+    "coverage": 0.833,
+    "runs": 6,
+    "t0": 8.785,
+    "t1": 10.498
    },
    {
     "id": "E3",
     "who": "E",
     "say": "It is the one that broadcasts!",
     "coverage": 0.833,
-    "runs": 4,
-    "t0": 13.756,
-    "t1": 16.083
+    "runs": 3,
+    "t0": 11.098,
+    "t1": 12.812
    },
    {
     "id": "V2",
     "who": "V",
     "say": "It looks like a crane.",
     "coverage": 0.6,
-    "runs": 3,
-    "t0": 16.683,
-    "t1": 17.893
+    "runs": 2,
+    "t0": 13.412,
+    "t1": 15.177
    },
    {
     "id": "V3",
@@ -1821,8 +1821,8 @@
     "say": "Whatever goes up comes down. I did.",
     "coverage": 1.0,
     "runs": 7,
-    "t0": 18.493,
-    "t1": 22.423
+    "t0": 15.777,
+    "t1": 19.547
    },
    {
     "id": "N1",
@@ -1830,8 +1830,8 @@
     "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
     "coverage": 0.722,
     "runs": 11,
-    "t0": 23.023,
-    "t1": 35.253
+    "t0": 20.147,
+    "t1": 28.496
    }
   ],
   "measure": {
@@ -1840,185 +1840,185 @@
      "id": "E1",
      "who": "E",
      "say": "Good morning! Allow me. I am a line, a steel line.",
-     "heard": "It was in the morning, the light in the sky, the light in the sky, the light in the sky, the light in",
-     "recovered": 1,
+     "heard": "Out in the mud in the lava I am out of life Long as it's a lie",
+     "recovered": 0,
      "content_words": 6,
-     "recall": 0.17,
+     "recall": 0.0,
      "span": [
-      0.0,
-      9.18
+      0.15,
+      4.31
      ]
     },
     {
      "id": "V1",
      "who": "V",
      "say": "You look like an eel in a hat.",
-     "heard": "the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky,",
-     "recovered": 0,
+     "heard": "One like this, and you're in a tight",
+     "recovered": 1,
      "content_words": 4,
-     "recall": 0.0,
+     "recall": 0.25,
      "span": [
-      9.18,
-      11.6
+      5.28,
+      7.88
      ]
     },
     {
      "id": "E2",
      "who": "E",
      "say": "Then I am the Eelman!",
-     "heard": "the light in the sky,",
+     "heard": "And I, I am by this event.",
      "recovered": 0,
      "content_words": 1,
      "recall": 0.0,
      "span": [
-      12.06,
-      12.98
+      8.54,
+      10.4
      ]
     },
     {
      "id": "E3",
      "who": "E",
      "say": "It is the one that broadcasts!",
-     "heard": "the light in the sky, the light in",
+     "heard": "It is the perfect event.",
      "recovered": 0,
      "content_words": 1,
      "recall": 0.0,
      "span": [
-      13.96,
-      16.8
+      11.23,
+      12.43
      ]
     },
     {
      "id": "V2",
      "who": "V",
      "say": "It looks like a crane.",
-     "heard": "the sky, the light in the sky,",
-     "recovered": 0,
+     "heard": "Yes, it's like a",
+     "recovered": 1,
      "content_words": 3,
-     "recall": 0.0,
+     "recall": 0.33,
      "span": [
-      16.8,
-      18.18
+      13.4,
+      14.66
      ]
     },
     {
      "id": "V3",
      "who": "V",
      "say": "Whatever goes up comes down. I did.",
-     "heard": "the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky,",
+     "heard": "Stop what else you go throw up, current cup!",
      "recovered": 0,
      "content_words": 4,
      "recall": 0.0,
      "span": [
-      18.6,
-      22.12
+      15.53,
+      18.15
      ]
     },
     {
      "id": "N1",
      "who": "N",
      "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
-     "heard": "the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the Like this, I, Helen.",
-     "recovered": 0,
+     "heard": "If school was a chance on earth, there's a hill and a road.",
+     "recovered": 2,
      "content_words": 9,
-     "recall": 0.0,
+     "recall": 0.22,
      "span": [
-      22.86,
-      33.96
+      21.06,
+      27.64
      ]
     }
    ],
    "recall": {
-    "E": 0.125,
-    "V": 0.0,
-    "N": 0.0,
-    "all": 0.036
+    "E": 0.0,
+    "V": 0.182,
+    "N": 0.222,
+    "all": 0.143
    },
    "stats": {
     "E": {
-     "median": 179.0,
-     "p25": 176.3,
-     "p75": 183.8,
-     "iqr": 7.5,
-     "iqr_st": 0.72,
-     "p10_p90_st": 1.38,
-     "voiced_frames": 70,
+     "median": 182.4,
+     "p25": 178.2,
+     "p75": 186.9,
+     "iqr": 8.7,
+     "iqr_st": 0.82,
+     "p10_p90_st": 5.85,
+     "voiced_frames": 92,
      "words": 22,
-     "seconds": 11.58,
-     "words_per_second": 1.899,
+     "seconds": 7.39,
+     "words_per_second": 2.975,
      "lines": 3
     },
     "N": {
-     "median": 125.6,
-     "p25": 105.2,
-     "p75": 184.9,
-     "iqr": 79.7,
-     "iqr_st": 9.77,
-     "p10_p90_st": 11.12,
-     "voiced_frames": 84,
+     "median": 132.2,
+     "p25": 124.9,
+     "p75": 132.5,
+     "iqr": 7.6,
+     "iqr_st": 1.02,
+     "p10_p90_st": 7.07,
+     "voiced_frames": 24,
      "words": 18,
-     "seconds": 12.23,
-     "words_per_second": 1.472,
+     "seconds": 8.35,
+     "words_per_second": 2.156,
      "lines": 1
     },
     "V": {
-     "median": 133.4,
-     "p25": 119.8,
-     "p75": 159.3,
-     "iqr": 39.5,
-     "iqr_st": 4.94,
-     "p10_p90_st": 13.72,
-     "voiced_frames": 63,
+     "median": 137.7,
+     "p25": 124.2,
+     "p75": 145.2,
+     "iqr": 21.0,
+     "iqr_st": 2.71,
+     "p10_p90_st": 7.93,
+     "voiced_frames": 49,
      "words": 20,
-     "seconds": 7.44,
-     "words_per_second": 2.689,
+     "seconds": 8.75,
+     "words_per_second": 2.285,
      "lines": 3
     }
    },
    "gate": {
     "lower": true,
     "median_hz": [
-     133.4,
-     179.0
+     137.7,
+     182.4
     ],
     "range_no_wider": false,
     "iqr_st": [
-     4.94,
-     0.72
+     2.71,
+     0.82
     ],
-    "iqr_margin_st": -4.22,
+    "iqr_margin_st": -1.89,
     "p10_p90_st": [
-     13.72,
-     1.38
+     7.93,
+     5.85
     ],
-    "rate_ratio": 0.706,
-    "rate_ok": false,
+    "rate_ratio": 1.302,
+    "rate_ok": true,
     "ok": false
    },
-   "heard": "It was in the morning, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the light in the sky, the Like this, I, Helen."
+   "heard": "Out in the mud in the lava I am out of life Long as it's a lie One like this, and you're in a tight And I, I am by this event. It is the perfect event. Yes, it's like a Stop what else you go throw up, current cup! If school was a chance on earth, there's a hill and a road."
   },
   "fragments": [
    {
-    "clip": "66e0d00f-f115-58a5-8b88-90f10b040597",
-    "t0": 2.45,
-    "t1": 2.65,
+    "clip": "3d2a1f93-fcb7-5145-8bd8-a9f0f33ff75f",
+    "t0": 6.82,
+    "t1": 7.24,
     "words": "good",
     "n": 1,
     "tier": 1,
-    "f0": null,
+    "f0": 164.5,
     "line": "E1",
-    "title": "Crossroads USA",
+    "title": "Quality Control in Modern Merchandising (Part I)",
     "year": 1952,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5a13b425-a4eb-5746-ae5d-b108aaee2252/v4-conditional-luna-1/clips/66e0d00f-f115-58a5-8b88-90f10b040597.mp4"
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5a8f094f-cf1b-5b30-b96a-8d66a10054ed/v4-conditional-luna-1/clips/3d2a1f93-fcb7-5145-8bd8-a9f0f33ff75f.mp4"
    },
    {
     "clip": "25bc6b40-d9ad-5bfd-88a2-70d891e65387",
-    "t0": 25.16,
-    "t1": 26.2,
+    "t0": 25.155,
+    "t1": 25.85,
     "words": "morning,",
     "n": 1,
     "tier": 1,
-    "f0": 181.1,
+    "f0": 183.7,
     "line": "E1",
     "title": "It Takes Everybody to Build This Land",
     "year": 1951,
@@ -2026,635 +2026,1974 @@
    },
    {
     "clip": "c9bfb82f-b457-51a4-a5f5-c7ff46f774f7",
-    "t0": 16.0,
-    "t1": 16.262,
+    "t0": 15.955,
+    "t1": 16.258,
     "words": "allowed (cut to \"allow\")",
     "n": 1,
     "tier": 1,
     "part_of": "allowed",
-    "f0": null,
+    "f0": 130.5,
     "line": "E1",
     "title": "Hair Dress Through the Ages",
     "year": 1950,
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/26f647f1-6c67-5e9f-8ca4-9be9308de359/v4-conditional-luna-1/clips/c9bfb82f-b457-51a4-a5f5-c7ff46f774f7.mp4"
    },
    {
-    "clip": "eb12dacf-3d6a-5289-8111-709bf73842c9",
-    "t0": 10.13,
-    "t1": 10.27,
-    "words": "me",
+    "clip": "9b081b9b-fa49-57ee-b340-58c9643d2086",
+    "t0": 2.57,
+    "t1": 2.85,
+    "words": "me.",
     "n": 1,
     "tier": 1,
-    "f0": null,
+    "f0": 164.7,
     "line": "E1",
-    "title": "Broadway Limited",
-    "year": 1941,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/954f92ec-6990-53ae-89de-bf1e021b17a7/v4-conditional-luna-1/clips/eb12dacf-3d6a-5289-8111-709bf73842c9.mp4"
+    "title": "Crossroads USA",
+    "year": 1952,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5a13b425-a4eb-5746-ae5d-b108aaee2252/v4-conditional-luna-1/clips/9b081b9b-fa49-57ee-b340-58c9643d2086.mp4"
    },
    {
-    "clip": "eb12dacf-3d6a-5289-8111-709bf73842c9",
-    "t0": 7.73,
-    "t1": 7.81,
+    "clip": "dbbab40f-1f01-5a46-a9e1-257fc329ff66",
+    "t0": 5.665,
+    "t1": 5.955,
     "words": "I",
     "n": 1,
     "tier": 1,
-    "f0": null,
+    "f0": 129.4,
     "line": "E1",
-    "title": "Broadway Limited",
-    "year": 1941,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/954f92ec-6990-53ae-89de-bf1e021b17a7/v4-conditional-luna-1/clips/eb12dacf-3d6a-5289-8111-709bf73842c9.mp4"
-   },
-   {
-    "gap": "am",
-    "line": "E1"
-   },
-   {
-    "clip": "66e0d00f-f115-58a5-8b88-90f10b040597",
-    "t0": 2.19,
-    "t1": 2.25,
-    "words": "a",
-    "n": 1,
-    "tier": 1,
-    "f0": null,
-    "line": "E1",
-    "title": "Crossroads USA",
-    "year": 1952,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5a13b425-a4eb-5746-ae5d-b108aaee2252/v4-conditional-luna-1/clips/66e0d00f-f115-58a5-8b88-90f10b040597.mp4"
-   },
-   {
-    "clip": "df459c77-93d1-5448-8e9f-e52a1e02cf9f",
-    "t0": 0.46,
-    "t1": 3.11,
-    "words": "line,",
-    "n": 1,
-    "tier": 1,
-    "f0": null,
-    "line": "E1",
-    "title": "Day At The Fair, A",
+    "title": "Communications and Our Town",
     "year": 1947,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7737301d-a0e7-50b5-9bb1-dcef1ea19b5d/v4-conditional-luna-1/clips/df459c77-93d1-5448-8e9f-e52a1e02cf9f.mp4"
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e75e0b4f-9d30-59f4-a74d-0822aaa796f4/v4-conditional-luna-1/clips/dbbab40f-1f01-5a46-a9e1-257fc329ff66.mp4"
    },
    {
-    "clip": "66e0d00f-f115-58a5-8b88-90f10b040597",
-    "t0": 2.19,
-    "t1": 2.25,
+    "clip": "387f2163-7e71-5be3-8e20-9c47b0ef8805",
+    "t0": 12.72,
+    "t1": 13.155,
+    "words": "am a",
+    "n": 2,
+    "tier": 2,
+    "f0": 179.1,
+    "line": "E1",
+    "title": "Pick of the Pod",
+    "year": 1939,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/30b05bb3-3ed7-50a9-82b9-bd80fdc93020/v5-windowed-clip-split-1/clips/387f2163-7e71-5be3-8e20-9c47b0ef8805.mp4"
+   },
+   {
+    "clip": "42a4a4a8-2a0c-5f54-ae50-cbe0de6cb4c6",
+    "t0": 7.105,
+    "t1": 7.455,
+    "words": "line",
+    "n": 1,
+    "tier": 2,
+    "f0": 141.1,
+    "line": "E1",
+    "title": "Learning to Set Type",
+    "year": 1959,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/cd3e58ef-f8bf-5aed-b11d-b508fbbeb71a/v5-windowed-clip-split-1/clips/42a4a4a8-2a0c-5f54-ae50-cbe0de6cb4c6.mp4"
+   },
+   {
+    "clip": "3d2a1f93-fcb7-5145-8bd8-a9f0f33ff75f",
+    "t0": 8.88,
+    "t1": 9.185,
     "words": "a",
     "n": 1,
     "tier": 1,
-    "f0": null,
+    "f0": 167.5,
     "line": "E1",
-    "title": "Crossroads USA",
+    "title": "Quality Control in Modern Merchandising (Part I)",
     "year": 1952,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5a13b425-a4eb-5746-ae5d-b108aaee2252/v4-conditional-luna-1/clips/66e0d00f-f115-58a5-8b88-90f10b040597.mp4"
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5a8f094f-cf1b-5b30-b96a-8d66a10054ed/v4-conditional-luna-1/clips/3d2a1f93-fcb7-5145-8bd8-a9f0f33ff75f.mp4"
    },
    {
-    "clip": "d80bfe2a-9c83-5e2d-8574-6ae1a414f718",
-    "t0": 0.0,
-    "t1": 0.32,
+    "clip": "92da867f-e08a-50cf-aced-e0218865fed7",
+    "t0": 0.725,
+    "t1": 1.065,
     "words": "steel",
     "n": 1,
-    "tier": 1,
-    "f0": 175.8,
+    "tier": 2,
+    "f0": 137.6,
     "line": "E1",
-    "title": "Building a Highway",
-    "year": 1948,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/da7ca227-35db-55bf-9477-495f90c35ea9/v3-ffmpeg-openclip-1/clips/d80bfe2a-9c83-5e2d-8574-6ae1a414f718.mp4"
+    "title": "Under The Tread",
+    "year": 1934,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1d8e5b27-a530-57b5-b9ef-794127ce4700/v4-conditional-luna-1/clips/92da867f-e08a-50cf-aced-e0218865fed7.mp4"
    },
    {
-    "clip": "df459c77-93d1-5448-8e9f-e52a1e02cf9f",
-    "t0": 0.46,
-    "t1": 3.11,
-    "words": "line,",
+    "clip": "42a4a4a8-2a0c-5f54-ae50-cbe0de6cb4c6",
+    "t0": 7.105,
+    "t1": 7.455,
+    "words": "line",
     "n": 1,
-    "tier": 1,
-    "f0": null,
+    "tier": 2,
+    "f0": 141.1,
     "line": "E1",
-    "title": "Day At The Fair, A",
-    "year": 1947,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7737301d-a0e7-50b5-9bb1-dcef1ea19b5d/v4-conditional-luna-1/clips/df459c77-93d1-5448-8e9f-e52a1e02cf9f.mp4"
+    "title": "Learning to Set Type",
+    "year": 1959,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/cd3e58ef-f8bf-5aed-b11d-b508fbbeb71a/v5-windowed-clip-split-1/clips/42a4a4a8-2a0c-5f54-ae50-cbe0de6cb4c6.mp4"
    },
    {
-    "clip": "fcd00065-7387-5a80-87f9-ff8f3521fb8c",
-    "t0": 5.59,
-    "t1": 5.97,
+    "clip": "ab9dfe7f-7bbe-5876-82b6-a5f7003da66b",
+    "t0": 8.1,
+    "t1": 8.14,
     "words": "you",
     "n": 1,
-    "tier": 2,
-    "f0": null,
+    "tier": 1,
+    "f0": 130.6,
     "line": "V1",
-    "title": "Survival Stresses",
-    "year": 1961,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/survival-stresses/clips/0001346410-0001376740.mp4"
+    "title": "Ant City",
+    "year": 1949,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/ant-city/clips/0000433066-0000452218.mp4"
    },
    {
-    "clip": "8512177b-ebba-58f6-be3a-2e1e352f4f56",
-    "t0": 7.12,
-    "t1": 7.36,
-    "words": "look",
+    "clip": "352b8f8e-bb44-5b23-811c-0c41c2bc6d32",
+    "t0": 14.46,
+    "t1": 14.81,
+    "words": "Look",
     "n": 1,
-    "tier": 2,
-    "f0": null,
+    "tier": 1,
+    "f0": 140.1,
     "line": "V1",
-    "title": "THE PHOTOGRAPHER",
-    "year": 1948,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/the-photographer/clips/0000405605-0000417951.mp4"
+    "title": "Knights on the Highway",
+    "year": 1938,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/cd6574e7-e286-5a99-9830-c2fd67b657f4/v4-conditional-luna-1/clips/352b8f8e-bb44-5b23-811c-0c41c2bc6d32.mp4"
    },
    {
     "clip": "cc861810-21ad-51a0-b69c-39e1ee0acadb",
-    "t0": 7.46,
-    "t1": 7.76,
+    "t0": 7.38,
+    "t1": 7.815,
     "words": "like",
     "n": 1,
     "tier": 1,
-    "f0": 120.7,
+    "f0": 116.7,
     "line": "V1",
     "title": "Everyday Courtesy",
     "year": 1948,
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/everyday-courtesy/clips/0000468068-0000482615.mp4"
    },
    {
-    "clip": "7a24b945-e17f-5f04-be3b-d5add6a5bbd6",
-    "t0": 5.42,
-    "t1": 5.66,
+    "clip": "14ba1359-c913-5e14-8b42-74a9a5163b4b",
+    "t0": 0.72,
+    "t1": 0.92,
     "words": "an",
     "n": 1,
-    "tier": 2,
-    "f0": null,
+    "tier": 1,
+    "f0": 115.3,
     "line": "V1",
-    "title": "Scatter radar: Space research from the ground",
-    "year": 1963,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e8ccef6d-905c-59b4-8f99-01ccd76181b4/v3-ffmpeg-openclip-1/clips/7a24b945-e17f-5f04-be3b-d5add6a5bbd6.mp4"
+    "title": "Woodworker, The",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/669ef32a-e535-58f2-bd2f-6227ee70df5b/v3-ffmpeg-openclip-1/clips/14ba1359-c913-5e14-8b42-74a9a5163b4b.mp4"
    },
    {
-    "clip": "b79c7027-30ad-5e98-84b8-5f6e8f06033a",
-    "t0": 2.571,
-    "t1": 2.84,
+    "clip": "33d590ed-c723-5bc7-a10c-b01ad96ab6c5",
+    "t0": 5.452,
+    "t1": 5.715,
     "words": "steel (cut to \"eel\")",
     "n": 1,
     "tier": 2,
     "part_of": "steel",
-    "f0": null,
+    "f0": 124.8,
     "line": "V1",
-    "title": "Japan",
-    "year": 1960,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1004763d-79b7-50a4-8c87-f449d58d2f5a/v3-ffmpeg-openclip-1/clips/b79c7027-30ad-5e98-84b8-5f6e8f06033a.mp4"
+    "title": "American Harvest (Part I)",
+    "year": 1955,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5956f2fc-c67a-514b-a51e-cac0b2d44fc2/v4-conditional-luna-1/clips/33d590ed-c723-5bc7-a10c-b01ad96ab6c5.mp4"
    },
    {
-    "clip": "6372e000-a4e2-5298-a1d3-439ff9edb3d6",
-    "t0": 9.12,
-    "t1": 9.38,
-    "words": "in",
-    "n": 1,
+    "clip": "799af159-a4c0-5332-990e-33c453165b6d",
+    "t0": 5.74,
+    "t1": 6.4,
+    "words": "in a",
+    "n": 2,
     "tier": 1,
-    "f0": null,
+    "f0": 132.3,
     "line": "V1",
-    "title": "THE GREAT NORTHERN SEA ROUTE",
+    "title": "Librarian, The",
     "year": 1947,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/0a1c7097-b9be-59cc-8ab3-280502e211c8/v3-ffmpeg-openclip-1/clips/6372e000-a4e2-5298-a1d3-439ff9edb3d6.mp4"
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/librarian-the/clips/0000420654-0000427460.mp4"
    },
    {
-    "clip": "cc861810-21ad-51a0-b69c-39e1ee0acadb",
-    "t0": 0.58,
-    "t1": 0.7,
-    "words": "a",
+    "clip": "b27fdb57-7aeb-504e-9338-514a07d7c6f3",
+    "t0": 8.38,
+    "t1": 8.67,
+    "words": "hat",
     "n": 1,
-    "tier": 1,
-    "f0": null,
+    "tier": 2,
+    "f0": 141.7,
     "line": "V1",
-    "title": "Everyday Courtesy",
-    "year": 1948,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/everyday-courtesy/clips/0000468068-0000482615.mp4"
+    "title": "Hair Dress Through the Ages",
+    "year": 1950,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/26f647f1-6c67-5e9f-8ca4-9be9308de359/v4-conditional-luna-1/clips/b27fdb57-7aeb-504e-9338-514a07d7c6f3.mp4"
    },
    {
-    "gap": "hat",
-    "line": "V1"
-   },
-   {
-    "clip": "91cb3ce9-26a5-50f4-a5a7-c53f72100810",
-    "t0": 7.18,
-    "t1": 7.32,
+    "clip": "25bc6b40-d9ad-5bfd-88a2-70d891e65387",
+    "t0": 22.29,
+    "t1": 22.46,
     "words": "then",
     "n": 1,
     "tier": 1,
-    "f0": null,
+    "f0": 184.2,
     "line": "E2",
-    "title": "Welding Operator, The",
-    "year": 1942,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/25ec4d83-569e-5375-9ab9-e699026c4b9e/v4-conditional-luna-1/clips/91cb3ce9-26a5-50f4-a5a7-c53f72100810.mp4"
+    "title": "It Takes Everybody to Build This Land",
+    "year": 1951,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7d7a4c15-0e80-5f45-b477-e2f874a70e09/v4-conditional-luna-1/clips/25bc6b40-d9ad-5bfd-88a2-70d891e65387.mp4"
    },
    {
-    "clip": "eb12dacf-3d6a-5289-8111-709bf73842c9",
-    "t0": 7.73,
-    "t1": 7.81,
+    "clip": "387f2163-7e71-5be3-8e20-9c47b0ef8805",
+    "t0": 14.385,
+    "t1": 14.66,
     "words": "I",
     "n": 1,
-    "tier": 1,
-    "f0": null,
+    "tier": 2,
+    "f0": 194.8,
     "line": "E2",
-    "title": "Broadway Limited",
-    "year": 1941,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/954f92ec-6990-53ae-89de-bf1e021b17a7/v4-conditional-luna-1/clips/eb12dacf-3d6a-5289-8111-709bf73842c9.mp4"
+    "title": "Pick of the Pod",
+    "year": 1939,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/30b05bb3-3ed7-50a9-82b9-bd80fdc93020/v5-windowed-clip-split-1/clips/387f2163-7e71-5be3-8e20-9c47b0ef8805.mp4"
    },
    {
-    "gap": "am",
-    "line": "E2"
+    "clip": "387f2163-7e71-5be3-8e20-9c47b0ef8805",
+    "t0": 12.72,
+    "t1": 13.005,
+    "words": "am",
+    "n": 1,
+    "tier": 2,
+    "f0": 179.1,
+    "line": "E2",
+    "title": "Pick of the Pod",
+    "year": 1939,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/30b05bb3-3ed7-50a9-82b9-bd80fdc93020/v5-windowed-clip-split-1/clips/387f2163-7e71-5be3-8e20-9c47b0ef8805.mp4"
    },
    {
-    "clip": "df459c77-93d1-5448-8e9f-e52a1e02cf9f",
-    "t0": 0.36,
-    "t1": 0.5,
+    "clip": "3d2a1f93-fcb7-5145-8bd8-a9f0f33ff75f",
+    "t0": 4.09,
+    "t1": 4.48,
     "words": "the",
     "n": 1,
     "tier": 1,
-    "f0": null,
+    "f0": 163.3,
     "line": "E2",
-    "title": "Day At The Fair, A",
-    "year": 1947,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7737301d-a0e7-50b5-9bb1-dcef1ea19b5d/v4-conditional-luna-1/clips/df459c77-93d1-5448-8e9f-e52a1e02cf9f.mp4"
+    "title": "Quality Control in Modern Merchandising (Part I)",
+    "year": 1952,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5a8f094f-cf1b-5b30-b96a-8d66a10054ed/v4-conditional-luna-1/clips/3d2a1f93-fcb7-5145-8bd8-a9f0f33ff75f.mp4"
    },
    {
-    "clip": "d80bfe2a-9c83-5e2d-8574-6ae1a414f718",
-    "t0": 0.115,
-    "t1": 0.32,
+    "clip": "92da867f-e08a-50cf-aced-e0218865fed7",
+    "t0": 0.847,
+    "t1": 1.065,
     "words": "steel (cut to \"eel\")",
     "n": 1,
-    "tier": 1,
+    "tier": 2,
     "part_of": "steel",
-    "f0": 176.0,
+    "f0": 137.6,
     "line": "E2",
-    "title": "Building a Highway",
-    "year": 1948,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/da7ca227-35db-55bf-9477-495f90c35ea9/v3-ffmpeg-openclip-1/clips/d80bfe2a-9c83-5e2d-8574-6ae1a414f718.mp4"
+    "title": "Under The Tread",
+    "year": 1934,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1d8e5b27-a530-57b5-b9ef-794127ce4700/v4-conditional-luna-1/clips/92da867f-e08a-50cf-aced-e0218865fed7.mp4"
    },
    {
-    "clip": "28413732-a711-5ca0-a489-298b4f966c86",
-    "t0": 16.54,
-    "t1": 16.76,
+    "clip": "ae08e306-65e7-5ea5-b24d-bbc41e2d6312",
+    "t0": 0.46,
+    "t1": 0.715,
     "words": "man",
     "n": 1,
-    "tier": 1,
-    "f0": null,
+    "tier": 2,
+    "f0": 152.4,
     "line": "E2",
-    "title": "Oil Today - Power Tomorrow",
-    "year": 1950,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/2176a92f-4a95-54de-962b-1ee98c7fbec5/v3-ffmpeg-openclip-1/clips/28413732-a711-5ca0-a489-298b4f966c86.mp4"
+    "title": "Children Must Learn, The",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/children-must-learn-the/clips/0000092693-0000099299.mp4"
    },
    {
-    "clip": "28413732-a711-5ca0-a489-298b4f966c86",
-    "t0": 6.61,
-    "t1": 6.91,
-    "words": "it is",
-    "n": 2,
-    "tier": 1,
-    "f0": null,
+    "clip": "94bc1ec8-ac72-52f3-9e61-d404f911eea1",
+    "t0": 1.05,
+    "t1": 1.91,
+    "words": "It is the",
+    "n": 3,
+    "tier": 2,
+    "f0": 191.8,
     "line": "E3",
-    "title": "Oil Today - Power Tomorrow",
-    "year": 1950,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/2176a92f-4a95-54de-962b-1ee98c7fbec5/v3-ffmpeg-openclip-1/clips/28413732-a711-5ca0-a489-298b4f966c86.mp4"
+    "title": "Preventing the Spread of Disease",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/preventing-the-spread-of-disease/clips/0000422555-0000433300.mp4"
    },
    {
-    "clip": "df459c77-93d1-5448-8e9f-e52a1e02cf9f",
-    "t0": 0.36,
-    "t1": 0.5,
-    "words": "the",
+    "clip": "3d2a1f93-fcb7-5145-8bd8-a9f0f33ff75f",
+    "t0": 2.235,
+    "t1": 2.5,
+    "words": "one",
     "n": 1,
     "tier": 1,
-    "f0": null,
+    "f0": 163.3,
     "line": "E3",
-    "title": "Day At The Fair, A",
-    "year": 1947,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7737301d-a0e7-50b5-9bb1-dcef1ea19b5d/v4-conditional-luna-1/clips/df459c77-93d1-5448-8e9f-e52a1e02cf9f.mp4"
+    "title": "Quality Control in Modern Merchandising (Part I)",
+    "year": 1952,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5a8f094f-cf1b-5b30-b96a-8d66a10054ed/v4-conditional-luna-1/clips/3d2a1f93-fcb7-5145-8bd8-a9f0f33ff75f.mp4"
    },
    {
-    "clip": "75d53246-bf47-5adc-a8cd-1233bf4a0619",
-    "t0": 16.7,
-    "t1": 17.62,
-    "words": "one,",
-    "n": 1,
-    "tier": 1,
-    "f0": null,
-    "line": "E3",
-    "title": "American Road, The (Part I)",
-    "year": 1953,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/3c465310-4c9c-5bc5-9e79-96f0ebd7320e/v3-ffmpeg-openclip-1/clips/75d53246-bf47-5adc-a8cd-1233bf4a0619.mp4"
-   },
-   {
-    "clip": "eb12dacf-3d6a-5289-8111-709bf73842c9",
-    "t0": 6.23,
-    "t1": 6.797,
+    "clip": "9b081b9b-fa49-57ee-b340-58c9643d2086",
+    "t0": 4.605,
+    "t1": 4.865,
     "words": "that",
     "n": 1,
     "tier": 1,
-    "f0": null,
+    "f0": 164.8,
     "line": "E3",
-    "title": "Broadway Limited",
-    "year": 1941,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/954f92ec-6990-53ae-89de-bf1e021b17a7/v4-conditional-luna-1/clips/eb12dacf-3d6a-5289-8111-709bf73842c9.mp4"
+    "title": "Crossroads USA",
+    "year": 1952,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5a13b425-a4eb-5746-ae5d-b108aaee2252/v4-conditional-luna-1/clips/9b081b9b-fa49-57ee-b340-58c9643d2086.mp4"
    },
    {
     "gap": "broadcasts",
     "line": "E3"
    },
    {
-    "clip": "3476b550-bdb6-5192-86b6-e14b508e1f95",
-    "t0": 1.64,
-    "t1": 1.78,
-    "words": "it",
+    "clip": "5d18f98e-e27c-5c70-bba5-1a8f7b8a8f53",
+    "t0": 0.8,
+    "t1": 1.01,
+    "words": "it.",
     "n": 1,
     "tier": 1,
-    "f0": null,
+    "f0": 131.3,
     "line": "V2",
-    "title": "Introduction to Haiti",
-    "year": 1942,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/bb52a808-1978-5465-9483-d57abf247cef/v4-conditional-luna-1/clips/3476b550-bdb6-5192-86b6-e14b508e1f95.mp4"
+    "title": "Safety in Offices",
+    "year": 1944,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/281f80ef-06cc-53db-98d8-388b033ddc68/v4-conditional-luna-1/clips/5d18f98e-e27c-5c70-bba5-1a8f7b8a8f53.mp4"
    },
    {
     "gap": "looks",
     "line": "V2"
    },
    {
-    "clip": "cc861810-21ad-51a0-b69c-39e1ee0acadb",
-    "t0": 7.46,
-    "t1": 7.76,
-    "words": "like",
-    "n": 1,
-    "tier": 1,
-    "f0": 120.7,
+    "clip": "47e4c064-7328-5c69-98fa-d00ddabbddfb",
+    "t0": 11.805,
+    "t1": 12.3,
+    "words": "like a",
+    "n": 2,
+    "tier": 2,
+    "f0": 140.2,
     "line": "V2",
-    "title": "Everyday Courtesy",
-    "year": 1948,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/everyday-courtesy/clips/0000468068-0000482615.mp4"
-   },
-   {
-    "clip": "cc861810-21ad-51a0-b69c-39e1ee0acadb",
-    "t0": 0.58,
-    "t1": 0.7,
-    "words": "a",
-    "n": 1,
-    "tier": 1,
-    "f0": null,
-    "line": "V2",
-    "title": "Everyday Courtesy",
-    "year": 1948,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/everyday-courtesy/clips/0000468068-0000482615.mp4"
+    "title": "Ant City",
+    "year": 1949,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/ant-city/clips/0000089623-0000102636.mp4"
    },
    {
     "gap": "crane",
     "line": "V2"
    },
    {
-    "clip": "6c8cfcf2-a785-54ab-9e31-9729557577a5",
-    "t0": 10.78,
-    "t1": 11.38,
+    "clip": "23b8b7c2-6f23-5391-a4fd-35c4107034bd",
+    "t0": 11.455,
+    "t1": 11.93,
     "words": "whatever",
     "n": 1,
-    "tier": 2,
-    "f0": null,
+    "tier": 3,
+    "f0": 107.7,
     "line": "V3",
-    "title": "Mental Hospital",
-    "year": 1953,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/mental-hospital/clips/0000749382-0000763863.mp4"
+    "title": "Duck and Cover",
+    "year": 1951,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/c5f621d6-6283-5f38-b6d8-e4185ce7c6b3/v5-windowed-clip-split-1/clips/23b8b7c2-6f23-5391-a4fd-35c4107034bd.mp4"
    },
    {
-    "clip": "b79bea51-0b81-5bfb-babc-5defbbe99e74",
-    "t0": 0.64,
-    "t1": 0.68,
+    "clip": "bd64b913-df4e-5b62-a8e9-2c81c033e887",
+    "t0": 7.06,
+    "t1": 7.58,
     "words": "goes",
     "n": 1,
-    "tier": 3,
-    "f0": null,
+    "tier": 1,
+    "f0": 129.5,
     "line": "V3",
-    "title": "THE PHOTOGRAPHER",
-    "year": 1948,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/the-photographer/clips/0001146210-0001156290.mp4"
+    "title": "Fundo in Chile",
+    "year": 1949,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1112adf6-2051-5aa8-9e3c-a7a2f3a965a3/v4-conditional-luna-1/clips/bd64b913-df4e-5b62-a8e9-2c81c033e887.mp4"
    },
    {
     "clip": "2f93c916-0b5f-56d8-b31a-dca283252b2a",
-    "t0": 2.3,
-    "t1": 3.52,
+    "t0": 2.22,
+    "t1": 2.635,
     "words": "up.",
     "n": 1,
     "tier": 1,
-    "f0": 145.6,
+    "f0": 121.6,
     "line": "V3",
     "title": "Act Your Age",
     "year": 1949,
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/act-your-age/clips/0000402202-0000410577.mp4"
    },
    {
-    "clip": "66c951c3-6a62-54a7-a0f8-b47b33a3b7ab",
-    "t0": 3.26,
-    "t1": 4.28,
+    "clip": "340884cb-2ae3-5c16-96d4-fa00ba7c9c08",
+    "t0": 11.665,
+    "t1": 12.185,
     "words": "comes",
     "n": 1,
-    "tier": 3,
-    "f0": 75.5,
-    "line": "V3",
-    "title": "We Use Power",
-    "year": 1956,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/b101b72c-8174-55f4-bfe9-815923c1add6/v4-conditional-luna-1/clips/66c951c3-6a62-54a7-a0f8-b47b33a3b7ab.mp4"
-   },
-   {
-    "clip": "77def59f-bf0c-570a-8251-f2c82f08dad3",
-    "t0": 4.68,
-    "t1": 4.98,
-    "words": "down",
-    "n": 1,
     "tier": 2,
-    "f0": 159.4,
+    "f0": 127.8,
     "line": "V3",
-    "title": "Sheet Metal Worker, The",
-    "year": 1942,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/ab5ff865-e4ba-5d2d-a5fd-a8e25fec203a/v4-conditional-luna-1/clips/77def59f-bf0c-570a-8251-f2c82f08dad3.mp4"
+    "title": "Scatter radar: Space research from the ground",
+    "year": 1963,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e8ccef6d-905c-59b4-8f99-01ccd76181b4/v3-ffmpeg-openclip-1/clips/340884cb-2ae3-5c16-96d4-fa00ba7c9c08.mp4"
    },
    {
-    "clip": "1f83ac48-26a4-58f0-a60b-41b662d20603",
-    "t0": 3.87,
-    "t1": 4.11,
+    "clip": "253bde8f-992e-5512-bcd1-4cc3759f90ae",
+    "t0": 1.025,
+    "t1": 1.375,
+    "words": "Down",
+    "n": 1,
+    "tier": 1,
+    "f0": 137.7,
+    "line": "V3",
+    "title": "River, The (Part I)",
+    "year": 1937,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7ca50b37-4edd-5def-9044-0d8373469578/v4-conditional-luna-1/clips/253bde8f-992e-5512-bcd1-4cc3759f90ae.mp4"
+   },
+   {
+    "clip": "56a7a10e-152e-5bcb-ae8f-02d495f7e115",
+    "t0": 5.24,
+    "t1": 5.54,
     "words": "I",
     "n": 1,
     "tier": 1,
-    "f0": null,
+    "f0": 131.5,
     "line": "V3",
-    "title": "Your Town: A Story of America",
-    "year": 1940,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e8f7f2d4-08ea-5984-a1cd-be59a928d20e/v4-conditional-luna-1/clips/1f83ac48-26a4-58f0-a60b-41b662d20603.mp4"
+    "title": "Park Conscious",
+    "year": 1938,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/park-conscious/clips/0000317017-0000336203.mp4"
    },
    {
     "clip": "1f83ac48-26a4-58f0-a60b-41b662d20603",
-    "t0": 22.91,
-    "t1": 23.21,
+    "t0": 22.945,
+    "t1": 23.155,
     "words": "did",
     "n": 1,
     "tier": 1,
-    "f0": null,
+    "f0": 106.1,
     "line": "V3",
     "title": "Your Town: A Story of America",
     "year": 1940,
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e8f7f2d4-08ea-5984-a1cd-be59a928d20e/v4-conditional-luna-1/clips/1f83ac48-26a4-58f0-a60b-41b662d20603.mp4"
    },
    {
-    "clip": "db3bf8fa-6abb-5cd8-a48a-c7fcc6cd5f9f",
-    "t0": 2.24,
-    "t1": 2.68,
-    "words": "before",
+    "clip": "e4574a91-187f-5046-b149-d94351adabce",
+    "t0": 5.39,
+    "t1": 6.035,
+    "words": "Before",
     "n": 1,
     "tier": 2,
-    "f0": null,
+    "f0": 138.4,
     "line": "N1",
-    "title": "Arranging a Buffet Supper",
-    "year": 1946,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/842df689-433c-513d-be5c-5b5bb80f9f4b/v4-conditional-luna-1/clips/db3bf8fa-6abb-5cd8-a48a-c7fcc6cd5f9f.mp4"
+    "title": "16mm Motion Picture Projector: Operating Techniques, The",
+    "year": 1961,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9988f47e-c74b-55cc-b195-f16f32d6b2a2/v4-conditional-luna-1/clips/e4574a91-187f-5046-b149-d94351adabce.mp4"
    },
    {
-    "clip": "0cd545dd-aaf1-58c2-9764-788c295166da",
-    "t0": 5.2,
-    "t1": 6.14,
-    "words": "I?",
+    "clip": "56a7a10e-152e-5bcb-ae8f-02d495f7e115",
+    "t0": 5.24,
+    "t1": 5.54,
+    "words": "I",
     "n": 1,
     "tier": 1,
-    "f0": 110.0,
+    "f0": 131.5,
     "line": "N1",
-    "title": "Valley Town",
-    "year": 1940,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9978c98d-392d-5a2c-bbf4-a2046ac51855/v4-conditional-luna-1/clips/0cd545dd-aaf1-58c2-9764-788c295166da.mp4"
+    "title": "Park Conscious",
+    "year": 1938,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/park-conscious/clips/0000317017-0000336203.mp4"
    },
    {
     "gap": "fell",
     "line": "N1"
    },
    {
-    "clip": "1f83ac48-26a4-58f0-a60b-41b662d20603",
-    "t0": 3.87,
-    "t1": 4.35,
-    "words": "I was",
-    "n": 2,
-    "tier": 1,
-    "f0": 143.0,
-    "line": "N1",
-    "title": "Your Town: A Story of America",
-    "year": 1940,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e8f7f2d4-08ea-5984-a1cd-be59a928d20e/v4-conditional-luna-1/clips/1f83ac48-26a4-58f0-a60b-41b662d20603.mp4"
-   },
-   {
-    "clip": "1f83ac48-26a4-58f0-a60b-41b662d20603",
-    "t0": 1.63,
-    "t1": 1.99,
-    "words": "a",
+    "clip": "56a7a10e-152e-5bcb-ae8f-02d495f7e115",
+    "t0": 5.24,
+    "t1": 5.54,
+    "words": "I",
     "n": 1,
     "tier": 1,
-    "f0": 170.4,
+    "f0": 131.5,
     "line": "N1",
-    "title": "Your Town: A Story of America",
-    "year": 1940,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e8f7f2d4-08ea-5984-a1cd-be59a928d20e/v4-conditional-luna-1/clips/1f83ac48-26a4-58f0-a60b-41b662d20603.mp4"
+    "title": "Park Conscious",
+    "year": 1938,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/park-conscious/clips/0000317017-0000336203.mp4"
    },
    {
-    "gap": "star",
-    "line": "N1"
+    "clip": "2afc78a1-25b9-5da3-8d76-1d346e2bb9dc",
+    "t0": 11.455,
+    "t1": 12.575,
+    "words": "was a",
+    "n": 2,
+    "tier": 2,
+    "f0": 138.2,
+    "line": "N1",
+    "title": "Rochester: A City of Quality (Part II)",
+    "year": 1963,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8c3943ee-cc2e-5e8a-aa74-cc2c3386d964/v3-ffmpeg-openclip-1/clips/2afc78a1-25b9-5da3-8d76-1d346e2bb9dc.mp4"
    },
    {
-    "clip": "e86f6e5a-a4a5-5503-bed7-8880711240e6",
-    "t0": 7.39,
-    "t1": 7.75,
+    "clip": "e38851bc-a10e-58dd-a643-cc085b7a9d52",
+    "t0": 11.29,
+    "t1": 11.559,
+    "words": "start (cut to \"star\")",
+    "n": 1,
+    "tier": 1,
+    "part_of": "start",
+    "f0": 142.5,
+    "line": "N1",
+    "title": "Librarian, The",
+    "year": 1947,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/librarian-the/clips/0000092326-0000119386.mp4"
+   },
+   {
+    "clip": "23381cdf-dc40-5b8c-b57e-a670253e6944",
+    "t0": 0.33,
+    "t1": 0.72,
     "words": "every",
     "n": 1,
     "tier": 2,
-    "f0": null,
+    "f0": 130.1,
     "line": "N1",
-    "title": "According to Plan: The Story of Modern Sidewalls for the Homes of America",
-    "year": 1952,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/f9aa01e9-caa9-543c-b7a9-60a7ed32e9ce/v4-conditional-luna-1/clips/e86f6e5a-a4a5-5503-bed7-8880711240e6.mp4"
+    "title": "Typesetting: Linotype (Part I)",
+    "year": 1960,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/330108b4-9306-509d-8b62-718c7e2a0dc4/v4-conditional-luna-1/clips/23381cdf-dc40-5b8c-b57e-a670253e6944.mp4"
    },
    {
-    "clip": "577428e2-f8e4-5d87-b619-66f6da5d46ab",
-    "t0": 4.69,
-    "t1": 10.07,
-    "words": "night.",
-    "n": 1,
-    "tier": 3,
-    "f0": 117.6,
-    "line": "N1",
-    "title": "Sleep for Health",
-    "year": 1950,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/sleep-for-health/clips/0000487487-0000505405.mp4"
+    "gap": "night",
+    "line": "N1"
    },
    {
-    "clip": "0cd545dd-aaf1-58c2-9764-788c295166da",
-    "t0": 5.2,
-    "t1": 6.14,
-    "words": "I?",
+    "clip": "56a7a10e-152e-5bcb-ae8f-02d495f7e115",
+    "t0": 5.24,
+    "t1": 5.54,
+    "words": "I",
     "n": 1,
     "tier": 1,
-    "f0": 110.0,
+    "f0": 131.5,
     "line": "N1",
-    "title": "Valley Town",
-    "year": 1940,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9978c98d-392d-5a2c-bbf4-a2046ac51855/v4-conditional-luna-1/clips/0cd545dd-aaf1-58c2-9764-788c295166da.mp4"
+    "title": "Park Conscious",
+    "year": 1938,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/park-conscious/clips/0000317017-0000336203.mp4"
    },
    {
     "gap": "watched",
     "line": "N1"
    },
    {
-    "clip": "cc861810-21ad-51a0-b69c-39e1ee0acadb",
-    "t0": 7.72,
-    "t1": 8.24,
-    "words": "this,",
+    "clip": "e4574a91-187f-5046-b149-d94351adabce",
+    "t0": 10.465,
+    "t1": 10.66,
+    "words": "This",
     "n": 1,
-    "tier": 1,
-    "f0": null,
-    "line": "N1",
-    "title": "Everyday Courtesy",
-    "year": 1948,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/everyday-courtesy/clips/0000468068-0000482615.mp4"
-   },
-   {
-    "clip": "a3149df5-ad66-54dd-9038-93bc524126b3",
-    "t0": 2.72,
-    "t1": 3.16,
-    "words": "Hill and",
-    "n": 2,
     "tier": 2,
-    "f0": null,
+    "f0": 139.7,
     "line": "N1",
-    "title": "Water",
-    "year": 1953,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e61eb6aa-f093-56e0-b05c-49542507ff2c/v4-conditional-luna-1/clips/a3149df5-ad66-54dd-9038-93bc524126b3.mp4"
+    "title": "16mm Motion Picture Projector: Operating Techniques, The",
+    "year": 1961,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9988f47e-c74b-55cc-b195-f16f32d6b2a2/v4-conditional-luna-1/clips/e4574a91-187f-5046-b149-d94351adabce.mp4"
    },
    {
-    "clip": "1f83ac48-26a4-58f0-a60b-41b662d20603",
-    "t0": 5.47,
-    "t1": 5.65,
-    "words": "the",
-    "n": 1,
+    "clip": "56a7a10e-152e-5bcb-ae8f-02d495f7e115",
+    "t0": 1.955,
+    "t1": 3.3,
+    "words": "hill, and the",
+    "n": 3,
     "tier": 1,
-    "f0": null,
+    "f0": 131.3,
     "line": "N1",
-    "title": "Your Town: A Story of America",
-    "year": 1940,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e8f7f2d4-08ea-5984-a1cd-be59a928d20e/v4-conditional-luna-1/clips/1f83ac48-26a4-58f0-a60b-41b662d20603.mp4"
+    "title": "Park Conscious",
+    "year": 1938,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/park-conscious/clips/0000317017-0000336203.mp4"
    },
    {
-    "gap": "road",
-    "line": "N1"
+    "clip": "91592335-3431-5156-ab39-21ce0694bf5b",
+    "t0": 8.48,
+    "t1": 8.635,
+    "words": "road",
+    "n": 1,
+    "tier": 2,
+    "f0": 132.9,
+    "line": "N1",
+    "title": "Speaking of Rubber (Part II)",
+    "year": 1951,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/73947446-258a-5d38-9dcc-d2ad4e3a85f9/v4-conditional-luna-1/clips/91592335-3431-5156-ab39-21ce0694bf5b.mp4"
    },
    {
     "gap": "below",
     "line": "N1"
    },
    {
-    "clip": "1f83ac48-26a4-58f0-a60b-41b662d20603",
-    "t0": 0.65,
-    "t1": 1.11,
+    "clip": "5119aebf-3367-5acd-9153-b41542ecf6e4",
+    "t0": 26.12,
+    "t1": 26.35,
     "words": "It",
+    "n": 1,
+    "tier": 2,
+    "f0": 127.9,
+    "line": "N1",
+    "title": "Typesetting: Linotype (Part I)",
+    "year": 1960,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/330108b4-9306-509d-8b62-718c7e2a0dc4/v4-conditional-luna-1/clips/5119aebf-3367-5acd-9153-b41542ecf6e4.mp4"
+   }
+  ]
+ },
+ "8-found-collage-open": {
+  "title": "Found voices: the word collage, open",
+  "why": "The Found Odyssey's own method, unconstrained: the longest runs of the line's words from any allowed clip, whoever says them. For comparison with the cast collage: more intelligible or less, and how much less a character.",
+  "recipe": {
+   "found": "collage-open",
+   "pools": "Eelman: 1940-1959 films whose titles are industrial, communications, building or booster subjects, clip speaking rate >= 3.5 words/s (tier 1); then any 1930-1963 clip >= 3.4 w/s (2); then any allowed clip (3). Vulture and star: 1930-1949 clips <= 3.2 w/s (1); then any 1930-1963 clip <= 3.5 w/s (2); then any allowed clip (3). Each fragment is refused if the voice around it, in its clip, measures outside the character's range (YIN, which must find at least 25 voiced frames: Vulture 75-145 Hz, Eelman 125-205 Hz), and films whose voice measures in the character's band (Vulture 85-140, Eelman 135-205 Hz) are preferred.",
+   "base": null
+  },
+  "loudness": {
+   "integrated_lufs": -16.9,
+   "true_peak_dbtp": -1.9,
+   "limiter_ceiling": 0.79
+  },
+  "spectrum": {
+   "p10_hz": 204,
+   "p90_hz": 1485,
+   "centroid_hz": 708
+  },
+  "duration_s": 28.26,
+  "lines": [
+   {
+    "id": "E1",
+    "who": "E",
+    "say": "Good morning! Allow me. I am a line, a steel line.",
+    "coverage": 0.909,
+    "runs": 7,
+    "t0": 0.4,
+    "t1": 6.431
+   },
+   {
+    "id": "V1",
+    "who": "V",
+    "say": "You look like an eel in a hat.",
+    "coverage": 0.875,
+    "runs": 5,
+    "t0": 7.031,
+    "t1": 9.116
+   },
+   {
+    "id": "E2",
+    "who": "E",
+    "say": "Then I am the Eelman!",
+    "coverage": 0.833,
+    "runs": 6,
+    "t0": 9.716,
+    "t1": 11.635
+   },
+   {
+    "id": "E3",
+    "who": "E",
+    "say": "It is the one that broadcasts!",
+    "coverage": 0.833,
+    "runs": 2,
+    "t0": 12.235,
+    "t1": 13.401
+   },
+   {
+    "id": "V2",
+    "who": "V",
+    "say": "It looks like a crane.",
+    "coverage": 1.0,
+    "runs": 3,
+    "t0": 14.001,
+    "t1": 15.456
+   },
+   {
+    "id": "V3",
+    "who": "V",
+    "say": "Whatever goes up comes down. I did.",
+    "coverage": 1.0,
+    "runs": 6,
+    "t0": 16.056,
+    "t1": 19.031
+   },
+   {
+    "id": "N1",
+    "who": "N",
+    "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
+    "coverage": 0.944,
+    "runs": 13,
+    "t0": 19.631,
+    "t1": 27.063
+   }
+  ],
+  "measure": {
+   "lines": [
+    {
+     "id": "E1",
+     "who": "E",
+     "say": "Good morning! Allow me. I am a line, a steel line.",
+     "heard": "Good morning. Vanilla. Why? I am a Black Lion. Elder Steel. Black Lion.",
+     "recovered": 3,
+     "content_words": 6,
+     "recall": 0.5,
+     "span": [
+      0.15,
+      6.37
+     ]
+    },
+    {
+     "id": "V1",
+     "who": "V",
+     "say": "You look like an eel in a hat.",
+     "heard": "Can you look hands like it stays in the bag?",
+     "recovered": 2,
+     "content_words": 4,
+     "recall": 0.5,
+     "span": [
+      6.78,
+      8.92
+     ]
+    },
+    {
+     "id": "E2",
+     "who": "E",
+     "say": "Then I am the Eelman!",
+     "heard": "That's why I'm deaf. That's smart.",
+     "recovered": 0,
+     "content_words": 1,
+     "recall": 0.0,
+     "span": [
+      9.81,
+      11.57
+     ]
+    },
+    {
+     "id": "E3",
+     "who": "E",
+     "say": "It is the one that broadcasts!",
+     "heard": "IT IS WONDER",
+     "recovered": 0,
+     "content_words": 1,
+     "recall": 0.0,
+     "span": [
+      11.98,
+      13.08
+     ]
+    },
+    {
+     "id": "V2",
+     "who": "V",
+     "say": "It looks like a crane.",
+     "heard": "It looks like a model.",
+     "recovered": 2,
+     "content_words": 3,
+     "recall": 0.67,
+     "span": [
+      13.75,
+      15.15
+     ]
+    },
+    {
+     "id": "V3",
+     "who": "V",
+     "say": "Whatever goes up comes down. I did.",
+     "heard": "What's that scope and that cop is down but I did",
+     "recovered": 1,
+     "content_words": 4,
+     "recall": 0.25,
+     "span": [
+      16.05,
+      18.97
+     ]
+    },
+    {
+     "id": "N1",
+     "who": "N",
+     "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
+     "heard": "But before I first fell, I was built to sleep every night over the day hill, and it broke the light.",
+     "recovered": 5,
+     "content_words": 9,
+     "recall": 0.56,
+     "span": [
+      19.38,
+      26.9
+     ]
+    }
+   ],
+   "recall": {
+    "E": 0.375,
+    "V": 0.455,
+    "N": 0.556,
+    "all": 0.464
+   },
+   "stats": {
+    "E": {
+     "median": 296.9,
+     "p25": 168.8,
+     "p75": 309.3,
+     "iqr": 140.5,
+     "iqr_st": 10.49,
+     "p10_p90_st": 15.79,
+     "voiced_frames": 74,
+     "words": 22,
+     "seconds": 9.12,
+     "words_per_second": 2.413,
+     "lines": 3
+    },
+    "N": {
+     "median": 252.0,
+     "p25": 139.4,
+     "p75": 325.4,
+     "iqr": 186.0,
+     "iqr_st": 14.67,
+     "p10_p90_st": 16.66,
+     "voiced_frames": 84,
+     "words": 18,
+     "seconds": 7.43,
+     "words_per_second": 2.422,
+     "lines": 1
+    },
+    "V": {
+     "median": 139.0,
+     "p25": 125.1,
+     "p75": 151.4,
+     "iqr": 26.4,
+     "iqr_st": 3.31,
+     "p10_p90_st": 7.63,
+     "voiced_frames": 67,
+     "words": 20,
+     "seconds": 6.51,
+     "words_per_second": 3.07,
+     "lines": 3
+    }
+   },
+   "gate": {
+    "lower": true,
+    "median_hz": [
+     139.0,
+     296.9
+    ],
+    "range_no_wider": true,
+    "iqr_st": [
+     3.31,
+     10.49
+    ],
+    "iqr_margin_st": 7.18,
+    "p10_p90_st": [
+     7.63,
+     15.79
+    ],
+    "rate_ratio": 0.786,
+    "rate_ok": false,
+    "ok": false
+   },
+   "heard": "Good morning. Vanilla. Why? I am a Black Lion. Elder Steel. Black Lion. Can you look hands like it stays in the bag? That's why I'm deaf. That's smart. IT IS WONDER It looks like a model. What's that scope and that cop is down but I did But before I first fell, I was built to sleep every night over the day hill, and it broke the light."
+  },
+  "fragments": [
+   {
+    "clip": "3040a5ba-43ec-5a22-9a6f-8c17fff6b661",
+    "t0": 19.735,
+    "t1": 20.65,
+    "words": "Good morning.",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "E1",
+    "title": "Broadway Limited",
+    "year": 1941,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/954f92ec-6990-53ae-89de-bf1e021b17a7/v5-windowed-clip-split-1/clips/3040a5ba-43ec-5a22-9a6f-8c17fff6b661.mp4"
+   },
+   {
+    "clip": "40ae64f7-cb85-5171-a978-e20683991a66",
+    "t0": 8.35,
+    "t1": 8.661,
+    "words": "allowed (cut to \"allow\")",
+    "n": 1,
+    "tier": 1,
+    "part_of": "allowed",
+    "f0": null,
+    "line": "E1",
+    "title": "Fortune in Two Old Trunks, A (Part II)",
+    "year": 1951,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/634a6615-fefd-59ae-90b1-15bcca0fa5f8/v4-conditional-luna-1/clips/40ae64f7-cb85-5171-a978-e20683991a66.mp4"
+   },
+   {
+    "clip": "c59e80e0-e167-5668-8700-c0e879c29c26",
+    "t0": 8.465,
+    "t1": 10.71,
+    "words": "me. I",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "E1",
+    "title": "Control Your Emotions",
+    "year": 1950,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/control-your-emotions/clips/0000455455-0000476943.mp4"
+   },
+   {
+    "clip": "387f2163-7e71-5be3-8e20-9c47b0ef8805",
+    "t0": 12.72,
+    "t1": 13.155,
+    "words": "am a",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "E1",
+    "title": "Pick of the Pod",
+    "year": 1939,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/30b05bb3-3ed7-50a9-82b9-bd80fdc93020/v5-windowed-clip-split-1/clips/387f2163-7e71-5be3-8e20-9c47b0ef8805.mp4"
+   },
+   {
+    "clip": "f966b78e-d5d5-5cd8-b8d5-47ab4e1773a2",
+    "t0": 6.18,
+    "t1": 6.735,
+    "words": "line",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "E1",
+    "title": "Preventing the Spread of Disease",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/preventing-the-spread-of-disease/clips/0000564197-0000573873.mp4"
+   },
+   {
+    "clip": "b9ae70ca-f54b-52c1-a3ed-86f3a3c79067",
+    "t0": 3.02,
+    "t1": 3.755,
+    "words": "a steel",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "E1",
+    "title": "Japan",
+    "year": 1960,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1004763d-79b7-50a4-8c87-f449d58d2f5a/v3-ffmpeg-openclip-1/clips/b9ae70ca-f54b-52c1-a3ed-86f3a3c79067.mp4"
+   },
+   {
+    "clip": "f966b78e-d5d5-5cd8-b8d5-47ab4e1773a2",
+    "t0": 6.18,
+    "t1": 6.735,
+    "words": "line",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "E1",
+    "title": "Preventing the Spread of Disease",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/preventing-the-spread-of-disease/clips/0000564197-0000573873.mp4"
+   },
+   {
+    "clip": "3490a0cf-4d3f-5b77-8190-04ba0245e3c3",
+    "t0": 3.52,
+    "t1": 3.915,
+    "words": "you look",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "V1",
+    "title": "Speech: Platform Posture and Appearance",
+    "year": 1949,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/0c43e4ba-6f40-5a5f-a743-819fdcb420a9/v4-conditional-luna-1/clips/3490a0cf-4d3f-5b77-8190-04ba0245e3c3.mp4"
+   },
+   {
+    "clip": "66e75153-1ec0-532c-abf4-d30d1899eeb5",
+    "t0": 12.13,
+    "t1": 12.575,
+    "words": "like an",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "V1",
+    "title": "Back-Room Boy",
+    "year": 1942,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/de820009-7187-5568-bef3-011c604d19e5/v4-conditional-luna-1/clips/66e75153-1ec0-532c-abf4-d30d1899eeb5.mp4"
+   },
+   {
+    "clip": "b9ae70ca-f54b-52c1-a3ed-86f3a3c79067",
+    "t0": 1.97,
+    "t1": 2.06,
+    "words": "Steel (cut to \"eel\")",
+    "n": 1,
+    "tier": 1,
+    "part_of": "steel",
+    "f0": null,
+    "line": "V1",
+    "title": "Japan",
+    "year": 1960,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1004763d-79b7-50a4-8c87-f449d58d2f5a/v3-ffmpeg-openclip-1/clips/b9ae70ca-f54b-52c1-a3ed-86f3a3c79067.mp4"
+   },
+   {
+    "clip": "abd8429d-62cf-59c0-9ffd-c87c292ecd51",
+    "t0": 28.555,
+    "t1": 29.22,
+    "words": "in a",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "V1",
+    "title": "Panama-Pacific International Exposition",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/b913890a-e684-5a01-a2b2-ad961a2dce1d/v4-conditional-luna-1/clips/abd8429d-62cf-59c0-9ffd-c87c292ecd51.mp4"
+   },
+   {
+    "clip": "b27fdb57-7aeb-504e-9338-514a07d7c6f3",
+    "t0": 8.38,
+    "t1": 8.67,
+    "words": "hat",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "V1",
+    "title": "Hair Dress Through the Ages",
+    "year": 1950,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/26f647f1-6c67-5e9f-8ca4-9be9308de359/v4-conditional-luna-1/clips/b27fdb57-7aeb-504e-9338-514a07d7c6f3.mp4"
+   },
+   {
+    "clip": "193dd563-6d6a-54f3-8fe1-355bda3a87a7",
+    "t0": 14.71,
+    "t1": 15.035,
+    "words": "then",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "E2",
+    "title": "Master Hands (Part I)",
+    "year": 1936,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/4079a824-ae53-5811-b199-22c25d02eff0/v4-conditional-luna-1/clips/193dd563-6d6a-54f3-8fe1-355bda3a87a7.mp4"
+   },
+   {
+    "clip": "66e75153-1ec0-532c-abf4-d30d1899eeb5",
+    "t0": 20.97,
+    "t1": 21.1,
+    "words": "I",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "E2",
+    "title": "Back-Room Boy",
+    "year": 1942,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/de820009-7187-5568-bef3-011c604d19e5/v4-conditional-luna-1/clips/66e75153-1ec0-532c-abf4-d30d1899eeb5.mp4"
+   },
+   {
+    "clip": "387f2163-7e71-5be3-8e20-9c47b0ef8805",
+    "t0": 12.72,
+    "t1": 13.005,
+    "words": "am",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "E2",
+    "title": "Pick of the Pod",
+    "year": 1939,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/30b05bb3-3ed7-50a9-82b9-bd80fdc93020/v5-windowed-clip-split-1/clips/387f2163-7e71-5be3-8e20-9c47b0ef8805.mp4"
+   },
+   {
+    "clip": "3040a5ba-43ec-5a22-9a6f-8c17fff6b661",
+    "t0": 9.56,
+    "t1": 10.05,
+    "words": "the",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "E2",
+    "title": "Broadway Limited",
+    "year": 1941,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/954f92ec-6990-53ae-89de-bf1e021b17a7/v5-windowed-clip-split-1/clips/3040a5ba-43ec-5a22-9a6f-8c17fff6b661.mp4"
+   },
+   {
+    "clip": "b9ae70ca-f54b-52c1-a3ed-86f3a3c79067",
+    "t0": 1.97,
+    "t1": 2.06,
+    "words": "Steel (cut to \"eel\")",
+    "n": 1,
+    "tier": 1,
+    "part_of": "steel",
+    "f0": null,
+    "line": "E2",
+    "title": "Japan",
+    "year": 1960,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1004763d-79b7-50a4-8c87-f449d58d2f5a/v3-ffmpeg-openclip-1/clips/b9ae70ca-f54b-52c1-a3ed-86f3a3c79067.mp4"
+   },
+   {
+    "clip": "5d89bc09-418e-54c6-b27b-7a1793e6bbd0",
+    "t0": 8.2,
+    "t1": 8.56,
+    "words": "man.",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "E2",
+    "title": "South Chile",
+    "year": 1945,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/d656981b-f2cc-572b-b960-892ff6bd123b/v4-conditional-luna-1/clips/5d89bc09-418e-54c6-b27b-7a1793e6bbd0.mp4"
+   },
+   {
+    "clip": "8d30d539-5446-5ab3-96a8-05b497239b41",
+    "t0": 14.74,
+    "t1": 15.065,
+    "words": "it is the",
+    "n": 3,
+    "tier": 1,
+    "f0": null,
+    "line": "E3",
+    "title": "Fashion's Favorite (Part I)",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1c793955-b39c-506e-9439-a2252a8324d2/v4-conditional-luna-1/clips/8d30d539-5446-5ab3-96a8-05b497239b41.mp4"
+   },
+   {
+    "clip": "3086c2db-3ede-5a67-96b5-ebfea33a3578",
+    "t0": 10.735,
+    "t1": 11.205,
+    "words": "One that",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "E3",
+    "title": "Auto-Lite on Parade",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/28ae0b8e-bd4c-52f0-a53c-8e43e55a9df3/v5-windowed-clip-split-1/clips/3086c2db-3ede-5a67-96b5-ebfea33a3578.mp4"
+   },
+   {
+    "gap": "broadcasts",
+    "line": "E3"
+   },
+   {
+    "clip": "f5d6a671-905a-5ac9-8548-956f1d08aa9d",
+    "t0": 18.36,
+    "t1": 18.68,
+    "words": "It looks",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "V2",
+    "title": "They Call It All-States",
+    "year": 1950,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/647f7e7a-cda4-5969-9593-3456f69d8e32/v3-ffmpeg-openclip-1/clips/f5d6a671-905a-5ac9-8548-956f1d08aa9d.mp4"
+   },
+   {
+    "clip": "47e4c064-7328-5c69-98fa-d00ddabbddfb",
+    "t0": 11.805,
+    "t1": 12.3,
+    "words": "like a",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "V2",
+    "title": "Ant City",
+    "year": 1949,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/ant-city/clips/0000089623-0000102636.mp4"
+   },
+   {
+    "clip": "109bc4c5-0a7b-506a-bac8-db23c7d9f5be",
+    "t0": 13.4,
+    "t1": 13.92,
+    "words": "crane",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "V2",
+    "title": "Oil Across Arabia",
+    "year": 1950,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/eca4afbe-dd5d-5902-b5d5-6c351964055d/v3-ffmpeg-openclip-1/clips/109bc4c5-0a7b-506a-bac8-db23c7d9f5be.mp4"
+   },
+   {
+    "clip": "46e908b5-1e51-5a3e-b8e0-fbdac2c54267",
+    "t0": 12.005,
+    "t1": 12.215,
+    "words": "Whatever",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "V3",
+    "title": "Eat for Health",
+    "year": 1954,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/eat-for-health/clips/0000085118-0000100467.mp4"
+   },
+   {
+    "clip": "45099695-429e-5acc-8bfc-502cd5f58e0a",
+    "t0": 4.12,
+    "t1": 4.615,
+    "words": "goes",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "V3",
+    "title": "Eruption Of Mt. Etna",
+    "year": 1951,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/19941e6c-dd77-5f44-942a-f808e08b5894/v4-conditional-luna-1/clips/45099695-429e-5acc-8bfc-502cd5f58e0a.mp4"
+   },
+   {
+    "clip": "3490a0cf-4d3f-5b77-8190-04ba0245e3c3",
+    "t0": 25.08,
+    "t1": 25.33,
+    "words": "up.",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "V3",
+    "title": "Speech: Platform Posture and Appearance",
+    "year": 1949,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/0c43e4ba-6f40-5a5f-a743-819fdcb420a9/v4-conditional-luna-1/clips/3490a0cf-4d3f-5b77-8190-04ba0245e3c3.mp4"
+   },
+   {
+    "clip": "8d30d539-5446-5ab3-96a8-05b497239b41",
+    "t0": 10.34,
+    "t1": 10.675,
+    "words": "comes",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "V3",
+    "title": "Fashion's Favorite (Part I)",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1c793955-b39c-506e-9439-a2252a8324d2/v4-conditional-luna-1/clips/8d30d539-5446-5ab3-96a8-05b497239b41.mp4"
+   },
+   {
+    "clip": "e132f97b-613a-5f00-92f1-721ac5bb9d76",
+    "t0": 26.395,
+    "t1": 26.72,
+    "words": "down",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "V3",
+    "title": "River, The (Part I)",
+    "year": 1937,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7ca50b37-4edd-5def-9044-0d8373469578/v4-conditional-luna-1/clips/e132f97b-613a-5f00-92f1-721ac5bb9d76.mp4"
+   },
+   {
+    "clip": "70e4316e-1202-5e9f-9c45-f241e168ccbc",
+    "t0": 24.66,
+    "t1": 25.78,
+    "words": "I did",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "V3",
+    "title": "Choosing for Happiness",
+    "year": 1950,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/choosing-for-happiness/clips/0000477610-0000505405.mp4"
+   },
+   {
+    "clip": "5669514a-ba57-5635-b516-3edb180cf9d8",
+    "t0": 6.865,
+    "t1": 7.42,
+    "words": "before I",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "N1",
+    "title": "When You Are a Pedestrian",
+    "year": 1948,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/aaf592d2-2106-5487-a929-75d2767664d5/v4-conditional-luna-1/clips/5669514a-ba57-5635-b516-3edb180cf9d8.mp4"
+   },
+   {
+    "clip": "abdee8a1-c55c-55de-bd42-343f1941e891",
+    "t0": 5.155,
+    "t1": 5.585,
+    "words": "fell",
     "n": 1,
     "tier": 1,
     "f0": null,
     "line": "N1",
-    "title": "Your Town: A Story of America",
+    "title": "South Chile",
+    "year": 1945,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/d656981b-f2cc-572b-b960-892ff6bd123b/v4-conditional-luna-1/clips/abdee8a1-c55c-55de-bd42-343f1941e891.mp4"
+   },
+   {
+    "clip": "fbfe6cb6-97b4-51fb-8708-bb39dd6e4a32",
+    "t0": 3.805,
+    "t1": 4.68,
+    "words": "I was",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "N1",
+    "title": "Molly Grows Up",
+    "year": 1953,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/molly-grows-up/clips/0000219786-0000239806.mp4"
+   },
+   {
+    "clip": "e132f97b-613a-5f00-92f1-721ac5bb9d76",
+    "t0": 14.94,
+    "t1": 15.175,
+    "words": "a",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "N1",
+    "title": "River, The (Part I)",
+    "year": 1937,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7ca50b37-4edd-5def-9044-0d8373469578/v4-conditional-luna-1/clips/e132f97b-613a-5f00-92f1-721ac5bb9d76.mp4"
+   },
+   {
+    "clip": "193dd563-6d6a-54f3-8fe1-355bda3a87a7",
+    "t0": 15.62,
+    "t1": 16.088,
+    "words": "start. (cut to \"star\")",
+    "n": 1,
+    "tier": 1,
+    "part_of": "start",
+    "f0": null,
+    "line": "N1",
+    "title": "Master Hands (Part I)",
+    "year": 1936,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/4079a824-ae53-5811-b199-22c25d02eff0/v4-conditional-luna-1/clips/193dd563-6d6a-54f3-8fe1-355bda3a87a7.mp4"
+   },
+   {
+    "clip": "34a3469b-52f4-5a6f-ae6d-61a64bfad0de",
+    "t0": 4.085,
+    "t1": 5.17,
+    "words": "every night.",
+    "n": 2,
+    "tier": 1,
+    "f0": null,
+    "line": "N1",
+    "title": "Preventing the Spread of Disease",
     "year": 1940,
-    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/e8f7f2d4-08ea-5984-a1cd-be59a928d20e/v4-conditional-luna-1/clips/1f83ac48-26a4-58f0-a60b-41b662d20603.mp4"
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/preventing-the-spread-of-disease/clips/0000613580-0000621921.mp4"
+   },
+   {
+    "clip": "fbfe6cb6-97b4-51fb-8708-bb39dd6e4a32",
+    "t0": 0.4,
+    "t1": 0.725,
+    "words": "I",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "N1",
+    "title": "Molly Grows Up",
+    "year": 1953,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/molly-grows-up/clips/0000219786-0000239806.mp4"
+   },
+   {
+    "clip": "01814a69-f28c-5ca0-a7be-c98ce8f8964e",
+    "t0": 10.785,
+    "t1": 11.18,
+    "words": "watched",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "N1",
+    "title": "World Through Stamps: The Stories Behind Postage Stamps, The",
+    "year": 1957,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/6cf7dc86-3978-5373-88b3-9266419b372b/v4-conditional-luna-1/clips/01814a69-f28c-5ca0-a7be-c98ce8f8964e.mp4"
+   },
+   {
+    "clip": "f966b78e-d5d5-5cd8-b8d5-47ab4e1773a2",
+    "t0": 5.695,
+    "t1": 6.1,
+    "words": "this",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "N1",
+    "title": "Preventing the Spread of Disease",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/preventing-the-spread-of-disease/clips/0000564197-0000573873.mp4"
+   },
+   {
+    "clip": "56a7a10e-152e-5bcb-ae8f-02d495f7e115",
+    "t0": 1.955,
+    "t1": 3.3,
+    "words": "hill, and the",
+    "n": 3,
+    "tier": 1,
+    "f0": null,
+    "line": "N1",
+    "title": "Park Conscious",
+    "year": 1938,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/park-conscious/clips/0000317017-0000336203.mp4"
+   },
+   {
+    "clip": "91592335-3431-5156-ab39-21ce0694bf5b",
+    "t0": 8.48,
+    "t1": 8.635,
+    "words": "road",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "N1",
+    "title": "Speaking of Rubber (Part II)",
+    "year": 1951,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/73947446-258a-5d38-9dcc-d2ad4e3a85f9/v4-conditional-luna-1/clips/91592335-3431-5156-ab39-21ce0694bf5b.mp4"
+   },
+   {
+    "clip": "01814a69-f28c-5ca0-a7be-c98ce8f8964e",
+    "t0": 12.51,
+    "t1": 13.02,
+    "words": "below.",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "N1",
+    "title": "World Through Stamps: The Stories Behind Postage Stamps, The",
+    "year": 1957,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/6cf7dc86-3978-5373-88b3-9266419b372b/v4-conditional-luna-1/clips/01814a69-f28c-5ca0-a7be-c98ce8f8964e.mp4"
+   },
+   {
+    "clip": "e132f97b-613a-5f00-92f1-721ac5bb9d76",
+    "t0": 26.265,
+    "t1": 26.395,
+    "words": "it",
+    "n": 1,
+    "tier": 1,
+    "f0": null,
+    "line": "N1",
+    "title": "River, The (Part I)",
+    "year": 1937,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7ca50b37-4edd-5def-9044-0d8373469578/v4-conditional-luna-1/clips/e132f97b-613a-5f00-92f1-721ac5bb9d76.mp4"
+   }
+  ]
+ },
+ "9-found-answers": {
+  "title": "Found voices: the archive answers",
+  "why": "The current Kokoro line, then a whole sentence an archival person really said that echoes it, brisk booster voices answering the Eelman, slow narrators answering the Vulture.",
+  "recipe": {
+   "found": "answers",
+   "pools": "Eelman: 1940-1959 films whose titles are industrial, communications, building or booster subjects, clip speaking rate >= 3.5 words/s (tier 1); then any 1930-1963 clip >= 3.4 w/s (2); then any allowed clip (3). Vulture and star: 1930-1949 clips <= 3.2 w/s (1); then any 1930-1963 clip <= 3.5 w/s (2); then any allowed clip (3). Each fragment is refused if the voice around it, in its clip, measures outside the character's range (YIN, which must find at least 25 voiced frames: Vulture 75-145 Hz, Eelman 125-205 Hz), and films whose voice measures in the character's band (Vulture 85-140, Eelman 135-205 Hz) are preferred.",
+   "base": "Kokoro lines as the baseline casting"
+  },
+  "loudness": {
+   "integrated_lufs": -17.0,
+   "true_peak_dbtp": -1.7,
+   "limiter_ceiling": 0.79
+  },
+  "spectrum": {
+   "p10_hz": 129,
+   "p90_hz": 1399,
+   "centroid_hz": 670
+  },
+  "duration_s": 53.9,
+  "lines": [
+   {
+    "id": "E1",
+    "who": "E",
+    "say": "Good morning! Allow me. I am a line, a steel line.",
+    "t0": 0.4,
+    "t1": 2.819
+   },
+   {
+    "id": "E1a",
+    "who": "AE",
+    "say": "Fuel is introduced into the compressed air.",
+    "answer": true,
+    "t0": 3.419,
+    "t1": 5.494
+   },
+   {
+    "id": "V1",
+    "who": "V",
+    "say": "You look like an eel in a hat.",
+    "t0": 6.094,
+    "t1": 8.348
+   },
+   {
+    "id": "V1a",
+    "who": "AV",
+    "say": "And one flock of dark Cornish hatched over 73%.",
+    "answer": true,
+    "t0": 8.948,
+    "t1": 12.053
+   },
+   {
+    "id": "E2",
+    "who": "E",
+    "say": "Then I am the Eelman!",
+    "t0": 12.653,
+    "t1": 13.672
+   },
+   {
+    "id": "E2a",
+    "who": "AE",
+    "say": "Any man will admit that's a lot of work when it's called his attention in the right way.",
+    "answer": true,
+    "t0": 14.272,
+    "t1": 18.877
+   },
+   {
+    "id": "E3",
+    "who": "E",
+    "say": "It is the one that broadcasts!",
+    "t0": 19.477,
+    "t1": 20.808
+   },
+   {
+    "id": "E3a",
+    "who": "AE",
+    "say": "While this is dragged out, engineers the antenna on top of the truck from which the program will be broadcast.",
+    "answer": true,
+    "t0": 21.408,
+    "t1": 27.148
+   },
+   {
+    "id": "V2",
+    "who": "V",
+    "say": "It looks like a crane.",
+    "t0": 27.748,
+    "t1": 29.592
+   },
+   {
+    "id": "V2a",
+    "who": "AV",
+    "say": "The rotation of the cam lifts the end of the frame.",
+    "answer": true,
+    "t0": 30.192,
+    "t1": 33.347
+   },
+   {
+    "id": "V3",
+    "who": "V",
+    "say": "Whatever goes up comes down. I did.",
+    "t0": 33.947,
+    "t1": 36.67
+   },
+   {
+    "id": "V3a",
+    "who": "AV",
+    "say": "The shadows fall and steal a wander from stall to stall.",
+    "answer": true,
+    "t0": 37.27,
+    "t1": 41.555
+   },
+   {
+    "id": "N1",
+    "who": "N",
+    "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
+    "t0": 42.155,
+    "t1": 48.278
+   },
+   {
+    "id": "N1a",
+    "who": "AV",
+    "say": "It cannot see over a hillside or beyond the haze of distance.",
+    "answer": true,
+    "t0": 48.878,
+    "t1": 52.698
+   }
+  ],
+  "measure": {
+   "lines": [
+    {
+     "id": "E1",
+     "who": "E",
+     "say": "Good morning! Allow me. I am a line, a steel line.",
+     "heard": "Good morning, allow me. I am a lion, a steel lion.",
+     "recovered": 4,
+     "content_words": 6,
+     "recall": 0.67,
+     "span": [
+      0.15,
+      2.57
+     ]
+    },
+    {
+     "id": "V1",
+     "who": "V",
+     "say": "You look like an eel in a hat.",
+     "heard": "You look like an eel in a hat.",
+     "recovered": 4,
+     "content_words": 4,
+     "recall": 1.0,
+     "span": [
+      5.84,
+      8.04
+     ]
+    },
+    {
+     "id": "E2",
+     "who": "E",
+     "say": "Then I am the Eelman!",
+     "heard": "Then I am the Eelman.",
+     "recovered": 1,
+     "content_words": 1,
+     "recall": 1.0,
+     "span": [
+      12.4,
+      13.4
+     ]
+    },
+    {
+     "id": "E3",
+     "who": "E",
+     "say": "It is the one that broadcasts!",
+     "heard": "It is the one that broadcasts.",
+     "recovered": 1,
+     "content_words": 1,
+     "recall": 1.0,
+     "span": [
+      19.29,
+      20.39
+     ]
+    },
+    {
+     "id": "V2",
+     "who": "V",
+     "say": "It looks like a crane.",
+     "heard": "It looks like a crane.",
+     "recovered": 3,
+     "content_words": 3,
+     "recall": 1.0,
+     "span": [
+      27.5,
+      29.04
+     ]
+    },
+    {
+     "id": "V3",
+     "who": "V",
+     "say": "Whatever goes up comes down. I did.",
+     "heard": "Whatever goes up comes down, I did.",
+     "recovered": 4,
+     "content_words": 4,
+     "recall": 1.0,
+     "span": [
+      33.7,
+      36.38
+     ]
+    },
+    {
+     "id": "N1",
+     "who": "N",
+     "say": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
+     "heard": "Before I fell I was a star, every night I watched this hill and the road below it.",
+     "recovered": 9,
+     "content_words": 9,
+     "recall": 1.0,
+     "span": [
+      41.9,
+      48.06
+     ]
+    },
+    {
+     "id": "E1a",
+     "who": "AE",
+     "say": "Fuel is introduced into the compressed air.",
+     "heard": "Fuel is introduced into the compressed air",
+     "recovered": 5,
+     "content_words": 5,
+     "recall": 1.0,
+     "span": [
+      3.17,
+      5.51
+     ],
+     "answer": true
+    },
+    {
+     "id": "V1a",
+     "who": "AV",
+     "say": "And one flock of dark Cornish hatched over 73%.",
+     "heard": "And one flock of dark Cornish hatched over seven.",
+     "recovered": 5,
+     "content_words": 7,
+     "recall": 0.71,
+     "span": [
+      9.22,
+      12.06
+     ],
+     "answer": true
+    },
+    {
+     "id": "E2a",
+     "who": "AE",
+     "say": "Any man will admit that's a lot of work when it's called his attention in the right way.",
+     "heard": "Any man will admit that's a lot of work when it's called his attention in the right way.",
+     "recovered": 11,
+     "content_words": 11,
+     "recall": 1.0,
+     "span": [
+      14.1,
+      18.84
+     ],
+     "answer": true
+    },
+    {
+     "id": "E3a",
+     "who": "AE",
+     "say": "While this is dragged out, engineers the antenna on top of the truck from which the program will be broadcast.",
+     "heard": "While this is dragged out, engineers raise the antenna on top of the truck for which the program will be broadcast.",
+     "recovered": 9,
+     "content_words": 9,
+     "recall": 1.0,
+     "span": [
+      21.2,
+      26.78
+     ],
+     "answer": true
+    },
+    {
+     "id": "V2a",
+     "who": "AV",
+     "say": "The rotation of the cam lifts the end of the frame.",
+     "heard": "The rotation of the cam lifts the end of the frame.",
+     "recovered": 5,
+     "content_words": 5,
+     "recall": 1.0,
+     "span": [
+      30.2,
+      33.22
+     ],
+     "answer": true
+    },
+    {
+     "id": "V3a",
+     "who": "AV",
+     "say": "The shadows fall and steal a wander from stall to stall.",
+     "heard": "The shadows fall and still they wander from stall to stall.",
+     "recovered": 5,
+     "content_words": 6,
+     "recall": 0.83,
+     "span": [
+      37.02,
+      41.5
+     ],
+     "answer": true
+    },
+    {
+     "id": "N1a",
+     "who": "AV",
+     "say": "It cannot see over a hillside or beyond the haze of distance.",
+     "heard": "It cannot see over a hillside or beyond the haze of distance.",
+     "recovered": 7,
+     "content_words": 7,
+     "recall": 1.0,
+     "span": [
+      48.63,
+      52.37
+     ],
+     "answer": true
+    }
+   ],
+   "recall": {
+    "E": 0.75,
+    "AE": 1.0,
+    "V": 1.0,
+    "AV": 0.88,
+    "N": 1.0,
+    "all": 0.936
+   },
+   "stats": {
+    "AE": {
+     "median": 164.6,
+     "p25": 133.1,
+     "p75": 194.0,
+     "iqr": 60.9,
+     "iqr_st": 6.52,
+     "p10_p90_st": 10.31,
+     "voiced_frames": 142,
+     "words": 45,
+     "seconds": 12.42,
+     "words_per_second": 3.623,
+     "lines": 3
+    },
+    "AV": {
+     "median": 136.9,
+     "p25": 123.2,
+     "p75": 147.5,
+     "iqr": 24.3,
+     "iqr_st": 3.12,
+     "p10_p90_st": 10.35,
+     "voiced_frames": 106,
+     "words": 44,
+     "seconds": 14.36,
+     "words_per_second": 3.063,
+     "lines": 4
+    },
+    "E": {
+     "median": 151.0,
+     "p25": 132.0,
+     "p75": 162.3,
+     "iqr": 30.3,
+     "iqr_st": 3.58,
+     "p10_p90_st": 7.21,
+     "voiced_frames": 128,
+     "words": 22,
+     "seconds": 4.77,
+     "words_per_second": 4.613,
+     "lines": 3
+    },
+    "N": {
+     "median": 117.5,
+     "p25": 109.0,
+     "p75": 129.8,
+     "iqr": 20.8,
+     "iqr_st": 3.03,
+     "p10_p90_st": 5.47,
+     "voiced_frames": 95,
+     "words": 18,
+     "seconds": 6.12,
+     "words_per_second": 2.94,
+     "lines": 1
+    },
+    "V": {
+     "median": 134.7,
+     "p25": 119.1,
+     "p75": 153.7,
+     "iqr": 34.6,
+     "iqr_st": 4.42,
+     "p10_p90_st": 7.15,
+     "voiced_frames": 62,
+     "words": 20,
+     "seconds": 6.82,
+     "words_per_second": 2.932,
+     "lines": 3
+    }
+   },
+   "gate": {
+    "lower": true,
+    "median_hz": [
+     134.7,
+     151.0
+    ],
+    "range_no_wider": false,
+    "iqr_st": [
+     4.42,
+     3.58
+    ],
+    "iqr_margin_st": -0.84,
+    "p10_p90_st": [
+     7.15,
+     7.21
+    ],
+    "rate_ratio": 1.573,
+    "rate_ok": true,
+    "ok": false
+   },
+   "heard": "Good morning, allow me. I am a lion, a steel lion. Fuel is introduced into the compressed air You look like an eel in a hat. And one flock of dark Cornish hatched over seven. Then I am the Eelman. Any man will admit that's a lot of work when it's called his attention in the right way. It is the one that broadcasts. While this is dragged out, engineers raise the antenna on top of the truck for which the program will be broadcast. It looks like a crane. The rotation of the cam lifts the end of the frame. Whatever goes up comes down, I did. The shadows fall and still they wander from stall to stall. Before I fell I was a star, every night I watched this hill and the road below it. It cannot see over a hillside or beyond the haze of distance.",
+   "answer_recall": 0.94
+  },
+  "fragments": [
+   {
+    "clip": "61aba83c-4cba-501a-aa4a-c9cc5c1489b4",
+    "t0": 25.49,
+    "t1": 27.565,
+    "words": "Fuel is introduced into the compressed air.",
+    "n": 7,
+    "tier": 1,
+    "f0": 160.1,
+    "answers": "E1",
+    "line": "E1",
+    "candidates": [
+     "Fuel is introduced into the compressed air.",
+     "It's a solid squall line for miles.",
+     "Swiftly down toward the finish line.",
+     "Fine morning, good times.",
+     "How is it this morning, Bill?"
+    ],
+    "title": "Diesel Story",
+    "year": 1952,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/1c687b86-e01a-51d7-8390-e7db0643dffc/v3-ffmpeg-openclip-1/clips/61aba83c-4cba-501a-aa4a-c9cc5c1489b4.mp4"
+   },
+   {
+    "clip": "2b899969-088b-50ef-abac-ce16937b83a9",
+    "t0": 16.02,
+    "t1": 19.125,
+    "words": "And one flock of dark Cornish hatched over 73%.",
+    "n": 9,
+    "tier": 1,
+    "f0": 136.8,
+    "answers": "V1",
+    "line": "V1",
+    "candidates": [
+     "And you Hampshire flock entered by the Shenandoah commercial hatchery.",
+     "It's an automatic hat -tipper for the lazy lothario.",
+     "And one flock of dark Cornish hatched over 73%.",
+     "This Sparrowhawk has just hatched.",
+     "That does look like me."
+    ],
+    "title": "Chicken of Tomorrow, The",
+    "year": 1948,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/be126e6a-2b93-56cd-8528-647902488abf/v4-conditional-luna-1/clips/2b899969-088b-50ef-abac-ce16937b83a9.mp4"
+   },
+   {
+    "clip": "1d6b8533-082c-53ca-b089-ad137fc54c42",
+    "t0": 12.38,
+    "t1": 16.985,
+    "words": "Any man will admit that's a lot of work when it's called his attention in the right way.",
+    "n": 18,
+    "tier": 2,
+    "f0": 154.8,
+    "answers": "E2",
+    "line": "E2",
+    "candidates": [
+     "That's a fancy name that is, but I know better.",
+     "And so the Rangers named this place Wall Street.",
+     "But, Poppy, you as good as I could name her.",
+     "It's not the real name.",
+     "It's a beautiful name."
+    ],
+    "title": "Easy Does It",
+    "year": 1940,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/easy-does-it/clips/0000242743-0000264331.mp4"
+   },
+   {
+    "clip": "32000291-c330-55ed-8abe-56aff2e3b651",
+    "t0": 12.46,
+    "t1": 18.2,
+    "words": "While this is dragged out, engineers the antenna on top of the truck from which the program will be broadcast.",
+    "n": 20,
+    "tier": 2,
+    "f0": 188.6,
+    "answers": "E3",
+    "line": "E3",
+    "candidates": [
+     "While this is dragged out, engineers the antenna on top of the truck from which the program will be broadcast.",
+     "Ultra -high -frequency waves were broadcast into the skies from English Defense stations.",
+     "He's on the radio at nine o 'clock.",
+     "Work proceeds rapidly on the antenna.",
+     "These vibrations are similar to those of the transmitter diaphragm."
+    ],
+    "title": "RCA Presentation: Television, An",
+    "year": 1939,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/93b37710-b241-51a8-ac5a-dc385a45b1c2/v3-ffmpeg-openclip-1/clips/32000291-c330-55ed-8abe-56aff2e3b651.mp4"
+   },
+   {
+    "clip": "304780c1-1fca-57da-a49d-09325bc75a98",
+    "t0": 1.145,
+    "t1": 4.3,
+    "words": "The rotation of the cam lifts the end of the frame.",
+    "n": 11,
+    "tier": 2,
+    "f0": 144.0,
+    "answers": "V2",
+    "line": "V2",
+    "candidates": [
+     "The rotation of the cam lifts the end of the frame.",
+     "Portable steel shelters provide shade in the summer and warm housing in the water."
+    ],
+    "title": "Typesetting: Linotype (Part I)",
+    "year": 1960,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/330108b4-9306-509d-8b62-718c7e2a0dc4/v4-conditional-luna-1/clips/304780c1-1fca-57da-a49d-09325bc75a98.mp4"
+   },
+   {
+    "clip": "5c029106-a742-5ef6-9fa5-36a9980f7428",
+    "t0": 21.14,
+    "t1": 25.425,
+    "words": "The shadows fall and steal a wander from stall to stall.",
+    "n": 11,
+    "tier": 2,
+    "f0": 142.6,
+    "answers": "V3",
+    "line": "V3",
+    "candidates": [
+     "Cattle sails are held after round -up, and most ranches in the fall to avoid the winter weather.",
+     "Keep your eyes on the falls.",
+     "These two muscles control the up and down motion of the eyeball.",
+     "Laird mentioned, the fear of falling?",
+     "The shadows fall and steal a wander from stall to stall."
+    ],
+    "title": "Street of Memory",
+    "year": 1937,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/d8a5ec7d-2722-5b72-8d9a-a42f58c868d0/v5-windowed-clip-split-1/clips/5c029106-a742-5ef6-9fa5-36a9980f7428.mp4"
+   },
+   {
+    "clip": "f2f24456-40dc-5566-a8d7-f6944c08e752",
+    "t0": 6.835,
+    "t1": 10.655,
+    "words": "It cannot see over a hillside or beyond the haze of distance.",
+    "n": 12,
+    "tier": 2,
+    "f0": 139.2,
+    "answers": "N1",
+    "line": "N1",
+    "candidates": [
+     "Desert night and sky spangled.",
+     "Haven't even started yet.",
+     "I was 13 when I started.",
+     "A few practice approaches will show you where to start from.",
+     "Some start earlier some later."
+    ],
+    "title": "Story of Television, The",
+    "year": 1956,
+    "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/190a13f2-ffa7-5d9f-8834-4a600171b286/v3-ffmpeg-openclip-1/clips/f2f24456-40dc-5566-a8d7-f6944c08e752.mp4"
    }
   ]
  }

@@ -105,10 +105,14 @@ CASTINGS = [
              "old books; cut to an acoustic 78. (LibriTTS readers were tried as the Vulture: all too wide and too quick.)"),
 ]
 FOUND = [
-    dict(slug='7-found-collage', title='Found voices: the word collage', kind='collage',
-         why='Every word was really said on archival film. The Eelman is cut only from brisk 1940s-50s industrial and '
-             'booster films; the Vulture and the star only from slower 1930s-40s documentary narration.'),
-    dict(slug='8-found-answers', title='Found voices: the archive answers', kind='answers',
+    dict(slug='7-found-collage-cast', title='Found voices: the word collage, cast', kind='collage',
+         why='Every word was really said on archival film. The Eelman is cut from brisk 1940s-50s industrial and '
+             'booster films, the Vulture and the star from slower 1930s-40s documentary narration, each kept to its own '
+             'pitch range.'),
+    dict(slug='8-found-collage-open', title='Found voices: the word collage, open', kind='collage-open',
+         why='The Found Odyssey\'s own method, unconstrained: the longest runs of the line\'s words from any allowed clip, '
+             'whoever says them. For comparison with the cast collage: more intelligible or less, and how much less a character.'),
+    dict(slug='9-found-answers', title='Found voices: the archive answers', kind='answers',
          why='The current Kokoro line, then a whole sentence an archival person really said that echoes it, '
              'brisk booster voices answering the Eelman, slow narrators answering the Vulture.'),
 ]
@@ -300,6 +304,7 @@ def pools():
         P['V'][k] = 1 if (y <= 1949 and r <= 3.2) else 2 if r <= 3.5 else 3
         P['E'][k] = 1 if (1940 <= y <= 1959 and r >= 3.5 and BOOSTER.search(t)) else 2 if r >= 3.4 else 3
     P['N'] = P['V']
+    P['A'] = {k: 1 for k in P['V']}          # the open collage: every allowed clip, as the Found Odyssey
     return P, R
 
 
@@ -316,24 +321,46 @@ def fetch_clip(cid):
     a = np.frombuffer(raw, np.float32).copy(); np.save(npy, a); return a
 
 
+def word_dur(w):
+    """a generous estimate of how long a word lasts when said briskly (the transcripts give starts only)"""
+    return min(.95, max(.2, .1 + .075 * len(NORM(w))))
+
+
 def cut(cid, p, n, head=1.0, tail=0.0):
-    """words p..p+n-1 of a clip. A word ends where the next begins (the transcript has starts only); the last word's
-    tail is trimmed where the voice falls 30 dB under the fragment's peak; 12 ms fades. head/tail: keep only that
-    share of a single word (a part-word, for the words the archive never says)."""
+    """words p..p+n-1 of a clip. A word ends where the next begins (the transcript has starts only), but no later than
+    a generous estimate of its own length (so a pause or a music bed after the last word is not carried along); then the
+    tail is trimmed where the voice falls 30 dB under the fragment's peak; both cuts move to the quietest 10 ms nearby
+    (a valley between words); 12 ms fades. head/tail: keep only that share
+    of a single word (a part-word, for the words the archive never says)."""
     ws = transcripts()[cid]['words']; a = fetch_clip(cid)
-    t0 = max(0.0, ws[p][1] - .04)
-    t1 = ws[p + n][1] if p + n < len(ws) else ws[p + n - 1][1] + .9
-    t1 = min(t1, len(a) / SR)
+    h = int(.01 * SR); env = np.sqrt(np.convolve(a.astype(np.float64) ** 2, np.ones(h) / h, 'same'))
+    def valley(t, lo, hi):                       # the quietest 10 ms near a boundary: cut between words, not inside one
+        i0, i1 = max(0, int((t + lo) * SR)), min(len(a) - 1, int((t + hi) * SR))
+        return (i0 + int(np.argmin(env[i0:i1:h // 2])) * (h // 2)) / SR if i1 - i0 > h else t
+    t0 = valley(ws[p][1], -.12, .02)
+    last = ws[p + n - 1]
+    t1 = min(ws[p + n][1] if p + n < len(ws) else 1e9, last[1] + word_dur(last[0]), len(a) / SR)
+    t1 = min(valley(t1, -.06, .06), len(a) / SR)
     if n == 1 and (head < 1 or tail > 0):
         d = t1 - t0; t0, t1 = t0 + tail * d, t0 + head * d
     x = a[int(t0 * SR):int(t1 * SR)].astype(np.float32)
     if len(x) < 64: return x, t0, t1
-    h = int(.01 * SR); env = np.sqrt(np.convolve(x ** 2, np.ones(h) / h, 'same'))
+    env = np.sqrt(np.convolve(x ** 2, np.ones(h) / h, 'same'))
     on = np.nonzero(env > env.max() * 10 ** (-30 / 20))[0]
     if len(on): x = x[:min(len(x), on[-1] + int(.04 * SR))]; t1 = t0 + len(x) / SR
     f = int(.012 * SR); f = min(f, len(x) // 4)
     if f > 0: x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
     return x, t0, t1
+
+
+def context_f0(cid, p, n):
+    """the speaker's F0 around a fragment: YIN over the speech from twelve words before to twelve words after it (the
+    fragment alone is often too short to measure; the whole clip carries music and other voices)"""
+    ws = transcripts()[cid]['words']; a = fetch_clip(cid)
+    i0 = max(0, p - 12); i1 = min(len(ws) - 1, p + n + 11)
+    t0 = ws[i0][1]; t1 = min(ws[i1][1] + word_dur(ws[i1][0]), len(a) / SR)
+    f, nv = frag_f0(a[int(t0 * SR):int(t1 * SR)])
+    return f if nv >= 25 else None
 
 
 def level(x, target=-23.0):
@@ -353,11 +380,13 @@ def frag_f0(x):
 # F0 bands each character's found voice must sit in (measured on the fragment itself, or on its clip if the fragment
 # has too few voiced frames): the Vulture low, the Eelman a brighter male voice; women's and children's voices are left
 # out because the series' two are male figures.
-F0_BAND = {'V': (70, 128), 'N': (70, 128), 'E': (105, 185)}
+F0_BAND = {'V': (85, 140), 'N': (85, 140), 'E': (135, 205)}       # where each character's voice should sit
+F0_HARD = {'V': (75, 145), 'N': (75, 145), 'E': (125, 205)}       # outside this, the fragment is refused
 # Words the archive never says (in its allowed years) are cut from a word it does say: (word, keep head share, drop tail share)
 PART_WORDS = {'eel': [('steel', 1.0, .36), ('wheel', 1.0, .22)], 'star': [('start', .78, 0), ('stars', .85, 0)],
               'allow': [('allowed', .82, 0)], 'eelman': None}
 SPLIT = {'eelman': ['eel', 'man']}
+MAX_TRY = 25     # candidates tried (and fetched) per word before falling back: fetch only what is used, near enough
 
 
 class Archive:
@@ -365,56 +394,68 @@ class Archive:
         self.P, self.R = pools(); d = transcripts(); self.at = {}
         for k in sorted(self.P['V']):
             for p, w in enumerate(d[k]['words']): self.at.setdefault(NORM(w[0]), []).append((k, p))
-        self.reject = {}; self.ok = {}; self.used = {'V': [], 'E': [], 'N': []}; self.fetched = []
+        self.reject = {}; self.ok = {}; self.used = {'V': [], 'E': [], 'N': [], 'A': []}; self.film = {}
 
-    def fits(self, cid, who, x=None):
-        key = (cid, who)
-        if key in self.reject: return False
-        lo, hi = F0_BAND[who]
-        f, nv = frag_f0(x) if x is not None else (None, 0)
-        if nv < 25:
-            if cid not in self.ok:
-                a = fetch_clip(cid); s = CA.f0_stats(resample_poly(a.astype(np.float64), 16000, SR), 16000); self.ok[cid] = s['median']
-            f = self.ok[cid]
-        if f is None or not (lo <= f <= hi): self.reject[key] = f; return False
-        return True
+    def fits(self, cid, who, p, n):
+        """the F0 of the voice around this fragment, in its clip: refused if unmeasurable or outside the character's hard band; inside it, the
+        film's record (in or out of the character's band) steers the next choices toward films whose voice fits"""
+        if who == 'A': return True, None
+        key = (cid, p, n)
+        if key not in self.ok:
+            f = context_f0(cid, p, n)
+            if f is not None:                     # and the fragment itself, where it is long enough to measure
+                x, _, _ = cut(cid, p, n); y = np.concatenate([resample_poly(x.astype(np.float64), 16000, SR), np.zeros(2400)])
+                ff, v = CA.yin(y, 16000, frame=640, hop=160, thr=.15)
+                if v.sum() >= 5 and not (F0_HARD[who][0] <= np.median(ff[v]) <= F0_HARD[who][1]): f = float(np.median(ff[v]))
+            self.ok[key] = f
+        f = self.ok[key]; lo, hi = F0_HARD[who]; t = transcripts()[cid].get('title')
+        if f is not None:
+            b = F0_BAND[who]; self.film.setdefault((t, who), []).append(1 if b[0] <= f <= b[1] else -1)
+        if f is None or not (lo <= f <= hi): self.reject[(cid, p, who)] = f; return False, f
+        return True, f
 
     def best_run(self, toks, k, who, exclude=()):
-        """the longest run of toks[k:] said word for word in one clip of the character's best tier"""
+        """the longest run of toks[k:] said word for word in one clip of the character's own films"""
         d = transcripts(); P = self.P[who]; best = None
         for cid, p in self.at.get(toks[k], []):
-            if cid not in P or (cid, who) in self.reject or (cid, p) in exclude: continue
+            if cid not in P or (cid, p, who) in self.reject or (cid, p) in exclude: continue
             ws = d[cid]['words']; n = 0
             while k + n < len(toks) and p + n < len(ws) and NORM(ws[p + n][0]) == toks[k + n]: n += 1
-            target = 2.6 if who in 'VN' else 4.3
-            key = (-P[cid], n, cid in self.used[who], -abs((self.R.get(cid) or 3.3) - target), cid, -p)
+            target = 2.6 if who in 'VN' else 4.3 if who == 'E' else 3.3
+            cold = ws[p][1] < .2                      # the clip may begin mid-word
+            # the character's own kinds of film (tiers 1-2) first, then the longest run, then films whose voice has
+            # measured in the character's band, tier 1 over 2, a voice already used, a rate near the character's
+            fv = self.film.get((d[cid].get('title'), who)); film = float(np.mean(fv)) if fv else 0.0   # the film's voice, as measured so far
+            key = (P[cid] <= 2, not cold, n, film, -P[cid], cid in self.used[who], -abs((self.R.get(cid) or 3.3) - target), cid, -p)
             if best is None or key > best[0]: best = (key, cid, p, n)
         return best
 
     def word_frag(self, toks, k, who):
         """the next fragment for toks[k:], with its F0 checked; falls back to part-words, then a gap"""
         tried = set()
-        while True:
+        while len(tried) < MAX_TRY:
             b = self.best_run(toks, k, who, tried)
             if b is None: break
             _, cid, p, n = b
-            x, t0, t1 = cut(cid, p, n)
-            if self.fits(cid, who, x):
+            ok, f0 = self.fits(cid, who, p, n)
+            if ok:
+                x, t0, t1 = cut(cid, p, n)
                 if cid not in self.used[who]: self.used[who].append(cid)
                 return dict(clip=cid, t0=round(t0, 3), t1=round(t1, 3), words=' '.join(w[0] for w in transcripts()[cid]['words'][p:p + n]),
-                            n=n, tier=self.P[who][cid], f0=frag_f0(x)[0]), x, n
+                            n=n, tier=self.P[who][cid], f0=f0), x, n
             tried.add((cid, p))
         w = toks[k]
         for alt, head, tail in PART_WORDS.get(w) or []:
             tried = set()
-            while True:
+            while len(tried) < MAX_TRY:
                 b = self.best_run([alt], 0, who, tried)
                 if b is None: break
                 _, cid, p, _n = b
-                x, t0, t1 = cut(cid, p, 1, head, tail)
-                if self.fits(cid, who, x):
+                ok, f0 = self.fits(cid, who, p, 1)
+                if ok:
+                    x, t0, t1 = cut(cid, p, 1, head, tail)
                     return dict(clip=cid, t0=round(t0, 3), t1=round(t1, 3), words=f'{transcripts()[cid]["words"][p][0]} (cut to "{w}")', n=1,
-                                tier=self.P[who][cid], part_of=alt, f0=frag_f0(x)[0]), x, 1
+                                tier=self.P[who][cid], part_of=alt, f0=f0), x, 1
                 tried.add((cid, p))
         return dict(gap=w), np.zeros(int(.25 * SR), np.float32), 1
 
@@ -426,7 +467,7 @@ class Archive:
         k = 0; frags = []; xs = []
         while k < len(toks):
             f, x, n = self.word_frag(toks, k, who); frags.append(f); xs.append(level(x) if 'clip' in f else x); k += n
-        sil = np.zeros(int(.03 * SR), np.float32)
+        sil = np.zeros(int((.14 if who in 'VN' else .02 if who == 'E' else .04) * SR), np.float32)   # the Vulture's words set apart, the Eelman's run together
         out = np.concatenate([np.concatenate([x, sil]) for x in xs])
         said = sum(f['n'] for f in frags if 'clip' in f and 'part_of' not in f)
         return out, frags, round(said / len(toks), 3)
@@ -488,9 +529,10 @@ def answers(arch, line):
     for _, cid, a, txt in cands:
         if any(u['clip'] == cid for u in arch.answered): continue
         b = next(b for c, a2, b in U if c == cid and a2 == a)
-        x, t0, t1 = cut(cid, a, b - a)
-        if arch.fits(cid, line['who'], x):
-            f = dict(clip=cid, t0=round(t0, 3), t1=round(t1, 3), words=txt, n=b - a, tier=P[cid], f0=frag_f0(x)[0], answers=line['id'])
+        ok, f0 = arch.fits(cid, line['who'], a, b - a)
+        if ok:
+            x, t0, t1 = cut(cid, a, b - a)
+            f = dict(clip=cid, t0=round(t0, 3), t1=round(t1, 3), words=txt, n=b - a, tier=P[cid], f0=f0, answers=line['id'])
             arch.answered.append(f); return f, level(x), [c[3] for c in cands[:5]]
     return None, np.zeros(1, np.float32), []
 
@@ -531,13 +573,18 @@ def encode(st, path):
 _wh = None
 
 
-def recognise(path):
+def recognise(path, ents):
+    """faster-whisper small.en on the tryout, greedy, decoding each line's window (0.25 s either side) on its own: the
+    recogniser is told where the lines are, never what they say (on the found collage, one long decode lost its
+    timestamps and stopped)"""
     global _wh
     if _wh is None:
         from faster_whisper import WhisperModel
         _wh = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=1, num_workers=1)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-    segs, _ = _wh.transcribe(np.frombuffer(raw, np.float32).copy(), language='en', beam_size=5, temperature=0.0, word_timestamps=True, condition_on_previous_text=False, vad_filter=False)
+    clips = [v for e in ents for v in (max(0.0, e['t0'] - .25), e['t1'] + .25)]
+    segs, _ = _wh.transcribe(np.frombuffer(raw, np.float32).copy(), language='en', beam_size=5, temperature=0.0, word_timestamps=True,
+                             condition_on_previous_text=False, vad_filter=False, clip_timestamps=clips)
     return [(w.word.strip(), float(w.start), float(w.end)) for s in segs for w in (s.words or [])]
 
 
@@ -560,7 +607,7 @@ def line_recall(ents, wt):
 def measure(path, ents):
     """recall per line (the recogniser on the delivered .m4a), the casting gate (the series' casting.py: YIN over the
     recogniser's word spans of each line; words per second over the lines), the star measured alongside"""
-    wt = recognise(path)
+    wt = recognise(path, ents)
     rows = line_recall(ents, wt)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32).astype(np.float64)
@@ -604,8 +651,8 @@ def build_found(f, arch):
     segs = []; frags = []
     base = CASTINGS[0]
     for ln in SCRIPT:
-        if f['kind'] == 'collage':
-            x, fr, cov = arch.collage(ln['say'], ln['who'])
+        if f['kind'] in ('collage', 'collage-open'):
+            x, fr, cov = arch.collage(ln['say'], ln['who'] if f['kind'] == 'collage' else 'A')
             for q in fr: q['line'] = ln['id']
             frags += fr
             segs.append((x, -.35 if ln['who'] in 'VN' else .35, dict(ln, coverage=cov, runs=len([q for q in fr if 'clip' in q]))))
@@ -674,7 +721,8 @@ def recipe(c):
 POOL_TEXT = ('Eelman: 1940-1959 films whose titles are industrial, communications, building or booster subjects, clip speaking '
              'rate >= 3.5 words/s (tier 1); then any 1930-1963 clip >= 3.4 w/s (2); then any allowed clip (3). Vulture and star: '
              '1930-1949 clips <= 3.2 w/s (1); then any 1930-1963 clip <= 3.5 w/s (2); then any allowed clip (3). Each fragment '
-             'must also measure in the character\'s F0 band (Vulture 70-128 Hz, Eelman 105-185 Hz) by YIN on the cut itself.')
+             'is refused if the voice around it, in its clip, measures outside the character\'s range (YIN, which must find at least 25 voiced frames: Vulture 75-145 Hz, Eelman 125-205 Hz), '
+             'and films whose voice measures in the character\'s band (Vulture 85-140, Eelman 135-205 Hz) are preferred.')
 
 TREAT_TEXT = {
     'clean': 'close and dry, no room', 'room': 'a small room (0.32 s, 10 % wet)',
