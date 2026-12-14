@@ -460,7 +460,7 @@ def river_back():
 
 @functools.lru_cache(None)
 def big_lamp(lit, r=9):
-    c, g = SN.lamp_cut(lit); k = r / 4.2
+    c, g = SN.lamp_cut(lit); k = r / (6.46 if lit else 4.2)     # the close views keep their round-1 lamp size
     return c.scaled(k), (g.scaled(k) if g is not None else None)
 
 

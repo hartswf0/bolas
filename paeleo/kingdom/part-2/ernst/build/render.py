@@ -305,6 +305,7 @@ def main():
     subprocess.run([sys.executable, os.path.join(HERE, 'speech.py'), film], check=True)
     subprocess.run([sys.executable, os.path.join(HERE, 'ledger.py')], check=True)
     subprocess.run([sys.executable, os.path.join(HERE, 'check.py')], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, 'repairs.py')], check=True)          # round 2: every repair, its test, measured
     print(f'done in {time.time() - t0:.0f} s')
 
 

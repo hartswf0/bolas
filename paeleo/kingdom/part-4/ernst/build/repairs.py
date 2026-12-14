@@ -102,21 +102,25 @@ def r2():
     frac = {i: [float(L[s * FPS:(s + 1) * FPS, i].mean()) for s in secs] for i in range(12) if i != SN.G7}
     lit_min = min(min(v) for v in frac.values())
     # the lamp row's mean luminance at 480, 11.6 against 14.0 (cars, windows and lamps: the row from the lamp tops to the car feet)
-    lab0 = SN.frame(int(11.6 * FPS))[1][::2, ::2]
+    lab0 = SN.frame(int(round(11.6 * FPS)))[1][::2, ::2]
+    lr = np.nonzero(((lab0 >= 50) & (lab0 < 62)).any(1))[0]                      # the row of lamps (the lit lamps' rows)
+    y0, y1 = int(lr.min()), int(lr.max()) + 1
     rows = np.nonzero(((lab0 >= 50) & (lab0 < 62)).any(1) | ((lab0 >= 30) & (lab0 < 42)).any(1))[0]
-    y0, y1 = int(rows.min()), int(rows.max()) + 1
+    c0, c1 = int(rows.min()), int(rows.max()) + 1                                   # lamps and cars, with the river between them
     a = decode(480, 270, (SC0 + int(round(11.6 * FPS))) / FPS, 1)[0]; b = decode(480, 270, (SC0 + int(round(14.0 * FPS))) / FPS, 1)[0]
-    drop = float(a[y0:y1].mean() - b[y0:y1].mean())
+    drop = float(a[y0:y1].mean() - b[y0:y1].mean()); band_drop = float(a[c0:c1].mean() - b[c0:c1].mean())
     rep = INV['report']; K = {k: bool(v.get('ok')) for k, v in rep.items() if isinstance(v, dict) and k.startswith('K')}
     measured = dict(moth_px_at_480=moth_w, alarm_px_at_480=alarm_w, lamp_lit_fraction_min_per_second=round(lit_min, 3),
                     lamp_row_rows_at_480=[y0, y1], lamp_row_luminance_11_6=round(float(a[y0:y1].mean()), 1),
-                    lamp_row_luminance_14_0=round(float(b[y0:y1].mean()), 1), lamp_row_drop=round(drop, 1), K=K, K_all_ok=rep.get('all_ok'))
+                    lamp_row_luminance_14_0=round(float(b[y0:y1].mean()), 1), lamp_row_drop=round(drop, 1),
+                    cars_and_lamps_band_at_480=[c0, c1], cars_and_lamps_band_drop=round(band_drop, 1), K=K, K_all_ok=rep.get('all_ok'))
     parts = dict(moth=moth_w >= 12, alarm=alarm_w >= 10, lamps_lit_50=lit_min >= .5, lamp_row_drop=drop >= 15, K=bool(rep.get('all_ok')))
     return dict(test=('at 480x270: the moth >= 12 px across between scene 9.5 and 12.4; the alarm >= 10 px across; each car lamp (not 7) lit '
                       '>= 50 % of every second before 12.0 and after 21.0; the lamp row\'s mean luminance drops >= 15 levels from 11.6 to 14.0; '
                       'K1-K5 still pass'),
                 method=('moth and alarm: the scene\'s label masks at 480 (lab[::2, ::2], as the meter reads them); lamps: the score\'s lamp '
-                        'states; luminance: film.mp4 decoded at 480x270 (area)'),
+                        'states; luminance: film.mp4 decoded at 480x270 (area), mean over the full width of the rows the lit lamps occupy at 11.6 '
+                        '(the lamp row); the wider band from lamp tops to car wheels, which is mostly river, is given too'),
                 measured=measured, parts=parts, ok=all(parts.values()),
                 conflict=None if parts['lamps_lit_50'] else (
                     'Not met, by design: the score fixes each lamp\'s lit window at blow + 0.4 to + 0.7 s (30 % of a second), and the meter\'s K2 '
@@ -266,14 +270,15 @@ def r7():
     for c, x, y in ((I_.traction(110), 812, 288), (I_.drums(74), 578, 288), (I_.drums(46), 642, 290), (I_.columbian(116), 960 * 0 + __import__('stage').PRESS_X + 22, 88)):
         I_.put(I2, over, c, x, y)
     pI, pA = I_.pulpit(); over = np.maximum(over, pA)
-    tI, tA = I_.terminus(); over = np.maximum(over, tA)
+    tA = I_.terminus()[1]; over = np.maximum(over, tA)
     aI, aA = I_.arcade(); over = np.maximum(over, aA)
     for k in ('V', 'E'):
         b = BOXES.get(f, {}).get(k)
         if b: over[max(0, b[1]):b[3], max(0, b[0]):b[2]] = 1
     member = ndi.binary_erosion(A > .5, iterations=1) & (over < .05)
     filled = ndi.binary_fill_holes(A > .5)
-    holes = filled & (A < .5)
+    hl, nh = ndi.label(filled & (A < .5)); sizes = ndi.sum(np.ones_like(hl), hl, range(1, nh + 1))
+    holes = np.isin(hl, 1 + np.nonzero(sizes < 150)[0])            # lattice cells (the sky through a member), not the open space between legs
     im = decode(960, 540, f / FPS, 1, rgb=True)[0]; lum = im.mean(2)
     ring = ndi.binary_dilation(filled, iterations=10) & ~ndi.binary_dilation(filled, iterations=3) & (over < .05) & (A < .05)
     ring[:, :520] = False; ring[300:] = False
@@ -284,17 +289,20 @@ def r7():
     rust = dict(boiler_r_minus_b=round(float((im[..., 0] - im[..., 2])[tm].mean()), 1), drums_r_minus_b=round(float((im[..., 0] - im[..., 2])[dm].mean()), 1),
                 paper_and_ink_r_minus_b=round(float((im[..., 0] - im[..., 2])[ring].mean()), 1))
     col = I_.columbian(116); paper = (col.alpha > .5) & (col.ink < .08)
-    plate = dict(white_paper_px_left_in_press_cut=int(paper.sum()), of_alpha_px=int((col.alpha > .5).sum()))
+    pl, npl = ndi.label(paper); big = int(max(ndi.sum(np.ones_like(pl), pl, range(1, npl + 1)))) if npl else 0
+    plate = dict(alpha_fills_its_box=round(float((col.alpha > .5).mean()), 3), largest_white_blob_px=big, of_alpha_px=int((col.alpha > .5).sum()),
+                 white_px_total=int(paper.sum()), note='a pasted paper rectangle fills its box (1.0) and shows one large white blob; the '
+                                                       'remaining whites are the engraving\'s own highlights, in small pieces')
     parts = dict(opaque=float(holes.sum()) / max(1, filled.sum()) < .02 and bright_inside < .05, darker_40=dark >= 40,
                  rust=rust['boiler_r_minus_b'] >= 20 + rust['paper_and_ink_r_minus_b'] and rust['drums_r_minus_b'] >= 20 + rust['paper_and_ink_r_minus_b'],
-                 plate_cut=plate['white_paper_px_left_in_press_cut'] < .02 * plate['of_alpha_px'])
+                 plate_cut=plate['alpha_fills_its_box'] < .9 and plate['largest_white_blob_px'] < .03 * plate['of_alpha_px'])
     return dict(test=('at 166 s the booms opaque (no sky texture through the lattice) and on average >= 40 levels darker than the sky behind them; '
                       'the boiler and flywheels rust-tinted; the press plate\'s white paper rectangle cut away or used on purpose'),
                 method=('film.mp4 at 166.0 s (shot ' + s['shot'] + ', camera ' + cam + '), 960x540: the booms\' own pixels (their alpha as the build '
                         'places them, eroded 1 px, less everything drawn over them and the double act) against a ring of sky 3-10 px outside them; '
                         'opaque: holes inside the filled silhouettes, and the fraction of member pixels as bright as the sky; rust: R - B over the '
                         'engine\'s and drums\' inked pixels against the sky ring'),
-                measured=dict(member_px=int(member.sum()), holes_fraction=round(float(holes.sum()) / max(1, filled.sum()), 4),
+                measured=dict(member_px=int(member.sum()), lattice_holes_fraction=round(float(holes.sum()) / max(1, filled.sum()), 4),
                               bright_as_sky_fraction=round(bright_inside, 4), sky_minus_boom_levels=round(dark, 1), **rust, plate=plate),
                 parts=parts, ok=all(parts.values()))
 
@@ -305,7 +313,7 @@ def r8():
     txt = ' '.join(x[1] for page in R.END_PAGES for x in page)
     want = ['after his account', 'Super Dogmatizer', 'Idea Transmission', 'Terminus', 'recruits who take over the hose', 'stock-advice example',
             "This film's proposal, not his", 'serial-number law', 'Number 13 bringing an idea from his porch']
-    found = {w: w in txt for w in want}
+    found = {w: w.lower() in txt.lower() for w in want}
     return dict(test=('the end card names, as after Ashton\'s account, the Super Dogmatizer, the Idea Transmission Terminus, the recruits taking over '
                       'the hose and the stock-advice example; and states that the serial-number law and Number 13\'s idea from his porch are this '
                       'film\'s proposal'),

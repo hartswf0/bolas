@@ -41,10 +41,10 @@ PARTS = {0: 'Prologue', 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V'}
 # disagree, i.e. a re-render is half done). 'alt': another shot to use if this part's film is missing.
 CUT = [
     ('Beside a road, a hill.', [
-        dict(id='P-survey', part=0, anchor=('auto', ('survey', 'sheet', 'map', 'contour', 'chain', 'plat'), None, .3), beats=6,
-             shows='the survey sheet'),
-        dict(id='P-road', part=0, anchor=('auto', ('road', 'cut', 'widen', 'grade', 'river'), None, .3), beats=6,
-             shows='the road cutting the hill')]),
+        dict(id='P-survey', part=0, anchor=('scene', 'at', None, 5.9), beats=6, picked=34.525,
+             shows='the survey sheet: six contour rings to the crest, 997'),
+        dict(id='P-road', part=0, anchor=('scene', 'at', None, 22.0), beats=6, picked=50.625,
+             shows='the widened road cutting the foot of the hill, the traffic running')]),
     ('On the hill, a man of iron,', [
         dict(id='I-adam', part=1, anchor=('adam', 'line', 1, .5), beats=6, picked=51.88,
              shows='Adam in the headlights: the lamp at his feet, the iron man lit (cam adamlit)')]),

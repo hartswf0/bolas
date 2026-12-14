@@ -38,6 +38,7 @@ def main(path=None):
     g['transcript'] = text
     s = T['scene_start_s']
     g['words_heard_inside_held_scene'] = [w for w in words if s <= w[1] < s + 30.0]
+    g['words'] = [[w, round(a_, 2), round(b_, 2)] for w, a_, b_ in words]          # every word heard, with its film times (repairs.py reads them)
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-vn', '-ac', '1', '-ar', '44100', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32).copy()
     st = CS.speaker_stats(a, 44100, lines)

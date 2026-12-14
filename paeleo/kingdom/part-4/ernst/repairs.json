@@ -1,0 +1,708 @@
+{
+ "film": {
+  "duration_s": 233.29166666666666,
+  "frames": 5599,
+  "size_bytes": 36290476
+ },
+ "repairs": {
+  "1": {
+   "name": "the blow lands, so the stop can be short",
+   "test": "on >= 3 blows before 12.0 an idea-slip under the press, the block's bottom edge within 4 px of it, and the slip leaving with a printed number >= 10 px tall up the Terminus; from 12.0 to 20.4 the bottom edge >= 25 px above that landing height, the moth visible in the gap",
+   "method": "the drawn die, bulbs and moth of the build (scene.py, iron.py), placed as each scene frame places them; alpha > .5",
+   "measured": {
+    "blows": [
+     {
+      "stamp_s": 1.0,
+      "bulb_under_press": true,
+      "die_bottom_y": 270,
+      "bulb_top_y": 271,
+      "gap_px": 1,
+      "digits_tall_px": 16,
+      "number": 1,
+      "carried_up_at_s": 1.3,
+      "carried_xy": [
+       768,
+       102
+      ]
+     },
+     {
+      "stamp_s": 2.0,
+      "bulb_under_press": true,
+      "die_bottom_y": 270,
+      "bulb_top_y": 271,
+      "gap_px": 1,
+      "digits_tall_px": 16,
+      "number": 2,
+      "carried_up_at_s": 2.3,
+      "carried_xy": [
+       768,
+       102
+      ]
+     },
+     {
+      "stamp_s": 3.0,
+      "bulb_under_press": true,
+      "die_bottom_y": 270,
+      "bulb_top_y": 271,
+      "gap_px": 1,
+      "digits_tall_px": 17,
+      "number": 3,
+      "carried_up_at_s": 3.3,
+      "carried_xy": [
+       768,
+       102
+      ]
+     },
+     {
+      "stamp_s": 4.0,
+      "bulb_under_press": true,
+      "die_bottom_y": 270,
+      "bulb_top_y": 271,
+      "gap_px": 1,
+      "digits_tall_px": 16,
+      "number": 4,
+      "carried_up_at_s": 4.3,
+      "carried_xy": [
+       768,
+       102
+      ]
+     },
+     {
+      "stamp_s": 5.0,
+      "bulb_under_press": true,
+      "die_bottom_y": 270,
+      "bulb_top_y": 271,
+      "gap_px": 1,
+      "digits_tall_px": 17,
+      "number": 5,
+      "carried_up_at_s": 5.3,
+      "carried_xy": [
+       768,
+       102
+      ]
+     },
+     {
+      "stamp_s": 6.0,
+      "bulb_under_press": true,
+      "die_bottom_y": 270,
+      "bulb_top_y": 271,
+      "gap_px": 1,
+      "digits_tall_px": 17,
+      "number": 6,
+      "carried_up_at_s": 6.3,
+      "carried_xy": [
+       768,
+       102
+      ]
+     },
+     {
+      "stamp_s": 7.0,
+      "bulb_under_press": true,
+      "die_bottom_y": 270,
+      "bulb_top_y": 271,
+      "gap_px": 1,
+      "digits_tall_px": 16,
+      "number": 7,
+      "carried_up_at_s": 7.3,
+      "carried_xy": [
+       768,
+       102
+      ]
+     },
+     {
+      "stamp_s": 8.0,
+      "bulb_under_press": true,
+      "die_bottom_y": 270,
+      "bulb_top_y": 271,
+      "gap_px": 1,
+      "digits_tall_px": 17,
+      "number": 8,
+      "carried_up_at_s": 8.3,
+      "carried_xy": [
+       768,
+       102
+      ]
+     },
+     {
+      "stamp_s": 9.0,
+      "bulb_under_press": true,
+      "die_bottom_y": 270,
+      "bulb_top_y": 271,
+      "gap_px": 1,
+      "digits_tall_px": 17,
+      "number": 9,
+      "carried_up_at_s": 9.3,
+      "carried_xy": [
+       768,
+       102
+      ]
+     },
+     {
+      "stamp_s": 10.0,
+      "bulb_under_press": true,
+      "die_bottom_y": 270,
+      "bulb_top_y": 271,
+      "gap_px": 1,
+      "digits_tall_px": 16,
+      "number": 10,
+      "carried_up_at_s": 10.3,
+      "carried_xy": [
+       768,
+       102
+      ]
+     },
+     {
+      "stamp_s": 11.0,
+      "bulb_under_press": true,
+      "die_bottom_y": 270,
+      "bulb_top_y": 271,
+      "gap_px": 1,
+      "digits_tall_px": 15,
+      "number": 11,
+      "carried_up_at_s": 11.3,
+      "carried_xy": [
+       768,
+       102
+      ]
+     }
+    ],
+    "landing_y": 270,
+    "blows_landing": 11,
+    "held_min_px_above_landing": 29,
+    "moth_in_gap_frames": "116 of 116 (12.0-16.8, while it lies under the press; then it is taken back)"
+   },
+   "ok": true,
+   "result": "pass"
+  },
+  "2": {
+   "name": "the scene's beats read at phone size",
+   "test": "at 480x270: the moth >= 12 px across between scene 9.5 and 12.4; the alarm >= 10 px across; each car lamp (not 7) lit >= 50 % of every second before 12.0 and after 21.0; the lamp row's mean luminance drops >= 15 levels from 11.6 to 14.0; K1-K5 still pass",
+   "method": "moth and alarm: the scene's label masks at 480 (lab[::2, ::2], as the meter reads them); lamps: the score's lamp states; luminance: film.mp4 decoded at 480x270 (area), mean over the full width of the rows the lit lamps occupy at 11.6 (the lamp row); the wider band from lamp tops to car wheels, which is mostly river, is given too",
+   "measured": {
+    "moth_px_at_480": 23,
+    "alarm_px_at_480": 31,
+    "lamp_lit_fraction_min_per_second": 0.0,
+    "lamp_row_rows_at_480": [
+     217,
+     227
+    ],
+    "lamp_row_luminance_11_6": 154.9,
+    "lamp_row_luminance_14_0": 132.4,
+    "lamp_row_drop": 22.5,
+    "cars_and_lamps_band_at_480": [
+     217,
+     238
+    ],
+    "cars_and_lamps_band_drop": 15.8,
+    "K": {
+     "K1": true,
+     "K2": true,
+     "K3": true,
+     "K4": true,
+     "K5": true
+    },
+    "K_all_ok": true
+   },
+   "parts": {
+    "moth": true,
+    "alarm": true,
+    "lamps_lit_50": false,
+    "lamp_row_drop": true,
+    "K": true
+   },
+   "ok": false,
+   "conflict": "Not met, by design: the score fixes each lamp's lit window at blow + 0.4 to + 0.7 s (30 % of a second), and the meter's K2 needs each lamp's lit series to correlate >= 0.7 with that window. A lamp lit 50 % of every second (a superset of the window) correlates at most sqrt(0.3 / 0.5 x 0.5 / 0.7) ~ 0.65 < 0.7 (the most a superset can be lit and still pass is about 46.7 %), so this part of the repair conflicts with the meter and is reported, not bent. Instead the lamps were made three times the area with rays, and the car windows go black for the whole emergency (12.0-21.0), so dark reads as a change: see the lamp-row drop.",
+   "result": "fail"
+  },
+  "3": {
+   "name": "listeners react",
+   "test": "in each two-shot the listener's box reaches >= 1 % moving pixels during at least one of the other's lines; and after \"We will see\" (now \"We shall see\") and \"On my porch\" a close-up of the listener, not speaking, visibly changing pose, lasts >= 0.75 s within 1.5 s",
+   "method": "checks.json (build/check.py): 240x135 area, grey, > 12 levels, caption excluded; boxes recorded as drawn",
+   "measured": {
+    "two_shots": [
+     {
+      "shot": "building",
+      "cam": "yard",
+      "film_s": [
+       6.0,
+       12.21
+      ],
+      "listener": "V",
+      "best": 0.0166,
+      "ok": true
+     },
+     {
+      "shot": "building",
+      "cam": "yard",
+      "film_s": [
+       18.42,
+       25.12
+      ],
+      "listener": "V",
+      "best": 0.0134,
+      "ok": true
+     },
+     {
+      "shot": "building",
+      "cam": "yard",
+      "film_s": [
+       18.42,
+       25.12
+      ],
+      "listener": "E",
+      "best": 0.1164,
+      "ok": true
+     },
+     {
+      "shot": "building",
+      "cam": "yard",
+      "film_s": [
+       29.58,
+       31.38
+      ],
+      "listener": "V",
+      "best": 0.0263,
+      "ok": true
+     },
+     {
+      "shot": "road",
+      "cam": "road",
+      "film_s": [
+       34.58,
+       46.75
+      ],
+      "listener": "E",
+      "best": 0.1314,
+      "ok": true
+     },
+     {
+      "shot": "road",
+      "cam": "road",
+      "film_s": [
+       34.58,
+       46.75
+      ],
+      "listener": "V",
+      "best": 0.0164,
+      "ok": true
+     },
+     {
+      "shot": "machine",
+      "cam": "river",
+      "film_s": [
+       74.96,
+       81.88
+      ],
+      "listener": "V",
+      "best": 0.0168,
+      "ok": true
+     },
+     {
+      "shot": "machine",
+      "cam": "river",
+      "film_s": [
+       74.96,
+       81.88
+      ],
+      "listener": "E",
+      "best": 0.1323,
+      "ok": true
+     },
+     {
+      "shot": "thirteen",
+      "cam": "porch",
+      "film_s": [
+       100.08,
+       113.38
+      ],
+      "listener": "E",
+      "best": 0.109,
+      "ok": true
+     },
+     {
+      "shot": "thirteen",
+      "cam": "porch",
+      "film_s": [
+       100.08,
+       113.38
+      ],
+      "listener": "V",
+      "best": 0.0182,
+      "ok": true
+     },
+     {
+      "shot": "aftermath",
+      "cam": "two",
+      "film_s": [
+       165.0,
+       171.96
+      ],
+      "listener": "E",
+      "best": 0.1347,
+      "ok": true
+     },
+     {
+      "shot": "aftermath",
+      "cam": "two",
+      "film_s": [
+       165.0,
+       171.96
+      ],
+      "listener": "V",
+      "best": 0.0222,
+      "ok": true
+     },
+     {
+      "shot": "aftermath",
+      "cam": "two",
+      "film_s": [
+       179.38,
+       181.96
+      ],
+      "listener": "E",
+      "best": 0.1484,
+      "ok": true
+     }
+    ],
+    "closeups": [
+     {
+      "shot": "machine",
+      "say": "We shall see.",
+      "line_film_s": [
+       96.72,
+       98.16
+      ],
+      "listener": "E",
+      "closeup_s_within_1_5_after_start": 0.79,
+      "closeup_s_within_1_5_after_end": 1.46,
+      "pose_change": 0.467,
+      "ok": true
+     },
+     {
+      "shot": "aftermath",
+      "say": "On my porch.",
+      "line_film_s": [
+       160.53,
+       162.27
+      ],
+      "listener": "E",
+      "closeup_s_within_1_5_after_start": 0.83,
+      "closeup_s_within_1_5_after_end": 1.46,
+      "pose_change": 0.406,
+      "ok": true
+     }
+    ]
+   },
+   "ok": true,
+   "result": "pass"
+  },
+  "4": {
+   "name": "name only what is wholly in frame",
+   "test": "during \"Eleven ... And one with no number\" eleven numbered cars and the unnumbered car wholly in frame, numbers included; during \"Five booms\" five booms in frame; during \"every lamp on the river\" all twelve cars wholly in frame; during \"They get to hold the hose!\" the eels holding the hose wholly in frame",
+   "method": "the boxes recorded as each frame was drawn (build/tmp/boxes.json), inside 960 x 522 (above the caption); five booms: the stage the building shot stands at from the recogniser's \"five\" to the line's end",
+   "measured": {
+    "count": {
+     "film_s": [
+      185.25,
+      188.92
+     ],
+     "frames": 88,
+     "all_twelve_cars_and_numbers_inside": "88 of 88",
+     "ok": true
+    },
+    "five_booms": {
+     "phrase_film_s": [
+      22.82,
+      24.79
+     ],
+     "from_recogniser": true,
+     "stages": [
+      3
+     ],
+     "booms_standing": [
+      5
+     ],
+     "cams": [
+      "yard"
+     ],
+     "ok": true
+    },
+    "every_lamp": {
+     "film_s": [
+      75.12,
+      77.17
+     ],
+     "frames": "49 of 49",
+     "all_twelve_inside": "49 of 49",
+     "ok": true
+    },
+    "hose_holders": {
+     "film_s": [
+      55.67,
+      56.79
+     ],
+     "frames": "27 of 27",
+     "eels_on_platform": 2,
+     "wholly_inside": "27 of 27",
+     "ok": true
+    }
+   },
+   "ok": true,
+   "result": "pass"
+  },
+  "5": {
+   "name": "the Vulture's range",
+   "test": "by YIN on the final mix the Vulture's F0 IQR in semitones no wider than the Eelman's; its median below his; rate ratio >= 1.3; recall >= 90 % per speaker; the recogniser returns \"why a number\" and \"an idea\" word for word",
+   "method": "speech.json: faster-whisper small.en on film.mp4; YIN at 0.1 over the recogniser's word spans (series/casting.py)",
+   "measured": {
+    "vulture": {
+     "voice": "am_liam",
+     "speed": 0.8,
+     "flatten": "TD-PSOLA toward 120 Hz, exponent 0.62",
+     "median": 118.7,
+     "iqr_st": 2.5,
+     "p10_p90_st": 6.11,
+     "words_per_second": 2.555
+    },
+    "eelman": {
+     "median": 150.9,
+     "iqr_st": 4.47,
+     "p10_p90_st": 9.17,
+     "words_per_second": 4.133
+    },
+    "margins": {
+     "median_hz": 32.2,
+     "iqr_st": 1.97,
+     "rate_ratio_over_1_3": 0.318
+    },
+    "recall": {
+     "E": 0.94,
+     "V": 0.987,
+     "D": 1.0,
+     "I": 1.0,
+     "J": 1.0,
+     "N": 1.0
+    },
+    "hinge_lines": {
+     "Why a number at all?": {
+      "heard": "Why a number at all?",
+      "word_for_word": true
+     },
+     "An idea.": {
+      "heard": "An idea.",
+      "word_for_word": true
+     }
+    },
+    "note": "\"Why a number?\" became \"Why a number at all?\" (the bare question was heard as \"Zwaya numbers\" by the recogniser on the clean voice); \"We will see.\" became \"We shall see.\" (\"we will say\"); \"Nobody.\" became \"Nobody did.\" (\"Nobody's\")"
+   },
+   "ok": true,
+   "result": "pass"
+  },
+  "6": {
+   "name": "the porch alive, Number 13 himself",
+   "test": "no 6 s window from 7 s to the interlude averages under 0.3 % moving pixels; in the close-up the moth's box moves >= 1 %; Number 13's head rust-red in every shot he is in; at least one shot shows an eel trait",
+   "method": "moving pixels as the critic: 240x135, > 12 levels, caption excluded (check.py alive); rust: mean R - G (8-bit) on the film over his head (rust ink 120/62/34 has R - G = 58; the one ink has R - G < 10)",
+   "measured": {
+    "min_6s_window": 0.0042,
+    "at_film_s": 137.33,
+    "moth_box_moving": 0.2276,
+    "heads": [
+     {
+      "shot": "porch",
+      "film_s": 106.08,
+      "r_minus_g": 44.4
+     },
+     {
+      "shot": "close-up (hand)",
+      "film_s": 115.5,
+      "r_minus_g": 45.3
+     },
+     {
+      "shot": "held scene 6.0",
+      "film_s": 131.08,
+      "r_minus_g": 45.7
+     },
+     {
+      "shot": "held scene 14.0",
+      "film_s": 139.08,
+      "r_minus_g": 48.9
+     },
+     {
+      "shot": "held scene 19.0",
+      "film_s": 144.08,
+      "r_minus_g": 47.4
+     },
+     {
+      "shot": "aftermath (On my porch)",
+      "film_s": 161.0,
+      "r_minus_g": 43.8
+     }
+    ],
+    "eel_trait": "drawn on Number 13 in every shot (iron.number13): the swallowed hook and its broken line at his mouth, an eel's tail under his hem; largest in the close-up on his hands (stills: thirteen_*), judged on the frame"
+   },
+   "parts": {
+    "no_quiet_window": true,
+    "moth_moves": true,
+    "head_rust_red": true,
+    "eel_trait": true
+   },
+   "ok": true,
+   "result": "pass"
+  },
+  "7": {
+   "name": "the Superstructure as iron",
+   "test": "at 166 s the booms opaque (no sky texture through the lattice) and on average >= 40 levels darker than the sky behind them; the boiler and flywheels rust-tinted; the press plate's white paper rectangle cut away or used on purpose",
+   "method": "film.mp4 at 166.0 s (shot aftermath, camera two), 960x540: the booms' own pixels (their alpha as the build places them, eroded 1 px, less everything drawn over them and the double act) against a ring of sky 3-10 px outside them; opaque: holes inside the filled silhouettes, and the fraction of member pixels as bright as the sky; rust: R - B over the engine's and drums' inked pixels against the sky ring",
+   "measured": {
+    "member_px": 10156,
+    "lattice_holes_fraction": 0.0001,
+    "bright_as_sky_fraction": 0.0051,
+    "sky_minus_boom_levels": 89.0,
+    "boiler_r_minus_b": 54.6,
+    "drums_r_minus_b": 55.0,
+    "paper_and_ink_r_minus_b": 20.7,
+    "plate": {
+     "alpha_fills_its_box": 0.723,
+     "largest_white_blob_px": 50,
+     "of_alpha_px": 7972,
+     "white_px_total": 699,
+     "note": "a pasted paper rectangle fills its box (1.0) and shows one large white blob; the remaining whites are the engraving's own highlights, in small pieces"
+    }
+   },
+   "parts": {
+    "opaque": true,
+    "darker_40": true,
+    "rust": true,
+    "plate_cut": true
+   },
+   "ok": true,
+   "result": "pass"
+  },
+  "8": {
+   "name": "credit the account",
+   "test": "the end card names, as after Ashton's account, the Super Dogmatizer, the Idea Transmission Terminus, the recruits taking over the hose and the stock-advice example; and states that the serial-number law and Number 13's idea from his porch are this film's proposal",
+   "method": "the end card's text (render.END_PAGES), as printed at 224 s (stills: end_03.00s)",
+   "measured": {
+    "after his account": true,
+    "Super Dogmatizer": true,
+    "Idea Transmission": true,
+    "Terminus": true,
+    "recruits who take over the hose": true,
+    "stock-advice example": true,
+    "This film's proposal, not his": true,
+    "serial-number law": true,
+    "Number 13 bringing an idea from his porch": true
+   },
+   "ok": true,
+   "result": "pass"
+  },
+  "9": {
+   "name": "the year counter clear of the hole",
+   "test": "during the building passage the counter's box and digits (and its die) do not overlap the torn-hole cut-out at the top left",
+   "method": "the year plate drawn alone (shots.year_plate) for every frame of a strike (0-1 s), its inked pixels against the hole's cut-out and rim (scene.scars)",
+   "measured": {
+    "year_plate_box": [
+     24,
+     104,
+     204,
+     170
+    ],
+    "hole_box": [
+     59,
+     44,
+     126,
+     71
+    ],
+    "overlapping_px": 0
+   },
+   "ok": true,
+   "result": "pass"
+  },
+  "10": {
+   "name": "the interlude",
+   "test": "the interlude uses at least one archive source not used by the pilot, showing a furnace or a stove, labelled with its own place and year, before the face in the iron door",
+   "method": "render.INTERLUDE_CLIPS, the timing's door cue, sources.json",
+   "measured": {
+    "clips": [
+     {
+      "key": "open_hearth",
+      "start_s": 0.0,
+      "label": "Ford, Dearborn, Michigan · 1926"
+     },
+     {
+      "key": "big_ring_sledge",
+      "start_s": 4.4,
+      "label": "Westinghouse Works, Pittsburgh · 1904"
+     },
+     {
+      "key": "steam_hammer",
+      "start_s": 8.0,
+      "label": "Westinghouse Works, Pittsburgh · 1904"
+     }
+    ],
+    "door_at_s": 12.4,
+    "new_source": {
+     "title": "Open Hearth Furnace / Scrapping a Ship",
+     "year": 1926,
+     "url": "https://archive.org/details/fc-fc-1063a-b",
+     "label_printed": "FORD, DEARBORN, MICHIGAN · 1926",
+     "shows": "molten metal poured from an open-hearth furnace into a ladle, sparks",
+     "place_note": "a Ford plant; not stated in the record. Labelled Dearborn, Michigan by inference: in 1925-27 Ford scrapped the Shipping Board's ships (part b of this reel) and opened its open-hearth steel mill at the River Rouge plant, Dearborn"
+    }
+   },
+   "ok": true,
+   "result": "pass"
+  }
+ },
+ "gates": {
+  "K": {
+   "K1": true,
+   "K2": true,
+   "K3": true,
+   "K4": true,
+   "K5": true
+  },
+  "K_all_ok": true,
+  "speech": {
+   "per_speaker": {
+    "E": 0.94,
+    "V": 0.987,
+    "D": 1.0,
+    "I": 1.0,
+    "J": 1.0,
+    "N": 1.0
+   },
+   "ok": true
+  },
+  "casting": {
+   "lower": true,
+   "median_hz": [
+    118.7,
+    150.9
+   ],
+   "range_no_wider": true,
+   "iqr_st": [
+    2.5,
+    4.47
+   ],
+   "iqr_margin_st": 1.97,
+   "p10_p90_st": [
+    6.11,
+    9.17
+   ],
+   "rate_ratio": 1.618,
+   "rate_ok": true,
+   "ok": true
+  },
+  "lufs": -17.2,
+  "true_peak_dbtp": -1.5,
+  "level_ok": true,
+  "size_ok": true,
+  "frames": {
+   "counted": 5599,
+   "expected": 5599,
+   "ok": true
+  },
+  "checks_all_ok": true
+ }
+}

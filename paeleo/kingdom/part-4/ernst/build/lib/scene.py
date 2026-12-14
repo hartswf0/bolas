@@ -260,21 +260,27 @@ def beacon(lit, phase=0):
 
 @functools.lru_cache(None)
 def lamp_cut(lit):
-    """a car's roof lamp. Lit: a white disc with eight rays, 26 px across (round 2: three times the area); unlit: a
-    small inked dome"""
-    s = 4; R = 14; im = Image.new('L', (2 * R * s, 2 * R * s), 0); d = ImageDraw.Draw(im); c = R * s
+    """a car's roof lamp. Lit: a white disc 20 px across with eight rays to 38 px (round 2: the lit lamps make the
+    lamp row visibly brighter, so their going dark reads at phone size); unlit: a small inked dome"""
+    s = 4; R = 20; im = Image.new('L', (2 * R * s, 2 * R * s), 0); d = ImageDraw.Draw(im); c = R * s
     if lit:
-        d.ellipse([c - 6.5 * s, c - 6.5 * s, c + 6.5 * s, c + 6.5 * s], 255)
+        d.ellipse([c - 10 * s, c - 10 * s, c + 10 * s, c + 10 * s], 255)
         m = np.asarray(im, np.float32) / 255
         ray = Image.new('L', im.size, 0); dr = ImageDraw.Draw(ray)
         for k in range(8):
-            a = k * math.pi / 4; dr.line([(c + 8 * s * math.cos(a), c + 8 * s * math.sin(a)), (c + 13 * s * math.cos(a), c + 13 * s * math.sin(a))], 255, int(1.6 * s))
+            a = k * math.pi / 4; dr.line([(c + 12 * s * math.cos(a), c + 12 * s * math.sin(a)), (c + 19 * s * math.cos(a), c + 19 * s * math.sin(a))], 255, int(1.6 * s))
         rr = np.asarray(ray, np.float32) / 255
-        rim = np.clip(m - np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((2 * R * s, 2 * R * s)), np.float32) / 255, 0, 1)
         return F.Cut(rr, np.maximum(m, rr)).scaled(1 / s), F.Cut(m, m).scaled(1 / s)
     d.pieslice([c - 4 * s, c - 4 * s, c + 4 * s, c + 4 * s], 180, 360, 255); d.rectangle([c - 4 * s, c, c + 4 * s, c + 1.5 * s], 255)
     m = np.asarray(im, np.float32) / 255
     return F.Cut(m * .92, m).scaled(1 / s), None
+
+
+@functools.lru_cache(None)
+def lamp_halo():
+    """the light round a lit lamp: paper-white to 11 px, fading out by 18 px (unlabelled: the meter reads the disc)"""
+    yy, xx = np.mgrid[-18:19, -18:19].astype(np.float32); r = np.hypot(xx, yy)
+    h = np.clip((18 - r) / 7, 0, 1); return F.Cut(np.zeros_like(h), h)
 
 
 def cars(P, lab, t, lamps, moth_in7=False, rust=None, w=60, dark=(), labels=True):
@@ -291,6 +297,8 @@ def cars(P, lab, t, lamps, moth_in7=False, rust=None, w=60, dark=(), labels=True
     for i in range(12):
         cx = car_px(i, t); lx, ly = cx + 2, S.ROAD_Y - 31
         c, glow = lamp_cut(bool(lamps[i]))
+        if glow is not None:
+            h = F.paste(np.zeros((H, W), np.float32), lamp_halo(), lx, ly); P[:] = np.maximum(P, .88 * h)
         F.paste(P, c, lx, ly)
         if glow is not None:
             a = F.paste(P, glow, lx, ly); P[a > .2] = np.maximum(P[a > .2], .97 * a[a > .2])

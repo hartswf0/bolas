@@ -91,7 +91,12 @@ def ground_clean(w, h, rows=180):
     """Doré's plain (plate 59) as paper brightness, only its top `rows` plate rows (the engravers' signatures, G. Doré at
     the left and Quartley at the right, are in the bottom rows of the plate and never printed: carried-over rule 7),
     resampled to w x h"""
-    a = np.asarray(F.plate('ground'), np.float32)[:rows] / 255
+    a = np.asarray(F.plate('ground'), np.float32)[:rows].copy() / 255
+    # round 2: a dark, letter-like knot of marks at the plate's top left (cols 190-340, rows 0-40: the critic read it
+    # as "Sad G.Copp", printed at the lower left of the Kingdom Come wide) is painted out with the plain's own hatching
+    # from beside it (cols 340-490), feathered at the edges
+    pr = np.clip(np.minimum(np.arange(150) / 20, (149 - np.arange(150)) / 20), 0, 1)[None, :] * np.clip((44 - np.arange(44)) / 8, 0, 1)[:, None]
+    a[:44, 190:340] = a[:44, 190:340] * (1 - pr) + a[:44, 340:490] * pr
     l, h_ = np.percentile(a, 1.0), np.percentile(a, 99.5)
     v = np.clip((a - l) / max(1e-3, h_ - l), 0, 1)
     return np.asarray(Image.fromarray((v * 255).astype(np.uint8)).resize((int(w), int(h)), Image.LANCZOS), np.float32) / 255

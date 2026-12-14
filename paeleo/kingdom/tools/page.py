@@ -15,7 +15,7 @@ PARTS = [
 ]
 
 WATCH = {
-    'Prologue': None,
+    'Prologue': 'The star, before it fell, watches the hill drawn as a survey sheet: six contour rings to 997. A trail becomes a road, widened four times; each widening cuts higher into the foot of the hill while the traffic doubles, carriage to wagon to motor car. The top never moves. A lot line is ruled and staked.',
     'I': 'The Meteorite Vulture, still a star, narrates. Headlights find Adam and the Metal Men every night; one is stolen, a voice on the telephone knows where it is, and the light keeps crossing the empty place until a figure too big to carry is bolted down in it.',
     'II': 'A hand draws a line on a steel plate and a torch cuts it free: the Eelman, who introduces himself at dawn to a vulture that fell in the night. A wall rises, more vultures take the poles, and at dusk the Eelman calls up the line to the sky and hears his own voice answer.',
     'III': 'The Meteorite Vulture and the Eelman argue about the new machines: the Sky Saw, the Control Tower and the Sky Stitcher. Twelve souls rise and lock in step; the thirteenth refuses the hook, and Number 13\'s car goes home to John Henry.',
@@ -38,7 +38,7 @@ for n, t, y, d, _ in PARTS:
     vs = verdicts_of(pd) if pd else []
     tag = vs[-1][1] if vs else ('in review' if live else '')
     cards.append(f'<li class="{"live" if live else ""}"><span class="n">{e(n)}</span><span class="ti">{e(t)}</span><span class="y">{e(y)}</span><p>{e(d)}</p>'
-                 + (f'<a href="#p{e(n)}">{"watch" if n not in HOLD else "notes"}</a> <em>{e(tag)}</em>' if live else '<em>in production</em>' if n == 'Prologue' else '<em>to come</em>') + '</li>')
+                 + (f'<a href="#p{e(n)}">{"watch" if n not in HOLD else "notes"}</a> <em>{e(tag)}</em>' if live else '<em>to come</em>') + '</li>')
     if not live: continue
     E = os.path.join(K, pd, 'ernst'); inv = json.load(open(os.path.join(E, 'invariants.json'))); sp = json.load(open(os.path.join(E, 'speech.json')))
     rep = inv.get('report', {}); keys = [k for k in rep if isinstance(rep[k], dict) and 'ok' in rep[k]]
@@ -93,7 +93,7 @@ td.t{{font:12px ui-monospace,monospace;color:var(--mute);white-space:nowrap}}td.
 
 <h2 id="titles">Main titles <span class="mono">69 s</span></h2>
 {'<video controls preload="metadata" poster="titles/stills/06_title_with_credit.jpg" src="titles/titles.mp4"></video>' if titles else ''}
-<p class="note">Cut from the parts in series order between cast-iron intertitles; the emblem draws itself and the marker is cast around the title. <i>Georgia Railroad</i> (1924) under it. The Prologue's two shots are placeholders until its film lands. <a href="titles/BRIEF.md">Brief</a> · <a href="titles/method.md">method</a> · each part's new card: {" · ".join(f'<a href="titles/cards/{os.path.basename(c)}">{os.path.basename(c)[:-4]}</a>' for c in sorted(glob.glob(os.path.join(T, "cards/*.mp4"))))}</p>
+<p class="note">Cut from the parts in series order between cast-iron intertitles; the emblem draws itself and the marker is cast around the title. <i>Georgia Railroad</i> (1924) under it. <a href="titles/BRIEF.md">Brief</a> · <a href="titles/method.md">method</a> · each part's new card: {" · ".join(f'<a href="titles/cards/{os.path.basename(c)}">{os.path.basename(c)[:-4]}</a>' for c in sorted(glob.glob(os.path.join(T, "cards/*.mp4"))))}</p>
 
 <h2>The parts</h2>
 <ul class="parts">{parts}</ul>

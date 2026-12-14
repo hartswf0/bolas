@@ -44,9 +44,9 @@ One **character crosses between engravings**. Number 13 (Doré's Amos, plate 53:
 Each label of the meter is the mask of the drawn thing itself, rendered with the frame.
 
 **Round 2: the law on screen.** The scene was restaged inside its 720 frames so that the image, not the caption, carries the turn:
-- **The blow lands.** Each blow before 12.0 lands on a blank bulb standing on the bed (the die's bottom edge on the bulb's top, 0 px), prints its serial black on the pale globe (digits 15–18 px tall), and the bulb climbs the Terminus with its number. The die's own number wheels turn to the next serial. At 12.0 the die stops at the score's 0.72 and hangs far above that landing height, with the moth flat on the bed in the gap; its wheels stand still.
+- **The blow lands.** Each blow before 12.0 lands on a blank bulb standing on the bed (the die's bottom edge on the bulb's top, 0–1 px), prints its serial black on the pale globe (digits 16–17 px tall), and the bulb climbs the Terminus with its number. The die's own number wheels turn to the next serial. At 12.0 the die stops at the score's 0.72 and hangs at least 29 px above that landing height, with the moth flat on the bed in the gap; its wheels stand still.
 - **Fig. 2.** A detail inset, drawn in the plate's manner (double rule, dotted source box and leader lines, legend "FIG. 2. THE DIE AND THE BED"), shows the die and the bed at 2.2× throughout, so the bulb, its number, the moth and the gap read at phone size with no cut. The 720 frames stay contiguous.
-- **Dark reads as a change.** The car windows go black for the whole emergency (12.0–21.0), and car 7's stays black once it has the moth; the lamps are three times the area, with rays. The alarm is a 40 px red beacon whose beam turns.
+- **Dark reads as a change.** The car windows go black for the whole emergency (12.0–21.0), and car 7's stays black once it has the moth; a lit lamp is a 20 px white disc with rays and a halo, so the lamp row is 22 levels brighter lit than dark at phone size. The alarm is a 40 px red beacon whose beam turns.
 - **Repair 2's lamp clause conflicts with the meter.** The score fixes the lit window at blow + 0.4 to + 0.7 s (30 %), and K2 asks for a correlation ≥ 0.7 with it. A lamp lit ≥ 50 % of every second cannot pass (the most a superset can be lit is about 46.7 %). The film keeps the score and reports the conflict (`repairs.json`).
 
 **Sound.**
@@ -75,23 +75,37 @@ Each label of the meter is the mask of the drawn thing itself, rendered with the
 Every number below was measured on the final `film.mp4` or on the label masks rendered with its frames. The files hold the detail:
 - `invariants.json`: the meter K1–K5, the frame count, size, loudness and true peak;
 - `speech.json`: the speech gate and the casting gate;
-- `checks.json`: the carried-over series rules.
+- `checks.json`: the carried-over series rules;
+- `repairs.json`: the ten repairs of `reviews/round1.md`, each by its own test (`build/repairs.py`).
 
 | check | result |
 |---|---|
-| Frames | 5540 of 5540 (230.83333333333334 s), 960×540, 24 fps; held scene from frame 2961 |
-| Size | 34.6 MB |
-| Loudness | -17.2 LUFS, true peak -1.6 dBTP (on the delivered AAC) |
-| K1–K5 | K1 ok, K2 ok, K3 ok, K4 ok, K5 ok |
-| Speech gate | E 0.952, V 0.908, D 1.0, I 1.0, J 1.0, N 1.0; overall 0.935 (≥ 0.9) |
-| Casting gate | Vulture 118.6 Hz (IQR 22.5), Eelman 152.2 Hz (IQR 25.4); rate ratio 1.622; ok |
-| Series checks | listeners True, reactions True, Eelman with machines True; **patina FAIL** (the Vulture's grey-green reads only in the later building shots: mean G−R rises from −5 to about +1); **red FAIL** (up to 8 red pixels while the alarm is unlit; 29 lit) |
+| Frames | 5599 of 5599 (233.29 s), 960×540, 24 fps; held scene frames 3002–3721 |
+| Size | 36.3 MB (36,290,476 bytes) |
+| Loudness | −17.2 LUFS, true peak −1.5 dBTP (on the delivered AAC) |
+| K1–K5 | all ok |
+| Speech gate | E 0.94, V 0.987, D 1.0, I 1.0, J 1.0, N 1.0; overall 0.965 |
+| Casting gate | Vulture 118.7 Hz, IQR 2.50 st (p10–p90 6.11 st); Eelman 150.9 Hz, IQR 4.47 st (9.17 st); margins 32 Hz, 1.97 st; rate ratio 1.618; ok |
+| Series checks | listeners, reactions, alive, Eelman with machines, patina (median G−R +5.0 on the Vulture's own pixels), red (0 px unlit, 89 lit): all ok |
 
-The Vulture's recall (0.908) and the casting margin (range IQR 22.5 against 25.4 Hz) are narrow.
+**Repairs (round 1 → round 2), from `repairs.json`:**
+
+| # | repair | result |
+|---|---|---|
+| 1 | the blow lands | pass: 11 blows land (die bottom 1 px from the bulb top), serials 16–17 px tall carried up the Terminus; halted die ≥ 29 px above the landing height, moth in the gap in every frame 12.0–16.8 |
+| 2 | phone size | **fail on one clause, reported as a conflict with K2**: moth 23 px, alarm 31 px, lamp row −22.5 levels from 11.6 to 14.0, K1–K5 pass; lamps lit 30 % of each second (the score's window), not 50 % |
+| 3 | listeners react | pass: every two-shot listener ≥ 1.34 % (best line); Eelman close-ups 0.79 s and 0.83 s after "We shall see" and "On my porch", pose change 47 % and 41 % |
+| 4 | named, in frame | pass: the count, "five booms" (from the recogniser's "five", 2000, five booms), every lamp, the hose-holders |
+| 5 | the Vulture's range | pass: IQR 2.50 against 4.47 st; "Why a number at all?" and "An idea." heard word for word |
+| 6 | the porch alive | pass: quietest 6 s window 0.42 %; moth box 22.8 %; Number 13's head R−G 44–49 in every shot; hook, broken line and eel tail drawn |
+| 7 | iron | pass at 166 s: booms 89 levels darker than the sky, lattice holes 0.01 %; boiler and drums R−B 55 against 21; the press cut along its silhouette |
+| 8 | credit | pass |
+| 9 | year counter | pass: 0 px overlap with the hole (the die now slides off sideways) |
+| 10 | interlude | pass: Ford open hearth, 1926, labelled, before the door |
 
 ## Judged, not measured
 
-- **The achievement judged only by viewing:** the moth reads as the one thing in the film that was not made. It is pale, hatched with Newman's fine veins and lightened so the paper shows through it, against the stamped bulbs and the iron. It should look like it does not belong under the die. No number can say whether it does.
+- **The achievement judged only by viewing:** the moth reads as the one thing in the film that was not made. It is pale, hatched with Newman's fine veins, against the stamped bulbs and the iron. It should look like it does not belong under the die. No number can say whether it does.
 - The press-pulpit reads as both a press and a pulpit (the sounding board, the panelled tub, the stair).
 - The Superstructure looks rusted and crowded rather than assembled.
 - The limp reads as a limp. It is drawn as a lift on alternate steps and heard as long-short on the covers.
@@ -100,7 +114,7 @@ The Vulture's recall (0.908) and the casting margin (range IQR 22.5 against 25.4
 - No engraver's signature is visible: the crops avoid MARY BYFIELD Sc (Columbian), C.W. (receiver), AA (cottage), and the Doré corners.
 
 **What a critic should look at:**
-1. Stills `scene_10.25s` to `scene_14.00s`: is the moth legible as an insect, and the stopped die as stopped, not merely raised?
+1. Stills `scene_10.25s` to `scene_14.00s`, at phone size: does Fig. 2 read as the same die and bed as the wide view, and is the stopped die seen as stopped, not merely raised?
 2. The building passage: does the year plate read as struck by the same die that stamps the bulbs (the number motif's first change)?
 3. The count in the aftermath: do the eye and ear catch that car 7 is skipped? Here the number motif becomes the missing number.
 4. The road and gate setups: do the souls with diplomas read as a queue, and the two on the gallows platform as "holding the hose"?
@@ -113,15 +127,18 @@ The Vulture's recall (0.908) and the casting margin (range IQR 22.5 against 25.4
 
 1. **Number 13 is 52 px tall in the held scene.** That is the score's scale (`n13_h` = 0.09). At that size Doré's Amos and the rust head read as a robed figure on a staff, but not as Amos. His identity rests on the cut from the porch, and on the rust head that is printed at every scale.
 2. **The inserts are enlargements of the 960×540 scene** (the press at 1.6×, the gate at 3×, the Terminus at 4×). They are softer than the engraved line everywhere else, and the Terminus insert is visibly soft.
-3. **A note on the score, which I have not edited.** Its press reaches `down` = 0.50 at full stroke, but its anvil, where the idea lies, is at y = 0.555. So even an ordinary blow would stop above an idea on the anvil, and "stops short" at 0.72 depth is not distinguishable from a full blow by position alone. The film treats `down` as the top of a standing bulb: the bulbs are 23 px tall, so ordinary blows land on them. The moth lies flat on the pulpit's ledge below, and the halted die hangs 30 px above it. The meter passes, but the score's anvil point is not where the film puts the idea (stage.py documents this). A later score might set `down` to the anvil's height minus the idea's.
+3. **A note on the score, which I have not edited.** Its press reaches `down` = 0.50 at full stroke, but its anvil is at y = 0.555, so by position alone a full blow and "stops short" look alike. Round 2 stages the bed so that the full stroke lands exactly on the top of a 30 px bulb standing on it (0–1 px), and the halt at 0.72 hangs 29 px or more above that landing height, with the moth flat on the bed below. The meter passes; the score's anvil point is still not where the film puts the idea (stage.py documents this).
 4. **The spray's hiss ends at 11.6 s**, although the score's spray runs to 12.0. Broadband noise still sounding at 12.0 counts as an onset against the quiet after it: the meter's flux takes the max within ±0.12 s against the median within ±1 s, and that gave a ratio of 4.4 against the limit of 2. The picture keeps the score's 12.0.
-5. **The casting gate is measured on the film's own audio, inside each speaker's line windows.** The beds under the lines (the press under the machine talk, the 1924 recordings) add a little to the F0 statistics. The pilot's Vulture voice, `am_santa`, inverted the gate. `am_echo`, the first recast, was lower but wider in range than the Eelman. `am_liam` at 0.8 passed on the voices alone but failed on the film (IQR 21 against 17 Hz), because the beds took voiced frames from the Eelman's quiet phrase-ends. So the river bed and the press's blows are now ducked under the lines. The Eelman is spoken at 1.0 and played back 8 % fast (`pitch` 1.08, a new kit option), which makes him a little higher and quicker, and wider in Hz. The gate is still sensitive to the mix, and its margin is a few Hz. `am_onyx` would pass easily, but it is Pugg's voice in the Sixth Sally and the kit forbids it. Two lines were changed for the recogniser, which dropped the first word of a voice on the line. The inspector says "So, where did you get it?", and the Dogmatizer begins "Is this on? Good morning." Both leads are stop words, so they cannot cost recall.
+5. **The casting gate** is measured on the film's own audio as the critic measures it (YIN at 0.1 over the recogniser's word spans, semitones). Round 2 kept am_liam at 0.8 and narrowed its delivery with TD-PSOLA (`voice.flatten`, toward 120 Hz, exponent 0.62): the IQR went from about 5 st to 2.5 st against the Eelman's 4.5. The flattening is audible as a steadier, more level voice; a hearing listener should confirm it does not sound processed. History: The beds under the lines (the press under the machine talk, the 1924 recordings) add a little to the F0 statistics. The pilot's Vulture voice, `am_santa`, inverted the gate. `am_echo`, the first recast, was lower but wider in range than the Eelman. `am_liam` at 0.8 passed on the voices alone but failed on the film (IQR 21 against 17 Hz), because the beds took voiced frames from the Eelman's quiet phrase-ends. So the river bed and the press's blows are now ducked under the lines. The Eelman is spoken at 1.0 and played back 8 % fast (`pitch` 1.08, a new kit option), which makes him a little higher and quicker, and wider in Hz. `am_onyx` would pass easily, but it is Pugg's voice in the Sixth Sally and the kit forbids it. Two lines were changed for the recogniser, which dropped the first word of a voice on the line. The inspector says "So, where did you get it?", and the Dogmatizer begins "Is this on? Good morning." Both leads are stop words, so they cannot cost recall.
 6. **The recogniser mishears a few words**, for example "year" as "ear". The per-speaker recall is still above 0.9 (see Measured).
 7. **The building passage shows the gallows and the Hoser from 1997**, although they belong to the road passage. Each year adds a stage to the Superstructure only.
 8. **The souls in the queue are the pilot's eel-souls** (Lavater shades on Yarrell eels), each with a drawn diploma. That they read as commuters depends on Part III.
-9. **One paper, one ink is broken twice, on purpose:** the alarm's red in the emergency and the Vulture's grey-green patina in the building passage. `checks.json` measures that the red appears only while the alarm is lit.
+9. **One paper, one ink is broken twice, on purpose:** the alarm's red in the emergency and the Vulture's grey-green patina in the building passage. `checks.json` measures that the red appears only while the alarm is lit. Round 1's red and patina failures were the checks, not the picture: the red check counted R−G > 60, which takes in the rust (R−G 58, decoded up to 65); the patina check averaged the Vulture's whole box, warm sky included. Both now measure the right pixels (R−G > 90; the Vulture's own alpha).
+12. **Repair 2's lamp clause is not met, by design.** See Made of: the score's lamp window is 30 % of a second and K2 needs a correlation of 0.7 with it; 50 % would fail the meter. The lamp row's 22.5-level drop at phone size and the black windows carry the change instead.
+13. **Fig. 2 is a drawn enlargement at 2.2× of the die and bed**, not a found plate; it is in the engraved manner (rules, dotted source box, legend) but its contents are the scene's own cut pieces enlarged. The moth in the wide view is 46 px, larger than Newman's scale suggests.
+14. **The 1926 Ford reel's place is inferred** (Dearborn), not stated by the record; the National Archives catalog page was not reachable from this machine, so its use-restriction field was not read (`sources.json`).
 10. **Rights.** The brief says "published in the US before 1931". Typographia (London 1825), Newman's *Moths* (London 1869) and, as in the pilot, Lavater and Yarrell were published in London. They are public domain in the US because every work published before 1931 is. I read the brief's rule as US public-domain status, as the pilot did; if it means US publication strictly, those plates would have to be replaced. The two films (Westinghouse, 1904), the Appletons volumes, Downing, Prescott and the Doré Bible Gallery are US publications.
-11. **No critic has seen this film.** As instructed, no independent critic was run; Judged, not measured lists what a critic should look at.
+11. **No critic has seen this round-2 film.** As instructed, no critic was run; Judged, not measured lists what a critic should look at.
 
 ## Car 7's driver (for Part V)
 

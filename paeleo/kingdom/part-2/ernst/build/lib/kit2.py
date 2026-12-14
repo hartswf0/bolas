@@ -75,7 +75,7 @@ def conger_strip():
 
 def _thick(u):
     """the body's depth below its back (fraction of the head's height): deep behind the head, tapering to the tail"""
-    return np.interp(u, [0, .10, .30, .60, .88, 1], [.80, .72, .58, .42, .24, .11])
+    return np.interp(u, [0, .10, .30, .60, .80, .92, 1], [.86, .80, .70, .60, .46, .28, .12])
 
 
 @functools.lru_cache(None)
@@ -115,7 +115,8 @@ def outline(scale=1.0, wave=0.0, phase=0, ss=4):
         top = np.vstack([top[:i_w2], body, top[i_notch + 1:] + (body[-1] - top[i_notch])])
     shift_tail = body[-1] - T(kk['notch'])
     from scipy.ndimage import gaussian_filter1d
-    sm = gaussian_filter1d(body[:, 1], max(1.0, 14.0 * s / max(1e-6, float(np.median(np.hypot(*np.diff(body, axis=0).T))))), mode='nearest')
+    # (round 2: the belly follows the back closely, so the body keeps the Conger's even depth through its bends)
+    sm = gaussian_filter1d(body[:, 1], max(1.0, 6.0 * s / max(1e-6, float(np.median(np.hypot(*np.diff(body, axis=0).T))))), mode='nearest')
     belly = np.stack([body[:, 0], np.maximum(body[:, 1] + 3 * s, sm + _thick(ub) * hh)], 1)
     # the head: shade 2, its crown under the brim, its nose just ahead of the brim's front tip
     head = _shade_head(round(hh, 2)); h_, w_ = head.shape

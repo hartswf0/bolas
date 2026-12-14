@@ -143,13 +143,13 @@
      81.88
     ],
     "listener": "E",
-    "best": 0.1321,
+    "best": 0.1323,
     "ok": true,
     "lines": [
      {
       "say": "All of them believing the same thing, at the same ",
       "t0": 77.79,
-      "moving": 0.1321
+      "moving": 0.1323
      }
     ]
    },
@@ -220,13 +220,13 @@
      171.96
     ],
     "listener": "V",
-    "best": 0.0209,
+    "best": 0.0222,
     "ok": true,
     "lines": [
      {
       "say": "Then it cannot go up the line.",
       "t0": 170.25,
-      "moving": 0.0209
+      "moving": 0.0222
      }
     ]
    },
@@ -460,7 +460,7 @@
   "threshold": "R - G > 90 at 480x270",
   "red_px_unlit_max": 0,
   "red_px_lit_median": 89,
-  "rust_px_median": 132,
+  "rust_px_median": 131,
   "film_sweep_4fps_red_outside_alarm_s": [],
   "note": "round 1 failed on rust (R - G 58-65), not on red; the picture was right, the check measured the wrong pixels"
  },
@@ -471,7 +471,7 @@
   "true_peak_ok": true,
   "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
  },
- "size_bytes": 36196267,
+ "size_bytes": 36290476,
  "size_ok": true,
  "all_ok": true
 }

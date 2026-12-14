@@ -157,7 +157,7 @@ def main():
             for k in range(7): put(t0 + 1.0 + k * 3.3 + rng.uniform(0, 1), car_pass(rng), .25, rng.uniform(-.7, .7))
             tt = np.arange(int(d * SR)) / SR
             fg = LM.filt(rng.standard_normal(len(tt)).astype(np.float32), 'bandpass', [90, 700]) * (1 + .35 * np.sin(2 * np.pi * .23 * tt))
-            fg *= np.clip((tt - cue['pan']['at']) / 6, 0, 1)                  # the forge comes in as the camera finds it
+            fg *= np.clip((tt - 7.0) / 6, 0, 1)                               # the forge comes in as the camera finds it
             put(t0, LM.fade(fg.astype(np.float32), 1, .1), .08, -.4)
         if name == 'meeting':
             bed(t0, fadebed(wind(d, rng)), .25)
