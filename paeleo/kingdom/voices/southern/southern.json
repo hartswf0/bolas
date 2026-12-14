@@ -1,0 +1,270 @@
+{
+ "rules": "Southern: the series' Kokoro voices respelled toward Georgia speech, in the phonemes, not the words.\n\nKokoro speaks whatever IPA it is given (kokoro_onnx create(..., is_phonemes=True)). espeak-ng gives General American\nfor the script; the rules below rewrite that IPA into features of inland Southern / Georgia English, documented in the\ndialect literature (Thomas, \"Rural Southern White Accents\"; Labov, Ash & Boberg, Atlas of North American English ch. 18):\n\n  rule              General American -> Southern     example\n  PRICE glide loss  aɪ -> aː                          I, line, time, right (\"Ah\", \"lahn\")\n  MOUTH fronting    aʊ -> æʊ                          down, allow\n  FACE lowering     eɪ -> ɛɪ                          make, say\n  GOAT fronting     oʊ -> əʊ                          goes, own\n  PIN-PEN merger    ɛ before n/m -> ɪ                 ten, then, men (\"tin\")\n  -ing as -in       final unstressed ɪŋ -> ɪn         morning, thinking\n  the drawl         stressed æ broken: æ -> æɪə;      hat, can (\"ha-yut\")\n                    stressed ʌ ɔ ɑ lengthened         (round 1 also broke ɛ and ɪ: 'fell' heard as 'fail', dropped)\n  r-dropping (old)  ɚ -> ə; ɔːɹ ɑːɹ ɪɹ ɛɹ ʊɹ lose the ɹ  morning, sir, there (older Atlanta speech, non-rhotic)\n  tempo             speed x 0.88 (the drawl is slow, not only long)\n\nThree levels: 'light' (PRICE, -in, pin-pen), 'georgia' (all but r-dropping),\n'old' (all, non-rhotic). Every rendered line is checked for intelligibility with faster-whisper (word recall).\n\nUsage: python3 southern.py          renders southern/*.m4a and southern/southern.json (+ the reel, southern.mp4)\n       python3 southern.py \"text\"   prints the IPA at each level",
+ "cast": {
+  "V": {
+   "voice": "am_liam",
+   "speed": 0.8,
+   "fx": "dry"
+  },
+  "E": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "fx": "tin"
+  }
+ },
+ "speed_factor": 0.88,
+ "lines": [
+  {
+   "level": "standard",
+   "who": "E",
+   "text": "Good morning! Allow me. I am a line, a steel line.",
+   "ipa": "ɡˈʊd mˈɔːɹnɪŋ! ɐlˈaʊ mˌiː. aɪɐm ɐ lˈaɪn, ɐ stˈiːl lˈaɪn.",
+   "heard": "Good morning, allow me, I am a line, a steel line.",
+   "recall": 1.0,
+   "seconds": 2.82
+  },
+  {
+   "level": "standard",
+   "who": "V",
+   "text": "You look like an eel in a hat.",
+   "ipa": "juː lˈʊk lˈaɪk ɐn ˈiːl ɪn ɐ hˈæt.",
+   "heard": "You look like an eel in a hat.",
+   "recall": 1.0,
+   "seconds": 2.28
+  },
+  {
+   "level": "standard",
+   "who": "E",
+   "text": "Then I am the Eelman!",
+   "ipa": "ðˈɛn aɪɐm ðɪ ˈiːlmən!",
+   "heard": "Then I am the Eel Man.",
+   "recall": 0.0,
+   "seconds": 1.15
+  },
+  {
+   "level": "standard",
+   "who": "E",
+   "text": "It is the one that broadcasts!",
+   "ipa": "ɪɾ ɪz ðə wˈʌn ðæt bɹˈɔːdkæsts!",
+   "heard": "It is the one that broadcasts.",
+   "recall": 1.0,
+   "seconds": 1.49
+  },
+  {
+   "level": "standard",
+   "who": "V",
+   "text": "It looks like a crane.",
+   "ipa": "ɪt lˈʊks lˈaɪk ɐ kɹˈeɪn.",
+   "heard": "It looks like a crane.",
+   "recall": 1.0,
+   "seconds": 1.88
+  },
+  {
+   "level": "standard",
+   "who": "V",
+   "text": "Whatever goes up comes down. I did.",
+   "ipa": "wʌtˈɛvɚ ɡoʊz ˌʌp kˈʌmz dˈaʊn. aɪ dˈɪd.",
+   "heard": "Whatever goes up comes down, I did.",
+   "recall": 1.0,
+   "seconds": 2.75
+  },
+  {
+   "level": "standard",
+   "who": "V",
+   "text": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
+   "ipa": "bᵻfˌɔːɹ aɪ fˈɛl, aɪ wʌzɐ stˈɑːɹ. ˈɛvɹi nˈaɪt aɪ wˈɑːtʃt ðɪs hˈɪl, ænd ðə ɹˈoʊd bᵻlˈoʊ ɪt.",
+   "heard": "Before I fell, I was a star. Every night, I watched this hill and the road below it.",
+   "recall": 1.0,
+   "seconds": 5.55
+  },
+  {
+   "level": "light",
+   "who": "E",
+   "text": "Good morning! Allow me. I am a line, a steel line.",
+   "ipa": "ɡˈʊd mˈɔːɹnɪn! ɐlˈaʊ mˌiː. aːɐm ɐ lˈaːn, ɐ stˈiːl lˈaːn.",
+   "heard": "Good morning, allow me, I am a land, a steel land.",
+   "recall": 0.667,
+   "seconds": 3.07
+  },
+  {
+   "level": "light",
+   "who": "V",
+   "text": "You look like an eel in a hat.",
+   "ipa": "juː lˈʊk lˈaɪk ɐn ˈiːl ɪn ɐ hˈæt.",
+   "heard": "You look like an eel in a hat.",
+   "recall": 1.0,
+   "seconds": 2.71
+  },
+  {
+   "level": "light",
+   "who": "E",
+   "text": "Then I am the Eelman!",
+   "ipa": "ðˈɪn aːɐm ðɪ ˈiːlmən!",
+   "heard": "Then I am the Eel Man.",
+   "recall": 0.0,
+   "seconds": 1.3
+  },
+  {
+   "level": "light",
+   "who": "E",
+   "text": "It is the one that broadcasts!",
+   "ipa": "ɪɾ ɪz ðə wˈʌn ðæt bɹˈɔːdkæsts!",
+   "heard": "It is the one that broadcasts.",
+   "recall": 1.0,
+   "seconds": 1.69
+  },
+  {
+   "level": "light",
+   "who": "V",
+   "text": "It looks like a crane.",
+   "ipa": "ɪt lˈʊks lˈaɪk ɐ kɹˈeɪn.",
+   "heard": "as it looks like a crane.",
+   "recall": 1.0,
+   "seconds": 2.22
+  },
+  {
+   "level": "light",
+   "who": "V",
+   "text": "Whatever goes up comes down. I did.",
+   "ipa": "wʌtˈɛvɚ ɡoʊz ˌʌp kˈʌmz dˈaʊn. aː dˈɪd.",
+   "heard": "Whatever goes up comes down, I did.",
+   "recall": 1.0,
+   "seconds": 3.31
+  },
+  {
+   "level": "light",
+   "who": "V",
+   "text": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
+   "ipa": "bᵻfˌɔːɹ aː fˈɛl, aː wʌzɐ stˈɑːɹ. ˈɛvɹi nˈaɪt aː wˈɑːtʃt ðɪs hˈɪl, ænd ðə ɹˈoʊd bᵻlˈoʊ ɪt.",
+   "heard": "Before I fell, I was a star. Every night I watched this hill and the road below it.",
+   "recall": 1.0,
+   "seconds": 6.31
+  },
+  {
+   "level": "georgia",
+   "who": "E",
+   "text": "Good morning! Allow me. I am a line, a steel line.",
+   "ipa": "ɡˈʊd mˈɔːɹnɪn! ɐlˈæʊ mˌiː. aːɐm ɐ lˈaːn, ɐ stˈiːl lˈaːn.",
+   "heard": "Good morning, allow me.  I am a land, a steel land.",
+   "recall": 0.667,
+   "seconds": 3.09
+  },
+  {
+   "level": "georgia",
+   "who": "V",
+   "text": "You look like an eel in a hat.",
+   "ipa": "juː lˈʊk lˈaɪk ɐn ˈiːl ɪn ɐ hˈæɪət.",
+   "heard": "Well, you look like an eel in a Hyatt.",
+   "recall": 0.75,
+   "seconds": 2.82
+  },
+  {
+   "level": "georgia",
+   "who": "E",
+   "text": "Then I am the Eelman!",
+   "ipa": "ðˈɪn aːɐm ðɪ ˈiːlmən!",
+   "heard": "Then I am the Eel Man.",
+   "recall": 0.0,
+   "seconds": 1.3
+  },
+  {
+   "level": "georgia",
+   "who": "E",
+   "text": "It is the one that broadcasts!",
+   "ipa": "ɪɾ ɪz ðə wˈʌːn ðæt bɹˈɔːdkæsts!",
+   "heard": "It is the one that broadcasts.",
+   "recall": 1.0,
+   "seconds": 1.83
+  },
+  {
+   "level": "georgia",
+   "who": "V",
+   "text": "It looks like a crane.",
+   "ipa": "ɪt lˈʊks lˈaɪk ɐ kɹˈɛɪn.",
+   "heard": "as it looks like a crane.",
+   "recall": 1.0,
+   "seconds": 2.2
+  },
+  {
+   "level": "georgia",
+   "who": "V",
+   "text": "Whatever goes up comes down. I did.",
+   "ipa": "wʌtˈɛvɚ ɡəʊz ˌʌp kˈʌːmz dˈæʊn. aː dˈɪd.",
+   "heard": "Whatever goes up comes down, I did.",
+   "recall": 1.0,
+   "seconds": 3.31
+  },
+  {
+   "level": "georgia",
+   "who": "V",
+   "text": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
+   "ipa": "bᵻfˌɔːɹ aː fˈɛl, aː wʌzɐ stˈɑːɹ. ˈɛvɹi nˈaɪt aː wˈɑːtʃt ðɪs hˈɪl, ænd ðə ɹˈəʊd bᵻlˈəʊ ɪt.",
+   "heard": "Before I fell, I was a star. Every night I watched this hill and the road below it.",
+   "recall": 1.0,
+   "seconds": 6.31
+  },
+  {
+   "level": "old",
+   "who": "E",
+   "text": "Good morning! Allow me. I am a line, a steel line.",
+   "ipa": "ɡˈʊd mˈɔənɪn! ɐlˈæʊ mˌiː. aːɐm ɐ lˈaːn, ɐ stˈiːl lˈaːn.",
+   "heard": "Good morning, allow me, I am a land, a steel land.",
+   "recall": 0.667,
+   "seconds": 3.09
+  },
+  {
+   "level": "old",
+   "who": "V",
+   "text": "You look like an eel in a hat.",
+   "ipa": "juː lˈʊk lˈaɪk ɐn ˈiːl ɪn ɐ hˈæɪət.",
+   "heard": "Well, you look like an eel in a Hyatt.",
+   "recall": 0.75,
+   "seconds": 2.82
+  },
+  {
+   "level": "old",
+   "who": "E",
+   "text": "Then I am the Eelman!",
+   "ipa": "ðˈɪn aːɐm ðɪ ˈiːlmən!",
+   "heard": "Then I am the Eel Man.",
+   "recall": 0.0,
+   "seconds": 1.3
+  },
+  {
+   "level": "old",
+   "who": "E",
+   "text": "It is the one that broadcasts!",
+   "ipa": "ɪɾ ɪz ðə wˈʌːn ðæt bɹˈɔːdkæsts!",
+   "heard": "It is the one that broadcasts.",
+   "recall": 1.0,
+   "seconds": 1.83
+  },
+  {
+   "level": "old",
+   "who": "V",
+   "text": "It looks like a crane.",
+   "ipa": "ɪt lˈʊks lˈaɪk ɐ kɹˈɛɪn.",
+   "heard": "as it looks like a crane.",
+   "recall": 1.0,
+   "seconds": 2.2
+  },
+  {
+   "level": "old",
+   "who": "V",
+   "text": "Whatever goes up comes down. I did.",
+   "ipa": "wʌtˈɛvə ɡəʊz ˌʌp kˈʌːmz dˈæʊn. aː dˈɪd.",
+   "heard": "Whatever goes up comes down, I did.",
+   "recall": 1.0,
+   "seconds": 3.29
+  },
+  {
+   "level": "old",
+   "who": "V",
+   "text": "Before I fell, I was a star. Every night I watched this hill, and the road below it.",
+   "ipa": "bᵻfˌɔə aː fˈɛl, aː wʌzɐ stˈɑː. ˈɛvɹi nˈaɪt aː wˈɑːtʃt ðɪs hˈɪl, ænd ðə ɹˈəʊd bᵻlˈəʊ ɪt.",
+   "heard": "Before I fell, I was a star. Every night I watched this hill and the road below it.",
+   "recall": 1.0,
+   "seconds": 6.4
+  }
+ ]
+}
