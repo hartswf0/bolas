@@ -1,9 +1,9 @@
 {
  "per_speaker": {
   "E": {
-   "recovered": 80,
+   "recovered": 78,
    "content_words": 83,
-   "recall": 0.964
+   "recall": 0.94
   },
   "V": {
    "recovered": 76,
@@ -11,9 +11,9 @@
    "recall": 0.987
   },
   "D": {
-   "recovered": 5,
+   "recovered": 6,
    "content_words": 6,
-   "recall": 0.833
+   "recall": 1.0
   },
   "I": {
    "recovered": 2,
@@ -32,9 +32,9 @@
   }
  },
  "overall": {
-  "recovered": 165,
+  "recovered": 164,
   "content_words": 170,
-  "recall": 0.971
+  "recall": 0.965
  },
  "lines": [
   {
@@ -129,9 +129,9 @@
    "who": "E",
    "t0": 39.98,
    "say": "Every cover is cast in iron, with its year on it.",
-   "heard": "Every cover is cast in iron with its year on it.",
+   "heard": "Every cover is cast in iron with its ear on it.",
    "content_words": 5,
-   "recovered_in_order": 5
+   "recovered_in_order": 4
   },
   {
    "who": "V",
@@ -193,9 +193,9 @@
    "who": "E",
    "t0": 62.7,
    "say": "Inside is the Super Dogmatizer. Every idea goes under the press, and comes out with a number.",
-   "heard": "Inside is the super dogmatizer. Every idea goes under the press and comes out with a number.",
+   "heard": "Inside is the super dogmatizer. Every idea goes into the press and comes out with a number.",
    "content_words": 11,
-   "recovered_in_order": 11
+   "recovered_in_order": 10
   },
   {
    "who": "V",
@@ -241,9 +241,9 @@
    "who": "D",
    "t0": 84.19,
    "say": "Is this on? Good morning. Put your savings in company stock.",
-   "heard": "this on good morning but your savings in company stock",
+   "heard": "this on good morning put your savings in company stock",
    "content_words": 6,
-   "recovered_in_order": 5
+   "recovered_in_order": 6
   },
   {
    "who": "E",
@@ -273,7 +273,7 @@
    "who": "V",
    "t0": 96.72,
    "say": "We shall see.",
-   "heard": "we shall see",
+   "heard": "well we shall see",
    "content_words": 2,
    "recovered_in_order": 2
   },
@@ -281,7 +281,7 @@
    "who": "V",
    "t0": 101.88,
    "say": "Do you remember Number Thirteen?",
-   "heard": "you remember number 13 the",
+   "heard": "you remember number 13s",
    "content_words": 3,
    "recovered_in_order": 3
   },
@@ -289,7 +289,7 @@
    "who": "E",
    "t0": 104.68,
    "say": "The loose one. He broke the line and went home.",
-   "heard": "loose one he broke the line and went home",
+   "heard": "the loose one he broke the line and went home",
    "content_words": 5,
    "recovered_in_order": 5
   },
@@ -448,19 +448,19 @@
  ],
  "gate": {
   "threshold": 0.9,
-  "ok": false
+  "ok": true
  },
  "recogniser": "faster-whisper small.en, int8, CPU, word timestamps; content words = words minus a fixed stop list; digits read as words",
  "audio": "film.mp4",
  "casting": {
   "per_speaker": {
    "D": {
-    "median": 160.1,
-    "p25": 147.8,
-    "p75": 162.3,
-    "iqr": 14.5,
-    "iqr_st": 1.62,
-    "p10_p90_st": 19.08,
+    "median": 159.8,
+    "p25": 147.2,
+    "p75": 161.9,
+    "iqr": 14.7,
+    "iqr_st": 1.65,
+    "p10_p90_st": 19.12,
     "voiced_frames": 34,
     "words": 11,
     "seconds": 4.26,
@@ -468,13 +468,13 @@
     "lines": 1
    },
    "E": {
-    "median": 150.8,
-    "p25": 126.2,
-    "p75": 162.8,
-    "iqr": 36.6,
-    "iqr_st": 4.41,
-    "p10_p90_st": 8.97,
-    "voiced_frames": 690,
+    "median": 150.9,
+    "p25": 126.3,
+    "p75": 163.5,
+    "iqr": 37.2,
+    "iqr_st": 4.47,
+    "p10_p90_st": 9.17,
+    "voiced_frames": 695,
     "words": 166,
     "seconds": 40.17,
     "words_per_second": 4.133,
@@ -494,13 +494,13 @@
     "lines": 1
    },
    "J": {
-    "median": 149.4,
-    "p25": 145.2,
-    "p75": 156.1,
-    "iqr": 10.9,
-    "iqr_st": 1.25,
-    "p10_p90_st": 5.51,
-    "voiced_frames": 22,
+    "median": 150.6,
+    "p25": 146.8,
+    "p75": 156.3,
+    "iqr": 9.4,
+    "iqr_st": 1.08,
+    "p10_p90_st": 5.45,
+    "voiced_frames": 21,
     "words": 5,
     "seconds": 1.55,
     "words_per_second": 3.226,
@@ -511,8 +511,8 @@
     "p25": 162.2,
     "p75": 179.4,
     "iqr": 17.2,
-    "iqr_st": 1.74,
-    "p10_p90_st": 4.0,
+    "iqr_st": 1.75,
+    "p10_p90_st": 4.01,
     "voiced_frames": 22,
     "words": 3,
     "seconds": 1.74,
@@ -520,13 +520,13 @@
     "lines": 1
    },
    "V": {
-    "median": 118.8,
-    "p25": 112.4,
-    "p75": 129.7,
-    "iqr": 17.3,
-    "iqr_st": 2.48,
-    "p10_p90_st": 6.12,
-    "voiced_frames": 812,
+    "median": 118.7,
+    "p25": 112.3,
+    "p75": 129.8,
+    "iqr": 17.4,
+    "iqr_st": 2.5,
+    "p10_p90_st": 6.11,
+    "voiced_frames": 814,
     "words": 154,
     "seconds": 60.26,
     "words_per_second": 2.555,
@@ -536,18 +536,18 @@
   "gate": {
    "lower": true,
    "median_hz": [
-    118.8,
-    150.8
+    118.7,
+    150.9
    ],
    "range_no_wider": true,
    "iqr_st": [
-    2.48,
-    4.41
+    2.5,
+    4.47
    ],
-   "iqr_margin_st": 1.93,
+   "iqr_margin_st": 1.97,
    "p10_p90_st": [
-    6.12,
-    8.97
+    6.11,
+    9.17
    ],
    "rate_ratio": 1.618,
    "rate_ok": true,
@@ -559,11 +559,11 @@
     "V": {
      "median": 119.6,
      "p25": 113.5,
-     "p75": 130.5,
-     "iqr": 17.0,
-     "iqr_st": 2.42,
-     "p10_p90_st": 5.32,
-     "voiced_frames": 799,
+     "p75": 130.6,
+     "iqr": 17.1,
+     "iqr_st": 2.43,
+     "p10_p90_st": 5.33,
+     "voiced_frames": 798,
      "words": 154,
      "seconds": 60.26,
      "words_per_second": 2.555,
@@ -571,12 +571,12 @@
     },
     "E": {
      "median": 144.5,
-     "p25": 121.8,
-     "p75": 159.8,
+     "p25": 121.9,
+     "p75": 159.9,
      "iqr": 38.0,
      "iqr_st": 4.7,
-     "p10_p90_st": 8.06,
-     "voiced_frames": 718,
+     "p10_p90_st": 8.1,
+     "voiced_frames": 720,
      "words": 166,
      "seconds": 40.17,
      "words_per_second": 4.133,
@@ -591,13 +591,13 @@
     ],
     "range_no_wider": true,
     "iqr_st": [
-     2.42,
+     2.43,
      4.7
     ],
-    "iqr_margin_st": 2.28,
+    "iqr_margin_st": 2.27,
     "p10_p90_st": [
-     5.32,
-     8.06
+     5.33,
+     8.1
     ],
     "rate_ratio": 1.618,
     "rate_ok": true,
@@ -625,7 +625,7 @@
   [
    "houses,",
    9.14,
-   9.48
+   9.5
   ],
   [
    "the",
@@ -764,7 +764,7 @@
   ],
   [
    "A",
-   20.34,
+   20.36,
    20.54
   ],
   [
@@ -784,7 +784,7 @@
   ],
   [
    "five",
-   22.84,
+   22.82,
    23.04
   ],
   [
@@ -795,21 +795,21 @@
   [
    "leaning",
    23.62,
-   23.9
+   23.88
   ],
   [
    "on",
-   23.9,
+   23.88,
    24.12
   ],
   [
    "each",
    24.12,
-   24.28
+   24.3
   ],
   [
    "other.",
-   24.28,
+   24.3,
    24.62
   ],
   [
@@ -829,12 +829,12 @@
   ],
   [
    "Is",
-   26.76,
-   26.86
+   26.74,
+   26.84
   ],
   [
    "every",
-   26.86,
+   26.84,
    27.14
   ],
   [
@@ -870,7 +870,7 @@
   [
    "superstructure.",
    30.2,
-   30.88
+   30.86
   ],
   [
    "And",
@@ -885,11 +885,11 @@
   [
    "rusting.",
    32.22,
-   33.44
+   33.42
   ],
   [
    "And",
-   36.26,
+   36.28,
    36.42
   ],
   [
@@ -944,7 +944,7 @@
   ],
   [
    "Every",
-   40.04,
+   40.02,
    40.22
   ],
   [
@@ -983,7 +983,7 @@
    41.7
   ],
   [
-   "year",
+   "ear",
    41.7,
    41.84
   ],
@@ -995,7 +995,7 @@
   [
    "it.",
    42.06,
-   42.48
+   42.52
   ],
   [
    "And",
@@ -1049,7 +1049,7 @@
   ],
   [
    "It",
-   46.92,
+   46.96,
    47.06
   ],
   [
@@ -1099,7 +1099,7 @@
   ],
   [
    "They",
-   51.14,
+   51.16,
    51.34
   ],
   [
@@ -1160,11 +1160,11 @@
   [
    "get",
    54.44,
-   54.64
+   54.66
   ],
   [
    "in.",
-   54.64,
+   54.66,
    54.94
   ],
   [
@@ -1185,11 +1185,11 @@
   [
    "hold",
    56.0,
-   56.1
+   56.12
   ],
   [
    "the",
-   56.1,
+   56.12,
    56.24
   ],
   [
@@ -1199,12 +1199,12 @@
   ],
   [
    "So",
-   57.22,
-   57.74
+   57.2,
+   57.72
   ],
   [
    "the",
-   57.74,
+   57.72,
    57.98
   ],
   [
@@ -1220,11 +1220,11 @@
   [
    "the",
    58.88,
-   59.16
+   59.18
   ],
   [
    "hosers.",
-   59.16,
+   59.18,
    59.98
   ],
   [
@@ -1268,18 +1268,18 @@
    65.9
   ],
   [
-   "under",
+   "into",
    65.9,
-   66.08
+   66.06
   ],
   [
    "the",
-   66.08,
-   66.2
+   66.06,
+   66.22
   ],
   [
    "press",
-   66.2,
+   66.22,
    66.44
   ],
   [
@@ -1314,12 +1314,12 @@
   ],
   [
    "Why",
-   68.42,
-   68.66
+   68.44,
+   68.68
   ],
   [
    "a",
-   68.66,
+   68.68,
    68.92
   ],
   [
@@ -1339,12 +1339,12 @@
   ],
   [
    "Only",
-   70.4,
-   70.92
+   70.38,
+   70.9
   ],
   [
    "a",
-   70.92,
+   70.9,
    71.08
   ],
   [
@@ -1385,11 +1385,11 @@
   [
    "terminus",
    72.8,
-   73.26
+   73.24
   ],
   [
    "and",
-   73.26,
+   73.24,
    73.42
   ],
   [
@@ -1560,51 +1560,51 @@
   [
    "on",
    84.54,
-   84.96
+   84.98
   ],
   [
    "good",
-   84.96,
+   84.98,
    85.56
   ],
   [
    "morning",
    85.56,
-   86.0
+   85.98
   ],
   [
-   "but",
-   86.0,
+   "put",
+   85.98,
    86.38
   ],
   [
    "your",
    86.38,
-   86.54
+   86.56
   ],
   [
    "savings",
-   86.54,
-   87.02
+   86.56,
+   87.0
   ],
   [
    "in",
-   87.02,
-   87.28
+   87.0,
+   87.3
   ],
   [
    "company",
-   87.28,
+   87.3,
    87.72
   ],
   [
    "stock",
    87.72,
-   88.2
+   88.22
   ],
   [
    "good",
-   88.2,
+   88.22,
    89.18
   ],
   [
@@ -1630,11 +1630,11 @@
   [
    "number",
    89.98,
-   90.5
+   90.48
   ],
   [
    "what",
-   90.5,
+   90.48,
    91.42
   ],
   [
@@ -1695,11 +1695,11 @@
   [
    "thing",
    95.6,
-   96.12
+   96.16
   ],
   [
    "well",
-   96.12,
+   96.16,
    96.88
   ],
   [
@@ -1738,18 +1738,18 @@
    103.0
   ],
   [
-   "13",
+   "13s",
    103.0,
-   103.72
+   104.22
   ],
   [
    "the",
-   103.72,
-   104.76
+   104.22,
+   104.78
   ],
   [
    "loose",
-   104.76,
+   104.78,
    104.98
   ],
   [
@@ -1790,11 +1790,11 @@
   [
    "home",
    106.28,
-   106.68
+   106.66
   ],
   [
    "that",
-   106.68,
+   106.66,
    107.6
   ],
   [
@@ -1844,7 +1844,7 @@
   ],
   [
    "He",
-   110.46,
+   110.44,
    110.56
   ],
   [
@@ -1889,17 +1889,17 @@
   ],
   [
    "An",
-   116.22,
+   116.24,
    116.3
   ],
   [
    "idea.",
    116.3,
-   116.9
+   116.88
   ],
   [
    "Who",
-   117.58,
+   117.6,
    117.96
   ],
   [
@@ -1910,21 +1910,21 @@
   [
    "it?",
    118.16,
-   118.44
+   118.42
   ],
   [
    "Nobody",
-   119.3,
-   119.86
+   119.26,
+   119.84
   ],
   [
    "did.",
-   119.86,
+   119.84,
    120.42
   ],
   [
    "Then",
-   121.4,
+   121.32,
    121.62
   ],
   [
@@ -1949,12 +1949,12 @@
   ],
   [
    "So,",
-   155.78,
+   155.74,
    156.3
   ],
   [
    "where",
-   156.48,
+   156.5,
    156.58
   ],
   [
@@ -1975,7 +1975,7 @@
   [
    "it?",
    157.06,
-   157.32
+   157.36
   ],
   [
    "Who",
@@ -2015,11 +2015,11 @@
   [
    "porch.",
    161.06,
-   161.58
+   161.56
   ],
   [
    "On",
-   163.3,
+   163.26,
    163.82
   ],
   [
@@ -2034,12 +2034,12 @@
   ],
   [
    "Nobody",
-   165.04,
-   165.58
+   165.08,
+   165.6
   ],
   [
    "sent",
-   165.58,
+   165.6,
    166.12
   ],
   [
@@ -2100,11 +2100,11 @@
   [
    "it.",
    169.26,
-   169.72
+   169.68
   ],
   [
    "Then",
-   170.18,
+   170.22,
    170.38
   ],
   [
@@ -2194,7 +2194,7 @@
   ],
   [
    "From",
-   176.44,
+   176.46,
    176.98
   ],
   [
@@ -2224,7 +2224,7 @@
   ],
   [
    "that",
-   178.08,
+   178.06,
    178.22
   ],
   [
@@ -2240,7 +2240,7 @@
   [
    "slow.",
    178.52,
-   178.88
+   178.9
   ],
   [
    "Slower",
@@ -2265,7 +2265,7 @@
   [
    "time.",
    180.8,
-   181.48
+   181.5
   ],
   [
    "Eleven.",
@@ -2304,7 +2304,7 @@
   ],
   [
    "Where",
-   189.68,
+   189.7,
    189.96
   ],
   [
@@ -2324,7 +2324,7 @@
   ],
   [
    "Where",
-   191.18,
+   191.2,
    191.46
   ],
   [
@@ -2348,11 +2348,11 @@
    192.82
   ],
   [
-   "4th.",
+   "North.",
    192.82,
-   194.82
+   194.1
   ]
  ],
- "transcript": "Look behind the houses, the builder is making the other hole in the sky. It looks like a crane. It is the one that broadcasts. Broadcasts what? Whatever it is told. A boiler gears flywheels, five booms leaning on each other. Every year higher. Is every year a different pole? Finish the superstructure. And already rusting. And there is the road to it, the sewer brick road. Every cover is cast in iron with its year on it. And the super hoser sprays everyone who walks on it. It keeps the road clean. It keeps the people wet. They come to the gate with their diplomas. And the ones who get in. They get to hold the hose. So the hosed become the hosers. Inside is the super dogmatizer. Every idea goes under the press and comes out with a number. Why a number at all? Only a numbered idea can be sent up the terminus and out along the lines. In every lamp on the river lights up at once. All of them believing the same thing at the same moment. Listen, he speaks to them himself. is this on good morning but your savings in company stock good advice it has a number what happens to an idea with no number there is no such thing well we shall see do you remember number 13 the loose one he broke the line and went home that was Just seven years ago, he is older now. He sits on his porch. What has he got? An idea. Who sent it? Nobody did. Then it is no number. So, where did you get it? Who gave it to you? On my porch. On his porch. Nobody sent it so it had no number. The press could not stamp it. Then it cannot go up the line. No, it cannot be broadcast. It can only be handed on. From one car to one car, that is so slow. Slower on its own time. Eleven. Eleven and one with no numbers. Where is it going? Where it was going before. 4th.",
+ "transcript": "Look behind the houses, the builder is making the other hole in the sky. It looks like a crane. It is the one that broadcasts. Broadcasts what? Whatever it is told. A boiler gears flywheels, five booms leaning on each other. Every year higher. Is every year a different pole? Finish the superstructure. And already rusting. And there is the road to it, the sewer brick road. Every cover is cast in iron with its ear on it. And the super hoser sprays everyone who walks on it. It keeps the road clean. It keeps the people wet. They come to the gate with their diplomas. And the ones who get in. They get to hold the hose. So the hosed become the hosers. Inside is the super dogmatizer. Every idea goes into the press and comes out with a number. Why a number at all? Only a numbered idea can be sent up the terminus and out along the lines. In every lamp on the river lights up at once. All of them believing the same thing at the same moment. Listen, he speaks to them himself. is this on good morning put your savings in company stock good advice it has a number what happens to an idea with no number there is no such thing well we shall see do you remember number 13s the loose one he broke the line and went home that was Just seven years ago, he is older now. He sits on his porch. What has he got? An idea. Who sent it? Nobody did. Then it is no number. So, where did you get it? Who gave it to you? On my porch. On his porch. Nobody sent it so it had no number. The press could not stamp it. Then it cannot go up the line. No, it cannot be broadcast. It can only be handed on. From one car to one car, that is so slow. Slower on its own time. Eleven. Eleven and one with no numbers. Where is it going? Where it was going before. North.",
  "words_heard_inside_held_scene": []
 }

@@ -12,13 +12,13 @@
      12.21
     ],
     "listener": "V",
-    "best": 0.0167,
+    "best": 0.0166,
     "ok": true,
     "lines": [
      {
       "say": "Look! Behind the houses. The builder is making the",
       "t0": 8.38,
-      "moving": 0.0167
+      "moving": 0.0166
      }
     ]
    },
@@ -30,13 +30,13 @@
      25.12
     ],
     "listener": "V",
-    "best": 0.0132,
+    "best": 0.0134,
     "ok": true,
     "lines": [
      {
       "say": "Whatever it is told.",
       "t0": 18.58,
-      "moving": 0.0132
+      "moving": 0.0134
      }
     ]
    },
@@ -48,13 +48,13 @@
      25.12
     ],
     "listener": "E",
-    "best": 0.1159,
+    "best": 0.1164,
     "ok": true,
     "lines": [
      {
       "say": "A boiler. Gears. Flywheels. Five booms, leaning on",
       "t0": 20.33,
-      "moving": 0.1159
+      "moving": 0.1164
      }
     ]
    },
@@ -66,13 +66,13 @@
      31.38
     ],
     "listener": "V",
-    "best": 0.0265,
+    "best": 0.0263,
     "ok": true,
     "lines": [
      {
       "say": "Finished! The Superstructure!",
       "t0": 29.75,
-      "moving": 0.0265
+      "moving": 0.0263
      }
     ]
    },
@@ -238,13 +238,13 @@
      181.96
     ],
     "listener": "E",
-    "best": 0.1485,
+    "best": 0.1484,
     "ok": true,
     "lines": [
      {
       "say": "Slower. On its own time.",
       "t0": 179.54,
-      "moving": 0.1485
+      "moving": 0.1484
      }
     ]
    }
@@ -283,7 +283,7 @@
     "say": "On my porch.",
     "speaker": "N",
     "close_up": "E",
-    "cut_at": -1.0,
+    "cut_at": 1.25,
     "ok": true
    },
    {
@@ -317,17 +317,17 @@
      162.27
     ],
     "listener": "E",
-    "closeup_s_within_1_5_after_start": 0.75,
+    "closeup_s_within_1_5_after_start": 0.83,
     "closeup_s_within_1_5_after_end": 1.46,
-    "pose_change": 0.437,
+    "pose_change": 0.406,
     "ok": true
    }
   ]
  },
  "alive": {
-  "ok": false,
-  "min_6s_window": 0.0021,
-  "at_film_s": 183.21,
+  "ok": true,
+  "min_6s_window": 0.0042,
+  "at_film_s": 137.33,
   "range_s": [
    7.0,
    196.29
@@ -426,8 +426,8 @@
  "patina": {
   "ok": true,
   "green_minus_red_on_vulture": [
-   -2.4,
-   -2.3,
+   -2.2,
+   -2.2,
    -0.9,
    -0.4,
    -0.3,
@@ -437,8 +437,8 @@
    3.7,
    4.0,
    3.6,
-   4.5,
-   5.5,
+   4.6,
+   5.0,
    6.2,
    6.3,
    7.5,
@@ -447,18 +447,22 @@
    10.8,
    11.1,
    11.8,
-   10.2,
+   10.4,
    11.9,
    11.8,
    12.0
   ],
-  "median": 5.5,
+  "median": 5.0,
   "note": "mean G - R (8-bit) on the film over the Vulture's own pixels (its alpha > .6, re-drawn from the build), one frame a second; round 1 measured its whole box, sky included, which is warm paper (G - R < 0)"
  },
  "red": {
-  "ok": false,
-  "red_px_unlit_max": 8,
-  "red_px_lit_median": 207
+  "ok": true,
+  "threshold": "R - G > 90 at 480x270",
+  "red_px_unlit_max": 0,
+  "red_px_lit_median": 89,
+  "rust_px_median": 132,
+  "film_sweep_4fps_red_outside_alarm_s": [],
+  "note": "round 1 failed on rust (R - G 58-65), not on red; the picture was right, the check measured the wrong pixels"
  },
  "level": {
   "integrated_lufs": -17.2,
@@ -467,7 +471,7 @@
   "true_peak_ok": true,
   "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
  },
- "size_bytes": 35983931,
+ "size_bytes": 36196267,
  "size_ok": true,
- "all_ok": false
+ "all_ok": true
 }
