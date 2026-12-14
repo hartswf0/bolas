@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Insurance Against Heaven</title>
+<script src="../reels.js"></script><script src="../delivery.js"></script><style>
+*{box-sizing:border-box}body{background:#13152b;color:#fff0cb;margin:auto;padding:18px 14px 80px;max-width:820px;font:17px/1.45 system-ui}header,.bar,button,small{font:13px/1.45 monospace}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}header{letter-spacing:.09em;margin:0 0 15px;color:#ffc447}h1{font:italic clamp(24px,5vw,44px) Georgia;margin:22px 0 8px}a{color:#ffb22f;text-underline-offset:4px}video{display:block;width:100%;aspect-ratio:4/3;max-height:74svh;background:#080909}button,summary{color:inherit;background:none;border:1px solid #956663;cursor:pointer;min-height:44px;padding:9px}button[aria-pressed=true],button.active{background:#fff0cb;color:#13152b}.bar{margin:6px 0}.bar span{flex:1;text-align:center;min-height:3em;display:grid;place-items:center}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0}nav button{text-align:left}details{margin:14px 0}summary{font-weight:bold}article{padding:10px 0 18px;border-bottom:1px solid #51493e}p,h3{margin:9px 0}small{display:block;overflow-wrap:anywhere;color:#8ecbe7}@media(max-width:490px){nav{grid-template-columns:repeat(2,1fr)}}
+</style><a href="../index.html#e09" style="display:inline-block;background:#101c29;color:#fff2d4;font:14px system-ui;padding:10px 14px;margin:10px 0;border-radius:4px">← The Return Line · Film archive</a><header><b>THE RETURN LINE &nbsp; / &nbsp; IX</b><span>DRUID HILL</span></header>
+<video controls playsinline preload="metadata" poster="../posters/e09.jpg" data-reel="e09"></video>
+<div class="bar"><button id="cc" aria-pressed="true" aria-label="Sound captions">CC</button><span id="sound"></span><button id="again">Replay</button></div>
+<h1>Insurance Against Heaven</h1><small>03:00 &nbsp; / &nbsp; A fable after Clark Ashton’s Mechanical Riverfront Kingdom</small>
+<nav><button value="0">00:00 &nbsp;The policy</button><button value="16">00:16 &nbsp;The premium</button><button value="28">00:28 &nbsp;The clock</button><button value="53">00:53 &nbsp;Two sheets</button><button value="84">01:24 &nbsp;The Stitcher</button><button value="107">01:47 &nbsp;Leeds, 1832</button><button value="121">02:01 &nbsp;The carbon</button><button value="143">02:23 &nbsp;The hour</button><button value="164">02:44 &nbsp;Credits</button></nav>
+<details id="drawer">
+<summary>Work the insurance window</summary>
+<p>Draw a mark in the cream box. Pull the carbon out and draw another. Watch the blue copy.</p>
+<style>
+.sheet{padding:10px 14px;background:#fff1cf;color:#17172b;position:relative;border-left:6px dotted #784e37;border-right:6px dotted #784e37}
+.sheet b{font:700 17px monospace;display:block;letter-spacing:.03em}.sheet span{float:right;font:14px monospace}
+.sheet canvas{display:block;width:100%;background:#ffffff44;aspect-ratio:5.2/1;border-bottom:2px solid #272451}
+#pay{touch-action:none;cursor:crosshair}#carbon{width:100%;border:2px solid #aeaee0;background:#2d2856;font-size:15px;letter-spacing:.02em;margin:5px 0}#carbon[aria-pressed=false]{background:#121326;color:#ffcc60;border-style:dashed}
+#msg{font-size:14px;color:#f9eace;min-height:3em}#drawer .bar button{flex:1}
+</style>
+<div class="sheet"><span>№ 13</span><b>LAST PAY</b>Paid to<canvas aria-label="Draw a mark for the recipient" id="pay" width="1040" height="200"></canvas></div>
+<button id="carbon" aria-pressed="true">Pull out the carbon →</button>
+<div class="sheet" style="background:#8ecbe7"><span>№ 13</span><b>UNFINISHED SHIFT</b>Worked by<canvas id="debt" aria-label="The carbon copy" width="1040" height="200"></canvas></div>
+<div class="bar"><button id="stamp">Sign for Ruth</button><button id="clear">Fresh forms</button></div>
+<p role="status" id="msg">The carbon is in. One mark fills both forms.</p>
+</details>
+<script>
+(()=>{
+const get=id=>document.getElementById(id),drawer=get('drawer'),tab=get('carbon'),a=get('pay'),b=get('debt'),A=a.getContext('2d'),B=b.getContext('2d'),say=t=>get('msg').textContent=t;
+let inside=true,old,ptr,ac,paid=false,owed=false
+function ring(){
+ try{
+ ac=ac||new AudioContext();ac.resume();let now=ac.currentTime
+ for(let i=0;i<1+Number(inside);i++){
+ let x=ac.createOscillator(),g=ac.createGain(),t=now+i*.175;x.frequency.value=i?293.66:587.33;g.gain.setValueAtTime(.108,t);g.gain.exponentialRampToValueAtTime(.0001,t+.95);x.connect(g);g.connect(ac.destination);x.start(t);x.stop(t+1)
+ }}catch(e){}
+}
+function result(){say(owed?(inside?'Both forms carry a mark. The same person gets the money and the shift.':'Both forms still carry a mark. Try fresh forms with the carbon out.'):paid?'The pay slip has a mark. The shift is still blank.':'The next mark goes on '+(inside?'both sheets.':'the pay slip alone.'))}
+function apply(fn){
+ fn(A,'#13152b');paid=true
+ if(inside){fn(B,'#283c8f');owed=true}
+}
+function point(e){let r=a.getBoundingClientRect();return [(e.clientX-r.left)*1040/r.width,(e.clientY-r.top)*200/r.height]}
+function move(e){
+ if(e.pointerId!==ptr)return
+ const p=point(e);apply((c,col)=>{c.lineCap='round';c.strokeStyle=col;c.lineWidth=10;c.beginPath();c.moveTo(...old);c.lineTo(...p);c.stroke()});old=p
+}
+a.onpointerdown=e=>{ptr=e.pointerId;a.setPointerCapture(ptr);old=point(e);move(e);ring()}
+a.onpointermove=move
+a.onpointerup=a.onpointercancel=a.onlostpointercapture=e=>{if(e.pointerId!==ptr)return;ptr=null;result()}
+tab.onclick=()=>{inside=!inside;tab.setAttribute('aria-pressed',String(inside));tab.textContent=inside?'Pull out the carbon →':'← Put the carbon back';result()}
+get('clear').onclick=()=>{for(let c of [A,B])c.clearRect(0,0,1040,200);paid=owed=false;result()}
+get('stamp').onclick=()=>{apply((c,col)=>{c.fillStyle=col;c.font='italic 150px Georgia,serif';c.fillText('Ruth',92,153)});ring();result()}
+drawer.ontoggle=()=>{if(drawer.open)document.querySelector('video').pause()}
+})()
+</script>
+
+<details><summary>Behind the window</summary>
+<p>In Film VIII the Stitcher stopped the city for thirteen seconds. Here the Superstructure buys a policy against the hour it might lose if Heaven calls a worker before the whistle.</p>
+<p>The starting point is <a href="https://www.youtube.com/watch?v=dqHik7WuvMs&amp;t=1352s">the passage around 22:32</a> in the account of Clark Ashton’s Mechanical Riverfront Kingdom. The tower’s insurance scheme, the clerk, Ruth and the forms belong to this fable. No pictures or recordings from the talk appear here.</p>
+<p>Two Georgia interviews informed the research. <a href="https://dlg.usg.edu/record/geh_livatl_ahc-637-053-002">Calvin Freeman</a> was a Fulton Mills worker. <a href="https://dlg.usg.edu/record/gsu_uprising_479">Grady Morgan</a> was a mill supervisor. Their catalog entries offer different ways into the workday. The film uses neither interview.</p></details>
+<details><summary>Three SCIONs in the cut</summary>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s74">074 · The Falls</a> &nbsp; The directory records two facts about each family. Form thirteen is the first time one field stays empty.</p>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s81">081 · Human</a> &nbsp; At 01:47 the room goes silent. Elizabeth Bentley has the whole screen. The film waits for her answer.</p>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s92">092 · Hands of Bresson</a> &nbsp; One hand lifts the corner. Another holds it up. The first hand returns to pull.</p></details>
+<details><summary>Picture, voice and sound credits</summary><p>Excerpts were cut, cropped, tinted, layered and retimed. Work With Sounds recordings are used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edits include trimming, repetition, speed changes, panning and level changes.</p><article><h3><a href="https://commons.wikimedia.org/wiki/File:Girls_taking_time_checks,_Westinghouse_works_-.webm">Girls Taking Time Checks ↗</a></h3><small>G. W. Bitzer · American Mutoscope and Biograph · Westinghouse Works · 1904</small><p>A queue in Pennsylvania. The arrival at the window, the names on the forms and the reply from the clerk are inventions.</p><small>PD-US per Commons · silent excerpt from 01:21</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Taping_Coils,_Westinghouse_Works.webm">Taping Coils ↗</a></h3><small>G. W. Bitzer · American Mutoscope and Biograph · Westinghouse Works · 1904</small><p>Hands working together at a table. No one here is identified as the Stitcher.</p><small>PD-US per Commons · silent excerpt from 00:29</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Coil_winding_machines,_Westinghouse_works.webm">Coil Winding Machines ↗</a></h3><small>G. W. Bitzer · American Mutoscope and Biograph · Westinghouse Works · 1904</small><p>The shop floor turns inside a clock. Watch the same room reappear when the hand stops.</p><small>PD-US per Commons · silent excerpt from 00:19</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:%22Grandfather%27s_Clock%22_by_Henry_C._Work_%E2%80%93_sung_by_the_Edison_Quartet_(1905).ogg">Grandfather’s Clock ↗</a></h3><small>Henry C. Work · Edison Quartet · 1905</small><p>The record announces itself. The voice, the refrain, the imitation of a clock and the instrumental ending come from the same recording.</p><small>PD-US per Commons</small></article><article><h3><a href="https://victorianweb.org/history/workers1.html">Elizabeth Bentley’s evidence ↗</a></h3><small>Sadler Committee · British Parliament · 1832</small><p>One question and its full answer. Bentley was twenty-three when she gave evidence about working as a child in a flax mill in Leeds.</p><small>Historical transcript · on-screen text only</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:WWS_Clocking-inmachine.ogg">Manual clocking-in machine ↗</a></h3><small>Work With Sounds · La Fonderie</small><p>The last punch releases Number 13.</p><small>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:WWS_Alarmclockticking.ogg">Alarm clock ticking ↗</a></h3><small>Work With Sounds · Technical Museum of Slovenia</small><p>The ticking slows before the testimony.</p><small>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Pencil_scratchings.ogg">Pencil scratchings ↗</a></h3><small>gypsygirl · PDSounds</small><p>Listen on both sides as Nell signs, then on just one side for Ruth.</p><small>Public domain dedication</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:WWS_SewingMachine.ogg">Brother sewing machine ↗</a></h3><small>Work With Sounds · Werstas · Iida Raikamo and Sara Vertanen</small><p>The Stitcher from Film III returns with her machine.</p><small>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</small></article><article><h3>Carbon</h3><small>Original score for Film IX</small><p>The copy arrives 175 milliseconds late and one octave lower. When the sheet comes out, only the upper melody remains.</p><small>Synthesis and note data included</small></article></details>
+<script>
+const v=document.querySelector('video'),s=document.querySelector('#sound'),cc=document.querySelector('#cc'),q=[[0.6, 4.91, "Grandfather\u2019s Clock, by the Edison Quartet."], [5, 7.75, "[Ticking]"], [7.9, 15.9, "[A punch clock rings. Notes answer in pairs.]"], [16.1, 27.89, "[Four bells over the ticking]"], [28.4, 31.29, "But it stopped short,"], [31.4, 34.89, "never to go again,"], [35.14, 41.24, "when the old man died."], [42.04, 52.79, "[A sewing machine and low reeds]"], [53, 60, "[A bell. Paper slides into place.]"], [60.16, 63.05, "[Paper slides again]"], [63.33, 67.81, "[A pencil scratches in both ears]"], [68.37, 73.77, "[One high note. One low note.]"], [74.11, 83.97, "[Five pairs of clicks and chimes]"], [84.06, 90.76, "[A sewing machine]"], [91.11, 98.24, "[Each note has a lower echo]"], [98.63, 106.84, "[Paper rustles. The ticking slows.]"], [107.21, 109.11, "[Silence]"], [121.16, 127.42, "[A click. A long scrape.]"], [127.54, 130.16, "[One high note]"], [130.32, 133.67, "[A pencil scratches on the left]"], [134.01, 138.22, "[Paper slides. A single note fades.]"], [141.32, 143.67, "[Two ticks on a noisy recording]"], [143.81, 151.05, "[The tune returns without its lower echo]"], [151.17, 160, "[Paper flutters. The notes climb.]"], [160.19, 163.95, "[A punch clock rings]"], [164.05, 177.99, "[Brass music on a scratchy recording]"], [178, 179.79, "[Surface noise]"]],buttons=[...document.querySelectorAll('nav button')];let on=true;
+function sync(){let a=q.find(x=>v.currentTime>=x[0]&&v.currentTime<x[1]);s.textContent=on&&a?a[2]:'';buttons.forEach((b,i)=>b.classList.toggle('active',v.currentTime>=+b.value&&v.currentTime<+(buttons[i+1]?.value||180)))}
+function go(t){v.currentTime=t;v.play().catch(()=>{});sync()}
+cc.onclick=()=>{on=!on;cc.setAttribute('aria-pressed',String(on));sync()};document.querySelector('#again').onclick=()=>go(0);buttons.forEach(b=>b.onclick=()=>go(+b.value));v.ontimeupdate=sync;sync()
+</script></html>

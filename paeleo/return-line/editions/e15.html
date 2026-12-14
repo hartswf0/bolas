@@ -1,0 +1,224 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Next Door</title>
+<script src="../reels.js"></script><script src="../delivery.js"></script><style>
+*{box-sizing:border-box}body{background:#0f232b;color:#fff0cb;margin:auto;padding:18px 14px 80px;max-width:820px;font:17px/1.45 system-ui}header,.bar,button,small{font:13px/1.45 monospace}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}header{letter-spacing:.09em;margin:0 0 15px;color:#ffc447}h1{font:italic clamp(24px,5vw,44px) Georgia;margin:22px 0 8px}a{color:#ffb22f;text-underline-offset:4px}video{display:block;width:100%;aspect-ratio:4/3;max-height:74svh;background:#080909}button,summary{color:inherit;background:none;border:1px solid #49877a;cursor:pointer;min-height:44px;padding:9px}button[aria-pressed=true],button.active{background:#fff0cb;color:#0f232b}.bar{margin:6px 0}.bar span{flex:1;text-align:center;min-height:3em;display:grid;place-items:center}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0}nav button{text-align:left}details{margin:14px 0}summary{font-weight:bold}article{padding:10px 0 18px;border-bottom:1px solid #51493e}p,h3{margin:9px 0}small{display:block;overflow-wrap:anywhere;color:#a2e0cb}@media(max-width:490px){nav{grid-template-columns:repeat(2,1fr)}}
+</style><a href="../index.html#e15" style="display:inline-block;background:#101c29;color:#fff2d4;font:14px system-ui;padding:10px 14px;margin:10px 0;border-radius:4px">← The Return Line · Film archive</a><header><b>THE RETURN LINE &nbsp; / &nbsp; XV</b><span>DRUID HILL</span></header>
+<video controls playsinline preload="metadata" poster="../posters/e15.jpg" data-reel="e15"></video>
+<div class="bar"><button id="cc" aria-pressed="true" aria-label="Sound captions">CC</button><span id="sound"></span><button id="again">Replay</button></div>
+<h1>Next Door</h1><small>03:24 &nbsp; / &nbsp; A fable after Clark Ashton’s Mechanical Riverfront Kingdom</small>
+<nav><button value="0">00:00 &nbsp;One day</button><button value="14">00:14 &nbsp;Next Door</button><button value="20">00:20 &nbsp;Breakfast</button><button value="36">00:36 &nbsp;Look down</button><button value="48">00:48 &nbsp;The lesson</button><button value="63">01:03 &nbsp;The ledge</button><button value="88">01:28 &nbsp;Let go</button><button value="105">01:45 &nbsp;Streetcar</button><button value="117">01:57 &nbsp;Five wires</button><button value="148">02:28 &nbsp;Lights</button><button value="163">02:43 &nbsp;Two crumbs</button><button value="176">02:56 &nbsp;Home</button></nav>
+<details id="duet"><summary>After the film &nbsp; / &nbsp; Play the wires</summary>
+<style>
+#duet{background:#10212c}#duet summary{color:#ffc447}#duet section{padding:13px}#duet canvas{width:100%;display:block;touch-action:manipulation;cursor:pointer}#duet footer,.keys{display:flex;gap:6px;margin:10px 0}#duet button{flex:1;font-size:14px}#duet .keys button{font-size:17px;font-weight:bold;background:#fff0cb;color:#0c2430}#duet button:disabled{opacity:.46}#duet button.playing{background:#ffbf35;color:#12172a}#path15{color:#ffde8a;display:block;min-height:40px;overflow-wrap:anywhere;letter-spacing:.09em}#duet p{font-size:16px}
+</style>
+<section>
+<p>Tap a wire. The cream bird lands first. His brother answers half a second later, one octave down.</p>
+<canvas width="960" height="720" id="sky15" aria-label="Five musical wires. Use the buttons below to play them."></canvas>
+<div class="keys"><button>E</button><button>D</button><button>B</button><button>A</button><button>G</button></div>
+<small id="path15" aria-live="polite">Your route will appear here.</small>
+<footer><button id="demo15">Film tune</button><button disabled id="echo15">My tune</button><button id="end15">Stop</button><button id="clear15">Clear</button></footer>
+<small>Save up to 31 notes here while the page is open. Each playback spaces the stops one second apart.</small>
+</section></details>
+<script>
+(()=>{
+const g=id=>document.getElementById(id),room=g('duet'),C=g('sky15'),c=C.getContext('2d'),movie=document.querySelector('video')
+const W=960,H=720,K='#171714',P='#f9eace',O='#e24225',B='#285752',L='#b5d8c0',M='#844132',pi=Math.PI,D=pi*2,{sin,cos}=Math
+const sat=x=>Math.max(0,Math.min(x,1)),smooth=x=>(x=sat(x),x*x*(3-2*x)),lerp=(a,b,v)=>a+(b-a)*v
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function text(t,x,y,size,font='Mono',col=P,align='left'){c.fillStyle=col;c.font=size+'px '+font;c.textAlign=align;c.fillText(t,x,y)}
+function mid(t,y,size,font='Mono',col=P){text(t,480,y,size,font,col,'center')}
+function line(x,y,u,v,col=O,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function round(x,y,r,col=P,w=0,a=0,b=D){c.beginPath();c.arc(x,y,r,a,b);if(w){c.strokeStyle=col;c.lineWidth=w;c.stroke()}else{c.fillStyle=col;c.fill()}}
+function poly(points,col){c.beginPath();for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);c.closePath();c.fillStyle=col;c.fill()}
+function alpha(a,fun){c.save();c.globalAlpha*=sat(a);fun();c.restore()}
+function windowBox(x,y,w,h,fun){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();fun();c.restore()}
+function at(x,y,a,f,s=1){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);f();c.restore()}
+function circle(x,y,r,f){c.save();c.beginPath();c.arc(x,y,r,0,D);c.clip();f();c.restore()}
+function curve(n,fun,col,w){
+ c.beginPath();for(let i=0;i<=n;i++){let [x,y]=fun(i/n);if(!i)c.moveTo(x,y);else c.lineTo(x,y)}
+ c.strokeStyle=col;c.lineWidth=w;c.stroke()
+}
+const Y='#ffbc56',V='#4f8878',A='#263734'
+function grade(col=P){c.save();c.globalCompositeOperation='multiply';rect(0,0,W,H,col);c.restore()}
+function grad(a,b,y=720){let g=c.createLinearGradient(0,0,0,y);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function dash(x,y,x2,y2,col,w,size=16,off=0){c.save();c.setLineDash([size,size*.55]);c.lineDashOffset=off;line(x,y,x2,y2,col,w);c.restore()}
+function star(x,y,r,col=P,a=0){at(x,y,a,()=>poly([0,-r,.2*r,-.2*r,r,0,.2*r,.2*r,0,r,-.2*r,.2*r,-r,0,-.2*r,-.2*r],col))}
+function oval(x,y,a,b,col,w=0){c.beginPath();c.ellipse(x,y,a,b,0,0,D);if(w){c.lineWidth=w;c.strokeStyle=col;c.stroke()}else{c.fillStyle=col;c.fill()}}
+const ink='#13152b',vio='#33315e',carbon='#272451',blue='#8ecbe7',copper='#dd6947',rose='#ffae87',gold='#ffcc60',ivory='#fff1cf',water='#447098'
+function zoom(z,x,y,fn){at(x,y,0,()=>{c.translate(-x,-y);fn()},z)}
+function clouds(t,side=1){
+ for(let j=0;j<6;j++){
+ let x=(j*273+t*10*(j%3+1))%1540-300,y=114+((j*157)%360)
+ at(x,y,0,()=>{for(let i=-3;i<5;i++)round(i*29,-13,22+16*(1+cos(i*2)),ivory)
+ rect(-105,-14,240,32,ivory);rect(-93,27,164,3,ivory)},.95)
+ }}
+function sky(t,light=0){
+ rect(0,0,W,H,light?grad('#34638a','#ffac77'):grad('#11152d','#824555'))
+ for(let j=0;j<105;j++)star((j*79)%961,((j*41.31)%560),1.4+1.7*(1+sin(t+j)),j%4?P:gold)
+ alpha(light?.46:.14,()=>clouds(t))
+}
+const carmine='#e34b31',teal='#116066',coal='#0f232b',mint='#a2e0cb',saff='#ffbf35',paper='#fff3cf'
+const navy='#092735',abyss='#081928',sun='#ffbc42',ice='#a7eee2',cherry='#db392c'
+const soot='#11162a',sage='#63b9a2',slate='#395478',cream='#fff3d7',pop='#fa5437'
+const e=(t,a,d=1)=>smooth((t-a)/d)
+const daff='#ffd457',marine='#123e56',plum='#492642',tang='#f85835',cloud='#fff5d4'
+const hops=[2,1,2,3,1,2,4,3,2,1,2,3,4,3,2,1,0,2,1,3,2,4,3,2,1,0,1,2,3,4,2]
+function fledgling(x,y,s,t,k=0,f=1,flight=0,lean=0){
+ at(x,y,0,()=>{
+ c.scale(f,1)
+ let u=flight,v=lean,body=k?cream:'#98e7ed',dark=k?'#c97535':'#17648a',tail=k?'#812e2b':ink,scarf=k?carmine:'#ffae24'
+ let flap=sin((t*3.1+k*.23)*D),b=sin(t*5+k*3)*1.7
+ for(let j of [-1,1]){
+ let q=11*j-u*31,h=-2-u*15
+ line(j*11,-26,q,h,'#7a351d',5);line(q-8,h,q+12,h,pop,4)
+ }
+ function sail(back){
+ at(-4,-42,(1+flap*1.14)*u*(back?.78:1),()=>{
+ for(let j=0;j<7;j++){
+ at(-9,0,(j-3)*.105,()=>{
+ let l=89-5*j
+ poly([-6,-12,-l,-11,-l-12,-3,-l,5,2,9],back?tail:dark)
+ line(-l+1,-4,-l+25,-3,back?dark:body,4)
+ })
+ }
+ oval(-20,-4,27,14,back?dark:body)
+ })
+ }
+ if(u>.1)sail(1)
+ at(0,-35+b,.07+v*.18,()=>{
+ poly([-15,-10,-70,-27,-75,-13,-24,4],tail)
+ line(-63,-19,-36,-11,body,3)
+ oval(0,0,41,28,dark);oval(6,-3,37,26,body)
+ })
+ let X=20+u*16+v*17,Y=-68+b+22*u+v*34
+ line(15,-36,X,Y,body,33)
+ at(16,-48+b+v*8,.13*sin(t*4)-.13,()=>{
+ poly([12,-4,-47,-15+sin(7*t)*6,-36,-3,-47,3,13,7],scarf)
+ oval(4,0,22,6,scarf)})
+ at(X,Y,.06+.61*v+.04*cos(t*3),()=>{
+ for(let j=-1;j<=1;j++)line(-6+j*6,-14,-10+j*8+b,-26,tail,3)
+ round(0,0,22,tail);round(1,-1,20,body)
+ poly([17,2,36,6+2*sin(t*4),17,11],tail)
+ poly([17,1,37,5,17,6],pop)
+ round(7,-3,9,cream);round(8,-3,6,ink);round(10,-5,2,cream)
+ if((t+k*.47)%3.55<.15){round(7,-3,9,body);line(1,-3,14,-3,ink,3)}
+ })
+ if(u>.1)sail(0)
+ else at(-15,-37+b,.11*cos(t*5),()=>{
+ poly([21,-17,-11,-20,-48,-5,-36,4,-11,14,16,10],dark)
+ for(let j=0;j<3;j++)line(-29+9*j,-7,-21+9*j,4,body,4)
+ })
+ },s)
+}
+function skyline(t,d=0,late=0){
+ rect(0,0,W,H,grad(late?'#363567':'#307aa5',late?'#ff7741':'#f9df98',560))
+ round(724-d*.012,late?390:170,112,daff)
+ alpha(.48,()=>clouds(t+d*.004))
+ for(let m of [0,1,2]){
+ let g=d*[.132,.36,.72][m],w=[56,81,108][m]
+ for(let j=Math.floor(g/w)-1;j<Math.floor(g/w)+20;j++){
+ let x=j*w-g,y=352+m*111+60*cos(j*41.93)+33*sin(j*3.33)
+ let col=[late?'#995056':'#78a0a7',late?'#502545':'#366583',abyss][m]
+ rect(x,y,w+2,H-y,col);rect(x+10,y-9,w*.47,10,col);line(x+16,y-9,x+16,y-39,col,3)
+ for(let r=0;r<3;r++)for(let a=0;a<4;a++)rect(x+8+w*.22*a,y+15+r*23,w*.082,10,(13*j+r+3*a)%5==0?gold:'#fff7cf40')
+ if(j%4==1){
+ line(x+11,y-4,x+18,y-60,col,5);line(x+55,y-4,x+49,y-60,col,5)
+ rect(x+12,y-86,43,55,col);poly([x+7,y-85,x+33,y-105,x+60,y-85],col)
+ line(x+13,y-67,x+54,y-67,rose,3)
+ }
+ }}
+}
+function wire(y,col,w=6,delta=0,flash=0,tension=40){
+ let fun=q=>[q*960,y+tension*4*q*(1-q)+delta*q+flash*sin(pi*q)]
+ curve(80,fun,col,w);curve(80,q=>{let [x,y]=fun(q);return [x,y-2]},'#ffda9266',1.45)
+ return x=>fun(x/960)[1]
+}
+function stars(t,x,y,k=1){
+ if(t<0||t>1.06)return
+ alpha(1-t/1.06,()=>{for(let j=0;j<7;j++){let a=(.7+j)*-pi/8
+ star(x+cos(a)*(27+99*t),y+sin(a)*(16+79*t),9*k,j%2?gold:cream,a+t)}})
+}
+function flex(v){return v<0?0:31*Math.sin(16*v)*Math.exp(-3*v)}
+
+let context,master,events=[],route=[],mode='',expiry=0,frame=0
+let keys=[...room.querySelectorAll('.keys button')],demo=g('demo15'),echo=g('echo15'),path=g('path15')
+function time(){return context?context.currentTime:0}
+function halt(){
+ if(master){master.gain.setTargetAtTime(.0001,time(),.01);master=null}
+ mode='';events=[];demo.classList.remove('playing');echo.classList.remove('playing')
+}
+function init(){
+ movie.pause()
+ if(!context)context=new (window.AudioContext||window.webkitAudioContext)()
+ if(context.state==='suspended')context.resume()
+ if(!master){master=context.createGain();master.connect(context.destination)}
+}
+function pair(n,t){
+ for(let i of [0,1]){
+ let a=t+i*.5, f=440*2**(([76,74,71,69,67][n]-69-i*12)/12)
+ events.push({a,n,i})
+ for(let h=1;h<=4;h++){
+ let o=context.createOscillator(),amp=context.createGain()
+ o.frequency.setValueAtTime(f*h*1.02,a);o.frequency.exponentialRampToValueAtTime(f*h,a+.045)
+ amp.gain.setValueAtTime(.0001,a);amp.gain.exponentialRampToValueAtTime(.14/h,a+.009);amp.gain.exponentialRampToValueAtTime(.0001,a+2/h)
+ o.connect(amp);amp.connect(master);o.start(a);o.stop(a+2.1)
+ }}
+}
+function update(){echo.disabled=!route.length;path.textContent=route.length?route.length+' / 31    '+route.map(n=>'EDBAG'[n]).join(' '):'Your route will appear here.'}
+function tap(n){
+ if(mode)halt()
+ init()
+ if(route.length>=31)route.shift()
+ route.push(n);update()
+ pair(n,time()+.19)
+}
+function replay(arr,b){
+ halt();init();mode=b.id;b.classList.add('playing')
+ let t=time()+.35
+ arr.forEach((n,i)=>pair(n,t+i));expiry=t+arr.length+1
+}
+function draw(){
+ if(!room.open)return
+ let t=time(),now=performance.now()/1000
+ if(mode&&t>expiry){mode='';demo.classList.remove('playing');echo.classList.remove('playing')}
+ skyline(now,now*7,1)
+ let lines=[]
+ for(let k=0;k<5;k++){
+ let a=events.filter(j=>j.n===k&&j.a<=t).sort((a,b)=>b.a-a.a)[0]
+ lines.push(wire(147+k*119,navy,10,0,a?flex(t-a.a):0,26))
+ round(62,lines[k](62),34,daff)
+ text('EDBAG'[k],62,lines[k](62)+15,43,'monospace',ink,'center')
+ }
+ for(let i=0;i<2;i++){
+ let stream=events.filter(j=>j.i===i).sort((a,b)=>a.a-b.a),past=stream.filter(j=>j.a<=t),last=past[past.length-1],next=stream.find(j=>j.a>t)
+ let x=i?318:684,k=last?last.n:2,h=next?e(t,next.a-.19,.19):0
+ let y=lerp(lines[k](x),lines[next?next.n:k](x),h)-48*sin(pi*h)
+ if(last)stars(t-last.a,x,lines[k](x))
+ fledgling(x,y,1.52,now,1-i,i?1:-1,h>0?1:0,.08*sin(now*5+i))
+ }
+ if(events.length>126)events=events.slice(-96)
+ frame=requestAnimationFrame(draw)
+}
+room.addEventListener('toggle',()=>{cancelAnimationFrame(frame);if(room.open)draw();else halt()})
+keys.forEach((b,n)=>b.onclick=()=>tap(n))
+C.onclick=ev=>{let r=C.getBoundingClientRect(),y=(ev.clientY-r.top)*720/r.height;tap(Math.max(0,Math.min(4,Math.round((y-165)/119))))}
+demo.onclick=()=>replay(hops,demo);echo.onclick=()=>replay(route,echo);g('end15').onclick=halt
+g('clear15').onclick=()=>{halt();route=[];update()}
+movie.addEventListener('play',halt)
+})()
+</script>
+
+<details><summary>The day under the nest</summary>
+<p>In <a href="https://www.youtube.com/watch?v=dqHik7WuvMs&amp;t=1432s">the story of Clark Ashton’s Mechanical Riverfront Kingdom</a>, Number 13 gets loose. In our last film, <i>Her Mark</i>, Thirteen paid a pigeon for the shift she worked in his place. She tucked the bill under her two chicks. This is the younger bird’s account of their first trip to see him.</p>
+<p>The same sequence of 31 landings drives the picture and the score from 01:57. The cream bird plays the high part. Blue starts half a second later. Tap Film tune above to see the route in isolation.</p></details>
+<details><summary>Four SCIONs in the cut</summary>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s41">041 · Secondary Dynamics</a> keeps the wire moving under the feet after the bird has stopped.</p>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s44">044 · Multiplane Parallax</a> moves poles, roofs and clouds at different speeds. Each jump carries the town a little farther behind.</p>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s47">047 · Sound-to-Action</a> gives each note a place to land. The recorded time clock supplies a little click as the toes meet the wire.</p>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s96">096 · BLA BLA</a> lets the viewer conduct the two birds after the credits.</p></details>
+<details><summary>Picture, music and sound credits</summary><p>Excerpts were cut, cropped, tinted, layered and retimed. The music was composed in code for this film. The wind harp by Gerd Fahrenhorst and the Work With Sounds recordings are used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edits include trimming, repetition, speed changes, panning and level changes.</p><article><h3><a href="https://commons.wikimedia.org/wiki/File:Panoramic_view_of_the_Eiffel_Tower_taken_from_the_outside.ogv">Panoramic view of the Eiffel Tower taken from the outside ↗</a></h3><small>Edison Manufacturing Co. · 1900</small><p>Source seconds 29–53 run at about 2.66 times speed. The tower becomes the height of the nest.</p><small>Public domain work · see linked collection record</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Panorama_pris_d%27un_ballon_captif_-_Film_1899.webm">Panorama pris d’un ballon captif ↗</a></h3><small>Société Lumière · 1899 · camera operator unknown</small><p>Source seconds 14–26 are cropped and tinted. The young bird looks down.</p><small>Public domain work · see linked collection record</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Mouette_en_vol%2C_Marey.gif">Mouette en vol ↗</a></h3><small>Étienne-Jules Marey · 1882 · Collège de France</small><p>Twelve images from the animated disc are packed into a single sheet. An original drawing of the young pigeon flies at its center.</p><small>Public domain work · see linked collection record</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Hochfliegen_einer_Taube_1883.jpg">Hochfliegen einer Taube ↗</a></h3><small>Étienne-Jules Marey · 1883</small><p>The lesson follows the marks left by a rising pigeon.</p><small>Public domain work · see linked collection record</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:New_York%2C_Broadway_-_Film_1896.webm">New York, Broadway ↗</a></h3><small>Alexandre Promio · Société Lumière · 1896</small><p>A streetcar passes under the boys. Source seconds 8–20 are cropped to the width of the film.</p><small>Public domain work · see linked collection record</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:New_York_utility_lines_in_1890.jpg">Broadway wires, 1890 ↗</a></h3><small>Anonymous etching in Henry Collins Brown, Book of Old New York · 1913</small><p>Moving through the print, the brothers turn overhead wires into a musical staff.</p><small>Public domain work · see linked collection record</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Pan-American_Exposition_by_Night_%281901%29.webm">Pan-American Exposition by Night ↗</a></h3><small>Edwin S. Porter · Edison Manufacturing Co. · 1901</small><p>Source seconds 24–39 include the switch from day to night. The lights pick up the tune.</p><small>Public domain work · see linked collection record</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Klang_der_Windharfe_in_Wilhelmshaven.ogv">Klang der Windharfe in Wilhelmshaven ↗</a></h3><small>Gerd Fahrenhorst · 2016</small><p>The wind plays the harp over the tower and under the final crossing. Sound extracted, mixed to mono, high-pass filtered, retimed and layered.</p><small>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Howling_wind.ogg">Howling wind ↗</a></h3><small>Tvabutzku1234 · 2011</small><p>A building howls when the bird looks down. First 24 seconds excerpted and retimed.</p><small>CC0 · https://creativecommons.org/publicdomain/zero/1.0/</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Windchimes.ogg">Windchimes ↗</a></h3><small>Esc861 · 2009</small><p>The nest and the city share the same cluster of chimes.</p><small>Public domain dedication</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:WWS_Manualtelephoneexchange.ogg">Manual telephone exchange ↗</a></h3><small>Work With Sounds · Technical Museum of Slovenia · Dušan Oblak</small><p>The telephone exchange starts the flight lesson and supplies the rattle beneath the streetcar.</p><small>CC BY 4.0 https://creativecommons.org/licenses/by/4.0/</small></article><article><h3>Metal face under blue light</h3><small>Photograph supplied for this project</small><p>Thirteen’s face inside the brass tag.</p><small>Project reference 1000075917. Confirm rights to the photo and underlying artwork before public release.</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:WWS_Clocking-inmachine.ogg">Manual clocking-in machine ↗</a></h3><small>Work With Sounds · La Fonderie</small><p>The time clock supplies footsteps, pecks and the first impulse of every pluck.</p><small>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Pencil_scratchings.ogg">Pencil scratchings ↗</a></h3><small>gypsygirl · PDSounds</small><p>Short scratches turn into wingbeats.</p><small>Public domain dedication</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Binging_glass.ogg">Binging glass ↗</a></h3><small>hugh · PDSounds</small><p>Chicks and a streetcar bell share a sound.</p><small>Public domain dedication</small></article></details>
+<script>
+const v=document.querySelector('video'),s=document.querySelector('#sound'),cc=document.querySelector('#cc'),q=[[0.15, 5.2, "[Wind chimes, low reeds and two glass pings]"], [6, 13.8, "[Piano sways. Small flutters interrupt it.]"], [14.22, 18.9, "[Five plucks descend from left to right]"], [20.36, 23.9, "[Three notes and a low reply]"], [24.47, 25.94, "[Two taps]"], [26.35, 34.96, "[A wind harp growls as piano notes climb]"], [35.2, 43.5, "[Howling wind. High notes tumble down.]"], [43.62, 47.52, "[Wind drops to a low hum]"], [47.61, 53.41, "[Switch clicks. A mechanical rhythm starts.]"], [53.8, 60.35, "[The same four notes circle again and again]"], [62.25, 66.85, "[The switch cuts the loop. A breeze returns.]"], [67.31, 72.27, "[A single high reed and two soft notes]"], [72.84, 75.39, "[Quick beating wings move to the right]"], [75.45, 78.61, "[One bright wire twangs. Chimes answer.]"], [79.6, 86.72, "[A double thump quickens, then stops]"], [88.28, 90.85, "[Wingbeats in two short bursts]"], [90.94, 95.3, "[The same wire rings with a low chord beneath]"], [97.06, 103.38, "[Two flights, two matching plucks]"], [104.07, 110.75, "[Mechanical rattle. Two higher plucks.]"], [111, 116.54, "[A clattering beat and a double bell]"], [117, 123.6, "[A lower note follows each high note half a beat later]"], [125, 132.6, "[Low reeds join the two moving lines]"], [133.1, 140.15, "[Wind harp rises through the plucking]"], [142, 147.8, "[Wires ring in quick pairs]"], [148, 153.6, "[A held chord. Five notes climb.]"], [153.76, 162.6, "[Chimes bloom into a chord. Fluttering wings.]"], [163, 169.12, "[The opening piano returns. Two landings.]"], [170.35, 172.66, "[Two pecks]"], [173.46, 175.85, "[Three familiar notes call from the right]"], [176, 180, "[Wingbeats and a pair of ringing notes]"], [180.2, 185.32, "[Four slow piano notes, then a pause]"], [186, 190.52, "[Five lights sound in turn]"], [191, 199.6, "[The two voices of the wire tune return]"], [200.6, 203.91, "[Two final plucks, an octave apart]"]],buttons=[...document.querySelectorAll('nav button')];let on=true;
+function sync(){let a=q.find(x=>v.currentTime>=x[0]&&v.currentTime<x[1]);s.textContent=on&&a?a[2]:'';buttons.forEach((b,i)=>b.classList.toggle('active',v.currentTime>=+b.value&&v.currentTime<+(buttons[i+1]?.value||204)))}
+function go(t){v.currentTime=t;v.play().catch(()=>{});sync()}
+cc.onclick=()=>{on=!on;cc.setAttribute('aria-pressed',String(on));sync()};document.querySelector('#again').onclick=()=>go(0);buttons.forEach(b=>b.onclick=()=>go(+b.value));v.ontimeupdate=sync;sync()
+</script></html>

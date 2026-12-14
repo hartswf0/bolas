@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Second Hole</title>
+<script src="../reels.js"></script><script src="../delivery.js"></script><style>
+*{box-sizing:border-box}body{background:#0c222c;color:#fff0cb;margin:auto;padding:18px 14px 80px;max-width:820px;font:17px/1.45 system-ui}header,.bar,button,small{font:13px/1.45 monospace}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}header{letter-spacing:.09em;margin:0 0 15px;color:#ffc447}h1{font:italic clamp(24px,5vw,44px) Georgia;margin:22px 0 8px}a{color:#ffb22f;text-underline-offset:4px}video{display:block;width:100%;aspect-ratio:4/3;max-height:74svh;background:#080909}button,summary{color:inherit;background:none;border:1px solid #659397;cursor:pointer;min-height:44px;padding:9px}button[aria-pressed=true],button.active{background:#fff0cb;color:#0c222c}.bar{margin:6px 0}.bar span{flex:1;text-align:center;min-height:3em;display:grid;place-items:center}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0}nav button{text-align:left}details{margin:14px 0}summary{font-weight:bold}article{padding:10px 0 18px;border-bottom:1px solid #51493e}p,h3{margin:9px 0}small{display:block;overflow-wrap:anywhere;color:#8fd6d6}@media(max-width:490px){nav{grid-template-columns:repeat(2,1fr)}}
+</style><a href="../index.html#e08" style="display:inline-block;background:#101c29;color:#fff2d4;font:14px system-ui;padding:10px 14px;margin:10px 0;border-radius:4px">← The Return Line · Film archive</a><header><b>THE RETURN LINE &nbsp; / &nbsp; VIII</b><span>DRUID HILL</span></header>
+<video controls playsinline preload="metadata" poster="../posters/e08.jpg" data-reel="e08"></video>
+<div class="bar"><button id="cc" aria-pressed="true" aria-label="Sound captions">CC</button><span id="sound"></span><button id="again">Replay</button></div>
+<h1>The Second Hole</h1><small>03:00 &nbsp; / &nbsp; A fable after Clark Ashton’s Mechanical Riverfront Kingdom</small>
+<nav><button value="0">00:00 &nbsp;The ring</button><button value="16">00:16 &nbsp;The Stitcher</button><button value="41">00:41 &nbsp;Her crossing</button><button value="54">00:54 &nbsp;Radio control</button><button value="78">01:18 &nbsp;The bridge</button><button value="99">01:39 &nbsp;Off</button><button value="132">02:12 &nbsp;The crossing again</button><button value="151">02:31 &nbsp;At five</button><button value="162">02:42 &nbsp;Credits</button></nav>
+<details id="game"><summary>Play the crossing</summary>
+<p id="help">The sewing machine runs the road. Lift your foot to stop the cars. Give Mother thirteen seconds to cross.</p>
+<canvas id="stage" width="960" height="720" style="width:100%;display:block" aria-label="A miniature street between home and the sewing shop"></canvas>
+<div class="bar"><button id="pedal" style="background:#fed569;color:#102d3c;font-weight:bold">Lift your foot</button><span id="counter">Morning shift</span></div>
+<progress id="meter" style="width:100%;accent-color:#ef3829" value="0" max="13"></progress>
+</details>
+<script>
+(()=>{
+const g=document.querySelector('#game'),btn=document.querySelector('#pedal'),read=document.querySelector('#counter'),meter=document.querySelector('#meter'),c=document.querySelector('#stage').getContext('2d')
+const W=960,H=720,K='#171714',P='#f9eace',O='#e24225',B='#285752',L='#b5d8c0',M='#844132',pi=Math.PI,D=pi*2,{sin,cos}=Math
+const sat=x=>Math.max(0,Math.min(x,1)),smooth=x=>(x=sat(x),x*x*(3-2*x)),lerp=(a,b,v)=>a+(b-a)*v
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function text(t,x,y,size,font='Mono',col=P,align='left'){c.fillStyle=col;c.font=size+'px '+font;c.textAlign=align;c.fillText(t,x,y)}
+function mid(t,y,size,font='Mono',col=P){text(t,480,y,size,font,col,'center')}
+function line(x,y,u,v,col=O,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function round(x,y,r,col=P,w=0,a=0,b=D){c.beginPath();c.arc(x,y,r,a,b);if(w){c.strokeStyle=col;c.lineWidth=w;c.stroke()}else{c.fillStyle=col;c.fill()}}
+function poly(points,col){c.beginPath();for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);c.closePath();c.fillStyle=col;c.fill()}
+function alpha(a,fun){c.save();c.globalAlpha*=sat(a);fun();c.restore()}
+function windowBox(x,y,w,h,fun){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();fun();c.restore()}
+function riv(x,y,r,a=0,col=P){
+ round(x,y,r+2,K);round(x,y,r,col);line(x-r*.77*cos(a),y-r*.77*sin(a),x+r*.77*cos(a),y+r*.77*sin(a),K,r*.4)
+}
+function at(x,y,a,f,s=1){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);f();c.restore()}
+function circle(x,y,r,f){c.save();c.beginPath();c.arc(x,y,r,0,D);c.clip();f();c.restore()}
+function curve(n,fun,col,w){
+ c.beginPath();for(let i=0;i<=n;i++){let [x,y]=fun(i/n);if(!i)c.moveTo(x,y);else c.lineTo(x,y)}
+ c.strokeStyle=col;c.lineWidth=w;c.stroke()
+}
+const Y='#ffbc56',V='#4f8878',A='#263734'
+function grade(col=P){c.save();c.globalCompositeOperation='multiply';rect(0,0,W,H,col);c.restore()}
+function grad(a,b,y=720){let g=c.createLinearGradient(0,0,0,y);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function dash(x,y,x2,y2,col,w,size=16,off=0){c.save();c.setLineDash([size,size*.55]);c.lineDashOffset=off;line(x,y,x2,y2,col,w);c.restore()}
+function star(x,y,r,col=P,a=0){at(x,y,a,()=>poly([0,-r,.2*r,-.2*r,r,0,.2*r,.2*r,0,r,-.2*r,.2*r,-r,0,-.2*r,-.2*r],col))}
+function girder(x,y,u,v,w,col=O){
+ let len=Math.hypot(u-x,v-y),n=Math.ceil(len/w)
+ at(x,y,Math.atan2(v-y,u-x),()=>{
+ for(let i=0;i<n;i++){
+ let l=w*.47*(-1)**i
+ line(i*len/n,l,(i+1)*len/n,-l,K,7);line(i*len/n,l,(i+1)*len/n,-l,col,4)
+ }
+ for(let i of [-1,1]){line(0,i*w/2,len,i*w/2,K,10);line(0,i*w/2,len,i*w/2,col,6)}
+ })}
+function oval(x,y,a,b,col,w=0){c.beginPath();c.ellipse(x,y,a,b,0,0,D);if(w){c.lineWidth=w;c.strokeStyle=col;c.stroke()}else{c.fillStyle=col;c.fill()}}
+function halo(x,y,r,col='#ff9a27',v=.7){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00');alpha(v,()=>rect(x-r,y-r,2*r,2*r,g))}
+function spark(t,x,y,r){halo(x,y,r*5,'#ff7b18',.75);round(x,y,r,Y);round(x,y,r*.76,'#fff9de');star(x,y,r*(1.2+.35*cos(t*4)),P,t*.25)}
+function script(d,f,w=0){let s=new Path2D(d);if(w){c.strokeStyle=f;c.lineWidth=w;c.stroke(s)}else{c.fillStyle=f;c.fill(s)}}
+const red='#ef3829',tin='#89c8c9',deep='#102d3c',sun='#fed569',sky='#468a96'
+function radio(t,r,amp=1){
+ at(480,328,0,()=>{
+ round(5,12,202,K);round(0,0,201,red);round(0,0,193,Y,3);round(0,0,165,K)
+ for(let i=0;i<12;i++)riv(181*cos(i*D/12),181*sin(i*D/12),6,i+1)
+ for(let i=0;i<9;i++)round(0,0,151-11*i+amp*4*sin(i*.5+27*t),i%2?'#72644c':A,6)
+ round(0,0,61+amp*3*sin(31*t),O);round(0,0,50,K);round(0,0,39,Y)
+ for(let i=-5;i<=5;i++){
+ let y=i*26,w=Math.sqrt(158*158-y*y)
+ line(-w,y+5,w,y+5,K,12);line(-w,y,w,y,P,9);line(-w,y-3,w,y-3,'#fff6e3',2)}
+ },r)
+}
+function lady(x,y,t,s=1){
+ at(x,y,0,()=>{
+ let phase=t*D,a=sin(phase),b=2.2*Math.abs(a)
+ oval(8,1,31,6,'#08171777')
+ for(let j of [-1,1]){
+ let X=j*a*15,U=j*cos(phase),up=5*Math.max(U,0)
+ line(0,-36-b,X*.5+up,-19-up, j==1?P:'#cea57f',7)
+ line(X*.5+up,-19-up,X,-5-up,j==1?P:'#cea57f',6)
+ oval(X+3,-3-up,9,4,K)}
+ at(0,-b,0,()=>{
+ rect(-6,-85,12,17,'#c88e64')
+ poly([-11,-75,6,-76,13,-63,9,-54,22+a*3,-28,-22+a*3,-26,-11,-53],red)
+ for(let k=0;k<4;k++)line(-10+k*6,-53,-16+k*10+a*3,-29,'#ae1f23',1.8)
+ line(-18,-30,19,-31,P,2)
+ poly([4,-74,9,-71,14,-64,10,-54,20,-35,4,-33,1,-55],P)
+ line(-12,-53,10,-54,K,3)
+ round(2,-89,12,'#efae7e');poly([12,-93,17,-86,12,-86],P)
+ round(8,-91,1.7,K)
+ round(-10,-89,9,K);round(-3,-98,10,K)
+ oval(0,-98,19,4,sun);oval(-3,-103,12,6,sun);line(-15,-101,9,-101,M,3)
+ let h=-6-12*a
+ line(-5,-67,-7-6*a,-48,M,10);line(-6-6*a,-48,h,-39,P,6)
+ round(h,-38,4,'#efae7e')
+ round(h,-32,6,K,2);rect(h-10,-33,21,15,K);rect(h-7,-30,15,2,sun)
+ })
+ },s)
+}
+function car(x,y,s,col,dir){
+ at(x,y,0,()=>{
+ oval(8,5,34,65,'#151b21aa')
+ c.scale(dir,dir)
+ for(let k of [-1,1]){
+ rect(k*28-4,-43,8,21,K);rect(k*28-4,23,8,21,K)}
+ oval(0,0,31,63,K)
+ script('M-27 49 Q-34 0 -27 -46 Q-25 -61 0 -61 Q26 -61 27 -46 Q34 0 27 49 Q22 61 0 61 Q-21 61 -27 49',col)
+ line(-23,-48,23,-48,P,2);line(0,-44,0,-25,'#1c1d1d88',1)
+ poly([-20,-22,20,-22,25,20,21,38,-21,38,-25,20],deep)
+ poly([-20,-21,-3,-21,-15,-9,-20,-9],tin)
+ rect(-18,-8,36,36,col);rect(-16,-7,3,32,'#fffad577')
+ for(let k of [-1,1]){round(k*20,-52,5,P);rect(k*19-4,51,8,5,red)}
+ line(-19,58,19,58,P,3)
+ },s)
+}
+function block(x,y,w,h,col,rows){
+ poly([x+w,y,x+w+17,y-12,x+w+17,y+h-12,x+w,y+h],deep)
+ rect(x,y,w,h,col)
+ for(let i=0;i<rows;i++)for(let j=0;j<Math.floor(w/31);j++){
+ let X=x+j*31+9,Y=y+10+i*32
+ rect(X,Y,16,22,deep);rect(X+2,Y+3,12,14,(i+j)%4?sky:sun);line(X,Y+10,X+16,Y+10,deep,2)}
+ rect(x-4,y-5,w+8,8,P)
+}
+function street(q,travel,bridge,light,night=0){
+ rect(0,0,W,H,grad(sky,'#ffe8af',288));round(594,115,75,sun)
+ for(let i=0;i<19;i++){
+ let h=32+((i*89)%106)
+ block(i*57-45,221-h,56,h,i%3?B:tin,Math.floor((h-5)/32))}
+ poly([0,181,960,181,960,720,0,720],'#d49f6c')
+ poly([348,181,612,181,1010,720,-50,720],P)
+ poly([356,181,604,181,982,720,-22,720],'#36505a')
+ for(let j=-1;j<=1;j++)dash(480+62*j,181,480+251*j,720,j?P:sun,4,22)
+ for(let j=0;j<13;j++){
+ let x=237+32*j;poly([x+39,393,x+59,393,x+4+j*10,500,x-20+j*10,500],P)}
+ for(let i of [-1,1]){
+ c.save()
+ if(i==1){c.translate(960,0);c.scale(-1,1)}
+ block(120,87,179,175,'#b87349',5)
+ block(38,74,193,265,tin,7)
+ block(-25,153,183,252,i==1?B:'#c1422a',5)
+ rect(-5,308,156,86,deep);rect(38,320,62,78,'#753c2d');round(87,365,4,P)
+ for(let j=0;j<7;j++)rect(j*25-13,281,25,34,j%2?P:red)
+ c.restore()
+ rect(480+412*i-62,231,124,48,deep);rect(480+412*i-62,231,124,3,sun)
+ text(i==1?'SEWING':'HOME',480+412*i,267,31,'Block',P,'center')
+ }
+ // The two directions have independent queues.
+ windowBox(0,182,960,538,()=>{
+ let fleet=[]
+ for(let j=0;j<4;j++){
+ let d=j<2?-1:1
+ for(let n=-9;n<=9;n++){
+ let u= (d<0?-151:165)+n*316+d*(travel%1896)*(j==0||j==3?1:5/6)
+ if(u< -320||u>430)continue
+ let s=Math.exp(u/462),y=447+462*(s-1)
+ if(y<148||y>818)continue
+ fleet.push([480+(j-1.5)*122*s,y,s,[red,tin,Y,P,'#729e8d','#e29367'][((n*6+j*5)%6+6)%6],-d])}}
+ fleet.sort((a,b)=>a[1]-b[1]).forEach(a=>car(...a))})
+ if(bridge>0)at(0,-500*(1-bridge),0,()=>{
+ poly([174,315,770,315,820,348,146,348],'#14151188')
+ for(let i of [197,751]){
+ rect(i,192,18,175,deep);line(i,204,i+17,204,P,6)
+ for(let j=0;j<13;j++){let x=i<400?i-9*j:i+9*j;rect(x,197+j*14,30,17,deep);rect(x,197+j*14,30,6,P)}
+ line(i+11,147,i<400?i-102:i+124,325,K,5)}
+ girder(188,183,784,183,38,sun);line(184,210,787,210,K,12);line(184,207,787,207,P,6)})
+ for(let x of [185,775]){
+ rect(x-4,346,8,100,deep);rect(x-16,292,32,64,K)
+ for(let j=0;j<2;j++){let on=j==light;round(x,309+j*28,11,on?(j?'#aaffcd':red):A);if(on)halo(x,309+j*28,32,j?'#63ffbe':'#ff3a20',.6)}}
+ if(night)alpha(night,()=>rect(0,0,W,H,'#0a244490'))
+ if(back)at(960,0,0,()=>{c.scale(-1,1);lady(116+728*sat(q/13),472,q,1.06)});else lady(116+728*sat(q/13),472,q,1.06)
+}
+
+let prev=0,f=0,u=0,drive=0,mode=0,back=false,dist=0,initial=0,last=0,ctx
+function tick(){
+ if(!ctx)return
+ let a=ctx.createOscillator(),vol=ctx.createGain(),k=ctx.currentTime
+ a.frequency.value=last%2?310:240;a.frequency.exponentialRampToValueAtTime(54,k+.063)
+ vol.gain.setValueAtTime(.15,k);vol.gain.exponentialRampToValueAtTime(.0001,k+.1)
+ a.connect(vol);vol.connect(ctx.destination);a.start();a.stop(k+.11)
+}
+function loop(t){
+ if(!g.open)return
+ let d=prev?Math.min(.1,(t-prev)*.001):0;prev=t
+ if(mode===0){drive=(drive+d*760)%1896}
+ if(mode===1){
+ u+=d;let e=Math.min(1,u*380/dist)
+ drive=initial+dist*(2*e-e*e)
+ if(e===1){drive=0;mode=2;u=0;last=-1}
+ }
+ if(mode===2){
+ u=Math.min(13,u+d);f=u
+ if(Math.floor(u*2)>last&&u<13){last=Math.floor(u*2);tick()}
+ meter.value=u;read.textContent=u.toFixed(1)+' / 13 s'
+ if(u>=13){mode=3;btn.disabled=false;btn.textContent='Run the street';read.textContent=back?'Home again.':'At the shop.'}
+ }
+ street(f,drive,1,mode===2||mode===3?0:1,back?.7:0)
+ if(mode<3)requestAnimationFrame(loop)
+}
+btn.onclick=()=>{
+ if(mode===0){
+ mode=1;initial=drive;dist=1896-initial;u=0
+ btn.disabled=true;btn.textContent='Foot lifted';read.textContent='Slowing down…'
+ try{if(!ctx)ctx=new AudioContext();ctx.resume()}catch(e){}
+ }else if(mode===3){
+ mode=0;back=!back;f=0;meter.value=0;prev=0
+ btn.textContent='Lift your foot';read.textContent=back?'Time to go home':'Morning shift'
+ requestAnimationFrame(loop)
+ }
+}
+g.ontoggle=()=>{if(g.open){document.querySelector('video').pause();prev=0;requestAnimationFrame(loop)}}
+document.querySelector('video').addEventListener('play',()=>g.open=false)
+})()
+</script>
+
+<details><summary>Where the story came from</summary>
+<p>The cup ring in Film VII opens onto Peachtree Street. The Stitcher from Film III has a daughter who builds model cities. The child has one measure of a good street. Can her mother get across it?</p>
+<p>In the account of Clark Ashton's Mechanical Riverfront Kingdom, compare <a href="https://www.youtube.com/watch?v=dqHik7WuvMs&amp;t=431s">the Sky Saw and the Stitcher</a> with <a href="https://www.youtube.com/watch?v=dqHik7WuvMs&amp;t=1242s">the Superstructure</a>. Who gets to make a hole in the sky? Who has to mend it? The family, road and pedal are inventions. The linked talk supplied no footage or voice.</p></details>
+<details><summary>Three SCIONs in the cut</summary>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s53">053 · Atlanta Moving Image</a> &nbsp; A model highway meets Peachtree Street. Two WSB-TV catalog records about <a href="https://dlg.usg.edu/record/ugabma_wsbn_wsbn46646">expressways</a> and <a href="https://dlg.usg.edu/record/ugabma_wsbn_wsbn58773">work schedules</a> suggested the morning shift. Research only. Walter J. Brown Media Archives and Peabody Awards Collection, University of Georgia.</p>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s70">070 · Report</a> &nbsp; Compare 00:54 and 01:01. The cars make the same trip. Only the second trip has an announcer.</p>
+<p><a href="https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s83">083 · Berlin, Symphony of a Great City</a> &nbsp; A voice calls out three speeds. Mother keeps the same pace both times.</p></details>
+<details><summary>Picture, voice and sound credits</summary><p>Excerpts were cut, cropped, tinted, layered and retimed. Work With Sounds recordings are used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edits include trimming, repetition, speed changes, panning and level changes.</p><article><h3><a href="https://archive.org/details/ToNewHor1940">To New Horizons ↗</a></h3><small>Jam Handy Organization · General Motors · 1940 · Prelinger Archives</small><p>A model of the future. The exact same seven seconds return with the sound turned on. Later the announcer promises space to people on foot. There is a short dropout in the word “safety” in the source.</p><small>Public domain per Internet Archive item metadata. Edited picture and sound.</small></article><article><h3><a href="https://librivox.org/short-poetry-collection-214-by-various/">The Song of the Shirt ↗</a></h3><small>Thomas Hood · read by mleigh · LibriVox Short Poetry Collection 214 · track 48</small><p>The first crossing lasts for one breath of the poem. The reading is modern. The woman in the photograph is not the reader.</p><small>LibriVox public domain in the US. https://archive.org/download/spc214_2104_librivox/spc214_songofshirt_mlm_128kb.mp3</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Woman_sewing_with_a_Singer_sewing_machine.png">Woman sewing with a Singer sewing machine ↗</a></h3><small>George Grantham Bain Collection · Library of Congress · 1917–18</small><p>The Stitcher borrows the face of a photographed worker. Her daughter and the incident at the crossing are fictional.</p><small>PD-US per Commons</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:WWS_Sawbladesharpeningmachine.ogg">Saw blade sharpening machine ↗</a></h3><small>Work With Sounds · Konrad Gutkowski and Julian Blaschke · 2014</small><p>A sharpening tool cuts into the sky, then lifts the pedestrian bridge. Edited for length, pitch, level and stereo position.</p><small>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:WWS_SewingMachine.ogg">Brother sewing machine ↗</a></h3><small>Work With Sounds · Werstas · Iida Raikamo and Sara Vertanen</small><p>The pedal drives four lanes. An isolated mechanical click, pitched down and panned, gives Mother her footsteps.</p><small>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Highway_from_bridge_center.ogg">Highway from a bridge at night ↗</a></h3><small>stephan · PDSounds 203 · 2007</small><p>A highway recorded at night supplies the noise of the model city. Trimmed, faded and layered.</p><small>Public domain per Commons</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Peachtree_Street,_Atlanta_circa_1938.png">Peachtree Street, Atlanta ↗</a></h3><small>Photographer unidentified · Walter Gerald Cooper volume · c. 1938</small><p>A street appears inside the stain on a time card. Two figures return across the same photograph at dusk.</p><small>Public domain per Commons</small></article><article><h3><a href="https://commons.wikimedia.org/wiki/File:Binging_glass.ogg">Binging glass ↗</a></h3><small>hugh · PDSounds</small><p>The glass from Film VII rings again at each new speed. Cut, retuned and panned.</p><small>Public domain dedication</small></article><article><h3>Thirteen seconds</h3><small>Original score for The Return Line VIII</small><p>Seven notes on synthesized glass. The tune falls silent at the second crossing.</p><small>Score and synthesis included</small></article></details>
+<script>
+const v=document.querySelector('video'),s=document.querySelector('#sound'),cc=document.querySelector('#cc'),q=[[0.46, 4.7, "[A glass rings. Distant traffic.]"], [5.1, 15.6, "[A seven-note tune on glass and reeds]"], [16, 20.5, "[Sewing machine]"], [20.6, 27.5, "[A saw sharpener rasps over the needle]"], [28, 31, "[A few bars of slowed orchestral music]"], [32, 40.6, "[The glass tune returns]"], [41.26, 43.6, "Oh, but to breathe the breath"], [43.61, 46.95, "Of the cowslip and primrose sweet,"], [47.01, 50.23, "With the sky above my head"], [50.31, 53.88, "And the grass beneath my feet."], [54, 60.85, "[Cars rush past]"], [61.08, 64.05, "Safe distance between cars is maintained"], [64.09, 67.48, "by automatic radio control."], [68.11, 70.71, "With its seven lanes accommodating traffic"], [70.74, 73.66, "at designated speeds of fifty,"], [73.71, 77.84, "seventy-five and one hundred miles an hour\u2026"], [78.08, 81.96, "Elevated sidewalks give a new measure of safety"], [82.02, 85.12, "and convenience to pedestrians."], [85.95, 88.59, "They actually double the available width"], [88.62, 90.99, "for traffic in the street."], [91, 93.06, "[Metal grinds above the traffic]"], [93.12, 96.2, "Curved sides assist the driver"], [96.21, 98.54, "in keeping his car within the proper lane"], [98.65, 100.83, "under all circumstances."], [100.88, 104.95, "[Click. The road is still loud.]"], [105, 116.9, "[A sewing machine rises through the traffic]"], [117.2, 126.9, "[The needle clatters to a stop]"], [127, 131.66, "[A glass rings. The traffic dies away.]"], [132.02, 137.63, "[Footsteps on the left]"], [137.99, 144.8, "[Footsteps pass to the right]"], [145.4, 150.6, "[The traffic starts up again]"], [151, 161.73, "[Two sets of footsteps, out of step]"], [162, 177.56, "[The glass tune plays twice]"], [177.78, 179.79, "[A last glass rings]"]],buttons=[...document.querySelectorAll('nav button')];let on=true;
+function sync(){let a=q.find(x=>v.currentTime>=x[0]&&v.currentTime<x[1]);s.textContent=on&&a?a[2]:'';buttons.forEach((b,i)=>b.classList.toggle('active',v.currentTime>=+b.value&&v.currentTime<+(buttons[i+1]?.value||180)))}
+function go(t){v.currentTime=t;v.play().catch(()=>{});sync()}
+cc.onclick=()=>{on=!on;cc.setAttribute('aria-pressed',String(on));sync()};document.querySelector('#again').onclick=()=>go(0);buttons.forEach(b=>b.onclick=()=>go(+b.value));v.ontimeupdate=sync;sync()
+</script></html>
