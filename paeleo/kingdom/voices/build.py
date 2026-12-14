@@ -224,7 +224,7 @@ def treat(x, kind, seed=1924):
     if kind in ('78', 'wireless'):
         heavy = kind == '78'
         # the carbon button: asymmetric soft saturation and a grain of noise that rides on the voice
-        e = np.sqrt(LM.filt(x ** 2, 'lowpass', 30) + 1e-9)
+        e = np.sqrt(np.maximum(LM.filt(x ** 2, 'lowpass', 30), 0) + 1e-9)
         y = np.tanh(2.2 * (x + .18 * x ** 2)) / np.tanh(2.2)
         y = y + (.05 if heavy else .03) * e * LM.filt(rng.standard_normal(n).astype(np.float32), 'highpass', 1500)
         # the horn (78) or the studio (wireless): a room first, as the microphone hears it
