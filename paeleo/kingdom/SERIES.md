@@ -10,6 +10,8 @@ The series is built on the user's own *Cyberiad* cinema (`hartswf0/2700-fa26`, L
 - each part has a cast with Kokoro voices;
 - one script drives the voices, the timing, the sound and the picture.
 
+**An operative Cyberiad.** The Kingdom is a Cyberiad that was built instead of written. Each machine on the hill is one fable, and Ashton is its constructor, as Trurl is in Lem. Ashton's markers are its surviving chronicle. The series writes down the fables from the constructions' side, and the constructor stays off screen (see `CYBERIAD.md`, "An operative Cyberiad").
+
 An earlier draft of this file read the request as Konchalovsky's *Siberiade*. That was a misreading. Two things from it survive because they suit the Kingdom: the year card that opens each part, and the archival interlude between eras.
 
 # The shape
