@@ -72,7 +72,6 @@ def plates():
 
 
 def recordings(T):
-    end = next(s for s in T['shots'] if s['shot'] == 'end')
     sc = T['scene_start_s']
     return [dict(key='georgia_railroad', kind='sound recording', title='Georgia Railroad', credited_on_record='Tom Watson [Gid Tanner]; Gid Tanner; Riley Puckett',
                  maker='Gid Tanner and Riley Puckett (fiddle, guitar, voices); Columbia Records', year='1924', recorded='1924-09-11', matrix='140019/1',
@@ -86,9 +85,7 @@ def recordings(T):
                  kept_in='sources/sound/georgia-railroad_018-066.m4a (seconds 18-66 of the recording, AAC 128k mono; copied from the Part IV kit)',
                  seconds_used=[dict(recording_s=[24.0, 26.9], film_s=[round(sc + 10.0, 2), round(sc + 12.9, 2)],
                                     where='the held scene, when the road first carries traffic (river_begins): the road\'s tune, a few bars, far off',
-                                    how='faded in 0.6 s and out 1.2 s, a synthesised 1.2 s room (wet .55), at -26 dB'),
-                               dict(recording_s=[40.0, 40.0 + end['d']], film_s=[round(end['t0'], 2), round(end['t0'] + end['d'], 2)],
-                                    where='under the end credits', how='unfiltered (surface noise and strums kept), faded in 1 s and out 3.5 s')],
+                                    how='faded in 0.6 s and out 1.2 s, a synthesised 1.2 s room (wet .55), at -26 dB')],
                  transformations=['decoded to mono 44.1 kHz', 'cut to the seconds given', 'faded and placed as given'])]
 
 
@@ -156,7 +153,8 @@ def main():
                    'the four blows (pick, tamper, steam hammer, heavier steam hammer), the river\'s hum stepping up at each widening, a swell for '
                    'each vessel (wheels, then engines), the pen along the straightedge and the mallet on the stake',
                    'the night drone and wind of the sheet passage, the star\'s bell, the chain laid down, the pen; the river and engines of the '
-                   'river passage, ducked under the narration; the projector gate and forge blows of the interlude; the card rings'],
+                   'river passage, ducked under the narration; the projector gate and forge blows of the interlude; the card rings; the drone, the river '
+                   'and the bell under the end credits'],
         consulted_not_used=[dict(what='the Prologue score', where='part-0/score/kingdom-p-score.json', how='drives the held scene frame for frame; not an outside fragment'),
                             dict(what="Doré's plate 25 sky (the Part III day sky)", where='Part III kit', how='copied, then not used: the Prologue is all night; removed from sources/'),
                             dict(what='John Henry (1924)', where='Part IV kit', how='copied, then not used: it belongs to Number 13; removed from sources/')],

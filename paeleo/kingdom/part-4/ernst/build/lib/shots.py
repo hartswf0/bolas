@@ -333,8 +333,8 @@ def year_plate(P, year, since):
     ink(P, E.polyline([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], 2.2))
     hit = 1.0 - ease((since - .05) / .35) if since >= 0 else 0.0
     ink(P, text_mask(str(year), (x0 + x1) / 2 + 1.5 * hit, (y0 + y1) / 2 + 4 + 2 * hit, 46), .95)
-    if 0 <= since < .25:                                     # the die, just lifting off it
-        d = K_die(); F.paste(P, d, (x0 + x1) / 2, y0 - 2 - 40 * ease(since / .25))
+    if 0 <= since < .25:                                     # the die, just struck, sliding off it to the right (not up: the hole)
+        d = K_die(); F.paste(P, d, (x0 + x1) / 2 + 150 * ease(since / .25), y0 - 1)
 
 
 @functools.lru_cache(None)

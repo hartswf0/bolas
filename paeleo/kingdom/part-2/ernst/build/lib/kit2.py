@@ -70,7 +70,7 @@ def conger_strip():
         y0 = ys[0]; y1 = y0
         while y1 + 1 < A.shape[0] and A[y1 + 1, x]: y1 += 1
         out[:, j] = np.interp(np.linspace(y0 + 1, y1 - 1, rows), np.arange(A.shape[0]), ink[:, x])
-    return out
+    return ndimage.uniform_filter1d(out, 7, axis=1)          # soften the seams where the plate's columns jump
 
 
 def _thick(u):
@@ -114,7 +114,9 @@ def outline(scale=1.0, wave=0.0, phase=0, ss=4):
         body = body + nrm * off
         top = np.vstack([top[:i_w2], body, top[i_notch + 1:] + (body[-1] - top[i_notch])])
     shift_tail = body[-1] - T(kk['notch'])
-    belly = body + np.stack([np.zeros_like(ub), _thick(ub) * hh], 1)
+    from scipy.ndimage import gaussian_filter1d
+    sm = gaussian_filter1d(body[:, 1], max(1.0, 14.0 * s / max(1e-6, float(np.median(np.hypot(*np.diff(body, axis=0).T))))), mode='nearest')
+    belly = np.stack([body[:, 0], np.maximum(body[:, 1] + 3 * s, sm + _thick(ub) * hh)], 1)
     # the head: shade 2, its crown under the brim, its nose just ahead of the brim's front tip
     head = _shade_head(round(hh, 2)); h_, w_ = head.shape
     brim_y = lambda x: g['brim'](x / s + x0) * 1.0
@@ -133,7 +135,13 @@ def outline(scale=1.0, wave=0.0, phase=0, ss=4):
     lower = [bb[0], bb[1], bb[2], bb[3], bb[4], bb[5]]
     # the belly, from the tail back to the throat, then the chin line, then up the profile, under the brim, to w0
     keep = belly[:, 0] > bx_end
-    bel = belly[keep][::-1]
+    bel = belly[keep].copy()
+    if len(bel):                                                         # a belly runs one way: drop doubling-back points
+        mx = np.maximum.accumulate(bel[:, 0]); ok = np.r_[True, np.diff(mx) > .3 * s] & (bel[:, 0] >= mx - 1e-6)
+        bel = bel[ok]
+    near = np.clip((bel[:, 0] - (hx0 + w_)) / (70 * s), 0, 1)          # the throat runs smoothly into the chin line
+    bel[:, 1] = chin_y + (bel[:, 1] - chin_y) * near ** .8
+    bel = bel[::-1]
     face = prof[::-1]                                        # chin -> crown
     under = (T(w[0])[0], T(w[0])[1] + 2.6 * s)
     face = face[face[:, 1] >= under[1]]
@@ -177,7 +185,7 @@ def eelman_line(scale=1.0, eye=True, wave=0.0, phase=0):
     uu = np.linspace(0, 1, nu); vv = np.linspace(0, 1, nv)
     bx = np.interp(uu, ub, body[:, 0]); by = np.interp(uu, ub, body[:, 1]); th = np.interp(uu, ub, thick)
     X = bx[:, None] + 0 * vv[None, :]; Y = by[:, None] + th[:, None] * vv[None, :]
-    Tx = tex[np.clip((vv[None, :] * (tr - 1)).astype(int), 0, tr - 1), np.clip(((.04 + uu[:, None] * .96) * (tc - 1)).astype(int), 0, tc - 1)]
+    Tx = tex[np.clip((vv[None, :] * (tr - 1)).astype(int), 0, tr - 1), np.clip(((.08 + uu[:, None] * .92) * (tc - 1)).astype(int), 0, tc - 1)]
     acc = np.zeros_like(ink); cnt = np.zeros_like(ink)
     xi = np.clip(X.astype(int), 0, Wc - 1); yi = np.clip(Y.astype(int), 0, Hc - 1)
     np.add.at(acc, (yi, xi), Tx); np.add.at(cnt, (yi, xi), 1)
@@ -196,7 +204,7 @@ def eelman_line(scale=1.0, eye=True, wave=0.0, phase=0):
     i_nape = int(np.argmax(o['top'][o['i_w2']:, 1] >= T(kk['w'][3])[1] - 4 * s)) + o['i_w2']
     xn = o['top'][i_nape, 0]
     back = (M > .5) & (Hm <= .5) & (xx < xn) & (yy < hy0 + h_)
-    ink = np.where(back, np.maximum(_hatch(M.shape, .82, 45, 2.4 * s), .55), ink)
+    ink = np.where(back, np.clip(ink * 1.15 + .12, 0, 1), ink)       # the conger begins behind the curls, darker
     # --- the hat: everything above the brim's underside is hat: the cone hatched, the brim solid
     w0, w2 = T(kk['w'][0]), T(kk['w'][2])
     brim_top = w0[1] + (w2[1] - w0[1]) * (xx - w0[0]) / (w2[0] - w0[0])

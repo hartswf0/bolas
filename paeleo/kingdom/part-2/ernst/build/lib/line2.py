@@ -34,7 +34,7 @@ NAPE = 16.0         # how far the back of the head swells behind the brim (px)
 BODY_SWELL = (13.0, -13.0, 12.0, -11.0)   # the back rises and sags between waypoints (px): an eel's undulation, and it keeps
                                       # each segment's share of the whole line close to the score's (K1)
 NOTCH = (17.0, 5.0)  # the notch before the upper barb, from w7
-HEAD_H = 64.0       # Lavater's shade 2, crown to chin
+HEAD_H = 58.0       # Lavater's shade 2, crown to chin
 
 
 def _bez(p0, p1, p2, p3, n=24):

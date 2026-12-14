@@ -46,25 +46,28 @@ USES = {
     'ground': "the ground under the Superstructure and the road (world.hill_ink), as in Part III",
     'dore_mariner_lonely': "the Mechanical River: the sea strip of Part III (world.sea_strip), sliding under the cars",
     'traction': "the Superstructure's boiler, flywheel and gears: the traction engine cut from its ground (silhouette at .8), 110 px wide, on the "
-                "arcade roof; printed 70 % in rust",
+                "arcade roof; printed wholly in rust (round 2, repair 7)",
     'fire_engine': "the Super Hoser's engine at the foot of the gallows: the steam fire engine cut from its ground, 74 px (scene) and 170 px (road) wide",
-    'pump_bulb': "the stamped ideas: the pump's section, which reads as a lamp bulb, cut from its ground, 16-23 px tall, a number printed on each; "
-                 "fed under the die, struck, and sent up the Terminus",
+    'pump_bulb': "the stamped ideas: the pump's section, which reads as a lamp bulb, cut from its ground and closed along its globe's hull, "
+                 "widened 1.45x, 30 px tall in the scene (66 px in its Fig. 2 inset); blank until the die lands on it, then its serial "
+                 "printed black on the pale globe (digits 15-18 px tall); sent up the Terminus",
     'crane': "the Superstructure's booms: four lattice pieces of the floating crane (the mast, the jib, the A-frame on a polygon, the strut on a "
-             "polygon), only their lines kept (alpha from the ink), 150-300 px, leaning on each other at -18..+14 degrees; the winding drums "
-             "(silhouette) as extra flywheels; printed 40-60 % in rust",
-    'columbian': "the Super Dogmatizer's press: the Columbian press with its eagle, as a pasted rectangle (its grey paper levelled to the film's), "
-                 "116 px wide, hung under a drawn sounding board over a drawn pulpit (the press-pulpit hybrid). The engraver's signature is below the crop",
+             "polygon), closed and filled so they print as opaque dark iron (round 2, repair 7: no sky through them), the A-frame as two legs "
+             "and four ties, 150-300 px, leaning on each other at -18..+14 degrees, five standing by 2000; the winding drums (silhouette) as "
+             "extra flywheels; booms printed 30 % in rust, drums wholly",
+    'columbian': "the Super Dogmatizer's press: the Columbian press with its eagle, cut from its ground along its silhouette (round 2, repair 7: "
+                 "the white paper rectangle and the frisket's paper are cut away), 116 px wide, hung under a drawn sounding board over a drawn pulpit (the press-pulpit hybrid). The engraver's signature is below the crop",
     'stove': "the last image of the interlude (toward Part V): the stove cut from its ground, 470-526 px wide, with a drawn iron firebox door, a round "
              "window and a face (shade 5) looking out",
     'telephone': "the Dogmatizer's line and the inspectors' line: the hand holding the receiver cut from its ground (silhouette at .86), 380-470 px; "
                  "mirrored for the first inspector; it swells 2-3 % with the voice. The engraver's initials are outside the crop",
     'porch': "Number 13's porch: the whole cottage plate, 860 px wide, as a pasted rectangle; enlarged 3x (a 320 x 180 region) behind him in the "
              "close. The engraver's monogram is outside the crop",
-    'moth': "the idea: the Swallow-tailed Moth cut from its ground (silhouette at .85), 11-150 px wide, its wings breathing (scaled 6-10 % in x), "
-            "lightened (the paper shows through it): it is never stamped",
+    'moth': "the idea: the Swallow-tailed Moth cut from its ground (silhouette at .85), 15-150 px wide (46 px, flapping, in the scene's Fig. 2 "
+            "inset), its wings opening and closing; on the porch printed darker so it reads as it circles: it is never stamped",
     'amos': "Number 13's body: Doré's Amos cut along a polygon (forage.AMOS_POLY) from his ground, 52 px (scene), 150 px (porch, bank) and 1100 px "
-            "(the close on his hands); shade 13 over his hood in rust; he walks with a lift on alternate steps (the limp)",
+            "(the close on his hands); shade 13 over his hood in rust, his head rust-red in every shot (round 2, repair 6); a swallowed hook with "
+            "its broken line at his mouth and an eel's tail under his hem (he is a loose soul, not the builder); he walks with a lift on alternate steps (the limp)",
 }
 
 

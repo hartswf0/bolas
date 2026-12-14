@@ -9,8 +9,7 @@ build_sound.py (copied from Part IV and rewritten for the Prologue).
    cue times written against the lines ('L2.t1+0.5') are resolved to seconds. The held scene is exactly 720 frames.
    The key line's three sentences are found in its own audio (its two longest pauses), so the plan re-inks each of
    the three lines exactly while it is named.
-2. Sound pass: rooms are reverbs; cues are synthesised effects; Georgia Railroad (1924) is laid as recorded (surface
-   noise kept); the held scene's sound (lib/scene_sound.py, from the Prologue score) is laid in, nothing under it.
+2. Sound pass: rooms are reverbs; cues are synthesised effects; the held scene's sound (lib/scene_sound.py, from the Prologue score) is laid in, nothing under it.
 3. Level: -17 LUFS integrated; a look-ahead limiter with its ceiling at -3.1 dBFS so the true peak of the AAC in
    the film stays under -1 dBTP (measured on the film by render.py).
 The picture (render.py) reads timing/kingdom.json: nothing is hand-synced."""
@@ -111,7 +110,7 @@ def main():
     duck = np.ones(len(L), np.float32)
     for sh in shots:
         for ln in sh['lines']:
-            a_, b_ = int((sh['t0'] + ln['t0'] - .25) * SR), int((sh['t0'] + ln['t1'] + .2) * SR); duck[max(0, a_):b_] = .32
+            a_, b_ = int((sh['t0'] + ln['t0'] - .25) * SR), int((sh['t0'] + ln['t1'] + .2) * SR); duck[max(0, a_):b_] = .14   # -17 dB: the beds give the voice's F0 band to the voice
     duck = LM.filt(duck, 'lowpass', 4)
 
     def bed(t0, x, g, p=0.0, ducked=True):
@@ -131,8 +130,8 @@ def main():
         if name == 'sheet':
             # the hill's drone under the night; the wind in the plate's ruled sky; the pen when it comes
             m = int(d * SR); tt = np.arange(m) / SR
-            dr = (np.sin(2 * np.pi * 30.9 * tt) + .3 * np.sin(2 * np.pi * 46.2 * tt + .5) + .12 * np.sin(2 * np.pi * 92.5 * tt)).astype(np.float32)
-            bed(t0, LM.fade(dr, 2.0, .8), .3, ducked=False)
+            dr = (np.sin(2 * np.pi * 30.9 * tt) + .3 * np.sin(2 * np.pi * 46.2 * tt + .5)).astype(np.float32)
+            bed(t0, LM.fade(dr, 2.0, .8), .3)
             wind = LM.filt(rng.standard_normal(m).astype(np.float32), 'bandpass', [300, 1400]) * (.6 + .4 * np.sin(2 * np.pi * .09 * tt + 1)).astype(np.float32)
             bed(t0, LM.fade(wind, 2.5, 1.0), .05, -.3)
             put(t0 + 1.0, LM.bell_chord(392.0, 4.0), .05, -.5)
@@ -150,7 +149,7 @@ def main():
                 i = int(k * .25 * SR) - int(2 * SR); a_ = max(0, i); seg = sw[a_ - i:][:m - a_]; eng[a_:a_ + len(seg)] += seg
             riv = LM.fade((hm + eng).astype(np.float32), .3, 2.5)
             bed(t0, riv, 1.0, -.1, ducked=True)
-            dr = (np.sin(2 * np.pi * 30.9 * tt) * .5).astype(np.float32); bed(t0, LM.fade(dr, .5, 2.0), .3, ducked=False)
+            dr = (np.sin(2 * np.pi * 30.9 * tt) * .5).astype(np.float32); bed(t0, LM.fade(dr, .5, 2.0), .3)
             for nm in ('contour', 'edge', 'lot'):            # each line, re-inked as it is named: the pen once more
                 c = cue[nm]; put(t0 + c['at'], scene_sound.scratch(min(.9, c['to'] - c['at']), rng, 26), .035, .25)
             put(t0 + sh['lines'][1]['t1'] + .3, scene_sound.mallet(rng), .12, .2)    # the crest's stake, far off
@@ -168,8 +167,13 @@ def main():
             put(t0 + nt, LM.fade(hm, 1.5, 1.5), 1.0, -.1)
             put(t0 + cue['years']['to'] - .4, LM.bell_chord(392.0, 3.0), .06, -.4)
         if name == 'end':
-            gr = LM.recording('georgia_railroad', 40.0, d)
-            put(t0, LM.fade(gr, 1.0, 3.5), .5, 0)
+            # the brief keeps Georgia Railroad to a few far bars in the held scene; under the credits: the hill's drone and
+            # the river going on below it, fading, and the star's bell once
+            m = int(d * SR); tt = np.arange(m) / SR
+            dr = (np.sin(2 * np.pi * 30.9 * tt) + .3 * np.sin(2 * np.pi * 46.2 * tt + .5)).astype(np.float32)
+            put(t0, LM.fade(dr, 1.5, 4.0), .3)
+            put(t0, LM.fade(scene_sound.hum(d, rng) * .1, 2.0, 5.0), 1.0, -.1)
+            put(t0 + 1.2, LM.bell_chord(392.0, 4.0), .05, -.5)
     # the narrator, in his room
     for sh in shots:
         rt, wet = ROOM.get(sh['room'] or 'card', (0, 0))

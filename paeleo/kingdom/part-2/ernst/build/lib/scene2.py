@@ -173,6 +173,34 @@ def eel_state(t):
     return x, y, rot, round(wave, 1), phase
 
 
+# ------------------------------------------------------------------ the look (round 2): it turns to the pole, looks up
+LOOK = dict(turn=(25.2, 26.4), rise=(26.4, 27.7), slide=122.0, pivot=110.0, up=20.0)
+
+
+def look_state(t):
+    """after the Vulture lands: the flat steel turns about (edge-on, then the other face) so that its head is toward the
+    pole, slides its head in to the pole's foot, then raises its head (pivoting on its tail end) to look up at the bird
+    through the cut eye; after that it breathes. Returns (x, y, rot, wave, phase, flip, sx)."""
+    x, y, rot, wave, phase = eel_state(min(t, 24.6))
+    a, b = LOOK['turn']; u = min(1.0, max(0.0, (t - a) / (b - a)))
+    flip = u >= .5
+    sx = max(.06, abs(math.cos(math.pi * u)))
+    x -= LOOK['slide'] * ease(u)
+    if not flip:
+        rot = -9.0 * (1 - .4 * ease(min(1.0, (t - 24.6) / .6)))      # a first small lift, toward the bird it has heard
+        breath = 0.0
+    else:
+        r0, r1 = LOOK['rise']; v = ease(min(1.0, max(0.0, (t - r0) / (r1 - r0))))
+        breath = 1.6 * math.sin(2 * math.pi * .45 * max(0.0, t - r1)) * ease(min(1.0, max(0.0, (t - r1) / .8)))
+        rot = 5.0 + (LOOK['up'] - 5.0) * v + breath
+        # pivot on the tail end: the anchor rises as the head does (see method.md)
+        th = math.radians(rot); p = LOOK['pivot']
+        x += -p * (1 - math.cos(th)); y += -p * math.sin(th)
+    wave = 1.6 if t >= 24.9 else 0.0
+    phase = int((t - 24.9) * 3.0) % 8 if wave else 0
+    return x, y, rot, wave, phase, flip, sx
+
+
 # ------------------------------------------------------------------ the hand and its tools
 WAYPX = [tuple(p) for p in L2.WAY]
 OFF = (-160.0, -230.0)                                       # where the hand goes when it leaves (its tool's tip)
@@ -238,6 +266,23 @@ def vulture_cut(height=100):
     return K.combine(body, head, pivot[0], pivot[1])
 
 
+VLOOK = (27.0, 27.5)
+
+
+def vulture_looking(u, t):
+    """the Vulture turns its head round and down, to the eel at the foot of its pole (u 0..1), then keeps it there,
+    the head tilting a little as a bird's does"""
+    height = 100
+    body, hc, mc, g, pivot, feet = K.vulture_parts(height)
+    flip = u >= .5
+    h = K.vulture_head(height, .01, flip)
+    sx = max(.15, abs(math.cos(math.pi * u)))
+    if sx < .995: h = F.squash(h, sx, 1)
+    tilt = 24.0 * ease(u) + 3.0 * math.sin(2 * math.pi * .6 * max(0.0, t - VLOOK[1]))
+    hr = F.rotate(h, tilt if flip else -tilt * .3)
+    return K.combine(body, hr, pivot[0], pivot[1])
+
+
 def vulture_feet(t):
     if t < S.VULT[0]: return None
     end = (S.POLE['x'] + 4, S.POLE['top'] - 1)
@@ -284,7 +329,7 @@ def render(f):
     free = t >= S.FREE
     hole = None
     if free:
-        ec = K2.eelman_line(1.0, True, 0.0)
+        ec = K2.eelman_line(1.0, False, 0.0)                  # the hole is the whole piece (it was pierced after)
         hole = np.zeros((H, W), np.float32)
         x0, y0 = int(round(S.C0[0] - ec.anchor[0])), int(round(S.C0[1] - ec.anchor[1] + DROP))
         hole[y0:y0 + ec.h, x0:x0 + ec.w] = ec.alpha[:min(ec.h, H - y0), :min(ec.w, W - x0)]
@@ -319,9 +364,14 @@ def render(f):
                     light = np.maximum(light, km * np.exp(-(d / 5) ** 2) * (1 - back / .9) * .95)
     # the piece, free
     if free:
-        x, y, rot, wave, phase = eel_state(t) if t >= S.MOVE else (S.C0[0], S.C0[1] + DROP, 0.0, 0.0, 0)
+        flip, sx = False, 1.0
+        if t >= 24.6: x, y, rot, wave, phase, flip, sx = look_state(t)
+        elif t >= S.MOVE: x, y, rot, wave, phase = eel_state(t)
+        else: x, y, rot, wave, phase = S.C0[0], S.C0[1] + DROP, 0.0, 0.0, 0
         eye_on = t >= S.PIERCE
-        c, (ex, ey) = K2.eelman_pose(1.0, 0, rot, False, wave, eye_on, phase)
+        c, (ex, ey) = K2.eelman_pose(1.0, 0, rot, flip, wave, eye_on, phase)
+        if sx < .999:                                        # flat steel seen turning: edge-on, then its other face
+            w0 = c.w; er = c.eye_r; c = F.squash(c, sx, 1.0); ex = ex * c.w / w0; c.eye_r = er
         a = F.paste(P, c, x, y)
         lab[a > .5] = EEL
         if eye_on:
@@ -334,7 +384,7 @@ def render(f):
     # the vulture
     vf = vulture_feet(t)
     if vf is not None:
-        vc = vulture_cut()
+        vc = vulture_cut() if t < VLOOK[0] else vulture_looking(min(1.0, (t - VLOOK[0]) / (VLOOK[1] - VLOOK[0])), t)
         a = F.paste(P, vc, vf[0], vf[1])
         lab[a > .5] = VULTURE
         verd = np.maximum(verd, a)

@@ -1,0 +1,58 @@
+{
+ "archive": {
+  "ok": true,
+  "frames_before_cut": 340,
+  "year_box_seen_before": 0,
+  "frames_after_cut": 162,
+  "year_box_seen_after": 162,
+  "labels_printed_under_the_archive": [
+   "Westinghouse Works, Pittsburgh \u00b7 1904",
+   "Westinghouse Works, Pittsburgh \u00b7 1904"
+  ]
+ },
+ "narrator": {
+  "ok": true,
+  "speakers": [
+   "V"
+  ],
+  "voice": "am_liam",
+  "speed": 0.8,
+  "lines": 9,
+  "words_per_line": [
+   12,
+   10,
+   15,
+   9,
+   5,
+   19,
+   11,
+   8,
+   13
+  ]
+ },
+ "held_quiet": {
+  "ok": true,
+  "lines_overlapping": [],
+  "words_heard": []
+ },
+ "held_frames": {
+  "ok": true,
+  "start_frame": 657,
+  "frames": 720
+ },
+ "level": {
+  "integrated_lufs": -17.7,
+  "true_peak_dbtp": -1.9,
+  "lufs_ok": true,
+  "true_peak_ok": true,
+  "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
+ },
+ "size_bytes": 18456944,
+ "size_ok": true,
+ "frame_count_ok": true,
+ "all_ok": true,
+ "judged_not_measured": [
+  "engravers' signatures cropped away or painted out (sources.json lists each; stills checked by eye)",
+  "nothing passes as Druid Hill or Atlanta: the hill, the road and the survey are drawn, unnamed, with the film's own numbers"
+ ]
+}

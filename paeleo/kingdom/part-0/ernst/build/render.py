@@ -64,7 +64,7 @@ END_PAGES = [
      ('small', 'G. D. Hiscox, Horseless Vehicles, New York 1900: trap, runabout'),
      ('small', 'G. Doré, The Doré Bible Gallery, Philadelphia [1890?]: the night sky, the plain; The Rime of the Ancient Mariner: the sea'),
      ('body', ''), ('head', 'Music'),
-     ('small', 'Georgia Railroad  ·  Gid Tanner and Riley Puckett, Columbia, 1924'),
+     ('small', 'Georgia Railroad  ·  Gid Tanner and Riley Puckett, Columbia, 1924: a few bars, far off, when the road first carries traffic'),
      ('small', 'Library of Congress National Jukebox, via the Internet Archive; public domain'),
      ('body', ''), ('head', 'Archive film'),
      ('small', 'Welding the Big Ring · Steam Hammer'),
@@ -177,7 +177,7 @@ def river_shot(s, t):
     r = SH.SECTION_CAMS[cam]
     a = setup_start(s, t); z = 1 + .012 * (t - a)                      # each setup drifts in a little
     cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2; w, h = (r[2] - r[0]) / z, (r[3] - r[1]) / z
-    return SH.section_frame(fit((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)), t)
+    return SH.section_frame(fit((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)), t, key=cam == 'section')   # the key only in the wide plate
 
 
 def picture(f):
@@ -216,7 +216,7 @@ def still_times(s):
     L = s.get('lines', []); C = {c['k']: c for c in s.get('cues', [])}; n = s['shot']
     mid = lambda i: (L[i]['t0'] + L[i]['t1']) / 2
     if n == 'card0': return [3.0]
-    if n == 'sheet': return [mid(0), mid(1), L[2]['t0'] + .5, C['push']['to'] - .4, s['d'] - .3]
+    if n == 'sheet': return [mid(0), mid(1), L[2]['t0'] + .5, C['pen']['at'] + .4, C['push']['to'] - .4]
     if n == 'scene': return [0.5, 3.0, 5.9, 7.0, 9.3, 12.0, 15.0, 18.0, 22.0, 25.4, 26.6, 29.5]
     if n == 'river': return [mid(0), mid(1), C['contour']['at'] + .6, C['edge']['at'] + .6, C['lot']['at'] + .8, mid(3), mid(4), mid(5)]
     if n == 'interlude': return [2.5, 8.0, 13.2, 17.0]

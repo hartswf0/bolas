@@ -6,8 +6,8 @@ time window (in-order recall of content words, digits read as words). Gate: >= 0
 The narrator's measures (series/casting.py) on the film's own audio, inside his line windows: YIN F0 (median, IQR) and
 words per second. The casting rule (the Vulture lower and slower than the Eelman: median F0 below, IQR no wider, the
 Eelman at least 1.3x the Vulture's words per second) needs both voices, and the Eelman does not speak in the Prologue.
-So the Eelman is rendered here as the series casts him (am_puck, speed 1.0, pitch 1.08, tin), saying the first twelve of
-his Part IV lines, alone and dry, and the rule is checked against that reference: a check that the Prologue's narrator is
+So the Eelman is rendered here as the series casts him (am_puck, speed 1.0, pitch 1.08, tin), saying all 24 of
+his Part IV lines (his whole part), alone and dry, and the rule is checked against that reference: a check that the Prologue's narrator is
 still the series Vulture, not the series gate on a two-voice film. Writes speech.json.
 Usage: python3 build/speech.py [film.mp4 | audio.wav]"""
 import os, sys, json, subprocess
@@ -18,13 +18,34 @@ sys.path.insert(0, os.path.join(HERE, 'series'))
 import voice as V
 import casting as CA
 
-# the series Eelman (Part IV CAST['E']) and twelve of his Part IV lines (part-4/ernst/build/script.json, read once, copied)
+# the series Eelman (Part IV CAST['E']) and all 24 of his Part IV lines (part-4/ernst/build/script.json, read once, copied): his whole part
 EELMAN = {'name': 'The Eelman', 'voice': 'am_puck', 'speed': 1.0, 'fx': 'tin', 'pan': 0.0, 'pitch': 1.08}
-EELMAN_LINES = ['Look! Behind the houses. The builder is making the other hole in the sky.', 'It is the one that broadcasts!',
-                'Whatever it is told.', 'Every year, higher!', 'Finished! The Superstructure!', 'Every cover is cast in iron, with its year on it.',
-                'It keeps the road clean.', 'They come to the gate with their diplomas.', 'They get to hold the hose!',
-                'Inside is the Super Dogmatizer. Every idea goes under the press, and comes out with a number.',
-                'Only a numbered idea can be sent. Up the Terminus, and out along the lines.', 'And every lamp on the river lights up at once!']
+EELMAN_LINES = [
+    'Look! Behind the houses. The builder is making the other hole in the sky.',
+    'It is the one that broadcasts!',
+    'Whatever it is told.',
+    'Every year, higher!',
+    'Finished! The Superstructure!',
+    'Every cover is cast in iron, with its year on it.',
+    'It keeps the road clean.',
+    'They come to the gate with their diplomas.',
+    'They get to hold the hose!',
+    'Inside is the Super Dogmatizer. Every idea goes under the press, and comes out with a number.',
+    'Only a numbered idea can be sent. Up the Terminus, and out along the lines.',
+    'And every lamp on the river lights up at once!',
+    'Listen. He speaks to them himself.',
+    'Good advice. It has a number.',
+    'There is no such thing.',
+    'The loose one. He broke the line and went home.',
+    'What has he got?',
+    'Who sent it?',
+    'Then it has no number.',
+    'On his porch?',
+    'Then it cannot go up the line.',
+    'From one car to one car? That is so slow!',
+    'Eleven.',
+    'Where is it going?',
+]
 
 
 def transcribe(path):
@@ -63,7 +84,7 @@ def main(path=None):
                    cast=T['cast']['V'],
                    how=('YIN (series/casting.py) at 16 kHz. The narrator: on the film audio inside each of his line windows (t0..t1); '
                         'words per second = words said / seconds of speech. The Eelman: not in this film; rendered alone, dry of any bed, '
-                        'as the series casts him (am_puck 1.0, pitch 1.08, tin), saying twelve of his Part IV lines, measured the same way.'),
+                        'as the series casts him (am_puck 1.0, pitch 1.08, tin), saying all 24 of his Part IV lines (his whole part), measured the same way.'),
                    note=('The casting rule is a two-voice rule and the Prologue has one voice. Checked here against the rendered Eelman '
                          'reference, so it shows the narrator is still the series Vulture (lower, no wider, slower); it is not the '
                          'gate on a film where both speak.'))

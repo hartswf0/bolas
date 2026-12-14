@@ -1,0 +1,232 @@
+{
+ "film": "film.mp4",
+ "scene": "Kingdom Prologue \u00b7 The found earthwork (held: score frames 0-719)",
+ "meter": "part-0/tools/meter.py (unchanged; proved by part-0/tools/meter_check.py)",
+ "scene_start_frame": 657,
+ "scene_start_s": 27.375,
+ "scene_frames": 720,
+ "scene_frames_in_film": [
+  657,
+  1376
+ ],
+ "frames_expected": 3162,
+ "frames_counted": 3162,
+ "frame_count_ok": true,
+ "duration_s": 131.75,
+ "frames_equal_duration_x24": true,
+ "video": {
+  "codec_name": "h264",
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "24/1",
+  "nb_read_frames": "3162"
+ },
+ "audio": {
+  "codec_name": "aac",
+  "sample_rate": "44100",
+  "channels": 2,
+  "duration": "131.750000"
+ },
+ "size_bytes": 18456944,
+ "size_ok": true,
+ "loudness": {
+  "integrated_lufs": -17.7,
+  "true_peak_dbtp": -1.9,
+  "lufs_ok": true,
+  "true_peak_ok": true,
+  "how": "ffmpeg -af ebur128=peak=true on film.mp4 (the AAC as delivered)"
+ },
+ "how": "Meter.frame(f - scene_start_frame, lab[::2, ::2]) for the 720 scene frames only, label rows under the running caption zeroed; sound_report on ffmpeg -ss scene_start_s -t 30 cut from the final film.mp4",
+ "report": {
+  "measured_frames": 720,
+  "K1": {
+   "ok": true,
+   "events": [
+    {
+     "what": "ring_1",
+     "t": 1.0,
+     "found_at": 1.125,
+     "dt": 0.125,
+     "ok": true
+    },
+    {
+     "what": "ring_2",
+     "t": 1.8,
+     "found_at": 1.9167,
+     "dt": 0.117,
+     "ok": true
+    },
+    {
+     "what": "ring_3",
+     "t": 2.6,
+     "found_at": 2.7083,
+     "dt": 0.108,
+     "ok": true
+    },
+    {
+     "what": "ring_4",
+     "t": 3.4,
+     "found_at": 3.5,
+     "dt": 0.1,
+     "ok": true
+    },
+    {
+     "what": "ring_5",
+     "t": 4.2,
+     "found_at": 4.3333,
+     "dt": 0.133,
+     "ok": true
+    },
+    {
+     "what": "ring_6",
+     "t": 5.0,
+     "found_at": 5.125,
+     "dt": 0.125,
+     "ok": true
+    },
+    {
+     "what": "crest",
+     "t": 5.8,
+     "found_at": 5.8333,
+     "dt": 0.033,
+     "ok": true
+    },
+    {
+     "what": "trail",
+     "t": 6.5,
+     "found_at": 6.5833,
+     "dt": 0.083,
+     "ok": true
+    },
+    {
+     "what": "widen_1",
+     "t": 9.0,
+     "found_at": 9.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "widen_2",
+     "t": 13.0,
+     "found_at": 13.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "widen_3",
+     "t": 17.0,
+     "found_at": 17.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "widen_4",
+     "t": 21.0,
+     "found_at": 21.0417,
+     "dt": 0.042,
+     "ok": true
+    },
+    {
+     "what": "river_begins",
+     "t": 10.0,
+     "found_at": 10.125,
+     "dt": 0.125,
+     "ok": true
+    },
+    {
+     "what": "staked",
+     "t": 26.0,
+     "found_at": 26.0,
+     "dt": 0.0,
+     "ok": true
+    }
+   ],
+   "climbs_found": 4
+  },
+  "K2": {
+   "ok": true,
+   "road_only_climbs": true,
+   "lowest_ring_left": 0.742,
+   "second_ring_left": 0.895,
+   "upper_rings_max_change": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "K3": {
+   "ok": true,
+   "cars_per_second_by_era": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+   ],
+   "left_to_right": 0.973,
+   "on_the_road": 1.0
+  },
+  "K4": {
+   "ok": true,
+   "crest_drift": 0.0,
+   "crest_present": 1.0,
+   "lot_absent_before": true,
+   "lot_present_after": 1.0,
+   "lot_span": 0.771,
+   "lot_straight": 0.0034
+  },
+  "K5": {
+   "ok": true,
+   "onsets": [
+    {
+     "what": "widen_1",
+     "t": 9.0,
+     "onset_at": 8.992,
+     "ratio_to_local_median": 91.38,
+     "ok": true
+    },
+    {
+     "what": "widen_2",
+     "t": 13.0,
+     "onset_at": 12.992,
+     "ratio_to_local_median": 29.52,
+     "ok": true
+    },
+    {
+     "what": "widen_3",
+     "t": 17.0,
+     "onset_at": 16.991,
+     "ratio_to_local_median": 23.49,
+     "ok": true
+    },
+    {
+     "what": "widen_4",
+     "t": 21.0,
+     "onset_at": 20.997,
+     "ratio_to_local_median": 29.33,
+     "ok": true
+    },
+    {
+     "what": "staked",
+     "t": 26.0,
+     "onset_at": 25.995,
+     "ratio_to_local_median": 31.28,
+     "ok": true
+    }
+   ],
+   "hum_db_by_era": [
+    -32.0,
+    -28.8,
+    -25.1,
+    -21.5
+   ],
+   "hum_steps_db": [
+    3.3,
+    3.6,
+    3.6
+   ],
+   "hum_over_quiet_db": 9.2
+  },
+  "all_ok": true
+ }
+}
