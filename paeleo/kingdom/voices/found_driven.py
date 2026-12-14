@@ -43,7 +43,7 @@ def hear(x):
     """per-frame forces of a mono window: voice-band level, low-band level, high-band level, loudness, onset strength.
     Each in dB, then mapped 0..1 against the window's own floor and peak (a quiet clip acts as hard as a loud one;
     silence stays still)."""
-    n = int(len(x) / HOP); N = 2048; win = np.hanning(N).astype(np.float32)
+    n = int(math.ceil(len(x) / HOP - 1e-6)); N = 2048; win = np.hanning(N).astype(np.float32)
     f = np.fft.rfftfreq(N, 1 / SR); xp = np.pad(x, (N, N))
     bands = dict(voice=(300, 3000), low=(30, 160), high=(4000, 10000), all=(30, 12000))
     out = {k: np.zeros(n, np.float32) for k in bands}; flux = np.zeros(n, np.float32); prev = None
@@ -180,6 +180,7 @@ def main():
     for k, p in enumerate(arch, 1):
         s0, s1 = p['source']['t_in'], p['source']['t_out']; n = int(round((s1 - s0) * FPS)); ns = n * SR // FPS
         raw = B.fetch_clip(p['clip'])[int(s0 * SR):int(s0 * SR) + ns].astype(np.float32)
+        raw = np.pad(raw, (0, max(0, ns - len(raw))))                # a window past the clip's end: silence
         va, vs = p['voice_at'], p['voice_s']
         sent = raw[int(va * SR):int((va + vs) * SR)]
         g = min(12.0, .1 / (np.sqrt(np.mean(sent ** 2)) + 1e-6))   # the found sentence to one level; the rest as it lies
