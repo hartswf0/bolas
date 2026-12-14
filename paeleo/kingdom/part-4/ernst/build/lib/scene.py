@@ -135,15 +135,22 @@ def number13_at(fr):
     return x, y, lift
 
 
+def moth_h(): return I_.moth(S.MOTH_W).h
+
+
 def idea_xy(fr):
-    """where the moth is (centre), or None: the score's states, staged on the pulpit's plate and bed (stage.py)"""
+    """where the moth is (centre), or None: the score's states, staged on the pulpit's feed and bed (stage.py). It
+    lies flat on the bed, under the die, below the height where the blows land"""
     t = fr['t']; x, y, lift = number13_at(fr)
-    up = (x + .012 * W, y - S.N13_H - 8 - lift)
-    feed, bed = (S.FEED_X, S.BED_Y - 6), (S.PRESS_X, S.BED_Y - 6)
+    up = (x + .012 * W, y - S.N13_H - 10 - lift)
+    yb = S.BED_Y - moth_h() / 2 - 1
+    feed, bed = (S.FEED_X, yb), (S.PRESS_X, yb)
     hand = (x + .012 * W, y - .6 * S.N13_H - lift)
     if t < 9.5: return None
     if t < 10.0: return up
-    if t < 10.5: return lerp(up, feed, smooth(10.0, 10.5, t))
+    if t < 10.5:                                   # on the plate, lifted over the bed to the feed
+        u = smooth(10.0, 10.5, t); mid = (S.PRESS_X + 14, 242)
+        return ((1 - u) ** 2 * up[0] + 2 * u * (1 - u) * mid[0] + u * u * feed[0], (1 - u) ** 2 * up[1] + 2 * u * (1 - u) * mid[1] + u * u * feed[1])
     if t < 11.25: return feed
     if t < 11.7: return lerp(feed, bed, smooth(11.25, 11.7, t))
     if t < 16.8: return bed
@@ -154,18 +161,21 @@ def idea_xy(fr):
 
 
 def plate_pos(t):
-    """the collection plate on its pole: lowered from the pulpit to Number 13's hand and lifted to the bed (9.6-10.6),
-    and again to give the moth back (16.6-17.3). Returns the plate's centre or None"""
-    rest = (S.PRESS_X + 52, S.BED_Y - 4)
+    """the collection plate on its pole: lowered from the pulpit to Number 13's hand, then lifted over the bed to the
+    feed (9.6-10.7); and again to give the moth back (16.55-17.4). Returns the plate's centre or None"""
+    rest = (S.PRESS_X + 58, S.BED_Y + 16)
+    yb = S.BED_Y - moth_h() / 2 - 1 + moth_h() / 2 + 2
     if 9.6 <= t < 10.7:
-        hand = (0.68 * W + .012 * W, 378 - S.N13_H - 6)
+        hand = (0.68 * W + .012 * W, 378 - S.N13_H - 10 + moth_h() / 2 + 2)
         if t < 10.0: return lerp(rest, hand, smooth(9.6, 10.0, t))
-        if t < 10.5: return lerp(hand, (S.FEED_X, S.BED_Y - 3), smooth(10.0, 10.5, t))
-        return lerp((S.FEED_X, S.BED_Y - 3), rest, smooth(10.5, 10.7, t))
+        if t < 10.5:
+            u = smooth(10.0, 10.5, t); mid = (S.PRESS_X + 14, 242 + moth_h() / 2 + 2); f_ = (S.FEED_X, yb)
+            return ((1 - u) ** 2 * hand[0] + 2 * u * (1 - u) * mid[0] + u * u * f_[0], (1 - u) ** 2 * hand[1] + 2 * u * (1 - u) * mid[1] + u * u * f_[1])
+        return lerp((S.FEED_X, yb), rest, smooth(10.5, 10.7, t))
     if 16.55 <= t < 17.4:
-        hand = (0.68 * W + .012 * W, 378 - .6 * S.N13_H)
-        if t < 16.8: return lerp(rest, (S.PRESS_X + 4, S.BED_Y - 3), smooth(16.55, 16.8, t))
-        if t < 17.1: return lerp((S.PRESS_X + 4, S.BED_Y - 3), hand, smooth(16.8, 17.1, t))
+        hand = (0.68 * W + .012 * W, 378 - .6 * S.N13_H + moth_h() / 2 + 2)
+        if t < 16.8: return lerp(rest, (S.PRESS_X + 4, yb), smooth(16.55, 16.8, t))
+        if t < 17.1: return lerp((S.PRESS_X + 4, yb), hand, smooth(16.8, 17.1, t))
         return lerp(hand, rest, smooth(17.1, 17.4, t))
     return None
 
@@ -174,21 +184,21 @@ def die_bottom(fr): return S.PRESS_UP + (S.PRESS_DOWN - S.PRESS_UP) * fr['press'
 
 
 def bulbs(t):
-    """the stamped ideas: (x, y_bottom, scale, number) for each bulb in sight at t. Each is fed in from the right
-    along the bed, struck, then climbs the Terminus and is gone into it by stamp + 0.4 (when the lamps light)"""
+    """the stamped ideas: (x, y_bottom, number or None) for each bulb in sight at t. Each is fed in blank from the
+    right along the bed and stands under the die; the blow lands on its top and prints its serial; it climbs the
+    Terminus and is gone into the horn by stamp + 0.45 (the lamps light at + 0.4)"""
     out = []
     for k, s in enumerate(STAMPS):
         n = k + 1
-        if s - 1.0 <= t < s + .05:
-            u = smooth(s - 1.0, s - .55, t); x = S.PRESS_X + 70 * (1 - u)
-            if s == 11.0: x = S.PRESS_X + 70 * (1 - smooth(s - 1.4, s - .95, t))
-            out.append((x, S.BED_Y, 1.0, n))
-        elif s + .05 <= t < s + .42:
-            u = smooth(s + .05, s + .42, t)
-            p0 = (S.PRESS_X, S.BED_Y - 4); p1 = (S.TERMINUS_X, S.TERMINUS_BASE + 4); p2 = (S.TERMINUS_X, S.TERMINUS_TOP + 6)
-            if u < .45: x, y = lerp(p0, p1, u / .45)
-            else: x, y = lerp(p1, p2, (u - .45) / .55)
-            out.append((x, y, .7, n))
+        a0, a1 = (s - 1.0, s - .55) if s != 11.0 else (s - .95, s - .55)    # bulb 11 comes in once bulb 10 has gone
+        if a0 <= t < s + .05:
+            x = S.PRESS_X + 72 * (1 - smooth(a0, a1, t))
+            out.append((x, S.BED_Y, n if t >= s else None))
+        elif s + .05 <= t < s + .45:
+            u = smooth(s + .05, s + .45, t)
+            p0 = (S.PRESS_X, S.BED_Y); p1 = (S.TERMINUS_X, S.TERMINUS_BASE + 12); p2 = (S.TERMINUS_X, S.TERMINUS_TOP + 44)
+            x, y = lerp(p0, p1, u / .5) if u < .5 else lerp(p1, p2, (u - .5) / .5)
+            out.append((x, y, n))
     return out
 
 
