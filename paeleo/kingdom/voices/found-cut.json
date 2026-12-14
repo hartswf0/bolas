@@ -1,7 +1,7 @@
 {
  "fps": 24,
- "frames": 6720,
- "duration": 280.0,
+ "frames": 8353,
+ "duration": 348.042,
  "dropped": {
   "4.29.0": "wrong transcript (\"There's no it said mr.\")",
   "4.45.0": "All My Babies: a private person",
@@ -16,7 +16,7 @@
    "entities": [],
    "source": null,
    "rec_in": 0,
-   "rec_out": 144
+   "rec_out": 192
   },
   {
    "patch_id": "P001",
@@ -28,14 +28,15 @@
    "location": "part-0 \u00b7 sheet (night)",
    "source": {
     "file": "part-0/ernst/film.mp4",
-    "t_in": 22.961,
-    "t_out": 28.961
+    "t_in": 20.4,
+    "t_out": 28.483
    },
-   "voice_at": 1.6,
+   "line_in_film": 24.56,
+   "voice_at": 1.95,
    "voice_s": 2.82,
    "carry": 0.57,
-   "rec_in": 144,
-   "rec_out": 288
+   "rec_in": 192,
+   "rec_out": 386
   },
   {
    "patch_id": "P002",
@@ -52,15 +53,20 @@
    "source": {
     "file": "b6100d97-1545-55d8-bb29-ddf9cb418ca7.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/d80fe718-b53e-5e77-9485-a86784a8a265/v5-windowed-clip-split-1/clips/b6100d97-1545-55d8-bb29-ddf9cb418ca7.mp4",
-    "t_in": 13.03,
-    "t_out": 19.03
+    "t_in": 9.74,
+    "t_out": 17.74
    },
-   "voice_at": 1.59,
+   "voice_at": 4.88,
    "voice_s": 2.82,
    "carry": 0.57,
-   "short_clip": false,
-   "rec_in": 288,
-   "rec_out": 432
+   "shot": [
+    0.0,
+    17.54
+   ],
+   "hold_head_s": 0.0,
+   "hold_tail_s": 0.42,
+   "rec_in": 386,
+   "rec_out": 578
   },
   {
    "patch_id": "P003",
@@ -72,14 +78,15 @@
    "location": "part-2 \u00b7 meeting (dawn)",
    "source": {
     "file": "part-2/ernst/film.mp4",
-    "t_in": 63.714,
-    "t_out": 69.714
+    "t_in": 62.1,
+    "t_out": 71.183
    },
-   "voice_at": 1.6,
+   "line_in_film": 65.31,
+   "voice_at": 2.67,
    "voice_s": 2.005,
    "carry": 0.553,
-   "rec_in": 432,
-   "rec_out": 576
+   "rec_in": 578,
+   "rec_out": 796
   },
   {
    "patch_id": "P004",
@@ -97,14 +104,19 @@
     "file": "5f0df763-47a2-531e-b5da-a30bd89f6506.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/56d0bfe7-c67c-5d89-95d2-fda2f1757455/v3-ffmpeg-openclip-1/clips/5f0df763-47a2-531e-b5da-a30bd89f6506.mp4",
     "t_in": 0.0,
-    "t_out": 6.0
+    "t_out": 8.0
    },
    "voice_at": 0.445,
    "voice_s": 2.005,
    "carry": 0.553,
-   "short_clip": false,
-   "rec_in": 576,
-   "rec_out": 720
+   "shot": [
+    0.0,
+    23.54
+   ],
+   "hold_head_s": 0.21,
+   "hold_tail_s": 0.0,
+   "rec_in": 796,
+   "rec_out": 988
   },
   {
    "patch_id": "P005",
@@ -116,14 +128,15 @@
    "location": "part-2 \u00b7 meeting (dawn)",
    "source": {
     "file": "part-2/ernst/film.mp4",
-    "t_in": 69.91,
-    "t_out": 75.91
+    "t_in": 72.9,
+    "t_out": 82.317
    },
-   "voice_at": 1.6,
+   "line_in_film": 71.51,
+   "voice_at": 3.09,
    "voice_s": 1.3,
    "carry": 0.922,
-   "rec_in": 720,
-   "rec_out": 864
+   "rec_in": 988,
+   "rec_out": 1214
   },
   {
    "patch_id": "P006",
@@ -140,15 +153,20 @@
    "source": {
     "file": "e3bb83b5-32cd-56ae-a49f-b377cc6853f2.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/going-steady/clips/0000591057-0000611344.mp4",
-    "t_in": 4.32,
-    "t_out": 10.32
+    "t_in": 4.79,
+    "t_out": 10.79
    },
-   "voice_at": 2.35,
+   "voice_at": 1.88,
    "voice_s": 1.3,
    "carry": 0.922,
-   "short_clip": false,
-   "rec_in": 864,
-   "rec_out": 1008
+   "shot": [
+    5.08,
+    10.88
+   ],
+   "hold_head_s": 0.5,
+   "hold_tail_s": 0.12,
+   "rec_in": 1214,
+   "rec_out": 1358
   },
   {
    "patch_id": "P007",
@@ -157,17 +175,18 @@
    "who": "E",
    "part": 2,
    "say": "Out of the sky!",
-   "location": "part-2 \u00b7 meeting (dawn)",
+   "location": "part-2 \u00b7 boundary (day)",
    "source": {
     "file": "part-2/ernst/film.mp4",
-    "t_in": 85.98,
-    "t_out": 91.98
+    "t_in": 104.3,
+    "t_out": 113.8
    },
-   "voice_at": 1.6,
+   "line_in_film": 87.58,
+   "voice_at": 2.83,
    "voice_s": 2.035,
    "carry": 0.739,
-   "rec_in": 1008,
-   "rec_out": 1152
+   "rec_in": 1358,
+   "rec_out": 1586
   },
   {
    "patch_id": "P008",
@@ -184,15 +203,20 @@
    "source": {
     "file": "7ba3cb22-bcc4-52cb-9e76-6f475cd87cde.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7737301d-a0e7-50b5-9bb1-dcef1ea19b5d/v4-conditional-luna-1/clips/7ba3cb22-bcc4-52cb-9e76-6f475cd87cde.mp4",
-    "t_in": 7.152,
-    "t_out": 13.152
+    "t_in": 8.458,
+    "t_out": 16.458
    },
-   "voice_at": 1.983,
+   "voice_at": 0.677,
    "voice_s": 2.035,
    "carry": 0.739,
-   "short_clip": false,
-   "rec_in": 1152,
-   "rec_out": 1296
+   "shot": [
+    8.46,
+    18.67
+   ],
+   "hold_head_s": 0.21,
+   "hold_tail_s": 0.0,
+   "rec_in": 1586,
+   "rec_out": 1778
   },
   {
    "patch_id": "P009",
@@ -201,17 +225,18 @@
    "who": "V",
    "part": 2,
    "say": "Things come down.",
-   "location": "part-2 \u00b7 meeting (dawn)",
+   "location": "part-2 \u00b7 boundary (day)",
    "source": {
     "file": "part-2/ernst/film.mp4",
-    "t_in": 99.594,
-    "t_out": 106.844
+    "t_in": 113.9,
+    "t_out": 123.692
    },
-   "voice_at": 1.6,
+   "line_in_film": 101.19,
+   "voice_at": 2.14,
    "voice_s": 4.045,
    "carry": 0.595,
-   "rec_in": 1296,
-   "rec_out": 1470
+   "rec_in": 1778,
+   "rec_out": 2013
   },
   {
    "patch_id": "P010",
@@ -228,15 +253,20 @@
    "source": {
     "file": "0845fa68-aebf-5bcd-bd35-636143b3f60d.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7f791137-0a84-559e-8495-4714858bf07f/v4-conditional-luna-1/clips/0845fa68-aebf-5bcd-bd35-636143b3f60d.mp4",
-    "t_in": 0.665,
-    "t_out": 7.29
+    "t_in": 1.665,
+    "t_out": 10.707
    },
-   "voice_at": 1.3,
+   "voice_at": 0.3,
    "voice_s": 4.045,
    "carry": 0.595,
-   "short_clip": false,
-   "rec_in": 1470,
-   "rec_out": 1629
+   "shot": [
+    2.75,
+    20.33
+   ],
+   "hold_head_s": 1.29,
+   "hold_tail_s": 0.0,
+   "rec_in": 2013,
+   "rec_out": 2230
   },
   {
    "patch_id": "P011",
@@ -248,14 +278,15 @@
    "location": "part-2 \u00b7 kingdom (dusk)",
    "source": {
     "file": "part-2/ernst/film.mp4",
-    "t_in": 173.15,
-    "t_out": 179.15
+    "t_in": 162.8,
+    "t_out": 169.383
    },
-   "voice_at": 1.6,
+   "line_in_film": 174.75,
+   "voice_at": 2.01,
    "voice_s": 1.15,
    "carry": 0.752,
-   "rec_in": 1629,
-   "rec_out": 1773
+   "rec_in": 2230,
+   "rec_out": 2388
   },
   {
    "patch_id": "P012",
@@ -272,15 +303,20 @@
    "source": {
     "file": "e0b30484-8ad0-5b66-be9c-7fb9dc01fed6.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/37525f07-f1f2-5805-9ef1-9fb3962046f5/v4-conditional-luna-1/clips/e0b30484-8ad0-5b66-be9c-7fb9dc01fed6.mp4",
-    "t_in": 8.464,
-    "t_out": 14.464
+    "t_in": 6.458,
+    "t_out": 14.458
    },
-   "voice_at": 2.841,
+   "voice_at": 4.846,
    "voice_s": 1.15,
    "carry": 0.752,
-   "short_clip": false,
-   "rec_in": 1773,
-   "rec_out": 1917
+   "shot": [
+    0.0,
+    14.46
+   ],
+   "hold_head_s": 0.0,
+   "hold_tail_s": 0.21,
+   "rec_in": 2388,
+   "rec_out": 2580
   },
   {
    "patch_id": "P013",
@@ -289,17 +325,18 @@
    "who": "V",
    "part": 2,
    "say": "Something did.",
-   "location": "part-2 \u00b7 kingdom (dusk)",
+   "location": "part-2 \u00b7 boundary (day)",
    "source": {
     "file": "part-2/ernst/film.mp4",
-    "t_in": 174.88,
-    "t_out": 180.88
+    "t_in": 137.4,
+    "t_out": 146.317
    },
-   "voice_at": 1.6,
+   "line_in_film": 176.48,
+   "voice_at": 2.86,
    "voice_s": 1.365,
    "carry": 0.558,
-   "rec_in": 1917,
-   "rec_out": 2061
+   "rec_in": 2580,
+   "rec_out": 2794
   },
   {
    "patch_id": "P014",
@@ -322,9 +359,14 @@
    "voice_at": 0.295,
    "voice_s": 1.365,
    "carry": 0.558,
-   "short_clip": false,
-   "rec_in": 2061,
-   "rec_out": 2205
+   "shot": [
+    0.17,
+    2.83
+   ],
+   "hold_head_s": 0.38,
+   "hold_tail_s": 3.38,
+   "rec_in": 2794,
+   "rec_out": 2938
   },
   {
    "patch_id": "P015",
@@ -336,14 +378,15 @@
    "location": "part-2 \u00b7 kingdom (dusk)",
    "source": {
     "file": "part-2/ernst/film.mp4",
-    "t_in": 176.86,
-    "t_out": 182.86
+    "t_in": 169.6,
+    "t_out": 176.183
    },
-   "voice_at": 1.6,
+   "line_in_film": 178.46,
+   "voice_at": 1.83,
    "voice_s": 1.615,
    "carry": 0.652,
-   "rec_in": 2205,
-   "rec_out": 2349
+   "rec_in": 2938,
+   "rec_out": 3096
   },
   {
    "patch_id": "P016",
@@ -360,15 +403,20 @@
    "source": {
     "file": "43199a55-dd24-5876-b88c-1c7fccde47b3.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/what-to-do-on-a-date/clips/0000081181-0000103303.mp4",
-    "t_in": 7.652,
-    "t_out": 13.652
+    "t_in": 7.291,
+    "t_out": 15.291
    },
-   "voice_at": 2.193,
+   "voice_at": 2.554,
    "voice_s": 1.615,
    "carry": 0.652,
-   "short_clip": false,
-   "rec_in": 2349,
-   "rec_out": 2493
+   "shot": [
+    0.08,
+    22.12
+   ],
+   "hold_head_s": 0.0,
+   "hold_tail_s": 0.0,
+   "rec_in": 3096,
+   "rec_out": 3288
   },
   {
    "patch_id": "P017",
@@ -380,14 +428,15 @@
    "location": "part-3 \u00b7 dawn (hill)",
    "source": {
     "file": "part-3/ernst/film.mp4",
-    "t_in": 8.2,
-    "t_out": 14.2
+    "t_in": 7.1,
+    "t_out": 14.808
    },
-   "voice_at": 1.6,
+   "line_in_film": 9.8,
+   "voice_at": 2.64,
    "voice_s": 0.705,
    "carry": 0.7,
-   "rec_in": 2493,
-   "rec_out": 2637
+   "rec_in": 3288,
+   "rec_out": 3473
   },
   {
    "patch_id": "P018",
@@ -404,15 +453,20 @@
    "source": {
     "file": "2f69cf12-bcee-5ac2-883f-6501acd48706.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/7e52beb9-a5c7-5a12-8ebb-a387918419ae/v4-conditional-luna-1/clips/2f69cf12-bcee-5ac2-883f-6501acd48706.mp4",
-    "t_in": 7.462,
-    "t_out": 13.462
+    "t_in": 7.192,
+    "t_out": 15.192
    },
-   "voice_at": 2.648,
+   "voice_at": 2.918,
    "voice_s": 0.705,
    "carry": 0.7,
-   "short_clip": false,
-   "rec_in": 2637,
-   "rec_out": 2781
+   "shot": [
+    0.0,
+    17.79
+   ],
+   "hold_head_s": 0.0,
+   "hold_tail_s": 0.0,
+   "rec_in": 3473,
+   "rec_out": 3665
   },
   {
    "patch_id": "P019",
@@ -421,17 +475,18 @@
    "who": "E",
    "part": 3,
    "say": "Exactly!",
-   "location": "part-3 \u00b7 machines (hill)",
+   "location": "part-3 \u00b7 premise (hill)",
    "source": {
     "file": "part-3/ernst/film.mp4",
-    "t_in": 50.15,
-    "t_out": 56.15
+    "t_in": 67.9,
+    "t_out": 74.9
    },
-   "voice_at": 1.6,
+   "line_in_film": 51.75,
+   "voice_at": 1.7,
    "voice_s": 2.34,
    "carry": 0.599,
-   "rec_in": 2781,
-   "rec_out": 2925
+   "rec_in": 3665,
+   "rec_out": 3833
   },
   {
    "patch_id": "P020",
@@ -448,15 +503,20 @@
    "source": {
     "file": "ab31f67a-1d31-56b8-94da-8923b7a4080f.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/don-t-be-afraid/clips/0000293860-0000314114.mp4",
-    "t_in": 6.365,
-    "t_out": 12.365
+    "t_in": 3.125,
+    "t_out": 11.125
    },
-   "voice_at": 1.83,
+   "voice_at": 5.07,
    "voice_s": 2.34,
    "carry": 0.599,
-   "short_clip": false,
-   "rec_in": 2925,
-   "rec_out": 3069
+   "shot": [
+    0.0,
+    11.12
+   ],
+   "hold_head_s": 0.0,
+   "hold_tail_s": 0.21,
+   "rec_in": 3833,
+   "rec_out": 4025
   },
   {
    "patch_id": "P021",
@@ -465,17 +525,18 @@
    "who": "E",
    "part": 3,
    "say": "Exactly.",
-   "location": "part-3 \u00b7 premise (hill)",
+   "location": "part-3 \u00b7 scene (hill)",
    "source": {
     "file": "part-3/ernst/film.mp4",
-    "t_in": 57.56,
-    "t_out": 63.56
+    "t_in": 98.0,
+    "t_out": 107.917
    },
-   "voice_at": 1.6,
+   "line_in_film": 59.16,
+   "voice_at": 3.49,
    "voice_s": 0.795,
    "carry": 0.655,
-   "rec_in": 3069,
-   "rec_out": 3213
+   "rec_in": 4025,
+   "rec_out": 4263
   },
   {
    "patch_id": "P022",
@@ -492,15 +553,20 @@
    "source": {
     "file": "a381900e-ce2c-5248-8c0d-b40845d65b60.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/8ce0c21f-93aa-5c89-b2d3-76a2c56de9f3/v5-windowed-clip-split-1/clips/a381900e-ce2c-5248-8c0d-b40845d65b60.mp4",
-    "t_in": 8.052,
-    "t_out": 14.052
+    "t_in": 7.773,
+    "t_out": 15.773
    },
-   "voice_at": 2.603,
+   "voice_at": 2.882,
    "voice_s": 0.795,
    "carry": 0.655,
-   "short_clip": false,
-   "rec_in": 3213,
-   "rec_out": 3357
+   "shot": [
+    4.0,
+    18.38
+   ],
+   "hold_head_s": 0.0,
+   "hold_tail_s": 0.0,
+   "rec_in": 4263,
+   "rec_out": 4455
   },
   {
    "patch_id": "P023",
@@ -509,17 +575,18 @@
    "who": "E",
    "part": 3,
    "say": "A loose part.",
-   "location": "part-3 \u00b7 aftermath (hill)",
+   "location": "part-3 \u00b7 thirteen (road)",
    "source": {
     "file": "part-3/ernst/film.mp4",
-    "t_in": 136.356,
-    "t_out": 142.356
+    "t_in": 158.3,
+    "t_out": 165.592
    },
-   "voice_at": 1.6,
+   "line_in_film": 137.96,
+   "voice_at": 2.18,
    "voice_s": 1.435,
    "carry": 0.624,
-   "rec_in": 3357,
-   "rec_out": 3501
+   "rec_in": 4455,
+   "rec_out": 4630
   },
   {
    "patch_id": "P024",
@@ -536,15 +603,20 @@
    "source": {
     "file": "3af86ca1-3152-5d2f-9664-5dcfc3b396c4.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/good-eating-habits/clips/0000134501-0000150684.mp4",
-    "t_in": 10.184,
-    "t_out": 16.184
+    "t_in": 9.458,
+    "t_out": 16.167
    },
-   "voice_at": 2.34,
+   "voice_at": 3.066,
    "voice_s": 1.435,
    "carry": 0.624,
-   "short_clip": false,
-   "rec_in": 3501,
-   "rec_out": 3645
+   "shot": [
+    9.46,
+    16.17
+   ],
+   "hold_head_s": 0.21,
+   "hold_tail_s": 0.21,
+   "rec_in": 4630,
+   "rec_out": 4791
   },
   {
    "patch_id": "P025",
@@ -556,14 +628,15 @@
    "location": "part-3 \u00b7 interlude (line)",
    "source": {
     "file": "part-3/ernst/film.mp4",
-    "t_in": 209.891,
-    "t_out": 215.891
+    "t_in": 210.3,
+    "t_out": 216.3
    },
-   "voice_at": 1.6,
+   "line_in_film": 211.49,
+   "voice_at": 1.52,
    "voice_s": 1.795,
    "carry": 0.741,
-   "rec_in": 3645,
-   "rec_out": 3789
+   "rec_in": 4791,
+   "rec_out": 4935
   },
   {
    "patch_id": "P026",
@@ -580,15 +653,20 @@
    "source": {
     "file": "f4b9690b-a28c-504e-95ea-f9b688336c26.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/819ef0c5-e35d-5ed4-b787-9081a8bee470/v3-ffmpeg-openclip-1/clips/f4b9690b-a28c-504e-95ea-f9b688336c26.mp4",
-    "t_in": 9.027,
-    "t_out": 15.027
+    "t_in": 9.448,
+    "t_out": 15.448
    },
-   "voice_at": 2.102,
+   "voice_at": 1.682,
    "voice_s": 1.795,
    "carry": 0.741,
-   "short_clip": false,
-   "rec_in": 3789,
-   "rec_out": 3933
+   "shot": [
+    10.67,
+    12.5
+   ],
+   "hold_head_s": 1.42,
+   "hold_tail_s": 3.17,
+   "rec_in": 4935,
+   "rec_out": 5079
   },
   {
    "patch_id": "P027",
@@ -600,14 +678,15 @@
    "location": "part-4 \u00b7 building (hill)",
    "source": {
     "file": "part-4/ernst/film.mp4",
-    "t_in": 28.16,
-    "t_out": 34.16
+    "t_in": 18.5,
+    "t_out": 25.0
    },
-   "voice_at": 1.6,
+   "line_in_film": 29.76,
+   "voice_at": 1.83,
    "voice_s": 1.52,
    "carry": 0.616,
-   "rec_in": 3933,
-   "rec_out": 4077
+   "rec_in": 5079,
+   "rec_out": 5235
   },
   {
    "patch_id": "P028",
@@ -630,9 +709,14 @@
    "voice_at": 3.038,
    "voice_s": 1.52,
    "carry": 0.616,
-   "short_clip": false,
-   "rec_in": 4077,
-   "rec_out": 4221
+   "shot": [
+    13.21,
+    18.0
+   ],
+   "hold_head_s": 1.38,
+   "hold_tail_s": 0.25,
+   "rec_in": 5235,
+   "rec_out": 5379
   },
   {
    "patch_id": "P029",
@@ -644,14 +728,15 @@
    "location": "part-4 \u00b7 road (road)",
    "source": {
     "file": "part-4/ernst/film.mp4",
-    "t_in": 45.35,
-    "t_out": 51.35
+    "t_in": 36.6,
+    "t_out": 46.6
    },
-   "voice_at": 1.6,
+   "line_in_film": 46.95,
+   "voice_at": 3.0,
    "voice_s": 2.105,
    "carry": 0.609,
-   "rec_in": 4221,
-   "rec_out": 4365
+   "rec_in": 5379,
+   "rec_out": 5619
   },
   {
    "patch_id": "P030",
@@ -668,15 +753,20 @@
    "source": {
     "file": "13b85f00-d020-51f0-86d4-1441c738780c.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/ant-city/clips/0000245979-0000268168.mp4",
-    "t_in": 12.022,
-    "t_out": 18.022
+    "t_in": 9.917,
+    "t_out": 16.375
    },
-   "voice_at": 1.948,
+   "voice_at": 4.053,
    "voice_s": 2.105,
    "carry": 0.609,
-   "short_clip": false,
-   "rec_in": 4365,
-   "rec_out": 4509
+   "shot": [
+    9.88,
+    16.33
+   ],
+   "hold_head_s": 0.17,
+   "hold_tail_s": 0.25,
+   "rec_in": 5619,
+   "rec_out": 5774
   },
   {
    "patch_id": "P031",
@@ -688,14 +778,15 @@
    "location": "part-4 \u00b7 machine (hill)",
    "source": {
     "file": "part-4/ernst/film.mp4",
-    "t_in": 83.661,
-    "t_out": 89.661
+    "t_in": 61.6,
+    "t_out": 68.017
    },
-   "voice_at": 1.6,
+   "line_in_film": 85.26,
+   "voice_at": 1.7,
    "voice_s": 1.765,
    "carry": 0.753,
-   "rec_in": 4509,
-   "rec_out": 4653
+   "rec_in": 5774,
+   "rec_out": 5928
   },
   {
    "patch_id": "P032",
@@ -712,15 +803,20 @@
    "source": {
     "file": "730d01aa-b9d5-5b3e-b56e-59b702ab72e6.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9978c98d-392d-5a2c-bbf4-a2046ac51855/v4-conditional-luna-1/clips/730d01aa-b9d5-5b3e-b56e-59b702ab72e6.mp4",
-    "t_in": 16.412,
-    "t_out": 22.412
+    "t_in": 12.595,
+    "t_out": 20.595
    },
-   "voice_at": 2.118,
+   "voice_at": 5.935,
    "voice_s": 1.765,
    "carry": 0.753,
-   "short_clip": false,
-   "rec_in": 4653,
-   "rec_out": 4797
+   "shot": [
+    9.42,
+    19.46
+   ],
+   "hold_head_s": 0.0,
+   "hold_tail_s": 1.33,
+   "rec_in": 5928,
+   "rec_out": 6120
   },
   {
    "patch_id": "P033",
@@ -732,14 +828,15 @@
    "location": "part-4 \u00b7 machine (hill)",
    "source": {
     "file": "part-4/ernst/film.mp4",
-    "t_in": 95.12,
-    "t_out": 101.12
+    "t_in": 75.1,
+    "t_out": 81.808
    },
-   "voice_at": 1.6,
+   "line_in_film": 96.72,
+   "voice_at": 1.58,
    "voice_s": 2.35,
    "carry": 0.58,
-   "rec_in": 4797,
-   "rec_out": 4941
+   "rec_in": 6120,
+   "rec_out": 6281
   },
   {
    "patch_id": "P034",
@@ -756,15 +853,20 @@
    "source": {
     "file": "cceee71f-97bc-5731-a17c-aa7753e4537e.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/5de6e2c8-361f-5653-9309-4e80630e55d4/v5-windowed-clip-split-1/clips/cceee71f-97bc-5731-a17c-aa7753e4537e.mp4",
-    "t_in": 18.52,
-    "t_out": 24.52
+    "t_in": 18.085,
+    "t_out": 26.085
    },
-   "voice_at": 1.825,
+   "voice_at": 2.26,
    "voice_s": 2.35,
    "carry": 0.58,
-   "short_clip": false,
-   "rec_in": 4941,
-   "rec_out": 5085
+   "shot": [
+    16.67,
+    48.25
+   ],
+   "hold_head_s": 0.0,
+   "hold_tail_s": 0.0,
+   "rec_in": 6281,
+   "rec_out": 6473
   },
   {
    "patch_id": "P035",
@@ -776,14 +878,15 @@
    "location": "part-4 \u00b7 thirteen (road)",
    "source": {
     "file": "part-4/ernst/film.mp4",
-    "t_in": 109.851,
-    "t_out": 115.851
+    "t_in": 100.2,
+    "t_out": 106.7
    },
-   "voice_at": 1.6,
+   "line_in_film": 111.45,
+   "voice_at": 1.79,
    "voice_s": 1.62,
    "carry": 0.58,
-   "rec_in": 5085,
-   "rec_out": 5229
+   "rec_in": 6473,
+   "rec_out": 6629
   },
   {
    "patch_id": "P036",
@@ -800,15 +903,20 @@
    "source": {
     "file": "0dd4bd8d-5d13-52e2-9769-40d64b0cebb1.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/act-your-age/clips/0000431298-0000459960.mp4",
-    "t_in": 1.115,
-    "t_out": 7.115
+    "t_in": 0.753,
+    "t_out": 8.753
    },
-   "voice_at": 2.19,
+   "voice_at": 2.552,
    "voice_s": 1.62,
    "carry": 0.58,
-   "short_clip": false,
-   "rec_in": 5229,
-   "rec_out": 5373
+   "shot": [
+    0.0,
+    24.58
+   ],
+   "hold_head_s": 0.0,
+   "hold_tail_s": 0.0,
+   "rec_in": 6629,
+   "rec_out": 6821
   },
   {
    "patch_id": "P037",
@@ -820,14 +928,15 @@
    "location": "part-4 \u00b7 thirteen (road)",
    "source": {
     "file": "part-4/ernst/film.mp4",
-    "t_in": 114.4,
-    "t_out": 120.4
+    "t_in": 106.8,
+    "t_out": 113.3
    },
-   "voice_at": 1.6,
+   "line_in_film": 116.0,
+   "voice_at": 1.84,
    "voice_s": 1.5,
    "carry": 0.833,
-   "rec_in": 5373,
-   "rec_out": 5517
+   "rec_in": 6821,
+   "rec_out": 6977
   },
   {
    "patch_id": "P038",
@@ -845,14 +954,19 @@
     "file": "48aeecdd-c206-5c74-bd0a-cdb13416890e.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/dating-do-s-and-don-ts/clips/0000547981-0000576109.mp4",
     "t_in": 0.0,
-    "t_out": 6.0
+    "t_out": 8.0
    },
    "voice_at": 0.755,
    "voice_s": 1.5,
    "carry": 0.833,
-   "short_clip": false,
-   "rec_in": 5517,
-   "rec_out": 5661
+   "shot": [
+    0.0,
+    15.83
+   ],
+   "hold_head_s": 0.21,
+   "hold_tail_s": 0.0,
+   "rec_in": 6977,
+   "rec_out": 7169
   },
   {
    "patch_id": "P039",
@@ -864,14 +978,15 @@
    "location": "part-4 \u00b7 aftermath (line)",
    "source": {
     "file": "part-4/ernst/film.mp4",
-    "t_in": 177.96,
-    "t_out": 184.085
+    "t_in": 189.8,
+    "t_out": 196.217
    },
-   "voice_at": 1.6,
+   "line_in_film": 179.56,
+   "voice_at": 1.24,
    "voice_s": 2.915,
    "carry": 0.55,
-   "rec_in": 5661,
-   "rec_out": 5808
+   "rec_in": 7169,
+   "rec_out": 7323
   },
   {
    "patch_id": "P040",
@@ -889,14 +1004,19 @@
     "file": "5119aebf-3367-5acd-9153-b41542ecf6e4.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/330108b4-9306-509d-8b62-718c7e2a0dc4/v4-conditional-luna-1/clips/5119aebf-3367-5acd-9153-b41542ecf6e4.mp4",
     "t_in": 0.0,
-    "t_out": 6.0
+    "t_out": 6.042
    },
    "voice_at": 0.18,
    "voice_s": 2.915,
    "carry": 0.55,
-   "short_clip": false,
-   "rec_in": 5808,
-   "rec_out": 5952
+   "shot": [
+    0.08,
+    6.12
+   ],
+   "hold_head_s": 0.29,
+   "hold_tail_s": 0.12,
+   "rec_in": 7323,
+   "rec_out": 7468
   },
   {
    "patch_id": "P041",
@@ -908,14 +1028,15 @@
    "location": "part-5 \u00b7 bus (hill)",
    "source": {
     "file": "part-5/ernst/film.mp4",
-    "t_in": 13.484,
-    "t_out": 19.484
+    "t_in": 18.7,
+    "t_out": 25.908
    },
-   "voice_at": 1.6,
+   "line_in_film": 15.08,
+   "voice_at": 2.05,
    "voice_s": 1.68,
    "carry": 0.895,
-   "rec_in": 5952,
-   "rec_out": 6096
+   "rec_in": 7468,
+   "rec_out": 7641
   },
   {
    "patch_id": "P042",
@@ -932,15 +1053,20 @@
    "source": {
     "file": "3df25ebd-54ef-571f-90cf-7349cfb67236.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/9019a7b4-17ef-5825-8dcb-266f7b8ff95f/v3-ffmpeg-openclip-1/clips/3df25ebd-54ef-571f-90cf-7349cfb67236.mp4",
-    "t_in": 17.15,
-    "t_out": 23.15
+    "t_in": 16.0,
+    "t_out": 23.375
    },
-   "voice_at": 2.16,
+   "voice_at": 3.31,
    "voice_s": 1.68,
    "carry": 0.895,
-   "short_clip": false,
-   "rec_in": 6096,
-   "rec_out": 6240
+   "shot": [
+    16.0,
+    23.38
+   ],
+   "hold_head_s": 0.21,
+   "hold_tail_s": 0.21,
+   "rec_in": 7641,
+   "rec_out": 7818
   },
   {
    "patch_id": "P043",
@@ -952,14 +1078,15 @@
    "location": "part-5 \u00b7 bateman (night)",
    "source": {
     "file": "part-5/ernst/film.mp4",
-    "t_in": 189.354,
-    "t_out": 195.354
+    "t_in": 191.9,
+    "t_out": 198.192
    },
-   "voice_at": 1.6,
+   "line_in_film": 190.95,
+   "voice_at": 1.52,
    "voice_s": 2.1,
    "carry": 0.608,
-   "rec_in": 6240,
-   "rec_out": 6384
+   "rec_in": 7818,
+   "rec_out": 7969
   },
   {
    "patch_id": "P044",
@@ -976,15 +1103,20 @@
    "source": {
     "file": "80e7222c-93e9-5794-b7a7-302abd06f115.mp4",
     "url": "https://pub-075ff01374c04555b51c9bc50f258b42.r2.dev/sources/man-of-action/clips/0000632465-0000658925.mp4",
-    "t_in": 11.29,
-    "t_out": 17.29
+    "t_in": 8.625,
+    "t_out": 16.625
    },
-   "voice_at": 1.95,
+   "voice_at": 4.615,
    "voice_s": 2.1,
    "carry": 0.608,
-   "short_clip": false,
-   "rec_in": 6384,
-   "rec_out": 6528
+   "shot": [
+    3.25,
+    16.62
+   ],
+   "hold_head_s": 0.0,
+   "hold_tail_s": 0.21,
+   "rec_in": 7969,
+   "rec_out": 8161
   },
   {
    "patch_id": "P045",
@@ -992,8 +1124,8 @@
    "location": "end card",
    "entities": [],
    "source": null,
-   "rec_in": 6528,
-   "rec_out": 6720
+   "rec_in": 8161,
+   "rec_out": 8353
   }
  ]
 }

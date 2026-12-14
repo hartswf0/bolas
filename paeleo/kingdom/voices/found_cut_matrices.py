@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CUTBASTARD-1 carving of THE FOUND CUT (found-cut.mp4): matrices O, A, B, E, F (C and D locked: not requested).
 Sources: found-cut.json (patch list, record in/out, source in/out, voice placement), found-cut/measure.json (per patch,
-measured on the delivered film: image drift by phase correlation, luminance, contrast, saturation, internal cuts),
+measured on the delivered film: image drift by phase correlation, luminance, contrast, saturation, change flags),
 and OBS below: what each patch shows, read off its first, middle and last frames. Nothing else is claimed.
 Writes found-cut/O.md, A.yaml, B.md, E.json, F.md and CUTBASTARD.md (all five, in order).
 usage: python3 found_cut_matrices.py"""
@@ -9,54 +9,72 @@ import json, os
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, 'found-cut')
 FPS = 24
 
-# patch: (entities, place, observable action, camera as seen)
+# patch: (entities, place, observable action, camera as seen) — read off the final film, first/middle/last frames
 OBS = {
  'P000': ([], 'title card', 'cream card, set text: series name, "The Found Cut", count of lines and films', 'locked frame, no motion'),
- 'P001': (['survey sheet', 'brass telescope on tripod'], 'Prologue · sheet: grey ground', 'a blank survey sheet hangs centre, the telescope stands right; the frame closes on the sheet until its compass rose, title block and a pen nib fill it', 'slow push-in with upward drift'),
- 'P002': (['older man in apron (standing)', 'young man (seated, writing)', 'oil lamp', 'notebook'], 'Singing Wires, 1951 · farmhouse room at night', 'the standing man looks down at the seated one writing under the lamp; cut at 4.5 s to an insert of a hand holding a notebook lettered VO-AG NOTEBOOK', 'static medium-wide; cut to insert close-up'),
+ 'P001': (['survey sheet', 'brass telescope on tripod', 'pen nib'], 'Prologue · sheet: grey ground', 'a blank survey sheet hangs centre, the telescope stands right; the frame closes on the sheet until its compass rose, title block and a pen nib fill it', 'slow push-in with upward drift'),
+ 'P002': (['older man in apron (standing)', 'young man (seated, writing)', 'oil lamp'], 'Singing Wires, 1951 · farmhouse room at night', 'the standing man leans over the seated one, who writes under the lamp', 'static medium-wide, lamp-lit'),
  'P003': (['The Meteorite Vulture', 'The Eelman', 'pole', 'framed plate'], 'Part II · meeting: the yard at dawn', 'the vulture sits on the pole top; the Eelman lies at the pole foot, head raised; the plate he was cut from hangs left', 'static wide'),
- 'P004': (['man', 'woman', 'three children', 'dining table'], 'Wheels of Progress, 1950 · dining room (colour)', 'a family of five sits at a white-clothed table; the man at left speaks toward the table', 'static wide'),
- 'P005': (['The Meteorite Vulture', 'The Eelman', 'pole'], 'Part II · meeting', 'the same yard: vulture on the pole, Eelman at its foot; the series coverage cuts twice inside the patch', 'static wide, two internal cuts (1.4 s, 2.9 s)'),
- 'P006': (['young woman', 'young man'], 'Going Steady?, 1951 · living room, patterned wallpaper', 'close-up of the woman smiling; cut at 0.75 s to the man in medium close-up, speaking, turning his head screen left', 'static close-ups, one cut'),
- 'P007': (['The Meteorite Vulture', 'The Eelman'], 'Part II · meeting', 'vulture close; cut to the Eelman in profile, paper hat on, body trailing right; cut back to the vulture', 'static close shots, alternating (cuts 1.4 s, 3.9 s)'),
- 'P008': (['children on a fairground ride', 'ride structure', 'sky'], 'A Day at the Fair, 1947 · fairground', 'children seated in a ride car face the lens; the ride swings, the frame smears laterally and ends on streaking treetops and sky', 'camera on the ride: violent lateral travel, registration lost'),
- 'P009': (['The Meteorite Vulture', 'poles', 'wall line'], 'Part II · meeting -> boundary yard', 'vulture close; cut at 4.6 s to the wide yard: a row of poles, the vulture on the leftmost', 'static close, cut to static wide'),
- 'P010': (['three boys', 'boy in cap', 'street traffic'], 'A Place to Live, 1948 · city street', 'three boys grouped, faces lit; cut to one boy in a cap in close-up, a street with passing vehicles behind him', 'static group shot, cut to close-up; traffic crosses background'),
- 'P011': (['The Eelman', 'throne (Gothic chair)', 'wire to the pole'], 'Part II · kingdom: the yard at dusk', 'the Eelman sits in the throne facing right, the wire rising from it to upper right', 'static wide; cuts at 3.5 s and 5.1 s (closer)'),
- 'P012': (['woman in apron', 'window curtains', 'mantel clock'], 'Machine: Master or Slave?, 1941 · parlour', 'the woman stands at the window, turns her head right and raises a hand to her chin, listening', 'static medium shot'),
- 'P013': (['The Eelman', 'throne', 'The Meteorite Vulture'], 'Part II · kingdom', 'Eelman in the throne; cut to him closer; cut to the vulture close', 'static, alternating (cuts 1.8 s, 3.4 s)'),
- 'P014': (['twin-engine aircraft', 'cloud'], 'Electronics at Work, 1943 · open sky', 'an aircraft crosses grey cloud, banking away and shrinking toward frame right', 'camera follows the aircraft; long lens'),
- 'P015': (['The Eelman', 'throne', 'The Meteorite Vulture'], 'Part II · kingdom', 'Eelman close; cut to the throne wide; the vulture close to end', 'static, cut at 1.4 s'),
- 'P016': (['teenage boy', 'banister', 'second figure'], 'What to Do on a Date, 1950 · hallway', 'the boy leans on the banister, speaking off right; he turns away and a second figure crosses the foreground right', 'static medium shot; foreground wipe'),
+ 'P004': (['man', 'woman', 'three children', 'dining table'], 'Wheels of Progress, 1950 · dining room (colour)', 'a family of five at a white-clothed table; the man at left reaches across to the plates', 'static wide'),
+ 'P005': (['The Meteorite Vulture', 'The Eelman', 'pole', 'framed plate'], 'Part II · meeting: second set-up', 'the same yard, the vulture on the pole, the Eelman at its foot; nothing crosses frame', 'static wide'),
+ 'P006': (['young man'], 'Going Steady?, 1951 · living room, patterned wallpaper', 'the young man in medium close-up speaks, eyes down, then turns his head screen left', 'static medium close-up'),
+ 'P007': (['The Meteorite Vulture', 'poles', 'road of cars', 'The Eelman (at frame foot)'], 'Part II · boundary: the yard', 'the vulture on the leftmost pole; four bare poles; small cars run along the road behind the wall line', 'static wide'),
+ 'P008': (['Ferris-wheel cars', 'riders', 'sky', 'treetops'], 'A Day at the Fair, 1947 · fairground', 'riders in a wheel car; the camera rides the wheel: sky and treetops swing through frame, then the structure smears past', 'camera on the ride; registration lost'),
+ 'P009': (['The Meteorite Vulture', 'poles', 'stone wall with iron faces'], 'Part II · boundary: the wall rises', 'the vulture on the leftmost pole; a stone wall set with iron faces rises course by course behind the poles', 'static wide; accumulative build'),
+ 'P010': (['boy in cap', 'street traffic'], 'A Place to Live, 1948 · city street', 'a boy in a cap in close-up, head down, then looking up; vehicles pass behind him', 'static close-up; held first frame 1.29 s'),
+ 'P011': (['The Eelman', 'throne (Gothic chair)', 'wire to the pole'], 'Part II · kingdom: the yard at dusk', 'the Eelman sits in the throne facing right, the wire rising from it to upper right', 'static wide'),
+ 'P012': (['woman in apron', 'window curtains', 'mantel clock'], 'Machine: Master or Slave?, 1941 · parlour', 'the woman turns from profile to the lens and raises a hand to her chin, listening', 'static medium shot'),
+ 'P013': (['The Meteorite Vulture', 'vultures on poles', 'stone wall with iron faces'], 'Part II · boundary: one vulture on every pole', 'the Vulture large at left; vultures settle on the poles above the wall, one by one', 'static wide; accumulative arrivals'),
+ 'P014': (['twin-engine aircraft', 'cloud'], 'Electronics at Work, 1943 · open sky', 'an aircraft banks away across grey cloud and shrinks; the last frame holds', 'camera follows the aircraft; held last frame 3.38 s'),
+ 'P015': (['The Eelman', 'throne', 'wire to the pole'], 'Part II · kingdom: after the answer', 'the Eelman in the throne, head turned up the wire', 'static wide'),
+ 'P016': (['teenage boy', 'banister', 'second boy (striped shirt)'], 'What to Do on a Date, 1950 · hallway', 'the boy leans on the banister speaking off right; a second boy enters frame right; the first stands to meet him', 'static medium shot; entry frame right'),
  'P017': (['The Meteorite Vulture', 'The Eelman', 'posts', 'road of small cars'], 'Part III · dawn: the hill', 'vulture on a post left, Eelman on a post right; the road strip of small cars runs along the bottom edge', 'static wide'),
- 'P018': (['boys playing a field game', 'trees'], 'Fun That Builds Good Health, 1950 · playing field', 'boys run and collide across the grass; the pack moves left to right', 'camera pans with the play; registration lost to subject motion'),
- 'P019': (['The Meteorite Vulture', 'The Eelman', 'water tower', 'saw wheel'], 'Part III · machines: the hill', 'wide hill with the water tower and saw wheel, vulture left; cut to the Eelman close; cut to a wide with both', 'static, cuts 1.4 s, 3.3 s'),
- 'P020': (['woman (back to lens)', 'boy', 'dog'], "Don't Be Afraid, 1953 · living room -> yard", 'the boy faces the woman and speaks; the last frames are the boy hugging a dog in leaves outdoors', 'static over-the-shoulder; cut to exterior'),
- 'P021': (['The Eelman', 'The Meteorite Vulture'], 'Part III · premise: the hill', 'Eelman close, cut to the vulture full figure, cut back to the Eelman', 'static, alternating'),
- 'P022': (['animated map', 'relay towers', 'link lines'], 'Speeding Speech, 1950 · animated chart', 'over an aerial photo, relay-tower icons are joined one to the next by drawn lines; an inset picture appears top right', 'locked frame, animated lines'),
- 'P023': (['The Eelman', 'The Meteorite Vulture', 'engraved machine in the sky'], 'Part III · aftermath: the hill', 'Eelman close; cut at 2.25 s to the wide: vulture foreground left, the engraved machine floating above, Eelman right', 'static, one cut'),
- 'P024': (['man', 'woman', 'children', 'dining table'], 'Good Eating Habits, 1951 · dining room', 'a family at dinner; the man centre turns to the boy at right', 'static medium-wide'),
- 'P025': (['blank sheet', 'switchboard of lamps', 'crossing wires', 'date board'], 'Part III · interlude', 'a cream sheet with a small inset; cut to a lamp grid with wires crossing it, one row of lamps lit, a board reading THE KINGDOM 2000 then 2002', 'locked frame, one cut (0.4 s)'),
- 'P026': (['hare', 'pine undergrowth'], 'The Hare and the Tortoise, 1947 · woodland', 'the hare bolts through the pine litter out of frame; the frame ends on empty ground', 'camera tracks fast with the animal, then holds the vacated ground'),
- 'P027': (['The Meteorite Vulture', 'The Superstructure rig', 'date board 2002', 'The Eelman'], 'Part IV · building: the hill', 'vulture close; cut to the wide rig of booms, boiler and gears, the vulture small on the line; back to the vulture', 'static, cuts 1.4 s, 3.2 s'),
- 'P028': (['man in work shirt', 'man in suit', 'desk', 'window blinds'], 'Working Together, 1951 · office', 'close-up of the man in a work shirt looking off left; the man in the suit across the desk speaks', 'static, shot-reverse-shot'),
- 'P029': (['road of dated iron covers', 'The Meteorite Vulture', 'The Eelman', 'rig'], 'Part IV · road', 'the road of covers dated 1997-2002 recedes to the rig, vulture left; cut to the Eelman close; cut to the rig close', 'static, three cuts'),
- 'P030': (['ant pupae', 'ants', 'soil'], 'Ant City, 1949 · macro, inside a nest', 'ants move over a heap of pupae; cut at 4.4 s to a wider soil surface', 'static macro; one cut'),
- 'P031': (['The Eelman', 'The Super Dogmatizer'], 'Part IV · machine', 'Eelman close; cut to the Dogmatizer, a head whose face is a loudspeaker horn and a lens, on cream; back to the Eelman', 'static, cuts 0.3 s, 5.2 s'),
- 'P032': (['industrial valley', 'steel truss bridge', 'rooftops', 'haze'], 'Valley Town, 1940 · river valley', 'a steel bridge across a misted valley above rooftops; nothing moves but the haze', 'slow pan, low contrast'),
- 'P033': (['The Eelman', 'house with porch'], 'Part IV · machine -> porch', 'Eelman close; cut at 5.0 s to an engraved house with a porch among trees', 'static, one cut'),
+ 'P018': (['boys playing a field game', 'ball', 'trees'], 'Fun That Builds Good Health, 1950 · playing field', 'boys run and scramble across the grass; a ball rises at the end', 'camera pans with the play; registration lost to subject motion'),
+ 'P019': (['water tower', 'saw wheel', 'throne', 'road of cars'], 'Part III · machines: the hill', 'the hill with the water tower, the saw wheel on its pole and the throne; the road of cars below', 'static wide'),
+ 'P020': (['woman (back to lens)', 'boy'], "Don't Be Afraid, 1953 · living room", 'the boy faces the woman and speaks, mouth wide on the last words', 'static over-the-shoulder'),
+ 'P021': (['water tower', 'saw wheel', 'engraved machine', 'hooks'], 'Part III · the held scene: the machines at work', 'the saw wheel spins; the engraved machine crosses the sky and lowers a rank of hooks over the road', 'static wide; accumulative machine event'),
+ 'P022': (['animated map', 'relay towers', 'link lines'], 'Speeding Speech, 1950 · animated chart', 'over an aerial photo, relay-tower icons are joined by drawn lines; the image darkens to near black at the end', 'locked frame; fade toward dark'),
+ 'P023': (['The Meteorite Vulture', 'road of cars', 'one red car'], 'Part III · thirteen: the road', 'the vulture large at left on a post; a line of cars on the road, one painted red', 'static wide'),
+ 'P024': (['boy', 'man', 'woman', 'girl', 'dining table'], 'Good Eating Habits, 1951 · dining room', 'a boy walks from the stairs behind the table to the far side; the family is at dinner', 'camera follows the boy left to right'),
+ 'P025': (['switchboard of lamps', 'crossing wires', 'date board'], 'Part III · interlude: the switchboard', 'rows of lamps on a wired grid; one row lights at a time while the board counts THE KINGDOM 1997, 2000, 2002', 'locked frame; light and date changes inside'),
+ 'P026': (['pine undergrowth', 'hare'], 'The Hare and the Tortoise, 1947 · woodland path', 'the path holds empty; the hare streaks through; the path holds empty again', 'static; held first frame 1.42 s, held last frame 3.17 s'),
+ 'P027': (['The Superstructure rig', 'The Meteorite Vulture', 'The Eelman', 'date board'], 'Part IV · building: the rig', 'the rig of booms, boiler and gears; the vulture on the line; the board turns from 1999 to 2000', 'static wide; date change inside'),
+ 'P028': (['man in suit', 'second man (back to lens)', 'desk', 'window blinds'], 'Working Together, 1951 · office', 'the man in the suit across the desk speaks to the man in the foreground; a figure crosses foreground at the end', 'static over-the-shoulder; held first frame 1.38 s'),
+ 'P029': (['road of dated iron covers', 'The Meteorite Vulture', 'The Eelman', 'figures on the road'], 'Part IV · the Sewer Brick Road', 'covers dated 1997-2002 recede to the rig; small figures walk the road; the vulture on its post at left', 'static wide'),
+ 'P030': (['ant pupae', 'ants'], 'Ant City, 1949 · macro, inside a nest', 'ants move over and between a heap of pupae', 'static macro'),
+ 'P031': (['the rig (the Dogmatizer\'s house)', 'press', 'signal lamps', 'The Eelman'], 'Part IV · machine: the rig close', 'the rig close: booms, press, signal lamps; the Eelman on the line at left', 'static'),
+ 'P032': (['industrial valley', 'steel truss bridges', 'rooftops', 'haze'], 'Valley Town, 1940 · river valley at morning', 'bridges emerge through haze over rooftops; the last frame holds while the narration finishes', 'slow pan right; held last frame 1.33 s'),
+ 'P033': (['The Meteorite Vulture', 'The Eelman', 'road of cars'], 'Part IV · the river of cars', 'the vulture at left on a post; the Eelman on the line above; cars below', 'static wide'),
  'P034': (['hands', 'metal rod', 'paper strip'], 'Science in Action: The Flow of Heat, 1956 · bench', 'two hands lift a paper strip off a metal rod and turn it to show a scorch line', 'static insert close-up'),
- 'P035': (['house with porch', 'The Meteorite Vulture (small)', 'Number Thirteen (orange paper head, hook)'], 'Part IV · thirteen', 'the porch house; cut at 3.5 s to Number Thirteen in a dark coat, orange head in profile, hook in hand, a tiled roof behind', 'static, one cut'),
- 'P036': (['figure foreground (shoulder)', 'boy at desk', 'classroom desks'], 'Act Your Age, 1949 · classroom', 'a shoulder fills the right of frame over empty desks; the frame finds a boy seated writing', 'reframe from foreground shoulder to seated boy'),
- 'P037': (['Number Thirteen', 'The Meteorite Vulture'], 'Part IV · thirteen', 'Number Thirteen in profile with the hook; cut at 3.25 s to the vulture full figure on the line', 'static, one cut'),
- 'P038': (['young man in dark coat', 'boy in white shirt', 'stairs'], "Dating: Do's and Don'ts, 1949 · hallway (colour)", 'the young man, head down, crosses right to the stairs; the boy in white enters and they meet at the stair foot', 'camera follows right; registration lost to movement'),
- 'P039': (['The Eelman', 'rig', 'The Meteorite Vulture', 'road strip'], 'Part IV · aftermath', 'Eelman close; cut to the rig wide with the vulture; cut to empty sky over the road strip', 'static, cuts 1.4 s, 4.0 s'),
+ 'P035': (['house with porch', 'Number Thirteen (small, on the porch)', 'The Meteorite Vulture (small)'], 'Part IV · thirteen: the porch', 'an engraved house among trees; a small figure sits on the porch; the vulture at lower left', 'static wide'),
+ 'P036': (['figure in foreground (shoulder)', 'boy at desk', 'classroom desks'], 'Act Your Age, 1949 · classroom', 'a shoulder passes out of frame right, uncovering a boy seated at a desk, writing', 'static; foreground wipe'),
+ 'P037': (['house with porch', 'Number Thirteen (small, on the porch)'], 'Part IV · thirteen: the porch, held', 'the same porch, the figure seated; nothing crosses frame', 'static wide'),
+ 'P038': (['young man in dark coat', 'boy in white shirt', 'stairs'], "Dating: Do's and Don'ts, 1949 · hallway (colour)", 'the young man, head down, crosses right to the stairs; the boy in white enters left; they meet at the stair foot', 'camera follows right; registration lost to movement'),
+ 'P039': (['car', 'driver', 'road'], 'Part IV · one car on the road', 'a single car with a figure inside drives right across the frame and leaves it', 'static wide; subject exits right'),
  'P040': (['Linotype magazine', 'brass matrix channels'], 'Typesetting: Linotype, 1960 · machine detail', 'the vertical channels of the matrix magazine; mechanism moves behind them', 'static close-up'),
- 'P041': (['eelMobile bus', 'The Eelman', 'The Meteorite Vulture', 'date board 2007'], 'Part V · bus: the hill', 'the blue-and-white bus with an eel head for a bonnet, the Eelman above it; cut to the vulture close; cut back to the bus, the vulture beside it', 'static, three cuts'),
+ 'P041': (['eelMobile bus', 'The Eelman', 'The Meteorite Vulture', 'date board 2007'], 'Part V · bus: the hill', 'the blue-and-white bus with an eel head for a bonnet; the vulture at its back; the Eelman above', 'static wide'),
  'P042': (['two women', 'two men', 'bowling shoes'], "Let's Go Bowling, 1955 · bowling-alley lounge", 'four people sit in a row bent over, changing shoes', 'static wide'),
- 'P043': (['The Meteorite Vulture', 'date board 2012', 'framed inner screen: marching band and troops'], 'Part V · bateman: the steel cinema', 'the vulture on the line; cut to the framed inner film: a band and ranks marching toward the lens', 'static, cuts 0.7 s, 2.4 s'),
- 'P044': (['TOWN HALL MEETING TONIGHT sign', 'city silhouettes', 'crowd mural'], 'Man of Action, 1955 · animated (colour)', 'the sign card; cut to stylised city silhouettes; cut to a painted crowd', 'animated cards, cuts'),
+ 'P043': (['framed inner screen', 'marching band and troops'], 'Part V · bateman: the steel cinema', 'on the framed inner screen, a band and ranks march toward the lens', 'static frame-within-frame'),
+ 'P044': (['NEIGHBORHOOD GROUPS ASK CITY PLAN sign', 'TONIGHT sign', 'city silhouettes'], 'Man of Action, 1955 · animated (colour)', 'painted signs tumble through frame, then stylised city silhouettes', 'animated, no cut; registration lost to animation'),
  'P045': (['end card'], 'end card', 'cream card listing the films used', 'locked frame, no motion'),
+}
+# triggers inside a patch that the law would cut on, held because the split would fall under the 6 s floor (logged, not hidden)
+EVENTS = {
+ 'P009': 'accumulative entry: the wall rises course by course across the patch',
+ 'P010': 'hold: first frame held 1.29 s (the sentence starts before its shot)',
+ 'P013': 'accumulative entry: vultures land on the poles one by one',
+ 'P014': 'hold: last frame held 3.38 s (the shot is 2.7 s, under the floor); source frame jump at 1.33 s',
+ 'P016': 'entry: a second boy enters frame right at about 6 s',
+ 'P021': 'entry: the engraved machine enters the sky and lowers hooks (the held scene\'s own event)',
+ 'P022': 'light: the image falls toward black in the last second',
+ 'P025': 'light and time: lamp rows light in turn; the board steps 1997 -> 2000 -> 2002',
+ 'P026': 'hold: first frame held 1.42 s and last frame 3.17 s (the shot is 1.8 s, under the floor); the hare crosses between',
+ 'P027': 'time: the date board turns 1999 -> 2000',
+ 'P028': 'hold: first frame held 1.38 s; entry: a figure crosses the foreground at the end',
+ 'P032': 'hold: last frame held 1.33 s (the narration runs over the source\'s cut)',
+ 'P036': 'exit: the foreground figure leaves frame right',
+ 'P038': 'entry: the boy in white enters left at about 3.5 s',
+ 'P039': 'exit: the car leaves frame right',
 }
 NAMES = {'V': 'The Meteorite Vulture', 'E': 'The Eelman', 'D': 'The Super Dogmatizer'}
 PARTS = ['Prologue', 'Part I', 'Part II', 'Part III', 'Part IV', 'Part V']
@@ -104,16 +122,17 @@ def main():
     units = []
     for k in sorted({p['part'] for p in lines}):
         units.append((f'U{k}', PARTS[k], [p for p in lines if p['part'] == k]))
-    n_internal = sum(1 for p in P if p['m']['cuts_s'])
+    
 
     # ---------------------------------------------------------------- O
     O = ['# Matrix O · Olog Structural Map', '', '## Brutal Structural Diagnosis',
          f"- The cut is a strict two-stroke engine: {len(lines)} lines, each played as a collage patch (the series' picture, a borrowed voice) then an archive patch (the voice's own film, the same words again). Every pressure shift is a location swap; nothing else moves the structure.",
-         f"- Patch law is breached by the sources, not the cut: {n_internal} of {len(P)} patches carry internal cuts. The collage patches inherit the series' shot/reverse coverage (vulture close / Eelman close / wide every 1.4-2 s); splitting them would make 1-3 s patches under the 6 s floor, so each is held as one patch and its cuts are logged.",
-         '- The voice is the only continuous entity across every pair. Picture never carries the handoff; sound does: the found sentence leaves the collage and is heard again at home one patch (6-8 s) later. Remove the subtitle and the A->B link is carried by the repeated words alone.',
+         f"- Patch law holds: {len(P)} patches, each one unbroken shot (verified on the delivered film: no cut inside any patch), {min((p['rec_out'] - p['rec_in']) / FPS for p in P):.2f}-{max((p['rec_out'] - p['rec_in']) / FPS for p in P):.2f} s. The series cuts its dialogue every 1.5-4 s, so no collage patch sits on its line's own shot: each takes the nearest unbroken shot of 6 s or more that holds the speaker or the line's place. Picture and line are neighbours, not synchronous.",
+         '- The voice is the only continuous entity across every pair. Picture never carries the handoff; sound does: the found sentence leaves the collage and is heard again at home one patch (6-10 s) later. Remove the subtitle and the A->B link is carried by the repeated words alone.',
          f"- Speaker identity is unstable by design: every line draws a different film, so a character changes voice on every line (the Eelman {sum(p['who'] == 'E' for p in lines)} voices, the Vulture {sum(p['who'] == 'V' for p in lines)}, the Dogmatizer {sum(p['who'] == 'D' for p in lines)}). Character continuity rests on the subtitle and the series picture, not on the voice.",
          '- The archive patches answer by meaning, not by action: only P018 (boys running, for "There it runs.") shows the action of its line; elsewhere a hare bolts for "Always on the line" and a family dines for "Allow me". Any reconstruction that matches action to line is rebuilding a cut that does not exist.',
-         f"- Archive windows overrun their source shot: measured cuts inside {', '.join(p['patch_id'] for p in arch.values() if p['m']['cuts_s'])}, plus P010 and P020 by eye (soft transitions the detector misses). The source clips are single shots shorter than the 6 s floor plus lead; the window runs into the neighbouring shot.",
+         f"- The archive is cut tighter than the law: 4 sentences live in shots under 6 s (P014 2.7 s, P026 1.8 s, P028 and P006 under 6 s) and one voice runs over its source's cut (P032). The picture never leaves the sentence's shot: it holds a first or last frame while the source sound runs on ({sum(1 for p in P if (p.get('hold_head_s') or 0) + (p.get('hold_tail_s') or 0) >= 1)} holds of 1 s or more). The holds are the scar of the floor.",
+         f"- {len(EVENTS)} patches carry an in-shot trigger the law would cut on (an entry, an exit, a light or date change). Each is logged in Matrix A (held_triggers), not split: a split would fall under the 6 s floor.",
          '', '## Olog Map',
          '<The Found Cut> [is a] <diegetic field: the series yard and hill, opened onto the archive>',
          '<diegetic field> [contains] <location: the collage world (yard, hill, road, rig, porch, steel cinema)>',
@@ -123,12 +142,12 @@ def main():
          '<entity: the found voice> [crosses] <threshold: the hard cut between collage and source>',
          '<threshold: hard cut> [is marked by] <sound state: projector-gate ticks, last 0.4 s of every collage patch>',
          '<action vector: the line> [travels] <collage patch -> archive patch>',
-         '<obstacle: shot length of the source clips> [forces] <archive windows to overrun their shot>',
-         "<obstacle: the series' own coverage> [forces] <internal cuts inside collage patches>",
-         '<camera relation: collage patches> [is] <mostly static frames with inherited cuts; P001 pushes in>',
+         '<obstacle: source shots under 6 s> [forces] <held first/last frames inside archive patches>',
+         "<obstacle: the series' own coverage (1.5-4 s shots)> [forces] <collage patches onto neighbouring long shots>",
+         '<camera relation: collage patches> [is] <static wide, one shot each; P001 pushes in>',
          '<camera relation: archive patches> [ranges] <static insert -> fairground ride with registration lost>',
          f"<light state: collage> [is] <sepia mid-key, luma {min(p['m']['lum'] for p in lines)}-{max(p['m']['lum'] for p in lines)}>",
-         '<light state: archive> [is] <black-and-white low to mid key; colour in P004, P038, P044>',
+         f"<light state: archive> [is] <black-and-white low to mid key; colour in {', '.join(p['patch_id'] for p in arch.values() if p['m']['sat'] > 12)}>",
          '<sound state: collage patch> [is] <road bed + borrowed voice in room reverb>',
          '<sound state: archive patch> [is] <source production sound, unaltered>',
          '<beat> [is] <one line: collage patch + archive patch>',
@@ -140,7 +159,7 @@ def main():
          '<conform mapping> [is held in] <found-cut.json: rec_in/rec_out frames, source file, t_in/t_out>',
          '', '## Structural Consequences',
          '- Segmentation: macro unit = series part (5 units plus head and tail cards); beat = one line (alternating syntagma, collage/archive); patch = one side of the alternation.',
-         f"- Primary patch trigger: location change with sound-field swap at every boundary ({len(P) - 1} of {len(P) - 1} boundaries). Secondary triggers inside patches are logged, not cut on: inherited shot changes (collage) and shot overrun (archive).",
+         f"- Primary patch trigger: location change with sound-field swap at every boundary ({len(P) - 1} of {len(P) - 1} boundaries). Secondary triggers inside a shot (entries, exits, light and date changes) are logged as held_triggers, never cut on: every split would fall under the 6 s floor.",
          '- The pressure curve is flat by construction: every beat resolves the same way (the voice goes home). Escalation, if wanted, must come from ordering by carry score or by archive light/motion, not from the beats themselves.']
     open(os.path.join(D, 'O.md'), 'w').write('\n'.join(O) + '\n')
 
@@ -172,7 +191,7 @@ def main():
               '    entities_present: [' + ', '.join(q(e) for e in p['ents']) + ']', f'    action_summary: {q(p["act"])}',
               f'    camera_relation: {q(cam(p, m))}', f'    light_sound_state: {q(light(p, m) + "; " + sound(p))}',
               f'    patch_trigger: {q(trigger(p, prev))}', f'    rehydration_seed: {q(seed)}']
-        if m['cuts_s']: A.append(f'    internal_cuts_s: [{", ".join(str(x) for x in m["cuts_s"])}]')
+        if p['patch_id'] in EVENTS: A.append(f'    held_triggers: {q(EVENTS[p["patch_id"]])}')
         prev = p
     open(os.path.join(D, 'A.yaml'), 'w').write('\n'.join(A) + '\n')
 
@@ -230,7 +249,7 @@ def main():
     for p in P:
         m = p['m']; ents = ', '.join(p['ents']) or 'no figures'; dur = (p['rec_out'] - p['rec_in']) / FPS
         line = (f"subtitle {p['say']!r}" if p['kind'] == 'animation' else f"subtitle {p['said']!r}, under it 'answers: {p['say']}'" if p['kind'] == 'archive' else 'card text only')
-        cuts = f"internal cuts at {', '.join(f'{x:.2f} s' for x in m['cuts_s'])}" if m['cuts_s'] else 'no internal cut'
+        cuts = 'one unbroken shot' + (f"; held trigger: {EVENTS[p['patch_id']]}" if p['patch_id'] in EVENTS else '')
         base = f"{p['place']}: {p['act']}."
         F += [f"## {p['patch_id']} — {p['tc_in']} to {p['tc_out']}",
               f"- **Patch Event**: {p['act']} ({dur:.2f} s).",
@@ -244,7 +263,10 @@ def main():
     open(os.path.join(D, 'F.md'), 'w').write('\n'.join(F))
 
     allm = ['# CUTBASTARD-1 · THE FOUND CUT', '', 'CUTBASTARD-1 ONLINE. PATCH CARVING ACTIVE. O, A, B, E, F LIVE. C AND D LOCKED.', '',
-            f"Film: found-cut.mp4 · {C['duration']} s · {C['frames']} frames at 24 fps · {len(P)} patches · programme starts 01:00:00:00.", '']
+            f"Film: found-cut.mp4 · {C['duration']} s · {C['frames']} frames at 24 fps · {len(P)} patches, one unbroken shot each · programme starts 01:00:00:00.",
+            "Master: found-cut-master.m4a · -16.9 LUFS integrated · -1.9 dBTP · found-voice recall (faster-whisper small.en, on each sentence's span): "
+            + ', '.join(f'{k} {v}' for k, v in json.load(open(os.path.join(D, 'recall.json')))['recall'].items()) + '.',
+            'Matrices C (EDL) and D (OTIO): locked, not requested. Conform data for both: found-cut.json (rec_in/rec_out, source file, t_in/t_out per patch).', '']
     for name, f, fence in (('Matrix O', 'O.md', None), ('Matrix A', 'A.yaml', 'yaml'), ('Matrix B', 'B.md', None), ('Matrix E', 'E.json', 'json'), ('Matrix F', 'F.md', None)):
         body = open(os.path.join(D, f)).read()
         allm += ['---', '', f'# {name}', ''] + ([f'```{fence}', body.rstrip(), '```'] if fence else [body.replace('# Matrix O · Olog Structural Map', '').replace('# Matrix F · Patch Reforge Stack', '')]) + ['']

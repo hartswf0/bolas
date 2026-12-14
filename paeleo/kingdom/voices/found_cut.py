@@ -8,7 +8,7 @@ Every line is played twice, as the series' own answer motif (Part II: the line s
                       shot's room; our words are the subtitle.
   B · the archive     hard cut, on a projector gate, to the original footage the sentence was really said in, with its
                       own sound: the voice comes home and says it again, in its own film.
-Each A and each B is one patch of 6-10 s (CUTBASTARD patch law: a new location starts a new patch). Lines are the
+Each A and each B is one patch: one unbroken shot, 8-10 s where the source allows, never under 6 s (CUTBASTARD patch law). Lines are the
 found answers that carry ours (carry >= 0.55), minus wrong transcripts and the one private person. In series order.
 Writes found-cut.mp4, found-cut-master.m4a (the master sound alone) and found-cut.json (the patch list: every patch's
 record and source in and out, the conform data the CUTBASTARD matrices are built from).
@@ -38,6 +38,53 @@ ROOM = {'night': (.9, .2), 'dawn': (.6, .12), 'day': (.6, .12), 'dusk': (.7, .15
 OUT = os.path.join(H, 'found-cut.mp4'); MASTER = os.path.join(H, 'found-cut-master.m4a')
 
 def clamp(x, a, b): return max(a, min(b, x))
+
+# PATCH LAW (final cut): one patch = one unbroken shot, 8-10 s where the source allows it, never under 6 s.
+# The series cuts its dialogue every 1.5-4 s, so a collage patch cannot sit on the line's own shot: it takes the
+# nearest unbroken shot of 6 s or more that holds the speaker or the place of the line, picked by eye from the
+# candidates (film seconds, inside one shot as found by shots() below).
+ANIM = {'0.3.1': (20.4, 28.5),      # the survey sheet, rings drawn
+        '2.1.1': (62.1, 71.2),      # the yard at dawn: vulture on the pole, Eelman at its foot
+        '2.2.0': (72.9, 82.3),      # the same yard, second set-up
+        '2.7.0': (104.3, 113.8),    # the boundary yard: poles, the wall begins
+        '2.12.1': (113.9, 123.7),   # the boundary yard: the wall higher
+        '2.29.0': (162.8, 169.4),   # the throne, the Eelman calling up the line
+        '2.30.0': (137.4, 146.3),   # vultures on every pole above the wall (the Vulture's kind)
+        '2.31.0': (169.6, 176.2),   # the throne, after the answer
+        '3.1.0': (7.1, 14.8),       # the hill at dawn, the road of cars below
+        '3.12.0': (67.9, 74.9),     # the machines on the hill
+        '3.14.2': (98.0, 107.9),    # the held scene: the machines at work
+        '3.27.1': (158.3, 165.6),   # the road: Number Thirteen's car among the cars
+        '3.45.1': (210.3, 216.3),   # the switchboard of lamps, the Kingdom's line
+        '4.9.0': (18.5, 25.0),      # the Superstructure, 2000 on the board
+        '4.14.0': (36.6, 46.6),     # the Sewer Brick Road, covers with their years
+        '4.26.1': (61.6, 68.0),     # the rig that houses the Dogmatizer
+        '4.30.0': (75.1, 81.8),     # the Vulture over the river of cars
+        '4.33.2': (100.2, 106.7),   # the porch
+        '4.35.0': (106.8, 113.3),   # the porch, held: Number Thirteen's (the held scene lights a lamp every 2 s: a light change)
+        '4.47.0': (189.8, 196.2),   # one car on the road, a figure inside
+        '5.2.1': (18.7, 25.9),      # the eelMobile
+        '5.51.2': (191.9, 198.2)}   # the steel cinema: a parade on its screen
+
+_SHOTS = os.path.join(B.SCR, 'shots-v2.json')
+def shots(path):
+    """shot boundaries (s) of a film, decoded at 24 fps whatever its own rate (the archive clips run at 29.97 and 25):
+    a cut is a frame whose luma difference stands 3.5x over the 12 frames either side, or whose 32-bin histogram jumps
+    4x over its neighbours (dissolves, flashes); events closer than 0.5 s are one event."""
+    C = json.load(open(_SHOTS)) if os.path.exists(_SHOTS) else {}
+    if path not in C:
+        raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-vf', f'fps={FPS},scale=160:90,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+        V = np.frombuffer(raw, np.uint8).reshape(-1, 90, 160).astype(np.float32)[:, 5:85]
+        d = np.abs(np.diff(V, axis=0)).mean((1, 2))
+        Hs = np.array([np.histogram(v, 32, (0, 255))[0] / v.size for v in V]); hd = .5 * np.abs(np.diff(Hs, axis=0)).sum(1)
+        cut = []
+        for i in range(len(d)):
+            m = np.median(np.concatenate([d[max(0, i - 12):i], d[i + 1:i + 13]])) + .5
+            mh = np.median(np.concatenate([hd[max(0, i - 12):i], hd[i + 1:i + 13]])) + .01
+            if (d[i] > max(7, 3.5 * m) or hd[i] > max(.2, 4 * mh)) and (not cut or i + 1 - cut[-1] > 12): cut.append(i + 1)
+        C[path] = dict(cuts=[c / FPS for c in cut], dur=len(V) / FPS); json.dump(C, open(_SHOTS, 'w'))
+    c = C[path]; b = [0.0] + c['cuts'] + [c['dur']]
+    return list(zip(b, b[1:]))
 
 def film_moment(o):
     """the film time our sentence is spoken at, and the shot it falls in"""
@@ -99,7 +146,7 @@ def main():
     fr = card([('THE MECHANICAL RIVERFRONT KINGDOM', MONO, 16, (138, 74, 42), 60),
                ('The Found Cut', SERIF_B, 40, (42, 36, 29), 40),
                (f'{len(sel)} lines of the series, each said by a voice from the archive: first in the Kingdom, then at home, '
-                f'in the film it was really said in. {len(films)} films, {films[0][1]}-{max(y for _, y in films)}.', SERIF, 19, (80, 70, 58), 74)])
+                f'in the film it was really said in. {len(films)} films, {films[0][1]}-{max(y for _, y in films)}.', SERIF, 19, (80, 70, 58), 74)], 8.0)
     a = np.zeros((len(fr) * SR // FPS, 2), np.float32); bc = LM.bell_chord(146.8, 4.0)
     a[int(.6 * SR):int(.6 * SR) + len(bc)] += stereo(bc) * .3
     emit(fr, a, dict(patch_id='P000', kind='card', location='title card', entities=[], source=None))
@@ -109,9 +156,11 @@ def main():
         xl = B.level(x); gain = float(np.sqrt(np.mean(xl ** 2)) / (np.sqrt(np.mean(x ** 2)) + 1e-12))
         Ls = len(x) / SR
         # ---- A: the animation
-        part, tf, sh = film_moment(o)
-        dA = clamp(Ls + 3.2, 6.0, 10.0); nA = int(round(dA * FPS)); lead = 1.6
-        fstart = max(0.0, tf - lead)
+        part, tf, _ = film_moment(o)
+        fstart, fend = ANIM[o['id']]; nA = int(round((fend - fstart) * FPS)); dA = nA / FPS
+        T = json.load(open(os.path.join(K, part, 'ernst', 'timing', 'kingdom.json')))
+        mid = (fstart + fend) / 2; sh = next((x for x in T['shots'] if x['t0'] <= mid < x['t0'] + x['d']), T['shots'][-1])
+        lead = round(max(1.2, (dA - .4 - Ls) * .4), 2)
         frames = AU.frames(os.path.join(K, part, 'ernst', 'film.mp4'), fstart, nA)
         top = f"{PARTS[o['part']]} · {sh['shot']} · the series' picture"
         fr = [draw(f, top, f"{NAMES.get(o['who'], o['who'])} · in the archive's voice", o['say']) for f in frames]
@@ -128,14 +177,25 @@ def main():
             if m > 0: aud[j:j + m] += stereo(nt[:m]) * .25
         emit(fr, aud, dict(patch_id=f'P{2 * k - 1:03d}', kind='animation', line=o['id'], who=o['who'], part=o['part'], say=o['say'],
                            location=f"{part} · {sh['shot']} ({sh.get('room')})", source=dict(file=f'{part}/ernst/film.mp4', t_in=round(fstart, 3),
-                           t_out=round(fstart + nA / FPS, 3)), voice_at=lead, voice_s=round(Ls, 3), carry=ans['carry']))
+                           t_out=round(fstart + nA / FPS, 3)), line_in_film=round(tf, 2), voice_at=lead, voice_s=round(Ls, 3), carry=ans['carry']))
         # ---- B: the archive, at home
         span = t1 - t0; Lc = clip_len(ans['clip'])
-        dB = clamp(span + 2.6, 6.0, 10.0); pre = (dB - span) * .5
-        s0 = max(0.0, t0 - pre)
-        if s0 + dB > Lc: s0 = max(0.0, Lc - dB)
+        cp = os.path.join(B.CLIPS, ans['clip'] + '.mp4'); SH = shots(cp)
+        sa, sb = next(((a_, b_) for a_, b_ in SH if a_ <= (t0 + t1) / 2 < b_), (0.0, Lc))
+        # the window: 8-10 s around the sentence, inside its shot when the shot is long enough; the picture never
+        # leaves the shot: where the window runs past it (a shot under the floor, or a voice carried over a cut) the
+        # shot's first or last frame holds while the source sound runs on
+        dB = clamp(span + 5.0, 8.0, 10.0)
+        if sb - sa < dB: dB = max(6.0, min(dB, sb - sa), span + 2.0)
+        s0 = clamp(t0 - (dB - span) * .4, sa, max(sa, sb - dB)) if sb - sa >= dB else t0 - (dB - span) * .4
+        s0 = clamp(min(s0, t0 - .3), 0.0, max(0.0, Lc - dB)); s1 = s0 + dB
+        if s1 < t1 + .3: s0 = max(0.0, t1 + .3 - dB); s1 = s0 + dB
         nB = int(round(dB * FPS)); ns = nB * SR // FPS
-        frames = AU.frames(os.path.join(B.CLIPS, ans['clip'] + '.mp4'), s0, nB)
+        p0, p1 = max(s0, sa + 5 / FPS), min(s1, sb - 5 / FPS)    # the picture: inside the shot only (5 frames clear of its cuts: seeking a 29.97 fps source lands ~0.1 s early)
+        head = int(round((p0 - s0) * FPS)); tail = nB - head - int(round((p1 - p0) * FPS))
+        body = AU.frames(cp, p0, nB - head - max(0, tail))
+        frames = [body[0]] * head + body + [body[-1]] * max(0, tail)
+        frames = frames[:nB]
         top = f"found · {ans['title']}, {ans['year']}"
         fr = [draw(f, top, f"THE ARCHIVE, AT HOME · {PARTS[o['part']]}", '“' + ans['said'] + '”', 'answers: “' + o['say'] + '”') for f in frames]
         raw = B.fetch_clip(ans['clip'])[int(s0 * SR):int(s0 * SR) + ns].astype(np.float32) * gain
@@ -144,7 +204,7 @@ def main():
         emit(fr, aud, dict(patch_id=f'P{2 * k:03d}', kind='archive', line=o['id'], who=o['who'], part=o['part'], say=o['say'], said=ans['said'],
                            title=ans['title'], year=ans['year'], clip=ans['clip'], location=f"{ans['title']} ({ans['year']})",
                            source=dict(file=ans['clip'] + '.mp4', url=ans['video'], t_in=round(s0, 3), t_out=round(s0 + nB / FPS, 3)),
-                           voice_at=round(t0 - s0, 3), voice_s=round(span, 3), carry=ans['carry'], short_clip=Lc < dB))
+                           voice_at=round(t0 - s0, 3), voice_s=round(span, 3), carry=ans['carry'], shot=[round(sa, 2), round(sb, 2)], hold_head_s=round(head / FPS, 2), hold_tail_s=round(max(0, tail) / FPS, 2)))
     # tail card: the films
     cols = [f'{t}, {y}' for t, y in films]
     fr = card([('FOUND IN', MONO, 16, (138, 74, 42), 60)] + [(' · '.join(cols), SERIF, 15, (80, 70, 58), 104)] +
