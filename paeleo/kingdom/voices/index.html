@@ -45,6 +45,18 @@ Measured: 6344 + 192 frames, all present; 4:32; −16.9 LUFS, −1.7 dBTP; Part 
 <li><b>Captions:</b> they keep the series' lines, which tell the story; the archive says it in its own words.</li>
 </ul>
 Measured: 6255 + 192 frames; −16.9 LUFS, −1.7 dBTP. Whisper hears 0.92 of the archive's words on each sentence's own span. Part II's own speech gate fails, as it must, because the words differ: 0.72 of the script's words. Who says what: <a href="found-story/part-2.json">part-2.json</a>; method: <a href="found_story.py">found_story.py</a>.</div></div>
+<h2 id="sirens">Sirens: three siren voices from a written brief (47 s)</h2>
+<div class="note">Three briefs were given in words: Morwenna, "a low, patient female siren croon, deep and tidal, unhurried and resonant"; Thessaly, "a honeyed, drifting siren, warm and coaxing, each phrase stretched"; Vesca, "a breathy, whispered siren lure, close and soft, intimate and murmuring". They are made with the series' own engine (Kokoro, Apache-2.0) and signal processing in numpy and scipy: no outside voice, sample or model. Each siren says one shared line, then a line of her own. The lines are a proposal: sirens of the Mechanical River, calling the commuters down. Vesca's second line is the woman's voice on the telephone in Part I.
+<ul>
+<li><b>Morwenna:</b> Kokoro's lowest female voice (<span class="mono">af_kore</span>), taken down 2.5 semitones with her formants, so she is deeper rather than slower. Her loudness rises and falls like a tide over about 8 s, in a long sea-cave room. Median pitch 137–143 Hz.</li>
+<li><b>Thessaly:</b> the smoothest voice (<span class="mono">af_bella</span>). Her stressed and phrase-final vowels are held long in the phonemes, but not the short vowels ɪ ʊ ɛ: a held "river" was heard as "reaver". Her pitch drifts slowly, a faint double drifts against it, and the top is warmed and rounded.</li>
+<li><b>Vesca:</b> the breathiest voice (<span class="mono">af_nicole</span>), turned to a whisper made from her own voice: her spectral envelope laid on noise, mixed 60/40 with the voice. She is close and dry. Periodicity 0.27–0.31, against 0.56 untreated.</li>
+</ul>
+Measured: Whisper hears all six lines word for word (recall 1.00); −16.8 LUFS, −2.0 dBTP for the whole. Method and every number: <a href="sirens.py">sirens.py</a>, <a href="sirens/sirens.json">sirens.json</a>.</div>
+<p class="mono">all three, in turn</p><audio controls preload="none" src="sirens/sirens.m4a"></audio>
+<p class="mono">Morwenna</p><audio controls preload="none" src="sirens/morwenna.m4a"></audio>
+<p class="mono">Thessaly</p><audio controls preload="none" src="sirens/thessaly.m4a"></audio>
+<p class="mono">Vesca</p><audio controls preload="none" src="sirens/vesca.m4a"></audio>
 <h2 id="southern">Southern: the series' voices respelled toward Georgia speech</h2>
 <p class="note">Kokoro speaks IPA, so the respelling is in the phonemes, not the spelling. The rules: "I" without its glide ("line" → "lahn"), fronted MOUTH, lowered FACE, fronted GOAT, pin-pen, -in for -ing, a drawl on stressed short a, tempo × 0.88; the old level also drops r. Round 2 dropped the breaking of short e and i ("fell" was heard "fail"). Recall per line: <a href="southern/southern.json">southern.json</a>; method: <a href="southern.py">southern.py</a>. These are the series' characters made Southern, not an imitation of anyone.</p>
 <table class="cast">

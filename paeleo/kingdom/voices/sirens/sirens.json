@@ -1,0 +1,66 @@
+{
+ "briefs": {
+  "morwenna": "A low, patient female siren croon, deep and tidal, unhurried and resonant",
+  "thessaly": "A honeyed, drifting siren, warm and coaxing, each phrase stretched like a slow ...",
+  "vesca": "A breathy, whispered siren lure, close and soft, intimate and murmuring"
+ },
+ "method": "Sirens: three siren voices made from a written brief, with the series' own engine (Kokoro-82M, Apache-2.0) and\nsignal processing. No outside voice, sample or model is used.\n\nThe briefs (as given; the user's words, after the descriptions on a voice-library page that this session could not open):\n  Morwenna  \"A low, patient female siren croon, deep and tidal, unhurried and resonant\"\n  Thessaly  \"A honeyed, drifting siren, warm and coaxing, each phrase stretched like a slow ...\"\n  Vesca     \"A breathy, whispered siren lure, close and soft, intimate and murmuring\"\n\nBase voices, chosen by measurement (median f0 and periodicity of 15 Kokoro female voices on one line, speed 0.9):\n  Morwenna  af_kore    the lowest (148.8 Hz)\n  Thessaly  af_bella   the smoothest, most sustained (periodicity 0.81, the highest)\n  Vesca     af_nicole  the breathiest (periodicity 0.56, the lowest by far)\n\nTreatments (all here, in numpy/scipy):\n  Morwenna  pitch and formants down 2.5 semitones by resampling (Kokoro speed raised to keep the tempo at 0.78);\n            a tidal swell (loudness rising and falling over ~8 s); low shelf; a long sea-cave room (2.6 s tail)\n  Thessaly  stressed vowels and phrase-final vowels lengthened in the phonemes (IPA length mark; not the lax ɪ ʊ ɛ); speed 0.84; a slow pitch\n            drift (+-14 cents at 0.23 Hz) and a faint double, 19 ms behind, drifting the other way; warmth (low shelf,\n            gentle saturation, top rolled off above 7 kHz); a medium room\n  Vesca     a whisper made from her own voice: the voice's spectral envelope laid on noise (its harmonics smoothed away),\n            mixed 60/40 with the voice (breath over tone); close: no room, a little low-end lift, air above 8 kHz\n\nThe series' rule for every voice holds: a recogniser must get the words (faster-whisper small.en, recall measured).\nOutputs: sirens/{morwenna,thessaly,vesca}.m4a, sirens/sirens.m4a (all three, in turn), sirens/sirens.json.\nUsage: python3 sirens.py",
+ "lines": [
+  {
+   "siren": "morwenna",
+   "text": "Come down to the river. Everyone comes down to the river, sooner or later.",
+   "heard": "Come down to the river, everyone comes down to the river sooner or later.",
+   "recall": 1.0,
+   "f0_hz": 142.9,
+   "periodicity": 0.604,
+   "seconds": 8.02
+  },
+  {
+   "siren": "morwenna",
+   "text": "I have been here longer than the road. I was the road, before they paved me.",
+   "heard": "I have been here longer than the road. I was the road before they paved me.",
+   "recall": 1.0,
+   "f0_hz": 136.8,
+   "periodicity": 0.608,
+   "seconds": 7.97
+  },
+  {
+   "siren": "thessaly",
+   "text": "Come down to the river. Everyone comes down to the river, sooner or later.",
+   "heard": "Come down to the river, everyone comes down to the river, sooner or later.",
+   "recall": 1.0,
+   "f0_hz": 210.5,
+   "periodicity": 0.703,
+   "seconds": 6.52,
+   "ipa": "kˈʌːm dˌaʊn tə ðə ɹˈɪvɚː. ˈɛvɹɪwˌʌn kˈʌːmz dˌaʊn tə ðə ɹˈɪvɚː, sˈuːnɚːɹ ɔːɹ lˈeɪːɾɚː."
+  },
+  {
+   "siren": "thessaly",
+   "text": "Stay in your lane, sweetheart. Stay in your lane. It goes all the way home.",
+   "heard": "Stay in your lane, sweetheart. Stay in your lane. It goes all the way home.",
+   "recall": 1.0,
+   "f0_hz": 207.8,
+   "periodicity": 0.716,
+   "seconds": 6.9,
+   "ipa": "stˈeɪː ɪn jʊɹ lˈeɪːn, swˈiːthɑːɹt. stˈeɪː ɪn jʊɹ lˈeɪːn. ɪt ɡoʊz ˈɔːl ðə wˈeɪː hˈoʊːm."
+  },
+  {
+   "siren": "vesca",
+   "text": "Come down to the river. Everyone comes down to the river, sooner or later.",
+   "heard": "come down to the river.  Everyone comes down to the river  sooner or later.",
+   "recall": 1.0,
+   "f0_hz": 159.2,
+   "periodicity": 0.269,
+   "seconds": 7.15
+  },
+  {
+   "siren": "vesca",
+   "text": "I know where it is. I know where it is.",
+   "heard": "I know where it is, I know where it is.",
+   "recall": 1.0,
+   "f0_hz": 155.3,
+   "periodicity": 0.309,
+   "seconds": 3.54
+  }
+ ]
+}

@@ -181,6 +181,26 @@ Then the director turned the work in three directions (14 Dec 2026):
   - The first probe drew the plates as ink alone, and on *The Kingdom*'s dark grounds they nearly vanished. Each plate now keeps its paper.
   - In the first full render, the sun's and the ladder's paper filled the gaps between the rays and the rungs, and the sun read as a paper fan. Open drawings now keep paper only under their lines (grown 1 px), and the film was rendered again.
 
+### 8 · Sirens — `sirens.py`
+- **Request:** three siren voices, given as written briefs: Morwenna ("a low, patient female siren croon, deep and tidal, unhurried and resonant"), Thessaly ("a honeyed, drifting siren, warm and coaxing, each phrase stretched like a slow …") and Vesca ("a breathy, whispered siren lure, close and soft, intimate and murmuring").
+- **Source of the briefs:** they follow the descriptions on a commercial voice library's page (morphic.com, "siren voices"). This session's network could not open that page, so its voices, engine and terms were not seen and nothing from it is used. The sirens are built from the words alone.
+- **Base voices, by measurement:** the median f0 and periodicity of 15 Kokoro female voices on one line at speed 0.9.
+  - Morwenna: `af_kore`, the lowest (148.8 Hz).
+  - Thessaly: `af_bella`, the smoothest (periodicity 0.81).
+  - Vesca: `af_nicole`, the breathiest (periodicity 0.56).
+- **Treatments:**
+  - **Morwenna:** −2.5 semitones by resampling, so the formants go down too. Kokoro speed is raised so the tempo is 0.78. Then a tidal swell (±22 % loudness over 8 s), a low shelf, and a 2.6 s sea-cave room.
+  - **Thessaly:** stressed and phrase-final vowels lengthened with the IPA length mark, at speed 0.84. A pitch drift of ±14 cents at 0.23 Hz, with a 19 ms double drifting against it. Then warmth (low shelf, tanh saturation, 7 kHz roll-off) and a 1.4 s room.
+  - **Vesca:** a whisper made from her own voice: the STFT magnitude smoothed across ~200 Hz so no harmonics remain, given random phase, and made to follow the voice's loudness. Mixed 60/40 with the voice. Low lift and air, no room.
+- **Fixed on the way (measured):** in the first take, Thessaly's stretched "river" (ɹˈɪːvɚ) was heard as "reaver" (recall 0.78), because a held lax vowel becomes another vowel. The stretch now leaves ɪ ʊ ɛ short, and the line comes back word for word.
+- **Results (measured):**
+  - All six lines (a shared line, then each siren's own) are recovered word for word by faster-whisper small.en (recall 1.00).
+  - Median pitch: Morwenna 137–143 Hz, Thessaly 208–211 Hz, Vesca 155–159 Hz.
+  - Periodicity: Morwenna 0.60, Thessaly 0.70–0.72, Vesca 0.27–0.31 (breath over tone).
+  - Loudness: −17.5 / −16.9 / −17.7 LUFS each; −16.8 LUFS and −2.0 dBTP together.
+- **Not tested:** whether they sound like sirens to a listener. The lines are a proposal (sirens of the Mechanical River; Vesca as Part I's woman on the telephone), not part of any part's script yet.
+- **Rebuild:** `python3 sirens.py` → `sirens/{morwenna,thessaly,vesca,sirens}.m4a`, `sirens/sirens.json`.
+
 ## Reproducibility index
 
 | Output | Script | Inputs | Parameters | Seeds |
@@ -192,6 +212,7 @@ Then the director turned the work in three directions (14 Dec 2026):
 | `southern/*.m4a` | `southern.py` | Kokoro; the seven tryout lines | levels; speed × 0.88 | none |
 | `found-story/part-N.mp4` | `found_story.py N MIN LEVEL` | found-answers.json; part N; Kokoro | MIN, LEVEL, 0.22 s between sentences | the part's own seeds |
 | `world/plates/*.png`, `plates.json` | `world_forage.py`, `words_world.py cut` | LoC P&P JSON API (pre-1931, no known restrictions) | `PLATES`: candidate, crop box, options | none |
+| `sirens/*.m4a`, `sirens.json` | `sirens.py` | Kokoro (`af_kore`, `af_bella`, `af_nicole`) | the treatments in the docstring | rng 7 (room, whisper phase) |
 | `found-story/part-N-world.mp4` | `found_story.py N MIN LEVEL --world` | as above + plates + `world/place-N.json` | lead 4 f, tail 8 f; acts in `Inserts.draw` | the part's own seeds |
 
 ## Prompts
@@ -203,6 +224,7 @@ The work was directed in plain requests. The ones that shaped it, in order (ligh
 4. "Make a version with just audio from the clips and reanimated according to it, so the archival audio drives the animations: see the vision, hear the force." → the Driven Cut, rejected.
 5. "Actually tell the story… by following the archival sound, we can reanimate, do new SCION passes based off of those words to world… consider how to make the voices sound more Southern… look for original audio of Clark Ashton's actual voice… the voice matters more than the world, but you can't leave the world behind… keep updating these experiments on the GitHub page, with documentation of how they were made, what from, the prompts, and reproducibility indexes."
 6. "Do the words to world SCION passes for Part II. But also know all the archival lines are cut short." → experiment 7.
+7. Three siren briefs: "Morwenna: a low, patient female siren croon, deep and tidal, unhurried and resonant. Thessaly: a honeyed, drifting siren, warm and coaxing, each phrase stretched like a slow … Vesca: a breathy, whispered siren lure, close and soft, intimate and murmuring." → experiment 8.
 
 To reuse the method in your own project:
 - Swap in your own script for `our_sentences()` in `found_answers.py`, and your own archive for `transcripts.json`. The archive needs word-start times, which any ASR with word timestamps gives.
