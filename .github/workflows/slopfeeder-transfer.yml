@@ -1,0 +1,29 @@
+name: Verify Slopfeeder screening prints
+on:
+  push:
+    branches: [slopfeeder-transfer-3101400]
+    paths: ['slopfeeder-transfer/**', '.github/workflows/slopfeeder-transfer.yml']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            slopfeeder-transfer
+            paeleo/slopfeeder
+            .github/workflows
+      - name: Join and check four MP4 files
+        run: python3 slopfeeder-transfer/assemble.py
+      - name: Save only verified films on the transfer branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- paeleo/slopfeeder/films/*.mp4
+          git rm -rq -- slopfeeder-transfer .github/workflows/slopfeeder-transfer.yml
+          git commit -m 'Verify all four Slopfeeder MP4s and remove transfer files'
+          git push origin HEAD:refs/heads/slopfeeder-transfer-3101400
