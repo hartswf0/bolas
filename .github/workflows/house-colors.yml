@@ -1,0 +1,42 @@
+name: Render the three House Colors prints
+on:
+  push:
+    branches: [slopfeeder-colors-087ac31]
+    paths: ['paeleo/slopfeeder/house.py', '.github/workflows/house-colors.yml']
+permissions:
+  contents: write
+jobs:
+  master:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            paeleo/slopfeeder
+            .github/workflows
+      - name: Install media tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq --no-install-recommends ffmpeg python3-opencv python3-numpy
+      - name: Render with the original soundtracks and verify
+        working-directory: paeleo/slopfeeder
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 house.py 26 &
+          bet=$!
+          /usr/bin/python3 house.py 14
+          /usr/bin/python3 house.py 06
+          wait "$bet"
+          /usr/bin/python3 house.py finish
+      - name: Store the verified films on this branch only
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cd paeleo/slopfeeder
+          git add -- films/*-House-Colors.mp4 house.json house-shots.csv port.jpg
+          git commit -m 'Verify and stage the three Slopfeeder House Colors films'
+          git push origin HEAD:refs/heads/slopfeeder-colors-087ac31
