@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Slopfeeder · The Ensemble trilogy</title>
+<title>Slopfeeder · House Colors</title>
 <meta name="description" content="Three songs, 207 selections, one argument in a car. Films, production history and a comparison room for the Slopfeeder trilogy.">
 <style>
 :root{color-scheme:dark;--paper:#f4f0de;--dim:#b8b9ad;--ink:#111412;--line:#373d38;--gold:#ffbf45;--mint:#a1ebce;--mono:ui-monospace,'Courier New',monospace;--serif:Georgia,serif}
@@ -25,21 +25,46 @@ button,select,input,.pick{border:1px solid #525851;border-radius:3px;font:inheri
 #jumps button{background:none;border-color:var(--line);padding:6px 10px;font-size:13px}#jumps button:hover{border-color:var(--mint)}
 #issue:empty{display:none}#issue{color:var(--gold)}#inspect{font:14px var(--mono)}
 @media(max-width:760px){#program{grid-template-columns:1fr 1fr}#program button{padding:8px 10px;font-size:14px}#watch{padding-bottom:0}#screenbar{margin:0}#jumps{margin:6px 0}#jumps button{padding:7px}}
+[hidden]{display:none!important}
+#program{grid-template-columns:1.06fr 1fr 1.3fr 1.14fr}
+#program button{border-radius:0;position:relative;padding:12px 12px 14px}
+#program button::after{content:"";position:absolute;left:0;bottom:0;right:0;height:4px;background:var(--sw)}
+#program button:first-child{--sw:#ff632d}
+#program button:nth-child(2){--sw:#a271ff}
+#program button:nth-child(3){--sw:#766c91}
+#program button:last-child{--sw:#ffc22c}
+#program button[aria-pressed=true]{background:var(--paper);border-color:var(--paper)}
+#introfilm{background:#050605;position:relative;height:min(68svh,635px);width:100%}
+#introfilm iframe{display:block;border:0;width:100%;height:100%}
+#cuts{display:flex;align-items:center}
+#cuts button,#nextfilm{font:700 13px var(--mono);border-radius:0}
+#cuts button[aria-pressed=true]{color:var(--paper);border-color:var(--paper);background:none}
+#cuts button[aria-pressed=false]{color:var(--dim)}
+#screenbar{margin:8px 0}
+#screenbar #direct{margin-left:auto}
+#now{font-size:11px}
+#jumps{margin-top:4px}
+#jumps button{font:600 13px var(--mono)}
+#watch{padding-bottom:12px}
+#issue{padding:8px 0}
+#inspect,#screenTest{font:14px var(--mono)}
+@media(max-width:760px){#program{grid-template-columns:1fr 1fr}#program button{font-size:14px;padding:9px 9px 13px}#program small{margin-bottom:3px}#screenbar{gap:5px}#screenbar #direct{font-size:12px}#now{order:3;width:100%}#cuts button{font-size:12px;padding:7px 8px}#jumps button{font-size:12px;padding:6px 9px}}
 </style>
 </head>
 <body>
-<header><nav><a href="https://hartswf0.github.io/bolas/">Crash Lab</a><a href="https://hartswf0.github.io/bolas/paeleo/">PAELEO</a><a href="https://hartswf0.github.io/bolas/paeleo/scion/">SCION</a></nav><nav><a href="#watch">Watch</a><a href="#history">12 passes</a><a href="#table">Cutting table</a><a href="#record">Evidence</a></nav></header>
+<header><nav><a href="https://hartswf0.github.io/bolas/">Crash Lab</a><a href="https://hartswf0.github.io/bolas/paeleo/">PAELEO</a><a href="https://hartswf0.github.io/bolas/paeleo/scion/">SCION</a></nav><nav><a href="#watch">Watch</a><a href="#history">13 passes</a><a href="#table">Cutting table</a><a href="#record">Evidence</a></nav></header>
 <main>
 <h1>SLOPFEEDER</h1>
-<section id="watch" aria-label="Ensemble screening room">
-<div id="program"><button data-print="26" aria-pressed="true"><small>26 · 03:16</small>The Bucket Bet</button><button data-print="14" aria-pressed="false"><small>14 · 02:35</small>Ritual of the Ash and Silt</button><button data-print="06" aria-pressed="false"><small>06 · 03:06</small>Go Home and Be Free</button><button data-print="test" aria-pressed="false"><small>A/B · 00:33</small>Screen test</button></div>
-<video id="projector" poster="house.jpg" controls playsinline preload="none" aria-label="The Bucket Bet" src="films/The-Bucket-Bet-Ensemble.mp4"></video>
-<div id="screenbar"><small id="now" aria-live="polite"></small><a id="direct" href="films/The-Bucket-Bet-Ensemble.mp4" download>Download MP4 ↓</a></div>
+<section id="watch" aria-label="Slopfeeder screening room">
+<div id="program"><button data-print="00" aria-pressed="false"><small>00 · Original meme</small>▶ Developer vs Designer</button><button data-print="26" aria-pressed="true"><small>26 · 03:16</small>The Bucket Bet</button><button data-print="14" aria-pressed="false"><small>14 · 02:35</small>Ritual of the Ash and Silt</button><button data-print="06" aria-pressed="false"><small>06 · 03:06</small>Go Home and Be Free</button></div>
+<div id="introfilm" hidden></div>
+<video id="projector" poster="port.jpg" controls playsinline preload="none" aria-label="The Bucket Bet" src="films/The-Bucket-Bet-House-Colors.mp4"></video>
+<div id="screenbar"><div id="cuts" role="group" aria-label="Switch cut at the same time"><button data-cut="house" aria-pressed="true">House Colors</button><button data-cut="ensemble" aria-pressed="false">Ensemble</button></div><button id="nextfilm" hidden>Play The Bucket Bet →</button><small id="now" aria-live="polite"></small><a id="direct" href="films/The-Bucket-Bet-House-Colors.mp4" download>Download MP4 ↓</a></div>
 <div id="jumps" aria-label="Jump to a scene"></div><p class="note" id="issue" role="status"></p>
 </section>
-<div class="intro"><p class="lead">Who has to live inside the thing you just asked for?</p><div><p>Terry Crews sings in <em>White Chicks</em>. Ghost looks over from <em>Modern Warfare II</em>. The cut fits two incompatible worlds inside one car. Now the driver wants four little figures to look away when you type your password.</p><p>The designer imagines one second of delight. The developer imagines ten years of keeping that promise. Give the designer a machine that can multiply the request a thousand times. The figures are running the factory now. One of them fills the sky.</p><p><b>Both men wear the skull.</b> Watch the pointer. It can summon an army in one click. When it turns into a hand it can carry one frightened creature.</p><div class="links"><a href="https://hartswf0.github.io/cineosis-lab/lab/slopfeeder-films.html">Original song films ↗</a><a href="#table">Find a frame ↓</a></div></div></div>
+<div class="intro"><p class="lead">Who has to live inside the thing you just asked for?</p><div><p>Start with <a href="?film=00#watch" id="original">the developer meme</a>. The designer wants four figures on a login screen to turn away when someone types a password. The passenger gives him a look.</p><p>The designer imagines one second of delight. The developer imagines ten years of keeping that promise. Give the designer a machine that can multiply the request a thousand times. The figures are running the factory now. One of them fills the sky.</p><p><b>Watch Yellow break formation.</b> The pointer can summon an army in one click. When it turns into a hand it can carry one frightened creature.</p><div class="links"><a href="https://hartswf0.github.io/cineosis-lab/lab/slopfeeder-films.html">Original song films ↗</a><a href="#table">Find a frame ↓</a></div></div></div>
 <section id="history"><small>01 / Production history</small><h2>How a face got a body.</h2>
-<p class="sub">Each named pass survives as three full cuts. Fleet and Alloy share a parent. The second vehicle experiment went back to Embodied, leaving the first set of passengers behind.</p>
+<p class="sub">The first twelve passes led to three full-length House Colors cuts. Fleet and Alloy share a parent. The second vehicle experiment went back to Embodied, leaving the first set of passengers behind.</p>
 <details id="studies"><summary><small>00</small><b>Early studies</b><span>How do two films share a gesture?</span></summary><ol><li><b>Loop, Chorus, Trials and the 300 search.</b> Start with the action in <a href="https://youtu.be/v0fZYJdKiro">The Bucket Bet</a>. Build a reel, a prompt collection and a link ledger. Search for the direction of a glance, the height of an object in frame, the instant an arm stops. Those are better retrieval keys for a match cut than the name of the object.</li><li><b>The Bucket Bet vs. Cinema History.</b> Following the <a href="https://youtube.com/shorts/MyLbbWBWjtk">MiseEnSync comparison format</a>, put the generated image above archive material from the newsreel. Use 02:36.000 to 03:02.667 of the song. Allow two beats per pair, four on the last. The resemblance is a proposition about editing. It establishes no influence.</li><li><b>The Bucket Bet vs. Hollywood.</b> At 00:06.667 pails on the sand and troops in formation line up. Cut from the officer to a chef standing in the same place. A kitchen can now issue orders to a battlefield.</li><li><b>Hollywood Full and the Screening Room.</b> The earlier edit list contains 101 pairings, including game references, crop and playback information. Its last exclusive out is 03:15:14. The later 77-selection Bet has a different clock. Never transfer a tracking point by selection number between these edits.</li><li><b>One Small Change.</b> An 80.5-second montage. A request for a happier onion puts a beach to work. Four login figures witness the consequences. The cook turns them off. The form comes back. The Forage page and Source Kit belong to this experiment.</li><li><b>Secondhand and Splice.</b> A combined print and separate Bet and Home versions survive. Splice lets the viewer switch the film inside a silhouette independently of the film outside. Fourteen scenes and 32 reels put the factory inside the cook. A good silhouette can still hide the performance.</li><li><b>Slopfeeder, Vertical and the clean song cuts.</b> The landscape and portrait edits, cover, short Ritual, Bet and Home precede the named triples. The 60-second Ritual uses 38 selections from 26 works and joins the opening 41.7 seconds to the last 18.3. Keep it separate from the later full-length Ritual.</li></ol></details>
 <details id="skull" ><summary><small>01</small><b>Skull</b><span>Can a face travel?</span></summary><p>A cook, a driver, a soldier and a survivor can pass a face from one shot to the next. The skull supplies recognition. Look at the raised hand in Home at 36.375 seconds. A tight face crop loses the wrist. A wider crop can recover it, or select a different soldier, as the Ritual boat test showed. Identity now depends on the body doing the work.</p></details>
 <details id="continuity" ><summary><small>02</small><b>Continuity</b><span>Where does the gesture go?</span></summary><p>The finishing study examined 204 joins and changed source entry or exit frames at eleven. A head or wrist guides the reframing. Light follows the cheek. The Ash + Salt grade cools the shade and keeps bone warm. Depth, body samples and selected SAM masks support the composite. A common grade cannot reconcile two performers moving in opposite directions.</p></details>
@@ -53,16 +78,17 @@ button,select,input,.pick{border:1px solid #525851;border-radius:3px;font:inheri
 <details id="contact"><summary><small>10</small><b>Contact</b><span>Can Yellow walk away?</span></summary><p>Make the hand cover an eye, the foot hold one patch of carpet, the roof cut across a giant and a foreground head hide a second skull. The fresh pass touched 269 frames in Bet, 157 in Ritual and 252 in Home. Its <b>678 frames across 13 selections</b> are a local repair within a 12,879-frame trilogy. The <a href="contact.csv">contact ledger</a> names each interval. The <a href="checks.json">stream record</a> shows matching AAC packet payload and timing hashes from Click to Contact. Picture outlasts audio by 1.509, 0.305 and 0.612 seconds respectively.</p></details>
 
 <details id="yellow"><summary><small>11</small><b>Yellow</b><span>Who moves first?</span></summary><p>The eyes turn before the feet. Yellow catches a heel on the carpet and shifts weight before taking the next step. Watch the hallway in <em>Go Home and Be Free</em>.</p></details>
-<details id="ensemble" open><summary><small>12</small><b>Ensemble</b><span>What happens when they all move?</span></summary><p>Purple braces. Orange springs back. Black waits one beat. The tower searches on six legs. The three cuts change 4,656 frames across 71 shots. The screen test puts Yellow above Ensemble at the same timecode. Watch the hulls in <em>Go Home and Be Free</em>. The boat crowd in <em>The Bucket Bet</em> keeps the earlier treatment because the eyes crossed between hulls.</p></details>
-<div class="links"><a href="prints.json">Film checksums</a><a href="inventory.csv" download>86 earlier items ↓</a><a href="https://github.com/hartswf0/bolas/tree/main/paeleo/slopfeeder">Production notes ↗</a></div>
+<details id="ensemble"><summary><small>12</small><b>Ensemble</b><span>What happens when they all move?</span></summary><p>Purple braces. Orange springs back. Black waits one beat. The tower searches on six legs. The three cuts change 4,656 frames across 71 shots. The screen test puts Yellow above Ensemble at the same timecode. Watch the hulls in <em>Go Home and Be Free</em>. The boat crowd in <em>The Bucket Bet</em> keeps the earlier treatment because the eyes crossed between hulls.</p></details>
+<details id="colors" open><summary><small>13</small><b>House Colors</b><span>Who looks back?</span></summary><p>Each worker has a hatch on its back. The ferries have eyes. On the pier, the line stretches to the horizon. Yellow looks back from a boat. Switch cuts during the march to see where the new figures took over. Sixty picture rows have new animation. The remaining shots share a palette of purple, orange, charcoal and yellow. <a href="house-shots.csv">Shot list</a> · <a href="https://www.youtube.com/shorts/nxbEBVH3IXQ" target="_blank" rel="noopener">AHXOZ on YouTube ↗</a></p></details>
+<div class="links"><a href="house.json">House Colors checksums</a><a href="prints.json">Ensemble checksums</a><a href="inventory.csv" download>86 earlier items ↓</a><a href="https://github.com/hartswf0/bolas/tree/main/paeleo/slopfeeder">Production notes ↗</a></div>
 </section>
 <section id="table"><small>02 / Cutting table</small><h2>Hold the crossing.</h2>
-<p>Choose a film. Jump to a problem frame or search the picture ledger. Load Ensemble into A and choose an earlier local cut for B. You can also open two files of your own. Local files stay on your device.</p>
+<p>Choose a film. Jump to a problem frame or search the picture ledger. Compare House Colors in A with Ensemble in B. The ledger names the original sources. A replacement uses the same time slot. You can also open two files of your own. Local files stay on your device.</p>
 <div class="film" id="films"><button data-film="26"><span>26 · 03:16:00</span>The Bucket Bet</button><button data-film="14"><span>14 · 02:34:15</span>Ritual of the Ash and Silt</button><button data-film="06"><span>06 · 03:06:00</span>Go Home and Be Free</button></div>
 <p class="filmDesc" id="desc"></p>
 <div class="shots" id="cues"></div>
 <div id="hint" aria-live="polite"></div>
-<button id="inspect">Load Ensemble into A</button><div class="screens">
+<button id="inspect">Load both cuts</button> <button id="screenTest" data-print="test">Yellow / Ensemble screen test ↗</button><div class="screens">
 <div><label class="pick"><span>A + Open local cut</span><input type="file" accept="video/*" aria-label="Local cut A"></label><video playsinline preload="auto" aria-label="Cut A"></video></div>
 <div><label class="pick"><span>B + Open local cut</span><input type="file" accept="video/*" aria-label="Local cut B"></label><video playsinline muted preload="auto" aria-label="Cut B"></video></div>
 </div>
@@ -73,7 +99,7 @@ button,select,input,.pick{border:1px solid #525851;border-radius:3px;font:inheri
 <p class="note">Times show minutes, seconds and frames at 24 fps. Frame zero is the first image. Browser seeks are approximate. Changing songs unloads both cuts.</p>
 <div class="tools"><input type="search" id="search" placeholder="Find a title or selection" aria-label="Search the selected film"><select id="filter" aria-label="Filter by pass"><option value="all">All selections</option><option value="click">Click treatments</option><option value="contact">Contact repairs</option></select></div>
 <div id="count" aria-live="polite"></div>
-<div class="scroll" tabindex="0" aria-label="Picture source index"><table><thead><tr><th>Cut</th><th>Go to in</th><th>Source page ↗</th><th>Pass</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="scroll" tabindex="0" aria-label="Picture source index"><table><thead><tr><th>Cut</th><th>Go to in</th><th>Ensemble source ↗</th><th>Pass</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="links"><a href="sources.csv" download>Picture ledger ↓</a><a href="contact.csv" download>13 repairs ↓</a></div>
 </section>
 <section id="record"><small>03 / What the evidence proves</small><h2>Where the illusion breaks.</h2>
@@ -83,13 +109,14 @@ button,select,input,.pick{border:1px solid #525851;border-radius:3px;font:inheri
 <p><b>Listen through the tail.</b> The stored Click and Contact checks match on AAC payload and packet timing for each film. Picture continues for 1.509, 0.305 and 0.612 seconds after the songs. The short review reels use excerpts.</p>
 <p><b>Last test.</b> Turn off the music. Follow Yellow after the hand opens. Can you see a decision the cursor didn't make?</p>
 <div class="links"><a href="checks.json">Stream checks ↗</a><a href="https://hartswf0.github.io/bolas/paeleo/#pae-00">The dog who could refuse ↗</a></div></div></div>
-<p class="note">The Ensemble cuts and comparison reel are included. Earlier full cuts and raw source plates stay outside this collection. Source references carry no grant of rights. Picture and music clearance remain unverified.</p>
+<p class="note">The two editions and the Yellow / Ensemble comparison reel are included. Playback of the prologue uses YouTube. Earlier full cuts and raw source plates stay outside this collection. Source references carry no grant of rights. Picture and music clearance remain unverified.</p>
 </section>
 </main>
 <footer><a href="https://hartswf0.github.io/bolas/paeleo/">← PAELEO</a><span>Slopfeeder · Three found-footage musicals</span><a href="#">Top ↑</a></footer>
 <script>
 'use strict';
 const ledger={"26":[[1,0,81,"White Chicks","https://clip.cafe/white-chicks-2004/and-i-need-you-and-i-miss-you-and-now-i-wonder-if-i-could-fall-into-the-sky-do-you-think-time-would/","Base edit","car",""],[2,81,142,"Modern Warfare II","https://tenor.com/view/ghost-staring-at-soap-ghost-mw2-cod-soap-gif-27093929","Base edit","car",""],[3,142,202,"White Chicks","https://clip.cafe/white-chicks-2004/and-i-need-you-and-i-miss-you-and-now-i-wonder-if-i-could-fall-into-the-sky-do-you-think-time-would/","Base edit","car",""],[4,202,267,"Modern Warfare II","https://tenor.com/view/mw2-ghost-staring-car-ghost-meme-gif-27096677","Base edit","car",""],[5,267,347,"The Menu","https://clip.cafe/the-menu-2022/you-know-what-id-really-like-tell-me/","Base edit","",""],[6,347,447,"The Menu","https://clip.cafe/the-menu-2022/you-know-what-id-really-like-tell-me/","Base edit","",""],[7,447,527,"The Menu","https://clip.cafe/the-menu-2022/you-know-what-id-really-like-tell-me/","Base edit","",""],[8,527,607,"The Menu","https://clip.cafe/the-menu-2022/you-know-what-id-really-like-tell-me/","Base edit","",""],[9,607,647,"Jurassic Park","https://tenor.com/view/water-cup-ripple-jurassic-park-gif-8177690","Base edit","",""],[10,647,687,"Dune: Part Two","https://tenor.com/view/dune-dune-part-two-worm-thumper-thumper-gif-12630280218731847064","Base edit","",""],[11,687,767,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[12,767,808,"Inception","https://tenor.com/view/inception-top-spin-spinning-gif-9579070","Base edit","",""],[13,808,828,"Frostpunk","https://tenor.com/view/frostpunk-cold-weather-gif-27003437","Base edit","",""],[14,828,867,"Holes","https://tenor.com/view/holes-digging-movie-gif-21383590","Base edit","shovel","Grip"],[15,867,947,"Holes","https://tenor.com/view/holes-zero-you-got-to-dig-them-holes-dig-digging-gif-12780548333918967587","Base edit","holes",""],[16,947,1047,"Factorio","https://store.steampowered.com/app/427520/","Base edit","work",""],[17,1047,1087,"Star Wars: Attack of the Clones","https://tenor.com/view/droid-factory-battle-droid-c3po-star-wars-attack-of-the-clones-gif-19450491","Base edit","",""],[18,1087,1168,"Modern Times","https://tenor.com/view/chaplin-modern-times-repair-gif-4687760","Base edit","chap",""],[19,1168,1188,"Iron Man","https://tenor.com/view/iron-man-working-here-we-go-gif-20203093","Base edit","",""],[20,1188,1209,"Iron Man","https://tenor.com/view/iron-man-avengers-hammer-tony-stark-robert-downey-jr-gif-17507179","Base edit","",""],[21,1209,1288,"Factorio","https://tenor.com/view/foundry-factorio-vulcanus-lava-conveyor-belt-gif-8741814219677468009","Base edit","work",""],[22,1288,1327,"Iron Man","https://tenor.com/view/iron-man-mark-ii-suit-up-armor-marvel-gif-6646803191470396391","Base edit","",""],[23,1327,1368,"Modern Times","https://tenor.com/view/charlie-chaplin-modern-times-production-gif-7401366","Base edit","hat",""],[24,1368,1528,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","rite",""],[25,1528,1567,"The Empire Strikes Back","https://tenor.com/view/the-empire-strikes-back-planet-hoth-1980-science-fiction-films-luke-skywalker-gif-19345787","Base edit","",""],[26,1567,1607,"Dune: Part Two","https://tenor.com/view/dune-dune-part-2-harkonnen-spice-harvester-thopter-carryall-release-gif-2604041783239440978","Base edit","",""],[27,1607,1647,"Dune","https://tenor.com/view/dune-sardaukar-rain-bowing-gif-15479107152362498095","Base edit","",""],[28,1647,1687,"Star Wars: The Phantom Menace","https://tenor.com/view/star-wars-the-phantom-menace-droid-army-naboo-gif-15588671","Base edit","",""],[29,1687,1747,"Star Wars: The Force Awakens","https://clip.cafe/star-wars-episode-vii-the-force-awakens-2015/the-end-of-a-regime-acquiesces-disorder/","Base edit","",""],[30,1747,1828,"Star Wars: The Force Awakens","https://clip.cafe/star-wars-episode-vii-the-force-awakens-2015/the-end-of-a-regime-acquiesces-disorder/","Base edit","",""],[31,1828,1908,"WarGames","https://clip.cafe/wargames-1983/professor-falken/","Base edit","console",""],[32,1908,1988,"WarGames","https://clip.cafe/wargames-1983/professor-falken/","Base edit","",""],[33,1988,2067,"Office Space","https://clip.cafe/office-space-1999/no-not-again-i/","Base edit","office",""],[34,2067,2108,"The Matrix","https://clip.cafe/the-matrix-1999/massive-attack-youre-not-my-savior-but-i-still-dont-go-and-it-feels-like-something-that-ive-done/","Base edit","",""],[35,2108,2128,"The Social Network","https://clip.cafe/the-social-network-2010/lowell-has-some-security/","Base edit","driver",""],[36,2128,2227,"Thomas Was Alone","https://store.steampowered.com/app/220780/","Base edit","block",""],[37,2227,2327,"The Stanley Parable Ultra Deluxe","https://store.steampowered.com/app/1703340/","Base edit","poster","Footfall"],[38,2327,2367,"Blade Runner","https://tenor.com/es/view/blade-runner-ridley-scott-eye-deckard-harrison-ford-gif-17612750811936826184","Base edit","",""],[39,2367,2387,"The Social Network","https://clip.cafe/the-social-network-2010/lowell-has-some-security/","Base edit","driver",""],[40,2387,2467,"Papers Please","https://store.steampowered.com/app/239030/","Base edit","stamp",""],[41,2467,2527,"Papers Please","https://tenor.com/view/papers-please-gif-23166870","Base edit","stamp",""],[42,2527,2607,"Metal Gear Solid V","https://tenor.com/view/xof-xofmgsv-metal-gear-solid-v-metal-gear-solid5-metla-gear-solid-v-the-phantom-pain-gif-27252761","Base edit","fpsgame",""],[43,2607,2687,"Jurassic Park","https://clip.cafe/jurassic-park-1993/access-main-program/","Base edit","",""],[44,2687,2727,"Jurassic Park","https://clip.cafe/jurassic-park-1993/access-main-program/","Base edit","",""],[45,2727,2767,"The Matrix","https://tenor.com/view/matrix-gun-lots-of-guns-keanu-reeves-gif-17571663","Base edit","",""],[46,2767,2847,"Saving Private Ryan","https://clip.cafe/saving-private-ryan-1998/clear-the-ramp-30-seconds-god-be-with-you/","Base edit","",""],[47,2847,2887,"Saving Private Ryan","https://tenor.com/view/landing-craft-saving-private-ryan-higgins-boat-d%27day-d-day-gif-961917570418404646","Base edit","",""],[48,2887,2966,"Dunkirk","https://clip.cafe/dunkirk-2017/warrant-officer-no-french-soldiers/","Base edit","",""],[49,2966,3006,"Dunkirk","https://tenor.com/view/dunkirk-fionn-whitehead-gif-10700139","Base edit","",""],[50,3006,3046,"Dunkirk","https://tenor.com/view/dunkirk-wwii-film-explosions-bombing-gif-7294846929139167541","Base edit","",""],[51,3046,3086,"Battlefield 1","https://tenor.com/view/battlefield-bf1-battlefield1-world-war1-war-gif-25203246","Base edit","battle","Wire"],[52,3086,3166,"Apocalypse Now","https://clip.cafe/apocalypse-now-1979/you-smell-that-s1/","Base edit","",""],[53,3166,3186,"Apocalypse Now","https://tenor.com/view/apocalypse-now-colonel-kilgore-huey-landing-vietnam-war-gif-22446746","Base edit","",""],[54,3186,3206,"Only the Brave","https://clip.cafe/only-the-brave-2017/air-attack-granite-mountain/","Base edit","",""],[55,3206,3246,"We Were Soldiers","https://tenor.com/view/napalm-we-were-soldiers-gif-19322017","Base edit","",""],[56,3246,3286,"We Were Soldiers","https://tenor.com/view/napalm-we-were-soldiers-gif-19322017","Base edit","",""],[57,3286,3366,"Spec Ops The Line","https://tenor.com/view/spec-ops-the-line-welcome-to-hell-walker-white-phosphorus-game-gif-4542857965021447320","Base edit","sky","Tower"],[58,3366,3406,"Helldivers 2","https://tenor.com/view/helldivers-hug-friendship-liberty-demoracy-gif-5536389946891915995","Base edit","save","Embrace"],[59,3406,3446,"There Will Be Blood","https://tenor.com/id/view/oil-fire-milksha-daniel-day-lewis-gif-11774225","Base edit","",""],[60,3446,3486,"Terminator 2: Judgment Day","https://tenor.com/view/thumbs-up-terminator-arnold-schwarzenegger-good-job-melting-gif-5377170","Base edit","",""],[61,3486,3526,"Terminator 2: Judgment Day","https://tenor.com/view/t2-terminator-burning-flames-gif-12696034","Base edit","",""],[62,3526,3546,"Terminator 2: Judgment Day","https://tenor.com/view/terminator-skulls-crushing-gif-18493197","Base edit","",""],[63,3546,3606,"Ben-Hur","https://clip.cafe/ben-hur-1959/battle-speed/","Base edit","",""],[64,3606,3686,"Ben-Hur","https://clip.cafe/ben-hur-1959/battle-speed/","Base edit","",""],[65,3686,3766,"Jaws","https://clip.cafe/jaws-1975/jesus-christ-fin-shark-350/","Base edit","",""],[66,3766,3826,"Jaws","https://clip.cafe/jaws-1975/jesus-christ-fin-shark-350/","Base edit","",""],[67,3826,3886,"Jaws","https://clip.cafe/jaws-1975/jesus-christ-fin-shark-350/","Base edit","",""],[68,3886,3986,"Interstellar","https://tenor.com/view/interstellar-wes-bentley-christopher-nolan-planet-miller-wave-gif-4004943","Base edit","",""],[69,3986,4026,"Titanic","https://tenor.com/view/titanic-titanic-movie-titanicmovie-titanic-sinking-gif-8126455739533952427","Base edit","",""],[70,4026,4166,"Life of Pi","https://clip.cafe/life-of-pi-2012/i-of-course-i-brought-all-the-biscuits-water-i/","Base edit","spark",""],[71,4166,4266,"The Menu","https://clip.cafe/the-menu-2022/how-do-know-that-s23/","Base edit","",""],[72,4266,4306,"The Menu","https://clip.cafe/the-menu-2022/how-do-know-that-s23/","Base edit","",""],[73,4306,4425,"The Menu","https://clip.cafe/the-menu-2022/mmm-now-that/","Base edit","",""],[74,4425,4458,"The Menu","https://clip.cafe/the-menu-2022/how-do-know-that-s23/","Base edit","",""],[74,4458,4474,"Everything Everywhere All at Once","https://tenor.com/view/rock-everythingeverywhereallatonce-gif-25516405","Rock insert, tighter crop","",""],[74,4474,4506,"The Menu","https://clip.cafe/the-menu-2022/how-do-know-that-s23/","Return to base edit","",""],[75,4506,4545,"Everything Everywhere All at Once","https://tenor.com/view/rock-everythingeverywhereallatonce-gif-25516405","Base edit","greet",""],[76,4545,4605,"Modern Warfare II","https://tenor.com/view/mw2-ghost-staring-car-ghost-meme-gif-27096677","Base edit","car",""],[77,4605,4704,"White Chicks","https://clip.cafe/white-chicks-2004/and-i-need-you-and-i-miss-you-and-now-i-wonder-if-i-could-fall-into-the-sky-do-you-think-time-would/","Base edit","car",""]],"14":[[1,0,59,"The Menu","https://clip.cafe/the-menu-2022/you-know-what-id-really-like-tell-me/","Base edit","",""],[2,59,111,"The Menu","https://clip.cafe/the-menu-2022/you-know-what-id-really-like-tell-me/","Base edit","",""],[3,111,177,"The Menu","https://clip.cafe/the-menu-2022/you-know-what-id-really-like-tell-me/","Base edit","",""],[4,177,215,"The Menu","https://clip.cafe/the-menu-2022/how-do-know-that-s23/","Base edit","hook",""],[5,215,255,"Inception","https://tenor.com/view/inception-top-spin-spinning-gif-9579070","Base edit","",""],[6,255,281,"Dune: Part Two","https://tenor.com/view/dune-dune-part-two-worm-thumper-thumper-gif-12630280218731847064","Base edit","",""],[7,281,307,"Jurassic Park","https://tenor.com/view/water-cup-ripple-jurassic-park-gif-8177690","Base edit","",""],[8,307,360,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[9,360,412,"Holes","https://tenor.com/view/holes-zero-you-got-to-dig-them-holes-dig-digging-gif-12780548333918967587","Base edit","holes",""],[10,412,490,"Factorio","https://store.steampowered.com/app/427520/","Base edit","work",""],[11,490,543,"Factorio","https://tenor.com/view/foundry-factorio-vulcanus-lava-conveyor-belt-gif-8741814219677468009","Base edit","work",""],[12,543,569,"Frostpunk","https://tenor.com/view/frostpunk-cold-weather-gif-27003437","Base edit","",""],[13,569,582,"The Social Network","https://clip.cafe/the-social-network-2010/lowell-has-some-security/","Base edit","driver",""],[14,582,634,"Papers Please","https://tenor.com/view/papers-please-gif-23166870","Base edit","stamp",""],[15,634,687,"Star Wars: The Force Awakens","https://clip.cafe/star-wars-episode-vii-the-force-awakens-2015/the-end-of-a-regime-acquiesces-disorder/","Base edit","",""],[16,687,739,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","rite",""],[17,739,766,"The Empire Strikes Back","https://tenor.com/view/the-empire-strikes-back-planet-hoth-1980-science-fiction-films-luke-skywalker-gif-19345787","Base edit","",""],[18,766,791,"Dune","https://tenor.com/view/dune-sardaukar-rain-bowing-gif-15479107152362498095","Base edit","",""],[19,791,844,"Saving Private Ryan","https://clip.cafe/saving-private-ryan-1998/clear-the-ramp-30-seconds-god-be-with-you/","Base edit","",""],[20,844,870,"Saving Private Ryan","https://tenor.com/view/landing-craft-saving-private-ryan-higgins-boat-d%27day-d-day-gif-961917570418404646","Base edit","",""],[21,870,896,"Dunkirk","https://tenor.com/view/dunkirk-fionn-whitehead-gif-10700139","Base edit","",""],[22,896,923,"Dunkirk","https://tenor.com/view/dunkirk-wwii-film-explosions-bombing-gif-7294846929139167541","Base edit","",""],[23,923,948,"Battlefield 1","https://tenor.com/view/battlefield-bf1-battlefield1-world-war1-war-gif-25203246","Base edit","battle","Wire"],[24,948,975,"There Will Be Blood","https://tenor.com/id/view/oil-fire-milksha-daniel-day-lewis-gif-11774225","Base edit","",""],[25,975,988,"Apocalypse Now","https://tenor.com/view/apocalypse-now-colonel-kilgore-huey-landing-vietnam-war-gif-22446746","Base edit","",""],[26,988,1002,"Only the Brave","https://clip.cafe/only-the-brave-2017/air-attack-granite-mountain/","Base edit","",""],[27,1002,1080,"Spec Ops The Line","https://tenor.com/view/spec-ops-the-line-welcome-to-hell-walker-white-phosphorus-game-gif-4542857965021447320","Base edit","sky","Tower"],[28,1080,1106,"We Were Soldiers","https://tenor.com/view/napalm-we-were-soldiers-gif-19322017","Base edit","",""],[29,1106,1132,"We Were Soldiers","https://tenor.com/view/napalm-we-were-soldiers-gif-19322017","Base edit","",""],[30,1132,1210,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[31,1210,1237,"Dune: Part Two","https://tenor.com/view/dune-dune-part-2-fremen-harkonnen-spice-harvester-attack-gif-15309402838541881285","Base edit","",""],[32,1237,1315,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[33,1315,1341,"Dunkirk","https://tenor.com/view/dunkirk-hardy-wwii-bummer-burn-gif-10697410","Base edit","",""],[34,1341,1381,"Blade Runner","https://tenor.com/es/view/blade-runner-ridley-scott-eye-deckard-harrison-ford-gif-17612750811936826184","Base edit","",""],[35,1381,1421,"Jurassic Park","https://tenor.com/view/water-cup-ripple-jurassic-park-gif-8177690","Base edit","",""],[36,1421,1551,"Life of Pi","https://clip.cafe/life-of-pi-2012/i-of-course-i-brought-all-the-biscuits-water-i/","Base edit","spark",""],[37,1551,1656,"Life of Pi","https://clip.cafe/life-of-pi-2012/i-of-course-i-brought-all-the-biscuits-water-i/","Base edit","",""],[38,1656,1690,"Life of Pi","https://clip.cafe/life-of-pi-2012/i-of-course-i-brought-all-the-biscuits-water-i/","Tally detail","",""],[38,1690,1734,"The Menu","https://clip.cafe/the-menu-2022/how-do-know-that-s23/","Return to base edit","",""],[39,1734,1813,"The Menu","https://clip.cafe/the-menu-2022/how-do-know-that-s23/","Base edit","",""],[40,1813,1878,"Modern Warfare II","https://tenor.com/view/mw2-ghost-staring-car-ghost-meme-gif-27096677","Base edit","car",""],[41,1878,1891,"The Social Network","https://clip.cafe/the-social-network-2010/lowell-has-some-security/","Base edit","driver",""],[42,1891,1969,"WarGames","https://clip.cafe/wargames-1983/professor-falken/","Base edit","console",""],[43,1969,2048,"Papers Please","https://store.steampowered.com/app/239030/","Base edit","stamp",""],[44,2048,2127,"Star Wars: The Force Awakens","https://clip.cafe/star-wars-episode-vii-the-force-awakens-2015/the-end-of-a-regime-acquiesces-disorder/","Base edit","",""],[45,2127,2205,"Star Wars: The Force Awakens","https://clip.cafe/star-wars-episode-vii-the-force-awakens-2015/the-end-of-a-regime-acquiesces-disorder/","Base edit","",""],[46,2205,2257,"Star Wars: The Force Awakens","https://clip.cafe/star-wars-episode-vii-the-force-awakens-2015/the-end-of-a-regime-acquiesces-disorder/","Base edit","",""],[47,2257,2336,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[48,2336,2376,"Star Wars: Attack of the Clones","https://tenor.com/view/droid-factory-battle-droid-c3po-star-wars-attack-of-the-clones-gif-19450491","Base edit","",""],[49,2376,2415,"Star Wars: The Phantom Menace","https://tenor.com/view/star-wars-the-phantom-menace-droid-army-naboo-gif-15588671","Base edit","",""],[50,2415,2493,"Factorio","https://store.steampowered.com/app/427520/","Base edit","work",""],[51,2493,2559,"Modern Times","https://tenor.com/view/chaplin-modern-times-repair-gif-4687760","Base edit","chap",""],[52,2559,2572,"Iron Man","https://tenor.com/view/iron-man-working-here-we-go-gif-20203093","Base edit","",""],[53,2572,2585,"Iron Man","https://tenor.com/view/iron-man-avengers-hammer-tony-stark-robert-downey-jr-gif-17507179","Base edit","",""],[54,2585,2611,"Iron Man","https://tenor.com/view/iron-man-mark-ii-suit-up-armor-marvel-gif-6646803191470396391","Base edit","",""],[55,2611,2637,"Modern Times","https://tenor.com/view/charlie-chaplin-modern-times-production-gif-7401366","Base edit","hat",""],[56,2637,2664,"Holes","https://tenor.com/view/holes-digging-movie-gif-21383590","Base edit","shovel","Grip"],[57,2664,2728,"Holes","https://tenor.com/view/holes-zero-you-got-to-dig-them-holes-dig-digging-gif-12780548333918967587","Base edit","holes",""],[58,2728,2781,"Ben-Hur","https://clip.cafe/ben-hur-1959/battle-speed/","Base edit","",""],[59,2781,2834,"Ben-Hur","https://clip.cafe/ben-hur-1959/battle-speed/","Base edit","",""],[60,2834,2881,"Ben-Hur","https://clip.cafe/ben-hur-1959/battle-speed/","Base edit","",""],[60,2881,2912,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Trigger detail","",""],[61,2912,2991,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[62,2991,3070,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[63,3070,3148,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[64,3148,3200,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[65,3200,3240,"There Will Be Blood","https://tenor.com/id/view/oil-fire-milksha-daniel-day-lewis-gif-11774225","Base edit","",""],[66,3240,3265,"Apocalypse Now","https://tenor.com/view/apocalypse-now-colonel-kilgore-huey-landing-vietnam-war-gif-22446746","Base edit","",""],[67,3265,3292,"Helldivers 2","https://tenor.com/view/helldivers-hug-friendship-liberty-demoracy-gif-5536389946891915995","Base edit","save","Embrace"],[68,3292,3318,"Terminator 2: Judgment Day","https://tenor.com/view/thumbs-up-terminator-arnold-schwarzenegger-good-job-melting-gif-5377170","Base edit","",""],[69,3318,3357,"Terminator 2: Judgment Day","https://tenor.com/view/t2-terminator-burning-flames-gif-12696034","Base edit","",""],[70,3357,3370,"Terminator 2: Judgment Day","https://tenor.com/view/terminator-skulls-crushing-gif-18493197","Base edit","",""],[71,3370,3409,"Blade Runner","https://tenor.com/es/view/blade-runner-ridley-scott-eye-deckard-harrison-ford-gif-17612750811936826184","Base edit","",""],[72,3409,3462,"Interstellar","https://tenor.com/view/interstellar-wes-bentley-christopher-nolan-planet-miller-wave-gif-4004943","Base edit","",""],[73,3462,3489,"Titanic","https://tenor.com/view/titanic-titanic-movie-titanicmovie-titanic-sinking-gif-8126455739533952427","Base edit","",""],[74,3489,3541,"Life of Pi","https://clip.cafe/life-of-pi-2012/i-of-course-i-brought-all-the-biscuits-water-i/","Base edit","spark",""],[75,3541,3619,"The Menu","https://clip.cafe/the-menu-2022/mmm-now-that/","Base edit","",""],[76,3619,3636,"Papers Please","https://tenor.com/view/papers-please-gif-23166870","Approval detail from the earlier sequence","",""],[76,3636,3672,"The Menu","https://clip.cafe/the-menu-2022/how-do-know-that-s23/","Return to base edit","",""],[77,3672,3711,"Modern Warfare II","https://tenor.com/view/mw2-ghost-staring-car-ghost-meme-gif-27096677","Base edit","car",""]],"06":[[1,0,102,"Life of Pi","https://clip.cafe/life-of-pi-2012/i-of-course-i-brought-all-the-biscuits-water-i/","Base edit","free",""],[2,102,195,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","",""],[3,195,229,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","",""],[3,216,287,"Life of Pi","https://clip.cafe/life-of-pi-2012/i-of-course-i-brought-all-the-biscuits-water-i/","Dissolve to the water over 13 frames","",""],[4,287,420,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[5,420,513,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[6,513,603,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[7,603,693,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[8,693,829,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[9,829,918,"Saving Private Ryan","https://clip.cafe/saving-private-ryan-1998/clear-the-ramp-30-seconds-god-be-with-you/","Base edit","",""],[10,918,1010,"Saving Private Ryan","https://clip.cafe/saving-private-ryan-1998/clear-the-ramp-30-seconds-god-be-with-you/","Base edit","",""],[11,1010,1051,"Saving Private Ryan","https://clip.cafe/saving-private-ryan-1998/clear-the-ramp-30-seconds-god-be-with-you/","Base edit","",""],[12,1051,1145,"Dunkirk","https://clip.cafe/dunkirk-2017/warrant-officer-no-french-soldiers/","Base edit","",""],[13,1145,1229,"Dunkirk","https://clip.cafe/dunkirk-2017/warrant-officer-no-french-soldiers/","Base edit","",""],[14,1229,1367,"Dunkirk","https://clip.cafe/dunkirk-2017/warrant-officer-no-french-soldiers/","Base edit","",""],[15,1367,1405,"Dunkirk","https://clip.cafe/dunkirk-2017/what-do-see/","Base edit","",""],[16,1405,1501,"Interstellar","https://tenor.com/view/interstellar-wes-bentley-christopher-nolan-planet-miller-wave-gif-4004943","Base edit","",""],[17,1501,1579,"WarGames","https://clip.cafe/wargames-1983/professor-falken/","Base edit","console",""],[18,1579,1681,"WarGames","https://clip.cafe/wargames-1983/professor-falken/","Base edit","",""],[19,1681,1816,"The Stanley Parable Ultra Deluxe","https://store.steampowered.com/app/1703340/","Base edit","poster","Footfall"],[20,1816,1904,"Metal Gear Solid V","https://tenor.com/view/xof-xofmgsv-metal-gear-solid-v-metal-gear-solid5-metla-gear-solid-v-the-phantom-pain-gif-27252761","Base edit","fpsgame",""],[21,1904,1942,"The Matrix","https://clip.cafe/the-matrix-1999/massive-attack-youre-not-my-savior-but-i-still-dont-go-and-it-feels-like-something-that-ive-done/","Base edit","",""],[22,1942,2016,"Jurassic Park","https://clip.cafe/jurassic-park-1993/access-main-program/","Base edit","",""],[23,2016,2082,"Papers Please","https://tenor.com/view/papers-please-gif-23166870","Base edit","stamp",""],[24,2082,2170,"Factorio","https://store.steampowered.com/app/427520/","Base edit","work",""],[25,2170,2259,"Factorio","https://tenor.com/view/foundry-factorio-vulcanus-lava-conveyor-belt-gif-8741814219677468009","Base edit","work",""],[26,2259,2347,"Ben-Hur","https://clip.cafe/ben-hur-1959/battle-speed/","Base edit","",""],[27,2347,2436,"Ben-Hur","https://clip.cafe/ben-hur-1959/battle-speed/","Base edit","",""],[28,2436,2524,"Ben-Hur","https://clip.cafe/ben-hur-1959/battle-speed/","Base edit","",""],[29,2524,2596,"Modern Times","https://tenor.com/view/chaplin-modern-times-repair-gif-4687760","Base edit","chap",""],[30,2596,2634,"Modern Times","https://tenor.com/view/charlie-chaplin-modern-times-production-gif-7401366","Base edit","hat",""],[31,2634,2698,"Holes","https://tenor.com/view/holes-zero-you-got-to-dig-them-holes-dig-digging-gif-12780548333918967587","Base edit","holes",""],[32,2698,2738,"Holes","https://tenor.com/view/holes-digging-movie-gif-21383590","Base edit","shovel","Grip"],[33,2738,2831,"Life of Pi","https://clip.cafe/life-of-pi-2012/i-of-course-i-brought-all-the-biscuits-water-i/","Base edit","",""],[34,2831,2919,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[35,2919,3006,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[36,3006,3045,"Dune: Part Two","https://tenor.com/view/dune-dune-part-2-fremen-harkonnen-spice-harvester-attack-gif-15309402838541881285","Base edit","",""],[37,3045,3084,"There Will Be Blood","https://tenor.com/id/view/oil-fire-milksha-daniel-day-lewis-gif-11774225","Base edit","",""],[38,3084,3123,"Dunkirk","https://tenor.com/view/dunkirk-hardy-wwii-bummer-burn-gif-10697410","Base edit","",""],[39,3123,3204,"Spec Ops The Line","https://tenor.com/view/spec-ops-the-line-welcome-to-hell-walker-white-phosphorus-game-gif-4542857965021447320","Base edit","sky","Tower"],[40,3204,3270,"Dune","https://clip.cafe/dune-2021/my-planet-arrakis-so-beautiful/","Base edit","",""],[41,3270,3309,"Blade Runner","https://tenor.com/es/view/blade-runner-ridley-scott-eye-deckard-harrison-ford-gif-17612750811936826184","Base edit","",""],[42,3309,3444,"Life of Pi","https://clip.cafe/life-of-pi-2012/i-of-course-i-brought-all-the-biscuits-water-i/","Base edit","spark",""],[43,3444,3508,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","","Crowd"],[43,3504,3533,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Dissolve to flare over 4 frames","","Crowd"],[44,3533,3621,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","",""],[45,3621,3752,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","",""],[46,3752,3840,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Full replacement, sampled at 25 frames per second and played at 24","",""],[47,3840,3927,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","",""],[48,3927,4015,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","",""],[49,4015,4100,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","",""],[49,4100,4147,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Deck mechanism","",""],[50,4147,4206,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","",""],[51,4206,4320,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","",""],[52,4320,4389,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","",""],[53,4389,4464,"Titanic","https://clip.cafe/titanic-1997/six-saved-from-the-water/","Base edit","free",""]]};
+const changes={"26": {"0": "Local masks + palette", "81": "Replaced / hush", "142": "Local masks + palette", "202": "Replaced / eye", "647": "Replaced / bell", "687": "Replaced / watch", "828": "Local masks + palette", "1047": "Replaced / press", "1168": "Replaced / red", "1188": "Replaced / eye", "1288": "Replaced / bell", "1368": "Replaced / muster", "1528": "Replaced / ferry", "1567": "Replaced / close", "1607": "Replaced / plan", "1647": "Replaced / march", "1687": "Replaced / backs", "1747": "Replaced / watch", "2727": "Replaced / quay", "2767": "Local masks + palette", "2887": "Local masks + palette", "2966": "Local masks + palette", "3006": "Local masks + palette", "3046": "Local masks + palette", "3086": "Local masks + palette", "3206": "Local masks + palette", "3246": "Local masks + palette", "3366": "Replaced / rescue", "3446": "Replaced / bell", "3486": "Replaced / hush", "3526": "Replaced / storm", "3686": "Local masks + palette", "3766": "Local masks + palette", "3826": "Local masks + palette", "4545": "Replaced / hush", "4605": "Local masks + palette"}, "14": {"255": "Replaced / bell", "307": "Replaced / watch", "634": "Replaced / backs", "687": "Replaced / muster", "739": "Replaced / ferry", "766": "Replaced / march", "791": "Local masks + palette", "870": "Local masks + palette", "896": "Local masks + palette", "923": "Local masks + palette", "1080": "Local masks + palette", "1106": "Local masks + palette", "1132": "Replaced / storm", "1210": "Replaced / close", "1237": "Replaced / night", "1315": "Local masks + palette", "1813": "Replaced / hush", "2048": "Replaced / red", "2127": "Replaced / backs", "2205": "Replaced / hush", "2257": "Replaced / ferry", "2336": "Replaced / press", "2376": "Replaced / march", "2559": "Replaced / red", "2572": "Replaced / eye", "2585": "Replaced / bell", "2637": "Local masks + palette", "2881": "Replaced / night", "2912": "Replaced / eye", "2991": "Replaced / storm", "3070": "Replaced / quay", "3148": "Replaced / wake", "3265": "Replaced / rescue", "3292": "Replaced / bell", "3318": "Replaced / hush", "3357": "Replaced / storm", "3672": "Replaced / hush"}, "06": {"287": "Replaced / quay", "420": "Replaced / wake", "513": "Replaced / storm", "603": "Replaced / night", "693": "Replaced / hush", "829": "Local masks + palette", "1051": "Local masks + palette", "1145": "Local masks + palette", "1229": "Local masks + palette", "2698": "Local masks + palette", "2831": "Replaced / ferry", "2919": "Replaced / quay", "3006": "Replaced / close", "3084": "Local masks + palette", "3204": "Replaced / night", "3444": "Local masks + palette", "3504": "Local masks + palette", "3752": "Replaced / wake", "3840": "Local masks + palette", "3927": "Local masks + palette", "4015": "Local masks + palette", "4100": "Local masks + palette", "4147": "Local masks + palette", "4320": "Local masks + palette"}};
 const films={
  '26': [4704,'Watch the driver make an army. Then watch the target become a passenger.',[
  [852,'Shovel','852–855 · Watch the glove cross the eye. The shaft should keep moving behind the fingers.'],
@@ -197,7 +224,7 @@ function renderLedger(){
   };
   tr.insertCell().append(button);const a=node('a',r[3]);a.href=r[4];a.target='_blank';a.rel='noopener noreferrer';
   const td=tr.insertCell();td.append(a);if(r[5]!=='Base edit')td.append(node('small',r[5]));
-  const pass=tr.insertCell();pass.append(node('small',r[6]?'Click · '+r[6]:'—'));if(r[7])pass.append(node('small','Contact · '+r[7]));
+  const pass=tr.insertCell();if(changes[film][r[1]])pass.append(node('small','House · '+changes[film][r[1]]));pass.append(node('small',r[6]?'Click · '+r[6]:'—'));if(r[7])pass.append(node('small','Contact · '+r[7]));
   $('rows').append(tr);selected.push([tr,r]);
  }
  $('count').textContent=new Set(rows.map(r=>r[0])).size+' selections / '+rows.length+' rows / '+new Set(rows.map(r=>r[3])).size+' titles';
@@ -225,48 +252,184 @@ const target=document.getElementById(location.hash.slice(1));if(target?.tagName=
 </script>
 <script>
 (()=>{
-const program={"26": {"file": "films/The-Bucket-Bet-Ensemble.mp4", "title": "The Bucket Bet", "clock": "03:16", "cues": [[36, "The request"], [847, "The shovel"], [1368, "The gates"], [2227, "The corridor"], [3286, "The tower"]], "frames": 4704, "bytes": 86405152, "sha256": "bf1e27f0f974ed6c851312967714005b805fc3026624dc74763e186e1ee5a3cb"}, "14": {"file": "films/Ritual-of-the-Ash-and-Silt-Ensemble.mp4", "title": "Ritual of the Ash and Silt", "clock": "02:35", "cues": [[435, "The line"], [490, "The factory"], [1002, "The tower"], [2650, "The shovel"]], "frames": 3711, "bytes": 68214991, "sha256": "170f29fb941da8d3a71cb4647dffa49736e93dcbc61ab5a66571ff962a5371df"}, "06": {"file": "films/Go-Home-and-Be-Free-Ensemble.mp4", "title": "Go Home and Be Free", "clock": "03:06", "cues": [[1681, "The exit"], [2831, "The ships"], [3123, "The tower"]], "frames": 4464, "bytes": 84847228, "sha256": "4c699282c40121ee9f4065e7774da62dcde01ed03182e948dc2d416e0cd4b464"}, "test": {"file": "films/Ensemble-Screen-Test.mp4", "title": "Screen test", "clock": "00:33", "cues": [[0, "Purple"], [48, "Orange"], [96, "Black"], [144, "Tower"], [216, "Before / after"]], "frames": 783, "bytes": 23566198, "sha256": "cd76f4f1050176b281e5ea9d1fd74868689c8103b867716ea5ce0c8a348f1d59"}};
-const player=$('projector');
-let active;
-function show(code) {
- if(!program[code])code='26';
- const item=program[code];
- active=code;
- player.pause();
- if(code==='26')player.poster='house.jpg';else player.removeAttribute('poster');
- player.classList.toggle('short',code==='test');
- player.setAttribute('aria-label',item.title);
- if(player.getAttribute('src')!==item.file)player.src=item.file;
- $('direct').href=item.file;
- $('direct').textContent='Download MP4 · '+(item.bytes/1e6).toFixed(1)+' MB ↓';
- $('now').textContent=(code==='test'?'Yellow / Ensemble':'Ensemble · '+code)+' · 24 fps';
- $('issue').textContent='';
- for(const b of document.querySelectorAll('[data-print]'))b.setAttribute('aria-pressed',String(b.dataset.print===code));
- $('jumps').replaceChildren();
- for(const [f,label] of item.cues){
-  const b=node('button',label);
-  b.title=time(f);
-  b.onclick=()=>{player.currentTime=(f+.5)/24;run()};
-  $('jumps').append(b);
- }
+const ensemble={"26": {"file": "films/The-Bucket-Bet-Ensemble.mp4", "title": "The Bucket Bet", "clock": "03:16", "cues": [[36, "The request"], [847, "The shovel"], [1368, "The gates"], [2227, "The corridor"], [3286, "The tower"]], "frames": 4704, "bytes": 86405152, "sha256": "bf1e27f0f974ed6c851312967714005b805fc3026624dc74763e186e1ee5a3cb"}, "14": {"file": "films/Ritual-of-the-Ash-and-Silt-Ensemble.mp4", "title": "Ritual of the Ash and Silt", "clock": "02:35", "cues": [[435, "The line"], [490, "The factory"], [1002, "The tower"], [2650, "The shovel"]], "frames": 3711, "bytes": 68214991, "sha256": "170f29fb941da8d3a71cb4647dffa49736e93dcbc61ab5a66571ff962a5371df"}, "06": {"file": "films/Go-Home-and-Be-Free-Ensemble.mp4", "title": "Go Home and Be Free", "clock": "03:06", "cues": [[1681, "The exit"], [2831, "The ships"], [3123, "The tower"]], "frames": 4464, "bytes": 84847228, "sha256": "4c699282c40121ee9f4065e7774da62dcde01ed03182e948dc2d416e0cd4b464"}, "test": {"file": "films/Ensemble-Screen-Test.mp4", "title": "Screen test", "clock": "00:33", "cues": [[0, "Purple"], [48, "Orange"], [96, "Black"], [144, "Tower"], [216, "Before / after"]], "frames": 783, "bytes": 23566198, "sha256": "cd76f4f1050176b281e5ea9d1fd74868689c8103b867716ea5ce0c8a348f1d59"}};
+const house={
+  "26": {
+    "file": "films/The-Bucket-Bet-House-Colors.mp4",
+    "title": "The Bucket Bet",
+    "clock": "03:16",
+    "cues": [
+      [
+        36,
+        "Request"
+      ],
+      [
+        1047,
+        "Press"
+      ],
+      [
+        1368,
+        "Roll call"
+      ],
+      [
+        1647,
+        "March"
+      ],
+      [
+        1687,
+        "Backs"
+      ],
+      [
+        2227,
+        "Corridor"
+      ],
+      [
+        3366,
+        "Rescue"
+      ]
+    ],
+    "frames": 4704,
+    "bytes": 70181608,
+    "sha256": "c46be3b865089a5b743c3f58299bb7c2c8b9796449ec79a9c10bea23082b821b"
+  },
+  "14": {
+    "file": "films/Ritual-of-the-Ash-and-Silt-House-Colors.mp4",
+    "title": "Ritual of the Ash and Silt",
+    "clock": "02:35",
+    "cues": [
+      [
+        435,
+        "Line"
+      ],
+      [
+        1002,
+        "Tower"
+      ],
+      [
+        2048,
+        "Order"
+      ],
+      [
+        2336,
+        "Press"
+      ],
+      [
+        3265,
+        "Rescue"
+      ]
+    ],
+    "frames": 3711,
+    "bytes": 57438168,
+    "sha256": "b2d12339483735ddc4fd4b9d6b7b3b8c37a7f70178ae10cb557335c0e5ae0825"
+  },
+  "06": {
+    "file": "films/Go-Home-and-Be-Free-House-Colors.mp4",
+    "title": "Go Home and Be Free",
+    "clock": "03:06",
+    "cues": [
+      [
+        287,
+        "Pier"
+      ],
+      [
+        1011,
+        "Coats"
+      ],
+      [
+        1681,
+        "Exit"
+      ],
+      [
+        2831,
+        "Ferry"
+      ],
+      [
+        3123,
+        "Tower"
+      ]
+    ],
+    "frames": 4464,
+    "bytes": 70898580,
+    "sha256": "89aa01e19a297c7e63ae60dece4a36633cfca79a2e236b75677ed172bbecedf0"
+  }
 }
+;
+const player=$('projector'), intro=$('introfilm'), params=new URLSearchParams(location.search);
+let active, cut=params.get('cut')==='ensemble'?'ensemble':'house',serial=0;
+const link='https://www.youtube.com/shorts/nxbEBVH3IXQ';
+const current=()=>active==='test'?ensemble.test:(cut==='house'?house:ensemble)[active];
 function run(){player.play().catch(e=>{if(e.name!=='AbortError')$('issue').textContent='Press play or open the MP4 directly.'})}
-player.onerror=()=>{$('issue').textContent='The video could not load. Check the films folder or open the MP4 directly.'};
+function url(frame=0){
+ try{history.replaceState(null,'','?film='+active+(cut==='ensemble'?'&cut=ensemble':'')+(frame?'&f='+frame:'')+'#watch')}catch{}
+}
+function show(code,play=false,at=0){
+ const id=++serial;
+ active=code;player.pause();stop();player.onloadedmetadata=null;intro.replaceChildren();
+ const meme=code==='00',test=code==='test',direct=$('direct');
+ player.hidden=meme;intro.hidden=!meme;$('nextfilm').hidden=!meme;$('cuts').hidden=meme||test;
+ $('issue').textContent='';$('jumps').replaceChildren();
+ for(const b of document.querySelectorAll('[data-print]'))b.setAttribute('aria-pressed',String(b.dataset.print===code));
+ for(const b of document.querySelectorAll('[data-cut]'))b.setAttribute('aria-pressed',String(b.dataset.cut===cut));
+ if(meme){
+  const embed=document.createElement('iframe');
+  embed.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  embed.allowFullscreen=true;embed.referrerPolicy='strict-origin-when-cross-origin';
+  embed.title='Developer vs Designer by AHXOZ';
+  embed.src='https://www.youtube-nocookie.com/embed/nxbEBVH3IXQ?playsinline=1&rel=0&autoplay='+(play?1:0);
+  intro.append(embed);$('now').textContent='00 · The original meme · AHXOZ';
+  direct.removeAttribute('download');direct.target='_blank';direct.rel='noopener';direct.href=link;direct.textContent='Open on YouTube ↗';
+  return
+ }
+ const item=current();
+ if(code==='26'&&!at)player.poster=cut==='house'?'port.jpg':'house.jpg';else player.removeAttribute('poster');
+ player.classList.toggle('short',test);player.setAttribute('aria-label',item.title);
+ if(player.getAttribute('src')!==item.file){
+  if(at>0)player.preload='auto';
+  player.src=item.file;
+  if(at>0){player.onloadedmetadata=()=>{if(serial===id)player.currentTime=at};player.load()}
+ }else if(at>0)player.currentTime=at;
+ direct.href=item.file;direct.download='';direct.removeAttribute('target');
+ direct.textContent='MP4 · '+(item.bytes/1e6).toFixed(1)+' MB ↓';
+ $('now').textContent=(test?'Yellow / Ensemble':item.title)+' · 24 fps';
+ for(const [f,label] of item.cues){
+  const b=node('button',label);b.title=time(f);
+  b.onclick=()=>{player.currentTime=(f+.5)/24;url(f);run()};
+  $('jumps').append(b)
+ }
+ if(play)run()
+}
+function go(code){
+ if(active!==code)show(code,true);
+ else if(code!=='00')run();else show('00',true);
+ url()
+}
+player.onerror=()=>{if(active!=='00')$('issue').textContent='The video could not load. Open the MP4 directly.'};
 player.onplay=()=>stop();
-videos.forEach(v=>v.addEventListener('play',()=>player.pause()));
+videos.forEach(v=>v.addEventListener('play',()=>{player.pause();if(active==='00'){show('26');url()}}));
 for(const b of document.querySelectorAll('[data-print]'))b.onclick=()=>{
- if(active!==b.dataset.print)show(b.dataset.print);
- try{history.replaceState(null,'','?film='+active+'#watch')}catch{}
- run();
+ go(b.dataset.print);
+ if(b.dataset.print==='test')$('watch').scrollIntoView()
 };
+for(const b of document.querySelectorAll('[data-cut]'))b.onclick=()=>{
+ if(cut===b.dataset.cut)return;
+ const at=player.currentTime;cut=b.dataset.cut;show(active,!player.paused,at);url(Math.floor(at*24))
+};
+$('original').onclick=e=>{e.preventDefault();go('00');$('watch').scrollIntoView()};
+$('nextfilm').onclick=()=>go('26');
 $('inspect').onclick=()=>{
- player.pause();stop();unload(0);
- $('warning').textContent='';$('clear').disabled=false;
- inputs[0].previousElementSibling.textContent='A · Ensemble';
- videos[0].src=program[film].file;
+ player.pause();if(active==='00'){show('26');url()}clearMedia();
+ $('clear').disabled=false;
+ [house,ensemble].forEach((edition,i)=>{
+  inputs[i].previousElementSibling.textContent=i?'B · Ensemble':'A · House Colors';
+  videos[i].src=edition[film].file;
+ });
 };
-const queryFilm=new URLSearchParams(location.search).get('film');
-show(Object.hasOwn(program,queryFilm)?queryFilm:'26');
+const code=params.get('film');
+show(code==='00'||Object.hasOwn(ensemble,code)?code:'26');
+const start=Number(params.get('f'));
+if(active!=='00'&&Number.isInteger(start)&&start>0&&start<current().frames){
+ player.removeAttribute('poster');player.preload='auto';player.currentTime=(start+.5)/24;
+}
 })();
 </script>
 </body>

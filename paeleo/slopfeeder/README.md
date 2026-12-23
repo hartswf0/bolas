@@ -2,20 +2,31 @@
 
 **Who has to live inside the thing you just asked for?**
 
-[Open the screening room](https://hartswf0.github.io/bolas/paeleo/slopfeeder/) · [PAELEO](https://hartswf0.github.io/bolas/paeleo/) · [SCION](https://hartswf0.github.io/bolas/paeleo/scion/) · [Original films at Cineosis Lab](https://hartswf0.github.io/cineosis-lab/lab/slopfeeder-films.html)
+[Open the screening room](index.html) · [PAELEO](https://hartswf0.github.io/bolas/paeleo/) · [SCION](https://hartswf0.github.io/bolas/paeleo/scion/) · [Original films at Cineosis Lab](https://hartswf0.github.io/cineosis-lab/lab/slopfeeder-films.html)
 
-A production history of three found-footage musicals from *The Liturgy of the Two Buttons*. The history follows the cuts through **Ensemble**, including the branch abandoned after **Fleet**. It draws on the edit lists, review rooms, render records and production notes. The [inventory](inventory.csv) records the filenames and sizes of 86 saved items, including 30 full trilogy masters. This screening copy includes the three Ensemble prints and a comparison reel. The earlier full cuts, raw footage and model weights are excluded. Picture and music clearance remain unverified.
+A production history of three found-footage musicals from *The Liturgy of the Two Buttons*. The history follows the cuts through **House Colors**, including the branch abandoned after **Fleet**. It draws on the edit lists, review rooms, render records and production notes. The [inventory](inventory.csv) records the filenames and sizes of 86 saved items, including 30 full trilogy masters. This screening copy includes House Colors, Ensemble and the Yellow / Ensemble comparison reel. The earlier full cuts, raw footage and model weights are excluded. Picture and music clearance remain unverified.
 
 ## Watch
 
-Choose a film in the screening room or open the [side-by-side reel](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?film=test#watch). To review a change, choose the corresponding film in the cutting table, load Ensemble into A and select an earlier local version for B. The [print manifest](prints.json) lists chapter frames, sizes and SHA-256 hashes.
+Extract the full folder and open index.html, keeping films/ beside it. Each film plays locally. The meme plays from YouTube. Choose a song and use the two cut buttons to switch at the current time. In the cutting table, Load both cuts puts House Colors in A and Ensemble in B. The [print manifest](prints.json) lists chapter frames, sizes and SHA-256 hashes.
 
 - [The Bucket Bet](films/The-Bucket-Bet-Ensemble.mp4)
 - [Ritual of the Ash and Silt](films/Ritual-of-the-Ash-and-Silt-Ensemble.mp4)
 - [Go Home and Be Free](films/Go-Home-and-Be-Free-Ensemble.mp4)
 - [Yellow and Ensemble compared](films/Ensemble-Screen-Test.mp4)
 
-## The two people in the car
+## 13 · House Colors
+Start with [Developer vs Designer by AHXOZ](https://www.youtube.com/shorts/nxbEBVH3IXQ). It plays separately so all three songs retain their frame clocks. In House Colors, Black and Purple return the driver’s stare.
+
+- [The Bucket Bet](films/The-Bucket-Bet-House-Colors.mp4) · Watch Yellow look back between rows of service hatches at frame 1687.
+- [Ritual of the Ash and Silt](films/Ritual-of-the-Ash-and-Silt-House-Colors.mp4) · Follow the factory press at frame 2336.
+- [Go Home and Be Free](films/Go-Home-and-Be-Free-House-Colors.mp4) · Look down the pier at frame 287.
+
+The [new ledger](house-shots.csv) records 60 full replacements across 3,342 frames. New animation fills each interval tagged Star Wars, The Empire Strikes Back or Dune in the Ensemble ledger. Another 37 picture rows have moving windows with luminance masks. The other 118 receive the common palette. The masks can include nearby objects of similar brightness. The skull, archival material and other sources can still be recognizable. The [House Colors manifest](house.json) gives frame counts and hashes for these prints.
+
+To rebuild, install Python 3, OpenCV, NumPy and FFmpeg. From this directory run `python3 house.py 26`, then repeat with `14` and `06`. Run `python3 house.py finish` to check streams and write the manifest, shot ledger and poster. Encoding versions can change the file hashes.
+
+## The two people in the car · Ensemble
 
 In the opening exchange, Terry Crews sings in *White Chicks*. Ghost stares back from *Modern Warfare II*. They can share a car because the cut supplies the space between them. The editor has already done what the designer is about to ask the developer to do. Make incompatible systems look like one world.
 
@@ -45,7 +56,7 @@ There are **41 distinct picture titles** across the trilogy. The films borrow ma
 6. **Secondhand and Splice.** A combined print and separate Bet and Home versions survive. Splice lets the viewer switch the film inside a silhouette independently of the film outside. Fourteen scenes and 32 reels put the factory inside the cook. A good silhouette can still hide the performance.
 7. **Slopfeeder, Vertical and the clean song cuts.** The landscape and portrait edits, cover, short Ritual, Bet and Home precede the named triples. The 60-second Ritual uses 38 selections from 26 works and joins the opening 41.7 seconds to the last 18.3. Keep it separate from the later full-length Ritual.
 
-## Twelve passes, three prints each
+## The first twelve passes
 
 Use the film title with spaces replaced by hyphens, then a hyphen and the pass name. For instance, `Go-Home-and-Be-Free-Contact.mp4`. [All filenames in order](inventory.csv).
 
@@ -114,7 +125,7 @@ Contact used SAM 2 Hiera Tiny in image mode with 437 wide and 106 tight prompts.
 
 ## How to run a review
 
-Open the [cutting table](https://hartswf0.github.io/bolas/paeleo/slopfeeder/#table) in a browser. Choose a film and load two corresponding local cuts, usually Click and Contact. A and B occupy the same frame clock. Compare frames paused, then watch the movement at speed. Browser seeks are for review. Use a decoded image sequence for frame certification. The source index works without media. The page makes no uploads.
+Open the [cutting table](./index.html) in a browser. Choose a film and load two corresponding local cuts, or load both included editions. A and B occupy the same frame clock. Compare frames paused, then watch the movement at speed. Browser seeks are for review. Use a decoded image sequence for frame certification. The source index works without media. The page makes no uploads.
 
 1. Watch once with the song. Ask who made the request and who has to live with it.
 2. Mute. Cover the cursor. Watch only the wrist, foot, roof or hairline. Move one frame at a time through the crossing.
