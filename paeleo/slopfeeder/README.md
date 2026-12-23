@@ -2,9 +2,18 @@
 
 **Who has to live inside the thing you just asked for?**
 
-[Open the version history and cutting table](https://hartswf0.github.io/bolas/paeleo/slopfeeder/) · [PAELEO](../) · [SCION](../scion/) · [Original films at Cineosis Lab](https://hartswf0.github.io/cineosis-lab/lab/slopfeeder-films.html)
+[Open the screening room](https://hartswf0.github.io/bolas/paeleo/slopfeeder/) · [PAELEO](https://hartswf0.github.io/bolas/paeleo/) · [SCION](https://hartswf0.github.io/bolas/paeleo/scion/) · [Original films at Cineosis Lab](https://hartswf0.github.io/cineosis-lab/lab/slopfeeder-films.html)
 
-A production history of three found-footage musicals from *The Liturgy of the Two Buttons*. The history follows the cuts through **Contact**, including the branch abandoned after **Fleet**. It draws on the edit lists, review rooms, render records and production notes. The [inventory](inventory.csv) records the filenames and sizes of 86 saved items, including 30 full trilogy masters. The private masters, source media and model weights stay outside this repository. Picture and music clearance remain unverified.
+A production history of three found-footage musicals from *The Liturgy of the Two Buttons*. The history follows the cuts through **Ensemble**, including the branch abandoned after **Fleet**. It draws on the edit lists, review rooms, render records and production notes. The [inventory](inventory.csv) records the filenames and sizes of 86 saved items, including 30 full trilogy masters. This screening copy includes the three Ensemble prints and a comparison reel. The earlier full cuts, raw footage and model weights are excluded. Picture and music clearance remain unverified.
+
+## Watch
+
+Choose a film in the screening room or open the [side-by-side reel](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?film=test#watch). To review a change, choose the corresponding film in the cutting table, load Ensemble into A and select an earlier local version for B. The [print manifest](prints.json) lists chapter frames, sizes and SHA-256 hashes.
+
+- [The Bucket Bet](films/The-Bucket-Bet-Ensemble.mp4)
+- [Ritual of the Ash and Silt](films/Ritual-of-the-Ash-and-Silt-Ensemble.mp4)
+- [Go Home and Be Free](films/Go-Home-and-Be-Free-Ensemble.mp4)
+- [Yellow and Ensemble compared](films/Ensemble-Screen-Test.mp4)
 
 ## The two people in the car
 
@@ -14,7 +23,7 @@ Terry wants the little figures on a login screen to look away when a password is
 
 Both wear the skull. Ghost can imagine something as easily as Terry can. The question is what he does when the thing he has been sent to clear away looks back at him. The cursor can order a thousand bodies into existence from anywhere. As a hand it can carry one. The last movement belongs to Yellow.
 
-This connects to the dog in [The Threshold](../#pae-00). If the dog can refuse the porch, can a login character refuse the click? In an edited film, the animator still authors that refusal. The test is whether an audience can tell whose decision it was.
+This connects to the dog in [The Threshold](https://hartswf0.github.io/bolas/paeleo/#pae-00). If the dog can refuse the porch, can a login character refuse the click? In an edited film, the animator still authors that refusal. The test is whether an audience can tell whose decision it was.
 
 ## Three ways through the war
 
@@ -36,7 +45,7 @@ There are **41 distinct picture titles** across the trilogy. The films borrow ma
 6. **Secondhand and Splice.** A combined print and separate Bet and Home versions survive. Splice lets the viewer switch the film inside a silhouette independently of the film outside. Fourteen scenes and 32 reels put the factory inside the cook. A good silhouette can still hide the performance.
 7. **Slopfeeder, Vertical and the clean song cuts.** The landscape and portrait edits, cover, short Ritual, Bet and Home precede the named triples. The 60-second Ritual uses 38 selections from 26 works and joins the opening 41.7 seconds to the last 18.3. Keep it separate from the later full-length Ritual.
 
-## Ten passes, three prints each
+## Twelve passes, three prints each
 
 Use the film title with spaces replaced by hyphens, then a hyphen and the pass name. For instance, `Go-Home-and-Be-Free-Contact.mp4`. [All filenames in order](inventory.csv).
 
@@ -80,6 +89,14 @@ Put the cause back on screen. The login figures follow the pointer. The request 
 
 Make the hand cover an eye, the foot hold one patch of carpet, the roof cut across a giant and a foreground head hide a second skull. The fresh pass touched 269 frames in Bet, 157 in Ritual and 252 in Home. Its **678 frames across 13 selections** are a local repair within a 12,879-frame trilogy. The [contact ledger](contact.csv) names each interval. The [stream record](checks.json) shows matching AAC packet payload and timing hashes from Click to Contact. Picture outlasts audio by 1.509, 0.305 and 0.612 seconds respectively.
 
+### 11 · Yellow
+
+The first animated body turns its eyes before its feet. Compare the corridor walk in Go Home and Be Free with the earlier Contact pass.
+
+### 12 · Ensemble
+
+Purple braces, Orange springs back, Black waits a beat, and a six-legged tower searches through smoke. The movement was authored locally. The pass reuses the earlier holdouts and changes 4,656 frames across 71 shots. In The Bucket Bet the boat crowd at 02:33 still uses the Contact treatment. The new tracks crossed between hulls.
+
 ## Where to hold the projection
 
 The following watch ranges are inclusive. In the CSV files, out points are exclusive.
@@ -97,7 +114,7 @@ Contact used SAM 2 Hiera Tiny in image mode with 437 wide and 106 tight prompts.
 
 ## How to run a review
 
-Open the [cutting table](./index.html) in a browser. Choose a film and load two corresponding local cuts, usually Click and Contact. A and B occupy the same frame clock. Compare frames paused, then watch the movement at speed. Browser seeks are for review. Use a decoded image sequence for frame certification. The source index works without media. The page makes no uploads.
+Open the [cutting table](https://hartswf0.github.io/bolas/paeleo/slopfeeder/#table) in a browser. Choose a film and load two corresponding local cuts, usually Click and Contact. A and B occupy the same frame clock. Compare frames paused, then watch the movement at speed. Browser seeks are for review. Use a decoded image sequence for frame certification. The source index works without media. The page makes no uploads.
 
 1. Watch once with the song. Ask who made the request and who has to live with it.
 2. Mute. Cover the cursor. Watch only the wrist, foot, roof or hairline. Move one frame at a time through the crossing.
