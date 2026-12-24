@@ -4,16 +4,28 @@
 
 [Open the screening room](index.html) · [PAELEO](https://hartswf0.github.io/bolas/paeleo/) · [SCION](https://hartswf0.github.io/bolas/paeleo/scion/) · [Original films at Cineosis Lab](https://hartswf0.github.io/cineosis-lab/lab/slopfeeder-films.html)
 
-A production history of three found-footage musicals from *The Liturgy of the Two Buttons*. The history follows the cuts through **House Colors**, including the branch abandoned after **Fleet**. It draws on the edit lists, review rooms, render records and production notes. The [inventory](inventory.csv) records the filenames and sizes of 86 saved items, including 30 full trilogy masters. This screening copy includes House Colors, Ensemble and the Yellow / Ensemble comparison reel. The earlier full cuts, raw footage and model weights are excluded. Picture and music clearance remain unverified.
+A production history of three found-footage musicals from *The Liturgy of the Two Buttons*. The history follows the cuts through **House Colors**, including the branch abandoned after **Fleet**. It draws on the edit lists, review rooms, render records and production notes. The [inventory](inventory.csv) records the filenames and sizes of 86 saved items, including 30 full trilogy masters. The screening room hosts 69 videos. Earlier edits include recognizable film and game footage. Raw plates and model weights are excluded. Picture and music clearance remain unverified.
 
 ## Watch
 
-Extract the full folder and open index.html, keeping films/ beside it. Each film plays locally. The meme plays from YouTube. Choose a song and use the two cut buttons to switch at the current time. In the cutting table, Load both cuts puts House Colors in A and Ensemble in B. The [print manifest](prints.json) lists chapter frames, sizes and SHA-256 hashes.
+[Screening room](https://hartswf0.github.io/bolas/paeleo/slopfeeder/) · [All 13 passes](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?view=passes#versions) · [Early edits](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?view=early#versions) · [Studies](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?view=reels#versions) · [3D films](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?view=worlds#versions)
 
-- [The Bucket Bet](films/The-Bucket-Bet-Ensemble.mp4)
-- [Ritual of the Ash and Silt](films/Ritual-of-the-Ash-and-Silt-Ensemble.mp4)
-- [Go Home and Be Free](films/Go-Home-and-Be-Free-Ensemble.mp4)
-- [Yellow and Ensemble compared](films/Ensemble-Screen-Test.mp4)
+House Colors opens first. Choose a song and change the pass under the player to keep your place. The cutting table loads two passes of the same song into A and B. Each song has 13 complete passes. The 12 early cuts and 10 studies have independent timelines. The original developer meme plays separately on YouTube.
+
+### 3D films
+
+| Setting | Full song | Vertical |
+| --- | --- | --- |
+| All three | [After Hours](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?film=after-hours#watch) | [One Passenger](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?film=one-passenger#watch) |
+| Factory | [Punch Clock](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?film=punch-clock#watch) | [Rush Order](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?film=rush-order#watch) |
+| Harbor | [Low Water](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?film=low-water#watch) | [Mayday](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?film=mayday#watch) |
+| Station | [Last Train](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?film=last-train#watch) | [All Aboard](https://hartswf0.github.io/bolas/paeleo/slopfeeder/?film=all-aboard#watch) |
+
+### Playback
+
+The archive uses smaller web copies. House Colors and Ensemble retain their existing prints. For local viewing, serve this directory over HTTP. Keep the archive, captions, stills and films directories next to index.html. The three Secondhand edits load in parts and the player joins them in memory for viewing and MP4 download. The original Slopfeeder and Slopfeeder Vertical have English captions. QC Reel and Repairs are silent.
+
+[House Colors manifest](house.json) · [Ensemble manifest](prints.json) · [Archive manifest](archive.json)
 
 ## 13 · House Colors
 Start with [Developer vs Designer by AHXOZ](https://www.youtube.com/shorts/nxbEBVH3IXQ). It plays separately so all three songs retain their frame clocks. In House Colors, Black and Purple return the driver’s stare.

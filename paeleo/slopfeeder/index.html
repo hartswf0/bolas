@@ -49,18 +49,65 @@ button,select,input,.pick{border:1px solid #525851;border-radius:3px;font:inheri
 #issue{padding:8px 0}
 #inspect,#screenTest{font:14px var(--mono)}
 @media(max-width:760px){#program{grid-template-columns:1fr 1fr}#program button{font-size:14px;padding:9px 9px 13px}#program small{margin-bottom:3px}#screenbar{gap:5px}#screenbar #direct{font-size:12px}#now{order:3;width:100%}#cuts button{font-size:12px;padding:7px 8px}#jumps button{font-size:12px;padding:6px 9px}}
+#projector.extra{aspect-ratio:var(--ratio);max-height:66svh;width:100%;background:#070907;object-fit:contain}
+#cuts select,.selector select{font:700 14px var(--mono);border-radius:0;padding:8px}
+#cuts select{max-width:49vw}
+#versions{padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#versions .tabs{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#versions .tabs small{margin-right:auto}
+#versions .tabs button{border:0;background:transparent;border-radius:0;font:700 14px var(--mono);color:var(--dim);padding:8px 13px}
+#versions .tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.catalog{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#versions a,.passlinks a{display:block;text-decoration:none;text-wrap:balance;font-size:16px;line-height:1.2;color:var(--paper);font-weight:700}
+#versions a{padding:9px 2px;border-top:1px solid var(--line)}
+#versions a small{font:12px/1.4 var(--mono);color:var(--dim);display:block;margin-top:5px;letter-spacing:.025em}
+#versions a:hover,#versions a[aria-current],.passlinks a:hover{color:var(--gold);border-color:var(--gold)}
+#versions a[aria-current] small{color:inherit}
+#versions a img{display:block;width:100%;aspect-ratio:2.4;object-fit:cover;margin-bottom:8px}
+#versions [data-collection="worlds"] a{border:0;padding-top:0}
+#versions a[aria-current] img{outline:2px solid var(--gold);outline-offset:-2px}
+#versions .trilogy{display:grid;grid-template-columns:minmax(90px,1.4fr) repeat(3,1fr);align-items:stretch;gap:0 5px}
+.trilogy>*{display:flex!important;align-items:center;min-height:46px;justify-content:center}
+.trilogy b{font-size:15px;justify-content:start;border-top:1px solid var(--line)}
+#versions .trilogy a{font:700 14px var(--mono);background:#191e1b}
+#versions .trilogy a[aria-current]{background:var(--gold);color:var(--ink)}
+.passlinks,.selector{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.passlinks a{color:var(--mint);padding:12px 9px 12px 0}
+.selector label{display:flex;align-items:center;gap:6px;font:700 14px var(--mono)}
+#versions .tabs button:hover{color:var(--gold)}
+@media(max-width:730px){
+.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#versions .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+#versions .tabs button{font-size:13px;padding:8px 3px}
+#versions .tabs small{grid-column:1/-1;margin:0 0 8px}
+#versions a{font-size:15px}
+#versions a small{font-size:11px}
+#versions .trilogy a{font-size:13px}
+.trilogy b{font-size:13px}
+#cuts select,.selector select{font-size:13px}
+.selector {gap:6px}
+.selector label{flex:1;min-width:0}
+.selector select{flex:1}
+#inspect{width:100%}
+#program button{min-height:55px}
+}
 </style>
 </head>
 <body>
-<header><nav><a href="https://hartswf0.github.io/bolas/">Crash Lab</a><a href="https://hartswf0.github.io/bolas/paeleo/">PAELEO</a><a href="https://hartswf0.github.io/bolas/paeleo/scion/">SCION</a></nav><nav><a href="#watch">Watch</a><a href="#history">13 passes</a><a href="#table">Cutting table</a><a href="#record">Evidence</a></nav></header>
+<header><nav><a href="https://hartswf0.github.io/bolas/">Crash Lab</a><a href="https://hartswf0.github.io/bolas/paeleo/">PAELEO</a><a href="https://hartswf0.github.io/bolas/paeleo/scion/">SCION</a></nav><nav><a href="#watch">Watch</a><a href="#versions">All versions</a><a href="#history">13 passes</a><a href="#table">Cutting table</a><a href="#record">Evidence</a></nav></header>
 <main>
 <h1>SLOPFEEDER</h1>
 <section id="watch" aria-label="Slopfeeder screening room">
 <div id="program"><button data-print="00" aria-pressed="false"><small>00 · Original meme</small>▶ Developer vs Designer</button><button data-print="26" aria-pressed="true"><small>26 · 03:16</small>The Bucket Bet</button><button data-print="14" aria-pressed="false"><small>14 · 02:35</small>Ritual of the Ash and Silt</button><button data-print="06" aria-pressed="false"><small>06 · 03:06</small>Go Home and Be Free</button></div>
 <div id="introfilm" hidden></div>
 <video id="projector" poster="port.jpg" controls playsinline preload="none" aria-label="The Bucket Bet" src="films/The-Bucket-Bet-House-Colors.mp4"></video>
-<div id="screenbar"><div id="cuts" role="group" aria-label="Switch cut at the same time"><button data-cut="house" aria-pressed="true">House Colors</button><button data-cut="ensemble" aria-pressed="false">Ensemble</button></div><button id="nextfilm" hidden>Play The Bucket Bet →</button><small id="now" aria-live="polite"></small><a id="direct" href="films/The-Bucket-Bet-House-Colors.mp4" download>Download MP4 ↓</a></div>
+<div id="screenbar"><div id="cuts" role="group" aria-label="Switch cut at the same time"><select id="edition" aria-label="Switch pass at the current time"></select></div><button id="nextfilm" hidden>Play The Bucket Bet →</button><small id="now" aria-live="polite"></small><a id="direct" href="films/The-Bucket-Bet-House-Colors.mp4" download>Download MP4 ↓</a></div>
 <div id="jumps" aria-label="Jump to a scene"></div><p class="note" id="issue" role="status"></p>
+</section>
+<section id="versions" aria-label="All versions">
+<div class="tabs"><small>Archive · 69 videos</small><button data-group="worlds">3D films</button><button data-group="passes">13 passes</button><button data-group="early">Early cuts</button><button data-group="reels">Studies</button></div>
+<p id="sources-note" class="note" hidden>Earlier edits include recognizable film and game footage.</p>
+<div id="shelf"></div>
 </section>
 <div class="intro"><p class="lead">Who has to live inside the thing you just asked for?</p><div><p>Start with <a href="?film=00#watch" id="original">the developer meme</a>. The designer wants four figures on a login screen to turn away when someone types a password. The passenger gives him a look.</p><p>The designer imagines one second of delight. The developer imagines ten years of keeping that promise. Give the designer a machine that can multiply the request a thousand times. The figures are running the factory now. One of them fills the sky.</p><p><b>Watch Yellow break formation.</b> The pointer can summon an army in one click. When it turns into a hand it can carry one frightened creature.</p><div class="links"><a href="https://hartswf0.github.io/cineosis-lab/lab/slopfeeder-films.html">Original song films ↗</a><a href="#table">Find a frame ↓</a></div></div></div>
 <section id="history"><small>01 / Production history</small><h2>How a face got a body.</h2>
@@ -80,15 +127,15 @@ button,select,input,.pick{border:1px solid #525851;border-radius:3px;font:inheri
 <details id="yellow"><summary><small>11</small><b>Yellow</b><span>Who moves first?</span></summary><p>The eyes turn before the feet. Yellow catches a heel on the carpet and shifts weight before taking the next step. Watch the hallway in <em>Go Home and Be Free</em>.</p></details>
 <details id="ensemble"><summary><small>12</small><b>Ensemble</b><span>What happens when they all move?</span></summary><p>Purple braces. Orange springs back. Black waits one beat. The tower searches on six legs. The three cuts change 4,656 frames across 71 shots. The screen test puts Yellow above Ensemble at the same timecode. Watch the hulls in <em>Go Home and Be Free</em>. The boat crowd in <em>The Bucket Bet</em> keeps the earlier treatment because the eyes crossed between hulls.</p></details>
 <details id="colors" open><summary><small>13</small><b>House Colors</b><span>Who looks back?</span></summary><p>Each worker has a hatch on its back. The ferries have eyes. On the pier, the line stretches to the horizon. Yellow looks back from a boat. Switch cuts during the march to see where the new figures took over. Sixty picture rows have new animation. The remaining shots share a palette of purple, orange, charcoal and yellow. <a href="house-shots.csv">Shot list</a> · <a href="https://www.youtube.com/shorts/nxbEBVH3IXQ" target="_blank" rel="noopener">AHXOZ on YouTube ↗</a></p></details>
-<div class="links"><a href="house.json">House Colors checksums</a><a href="prints.json">Ensemble checksums</a><a href="inventory.csv" download>86 earlier items ↓</a><a href="https://github.com/hartswf0/bolas/tree/main/paeleo/slopfeeder">Production notes ↗</a></div>
+<div class="links"><a href="house.json">House Colors checksums</a><a href="prints.json">Ensemble checksums</a><a href="archive.json">Archive files</a><a href="inventory.csv" download>86 earlier items ↓</a><a href="https://github.com/hartswf0/bolas/tree/main/paeleo/slopfeeder">Production notes ↗</a></div>
 </section>
 <section id="table"><small>02 / Cutting table</small><h2>Hold the crossing.</h2>
-<p>Choose a film. Jump to a problem frame or search the picture ledger. Compare House Colors in A with Ensemble in B. The ledger names the original sources. A replacement uses the same time slot. You can also open two files of your own. Local files stay on your device.</p>
+<p>Choose a film. Jump to a problem frame or search the picture ledger. Choose any two passes of the same song for A and B. The ledger names the original sources. A replacement uses the same time slot. You can also open two files of your own. Local files stay on your device.</p>
 <div class="film" id="films"><button data-film="26"><span>26 · 03:16:00</span>The Bucket Bet</button><button data-film="14"><span>14 · 02:34:15</span>Ritual of the Ash and Silt</button><button data-film="06"><span>06 · 03:06:00</span>Go Home and Be Free</button></div>
 <p class="filmDesc" id="desc"></p>
 <div class="shots" id="cues"></div>
 <div id="hint" aria-live="polite"></div>
-<button id="inspect">Load both cuts</button> <button id="screenTest" data-print="test">Yellow / Ensemble screen test ↗</button><div class="screens">
+<div class="selector"><label>A <select id="editionA" aria-label="Pass A"></select></label><label>B <select id="editionB" aria-label="Pass B"></select></label><button id="inspect">Load both cuts</button></div> <button id="screenTest" data-print="test">Yellow / Ensemble screen test ↗</button><div class="screens">
 <div><label class="pick"><span>A + Open local cut</span><input type="file" accept="video/*" aria-label="Local cut A"></label><video playsinline preload="auto" aria-label="Cut A"></video></div>
 <div><label class="pick"><span>B + Open local cut</span><input type="file" accept="video/*" aria-label="Local cut B"></label><video playsinline muted preload="auto" aria-label="Cut B"></video></div>
 </div>
@@ -109,7 +156,7 @@ button,select,input,.pick{border:1px solid #525851;border-radius:3px;font:inheri
 <p><b>Listen through the tail.</b> The stored Click and Contact checks match on AAC payload and packet timing for each film. Picture continues for 1.509, 0.305 and 0.612 seconds after the songs. The short review reels use excerpts.</p>
 <p><b>Last test.</b> Turn off the music. Follow Yellow after the hand opens. Can you see a decision the cursor didn't make?</p>
 <div class="links"><a href="checks.json">Stream checks ↗</a><a href="https://hartswf0.github.io/bolas/paeleo/#pae-00">The dog who could refuse ↗</a></div></div></div>
-<p class="note">The two editions and the Yellow / Ensemble comparison reel are included. Playback of the prologue uses YouTube. Earlier full cuts and raw source plates stay outside this collection. Source references carry no grant of rights. Picture and music clearance remain unverified.</p>
+<p class="note">The archive includes all 13 passes, early films, review reels and eight 3D cuts. Playback of the prologue uses YouTube. Earlier edits contain recognizable source footage. Raw source plates are excluded. Source references carry no grant of rights. Picture and music clearance remain unverified.</p>
 </section>
 </main>
 <footer><a href="https://hartswf0.github.io/bolas/paeleo/">← PAELEO</a><span>Slopfeeder · Three found-footage musicals</span><a href="#">Top ↑</a></footer>
@@ -355,21 +402,99 @@ const house={
 }
 ;
 const player=$('projector'), intro=$('introfilm'), params=new URLSearchParams(location.search);
-let active, cut=params.get('cut')==='ensemble'?'ensemble':'house',serial=0;
+const archive={"yellow":{"26":{"file":"archive/The-Bucket-Bet-Yellow.mp4","frames":4704,"ratio":"1152 / 480","bytes":10429993,"silent":false},"14":{"file":"archive/Ritual-of-the-Ash-and-Silt-Yellow.mp4","frames":3711,"ratio":"1152 / 480","bytes":8184945,"silent":false},"06":{"file":"archive/Go-Home-and-Be-Free-Yellow.mp4","frames":4464,"ratio":"1152 / 480","bytes":9513937,"silent":false}},"contact":{"26":{"file":"archive/The-Bucket-Bet-Contact.mp4","frames":4704,"ratio":"1152 / 480","bytes":10457591,"silent":false},"14":{"file":"archive/Ritual-of-the-Ash-and-Silt-Contact.mp4","frames":3711,"ratio":"1152 / 480","bytes":8196506,"silent":false},"06":{"file":"archive/Go-Home-and-Be-Free-Contact.mp4","frames":4464,"ratio":"1152 / 480","bytes":9538625,"silent":false}},"click":{"26":{"file":"archive/The-Bucket-Bet-Click.mp4","frames":4704,"ratio":"1152 / 480","bytes":10486802,"silent":false},"14":{"file":"archive/Ritual-of-the-Ash-and-Silt-Click.mp4","frames":3711,"ratio":"1152 / 480","bytes":8220811,"silent":false},"06":{"file":"archive/Go-Home-and-Be-Free-Click.mp4","frames":4464,"ratio":"1152 / 480","bytes":9561774,"silent":false}},"sun":{"26":{"file":"archive/The-Bucket-Bet-Sun.mp4","frames":4704,"ratio":"1152 / 480","bytes":9579987,"silent":false},"14":{"file":"archive/Ritual-of-the-Ash-and-Silt-Sun.mp4","frames":3711,"ratio":"1152 / 480","bytes":7418117,"silent":false},"06":{"file":"archive/Go-Home-and-Be-Free-Sun.mp4","frames":4464,"ratio":"1152 / 480","bytes":8918993,"silent":false}},"screening":{"26":{"file":"archive/The-Bucket-Bet-Screening.mp4","frames":4704,"ratio":"1152 / 480","bytes":9596397,"silent":false},"14":{"file":"archive/Ritual-of-the-Ash-and-Silt-Screening.mp4","frames":3711,"ratio":"1152 / 480","bytes":7419078,"silent":false},"06":{"file":"archive/Go-Home-and-Be-Free-Screening.mp4","frames":4464,"ratio":"1152 / 480","bytes":8928797,"silent":false}},"revision":{"26":{"file":"archive/The-Bucket-Bet-Revision.mp4","frames":4704,"ratio":"1152 / 480","bytes":9663065,"silent":false},"14":{"file":"archive/Ritual-of-the-Ash-and-Silt-Revision.mp4","frames":3711,"ratio":"1152 / 480","bytes":7400315,"silent":false},"06":{"file":"archive/Go-Home-and-Be-Free-Revision.mp4","frames":4464,"ratio":"1152 / 480","bytes":9135365,"silent":false}},"alloy":{"26":{"file":"archive/The-Bucket-Bet-Alloy.mp4","frames":4704,"ratio":"1152 / 480","bytes":9585436,"silent":false},"14":{"file":"archive/Ritual-of-the-Ash-and-Silt-Alloy.mp4","frames":3711,"ratio":"1152 / 480","bytes":7351335,"silent":false},"06":{"file":"archive/Go-Home-and-Be-Free-Alloy.mp4","frames":4464,"ratio":"1152 / 480","bytes":9026500,"silent":false}},"fleet":{"26":{"file":"archive/The-Bucket-Bet-Fleet.mp4","frames":4704,"ratio":"1152 / 480","bytes":9515766,"silent":false},"14":{"file":"archive/Ritual-of-the-Ash-and-Silt-Fleet.mp4","frames":3711,"ratio":"1152 / 480","bytes":7323182,"silent":false},"06":{"file":"archive/Go-Home-and-Be-Free-Fleet.mp4","frames":4464,"ratio":"1152 / 480","bytes":8962270,"silent":false}},"embodied":{"26":{"file":"archive/The-Bucket-Bet-Embodied.mp4","frames":4704,"ratio":"1152 / 480","bytes":9580688,"silent":false},"14":{"file":"archive/Ritual-of-the-Ash-and-Silt-Embodied.mp4","frames":3711,"ratio":"1152 / 480","bytes":7329432,"silent":false},"06":{"file":"archive/Go-Home-and-Be-Free-Embodied.mp4","frames":4464,"ratio":"1152 / 480","bytes":8982982,"silent":false}},"continuity":{"26":{"file":"archive/The-Bucket-Bet-Continuity.mp4","frames":4704,"ratio":"1152 / 480","bytes":9575882,"silent":false},"14":{"file":"archive/Ritual-of-the-Ash-and-Silt-Continuity.mp4","frames":3711,"ratio":"1152 / 480","bytes":7289695,"silent":false},"06":{"file":"archive/Go-Home-and-Be-Free-Continuity.mp4","frames":4464,"ratio":"1152 / 480","bytes":8979168,"silent":false}},"skull":{"26":{"file":"archive/The-Bucket-Bet-Skull.mp4","frames":4704,"ratio":"1152 / 480","bytes":9777211,"silent":false},"14":{"file":"archive/Ritual-of-the-Ash-and-Silt-Skull.mp4","frames":3711,"ratio":"1152 / 480","bytes":7438887,"silent":false},"06":{"file":"archive/Go-Home-and-Be-Free-Skull.mp4","frames":4464,"ratio":"1152 / 480","bytes":9200010,"silent":false}}}, more={"after-hours":{"file":"archive/Slopfeeder-After-Hours.mp4","frames":4704,"ratio":"1152 / 480","bytes":11620292,"silent":false,"title":"After Hours","group":"worlds"},"punch-clock":{"file":"archive/Slopfeeder-Punch-Clock.mp4","frames":4704,"ratio":"1152 / 480","bytes":11758883,"silent":false,"title":"Punch Clock","group":"worlds"},"low-water":{"file":"archive/Slopfeeder-Low-Water.mp4","frames":3711,"ratio":"1152 / 480","bytes":11598534,"silent":false,"title":"Low Water","group":"worlds"},"last-train":{"file":"archive/Slopfeeder-Last-Train.mp4","frames":4464,"ratio":"1152 / 480","bytes":11998704,"silent":false,"title":"Last Train","group":"worlds"},"one-passenger":{"file":"archive/Slopfeeder-One-Passenger.mp4","frames":1200,"ratio":"720 / 1280","bytes":11114161,"silent":false,"title":"One Passenger","group":"worlds"},"rush-order":{"file":"archive/Slopfeeder-Rush-Order.mp4","frames":960,"ratio":"720 / 1280","bytes":8696539,"silent":false,"title":"Rush Order","group":"worlds"},"mayday":{"file":"archive/Slopfeeder-Mayday.mp4","frames":879,"ratio":"720 / 1280","bytes":8505828,"silent":false,"title":"Mayday","group":"worlds"},"all-aboard":{"file":"archive/Slopfeeder-All-Aboard.mp4","frames":1056,"ratio":"720 / 1280","bytes":8084698,"silent":false,"title":"All Aboard","group":"worlds"},"slopfeeder":{"file":"archive/Slopfeeder.mp4","frames":1728,"ratio":"1280 / 640","bytes":5387306,"silent":false,"title":"Slopfeeder","group":"early"},"vertical":{"file":"archive/Slopfeeder-Vertical.mp4","frames":720,"ratio":"540 / 960","bytes":2451858,"silent":false,"title":"Slopfeeder \u00b7 Vertical","group":"early"},"one-small-change":{"file":"archive/Slopfeeder-One-Small-Change.mp4","frames":1932,"ratio":"1280 / 720","bytes":5835273,"silent":false,"title":"One Small Change","group":"early"},"secondhand":{"parts":["archive/Slopfeeder-Secondhand.mp4.00","archive/Slopfeeder-Secondhand.mp4.01","archive/Slopfeeder-Secondhand.mp4.02","archive/Slopfeeder-Secondhand.mp4.03","archive/Slopfeeder-Secondhand.mp4.04","archive/Slopfeeder-Secondhand.mp4.05"],"file":"archive/Slopfeeder-Secondhand.mp4","frames":12550,"ratio":"960 / 540","bytes":59405907,"silent":false,"title":"Secondhand \u00b7 Full reel","group":"early"},"the-bucket-bet-secondhand":{"parts":["archive/The-Bucket-Bet-Secondhand.mp4.00","archive/The-Bucket-Bet-Secondhand.mp4.01","archive/The-Bucket-Bet-Secondhand.mp4.02"],"file":"archive/The-Bucket-Bet-Secondhand.mp4","frames":4694,"ratio":"960 / 540","bytes":23847118,"silent":false,"title":"Secondhand \u00b7 Bet","group":"early"},"go-home-and-be-free-secondhand":{"parts":["archive/Go-Home-and-Be-Free-Secondhand.mp4.00","archive/Go-Home-and-Be-Free-Secondhand.mp4.01"],"file":"archive/Go-Home-and-Be-Free-Secondhand.mp4","frames":4464,"ratio":"960 / 540","bytes":19847320,"silent":false,"title":"Secondhand \u00b7 Home","group":"early"},"the-bucket-bet":{"file":"archive/The-Bucket-Bet.mp4","frames":4704,"ratio":"1152 / 480","bytes":9757284,"silent":false,"title":"The Bucket Bet","group":"early"},"go-home-and-be-free":{"file":"archive/Go-Home-and-Be-Free.mp4","frames":4464,"ratio":"1152 / 480","bytes":9115195,"silent":false,"title":"Go Home and Be Free","group":"early"},"ritual":{"file":"archive/Slopfeeder-Ritual.mp4","frames":1440,"ratio":"1152 / 480","bytes":3047810,"silent":false,"title":"Ritual \u00b7 Short cut","group":"early"},"the-bucket-bet-vs-cinema-history":{"file":"archive/The-Bucket-Bet-vs-Cinema-History.mp4","frames":640,"ratio":"1080 / 1920","bytes":2131619,"silent":false,"title":"Bet vs. Cinema History","group":"early"},"the-bucket-bet-vs-hollywood":{"file":"archive/The-Bucket-Bet-vs-Hollywood.mp4","frames":600,"ratio":"1080 / 1920","bytes":2163721,"silent":false,"title":"Bet vs. Hollywood","group":"early"},"bucket-bet-hollywood-full":{"file":"archive/Bucket-Bet-Hollywood-Full.mp4","frames":4694,"ratio":"1080 / 1920","bytes":11908146,"silent":false,"title":"Bet vs. Hollywood \u00b7 Full","group":"early"},"roll-call":{"file":"archive/Slopfeeder-Roll-Call.mp4","frames":460,"ratio":"1152 / 480","bytes":7848336,"silent":false,"title":"Roll Call","group":"reels"},"contact-reel":{"file":"archive/Slopfeeder-Contact-Reel.mp4","frames":693,"ratio":"1152 / 960","bytes":3370855,"silent":false,"title":"Contact Reel","group":"reels"},"before-after":{"file":"archive/Slopfeeder-Before-After.mp4","frames":1188,"ratio":"1152 / 960","bytes":4353965,"silent":false,"title":"Before After","group":"reels"},"repairs":{"file":"archive/Slopfeeder-Repairs.mp4","frames":760,"ratio":"1280 / 720","bytes":486927,"silent":true,"title":"Repairs","group":"reels"},"gaze-study":{"file":"archive/Slopfeeder-Gaze-Study.mp4","frames":426,"ratio":"960 / 1332","bytes":1343864,"silent":false,"title":"Gaze Study","group":"reels"},"qc-reel":{"file":"archive/Slopfeeder-QC-Reel.mp4","frames":831,"ratio":"1152 / 1056","bytes":2795511,"silent":true,"title":"QC Reel","group":"reels"},"surface-test":{"file":"archive/Slopfeeder-Surface-Test.mp4","frames":580,"ratio":"1152 / 1056","bytes":2229306,"silent":false,"title":"Surface Test","group":"reels"},"fleet-reel":{"file":"archive/Slopfeeder-Fleet-Reel.mp4","frames":640,"ratio":"1152 / 480","bytes":1422295,"silent":false,"title":"Fleet Reel","group":"reels"},"comparison":{"file":"archive/Slopfeeder-Comparison.mp4","frames":829,"ratio":"1152 / 1080","bytes":2610833,"silent":false,"title":"Comparison","group":"reels"}};
+const songs=['26','14','06'], editions={house,ensemble,...archive};
+const labels={house:'House Colors',ensemble:'Ensemble'};
+const label=k=>labels[k]||k[0].toUpperCase()+k.slice(1);
+const passes=Object.keys(editions);
+const known=(o,k)=>Object.hasOwn(o,k);
+const clock=f=>{const t=Math.round(f/24);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+let cut=known(editions,params.get('cut'))?params.get('cut'):'house';
+let active,serial=0,group,objectURL,controller;
 const link='https://www.youtube.com/shorts/nxbEBVH3IXQ';
-const current=()=>active==='test'?ensemble.test:(cut==='house'?house:ensemble)[active];
+const current=()=>known(more,active)?more[active]:active==='test'?ensemble.test:editions[cut][active];
+const href=(key,pass='house',frame=0)=>'?film='+key+(songs.includes(key)&&pass!=='house'?'&cut='+pass:'')+(frame?'&f='+frame:'')+'#watch';
+function url(frame=0){try{history.replaceState(null,'',href(active,cut,frame))}catch{}}
 function run(){player.play().catch(e=>{if(e.name!=='AbortError')$('issue').textContent='Press play or open the MP4 directly.'})}
-function url(frame=0){
- try{history.replaceState(null,'','?film='+active+(cut==='ensemble'?'&cut=ensemble':'')+(frame?'&f='+frame:'')+'#watch')}catch{}
+function pick(key,pass='house'){
+ const a=node('a','');
+ a.href=href(key,pass);
+ a.dataset.key=key;
+ a.dataset.pass=pass;
+ a.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+  e.preventDefault();
+  if(songs.includes(key))cut=pass;
+  show(key,true); url();$('watch').scrollIntoView();
+ };
+ return a;
+}
+function mark(){
+ for(const a of document.querySelectorAll('#shelf a')){
+  if(a.dataset.key===active&&(!songs.includes(active)||a.dataset.pass===cut))a.setAttribute('aria-current','true');
+  else a.removeAttribute('aria-current');
+ }
+}
+function shelf(name){
+ group=name;
+ $('sources-note').hidden=name==='worlds';
+ for(const b of document.querySelectorAll('[data-group]'))b.setAttribute('aria-pressed',String(b.dataset.group===name));
+ const root=$('shelf');root.replaceChildren();root.dataset.collection=name;
+ root.className=name==='passes'?'trilogy':'catalog';
+ if(name==='passes'){
+  for(const k of passes){
+   root.append(node('b',label(k)));
+   songs.forEach((id,i)=>{
+    const a=pick(id,k);
+    a.textContent=['▶ Bet','▶ Ritual','▶ Home'][i];
+    a.setAttribute('aria-label',label(k)+' · '+house[id].title);
+    root.append(a)
+   })
+  }
+ }else{
+  const list=Object.entries(more).filter(([key,m])=>m.group===name);
+  if(name==='reels')list.push(['test',{...ensemble.test,title:'Yellow / Ensemble'}]);
+  for(const [key,m] of list){
+   const a=pick(key);
+   if(name==='worlds'){
+    const img=node('img','');img.alt='';img.src='stills/'+key+'.jpg';img.loading='lazy';a.append(img);
+   }
+   a.append(m.title,node('small','▶ '+clock(m.frames)+(m.silent?' · Silent':name==='worlds'?(m.frames>2000?' · Full song':' · Vertical') : '')));
+   root.append(a);
+  }
+ }
+ mark();
+}
+function setShelf(s){
+ if(group!==s)shelf(s);else mark()
+}
+for(const b of document.querySelectorAll('[data-group]'))b.onclick=()=>{
+ shelf(b.dataset.group);
+ const u=new URL(location.href);
+ u.searchParams.set('view',group);u.hash='versions';
+ history.replaceState(null,'',u);
+};
+for(const [id,start] of [['edition',cut],['editionA','house'],['editionB','ensemble']]){
+ for(const pass of passes)$(id).add(new Option(label(pass),pass));
+ $(id).value=start;
+}
+for(const k of passes){
+ const box=node('div','');box.className='passlinks';
+ for(const id of songs){const a=pick(id,k);a.textContent='▶ '+house[id].title;box.append(a)}
+ $(k==='house'?'colors':k).append(box);
 }
 function show(code,play=false,at=0){
  const id=++serial;
  active=code;player.pause();stop();player.onloadedmetadata=null;intro.replaceChildren();
- const meme=code==='00',test=code==='test',direct=$('direct');
- player.hidden=meme;intro.hidden=!meme;$('nextfilm').hidden=!meme;$('cuts').hidden=meme||test;
+ if(controller){controller.abort();controller=null}
+ if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}
+ const meme=code==='00',test=code==='test',extra=known(more,code),song=songs.includes(code),direct=$('direct');
+ player.hidden=meme;intro.hidden=!meme;$('nextfilm').hidden=!meme;$('cuts').hidden=!song;
+ $('edition').value=cut;
  $('issue').textContent='';$('jumps').replaceChildren();
  for(const b of document.querySelectorAll('[data-print]'))b.setAttribute('aria-pressed',String(b.dataset.print===code));
- for(const b of document.querySelectorAll('[data-cut]'))b.setAttribute('aria-pressed',String(b.dataset.cut===cut));
+ setShelf(extra?more[code].group:test?'reels':song&&(cut!=='house'||group==='passes')?'passes':'worlds');
+ direct.hidden=false;direct.onclick=null;
  if(meme){
   const embed=document.createElement('iframe');
   embed.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
@@ -380,27 +505,59 @@ function show(code,play=false,at=0){
   direct.removeAttribute('download');direct.target='_blank';direct.rel='noopener';direct.href=link;direct.textContent='Open on YouTube ↗';
   return
  }
- const item=current();
- if(code==='26'&&!at)player.poster=cut==='house'?'port.jpg':'house.jpg';else player.removeAttribute('poster');
- player.classList.toggle('short',test);player.setAttribute('aria-label',item.title);
- if(player.getAttribute('src')!==item.file){
-  if(at>0)player.preload='auto';
-  player.src=item.file;
-  if(at>0){player.onloadedmetadata=()=>{if(serial===id)player.currentTime=at};player.load()}
- }else if(at>0)player.currentTime=at;
- direct.href=item.file;direct.download='';direct.removeAttribute('target');
+ const item=current(), title=song?house[code].title+' · '+label(cut):test?'Yellow / Ensemble':item.title;
+ if(extra&&item.group==='worlds')player.poster='stills/'+code+'.jpg';
+ else if(code==='26'&&!at&&['house','ensemble'].includes(cut))player.poster=cut==='house'?'port.jpg':'house.jpg';
+ else player.removeAttribute('poster');
+ player.classList.toggle('short',test);player.classList.toggle('extra',extra);
+ player.style.setProperty('--ratio',item.ratio||'2.4');
+ player.setAttribute('aria-label',title);
+ player.replaceChildren();
+ if(code==='slopfeeder'||code==='vertical'){
+  const track=document.createElement('track');
+  track.kind='captions';track.label='English';track.srclang='en';
+  track.src='captions/'+(code==='slopfeeder'?'Slopfeeder':'Slopfeeder-Vertical')+'.vtt';
+  player.append(track);
+ }
+ $('now').textContent=title+' · '+clock(item.frames)+(item.silent?' · Silent':'');
+ direct.download=item.file.split('/').pop();direct.removeAttribute('target');
  direct.textContent='MP4 · '+(item.bytes/1e6).toFixed(1)+' MB ↓';
- $('now').textContent=(test?'Yellow / Ensemble':item.title)+' · 24 fps';
- for(const [f,label] of item.cues){
-  const b=node('button',label);b.title=time(f);
+ for(const [f,caption] of (song?(item.cues||ensemble[code].cues):item.cues||[])){
+  const b=node('button',caption);b.title=time(f);
   b.onclick=()=>{player.currentTime=(f+.5)/24;url(f);run()};
   $('jumps').append(b)
  }
- if(play)run()
+ const attach=src=>{
+  if(serial!==id)return;
+  direct.href=src;direct.hidden=false;
+  player.preload=at>0||play?'auto':'metadata';
+  if(player.getAttribute('src')!==src){
+   if(at>0)player.onloadedmetadata=()=>{if(serial===id)player.currentTime=at};
+   player.src=src;
+  }else if(at||player.currentTime)player.currentTime=at;
+  if(play)run();
+ };
+ if(item.parts){
+  player.removeAttribute('src');player.load();
+  direct.hidden=true;direct.removeAttribute('href');
+  $('issue').textContent='Loading the full reel…';
+  controller=new AbortController();
+  const signal=controller.signal;
+  Promise.all(item.parts.map(async p=>{
+   const r=await fetch(p,{signal});
+   if(!r.ok)throw Error('Unavailable');
+   return r.arrayBuffer();
+  })).then(data=>{
+   if(id!==serial)return;
+   const blob=new Blob(data,{type:'video/mp4'});
+   if(blob.size!==item.bytes)throw Error('Incomplete');
+   objectURL=URL.createObjectURL(blob);$('issue').textContent='';attach(objectURL)
+  }).catch(()=>{if(id===serial)$('issue').textContent='The full reel could not load. Choose it again to retry.'});
+ }else attach(item.file)
 }
 function go(code){
- if(active!==code)show(code,true);
- else if(code!=='00')run();else show('00',true);
+ if(active!==code||code==='00')show(code,true);
+ else run();
  url()
 }
 player.onerror=()=>{if(active!=='00')$('issue').textContent='The video could not load. Open the MP4 directly.'};
@@ -410,26 +567,26 @@ for(const b of document.querySelectorAll('[data-print]'))b.onclick=()=>{
  go(b.dataset.print);
  if(b.dataset.print==='test')$('watch').scrollIntoView()
 };
-for(const b of document.querySelectorAll('[data-cut]'))b.onclick=()=>{
- if(cut===b.dataset.cut)return;
- const at=player.currentTime;cut=b.dataset.cut;show(active,!player.paused,at);url(Math.floor(at*24))
+$('edition').onchange=()=>{
+ const at=player.currentTime;cut=$('edition').value;show(active,!player.paused,at);url(Math.floor(at*24))
 };
 $('original').onclick=e=>{e.preventDefault();go('00');$('watch').scrollIntoView()};
 $('nextfilm').onclick=()=>go('26');
 $('inspect').onclick=()=>{
  player.pause();if(active==='00'){show('26');url()}clearMedia();
  $('clear').disabled=false;
- [house,ensemble].forEach((edition,i)=>{
-  inputs[i].previousElementSibling.textContent=i?'B · Ensemble':'A · House Colors';
-  videos[i].src=edition[film].file;
+ [$('editionA').value,$('editionB').value].forEach((k,i)=>{
+  inputs[i].previousElementSibling.textContent=(i?'B · ':'A · ')+label(k);
+  videos[i].src=editions[k][film].file;
  });
 };
-const code=params.get('film');
-show(code==='00'||Object.hasOwn(ensemble,code)?code:'26');
+const code=params.get('film'), initial=code==='00'||known(ensemble,code)||known(more,code)?code:'26';
 const start=Number(params.get('f'));
-if(active!=='00'&&Number.isInteger(start)&&start>0&&start<current().frames){
- player.removeAttribute('poster');player.preload='auto';player.currentTime=(start+.5)/24;
-}
+const max=initial==='00'?0:(more[initial]||ensemble[initial]).frames;
+show(initial,false,Number.isInteger(start)&&start>0&&start<max?(start+.5)/24:0);
+const panel=params.get('view');
+if(['passes','reels','early','worlds'].includes(panel))shelf(panel);
+
 })();
 </script>
 </body>
