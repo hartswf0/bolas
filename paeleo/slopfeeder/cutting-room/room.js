@@ -1,14 +1,14 @@
 'use strict';
 const $=id=>document.getElementById(id), query=new URLSearchParams(location.search);
 const byId=new Map(films.map(x=>[x.id,x]));
-const groups={wake:'Wake',signal:"Signal",undertow:'Undertow','26':'The Bucket Bet','14':'Ritual of the Ash and Silt','06':'Go Home and Be Free',worlds:'3D films',early:'Early edits',reels:'Studies'};
+const groups={passenger:'Passenger',wake:'Wake',signal:"Signal",undertow:'Undertow','26':'The Bucket Bet','14':'Ritual of the Ash and Silt','06':'Go Home and Be Free',worlds:'3D films',early:'Early edits',reels:'Studies'};
 const fps=24, pad=n=>String(n).padStart(2,'0');
 function fmt(f){return ['01',pad(Math.floor(f/1440)),pad(Math.floor(f/24)%60),pad(f%24)].join(':')}
 function fc(s){let [h,m,t,f]=s.split(':').map(Number);return m*1440+t*24+f}
 function duration(f){let s=Math.round(f/24);return Math.floor(s/60)+':'+pad(s%60)}
 const caps=patches.flatMap(p=>p.dialogue_onsets.map(d=>({start:fc(d.on),end:fc(d.off),text:d.text})));
 patches.forEach((p,k)=>{p.i=fc(p.start_time);p.o=fc(p.end_time);$('patch').add(new Option(p.patch_id+' · '+p.name,k))});
-const modes=['wake','signal','26','14','06','early','reels','worlds'];
+const modes=['passenger','wake','signal','26','14','06','early','reels','worlds'];
 const decks=[0,1].map(i=>{
  const picker=$('film'+i),v=$('v'+i),key=i?'b':'a',f=byId.get(query.get(key))||films[i];
  for(const group of ['undertow',...modes]){
@@ -43,7 +43,14 @@ async function worker(){
  }catch{return false}
 }
 const ready=Promise.race([worker(),sleep(6500).then(()=>false)]);
+let audioContext;
+const mix=passengerMixer({
+ context:()=>audioContext||(audioContext=new AudioContext({sampleRate:48000})),
+ choose:()=>{},notify:msg,active:()=>leader().f.id==='passenger'?leader().v:null
+});
+mix.show(leader().f.id==='passenger',query.get('mix'));
 function stop(){
+ mix.stop();
  playing=false;epoch++;
  for(const d of decks){d.v.pause();d.v.playbackRate=1}
  $('play').textContent='Play';
@@ -107,7 +114,7 @@ function details(){
    for(const [n,title] of links){if(n>=d.f.frames)continue;const btn=document.createElement('button');btn.textContent=title;const s=document.createElement('span');s.textContent=fmt(n);btn.append(s);btn.onclick=()=>seek(n);$('chapter').append(btn)}
   }
   const id=d.f.passname?d.f.group+'&cut='+d.f.passname:d.f.id;
-  $('story').href=['wake','signal'].includes(d.f.id)?'./?source='+d.f.id:'../?film='+id+'#watch';$('badge').textContent='Archive · '+d.key.toUpperCase();
+  $('story').href=['passenger','wake','signal'].includes(d.f.id)?'./?source='+d.f.id:'../?film='+id+'#watch';$('badge').textContent='Archive · '+d.key.toUpperCase();
   $('readout').textContent=d.f.passname?'All 13 passes of this song share a timeline. Choose another pass on the opposite side to compare.':'Choose a second film above to compare at the same time or set separate starting points.';
  }
 }
@@ -134,6 +141,7 @@ function draw(){
  $('change').textContent=s.recut_change;$('readout').textContent='Source · '+s.camera_and_action}
 }
 function layout(){
+ mix.show(leader().f.id==="passenger",mix.current);
  for(const d of decks){
   const on=d.i===active;
   d.v.muted=!on;pressed('tab'+d.i,on);$('bank'+d.i).classList.toggle('on',on);
@@ -187,12 +195,14 @@ function align(hard=false){
 }
 function run(e){if(!playing||epoch!==e)return;playVideo(leader(),e);align(true)}
 function play(){
+ mix.unlock();
  coverOff();const d=leader();if(d.failed){load(d,true);return}
  if(d.n>=d.f.frames-1)seek(loop&&part>=0?patches[part].i:0);
  playing=true;$('play').textContent='Pause';run(++epoch);
 }
 function toggle(){if(playing){stop();position(leader(),leader().n);if(linked)position(other(),order(other(),leader().n));draw()}else play()}
 function tick(){
+ mix.sync();
  const d=leader();
  if(playing&&d.ready&&!d.v.seeking){
   let f=Math.floor(d.v.currentTime*fps+.001);
@@ -221,6 +231,7 @@ $('patch').onchange=()=>seek(patches[+$('patch').value].i);
 $('full').onclick=()=>{const e=$('theater');if(document.fullscreenElement)document.exitFullscreen();else if(e.requestFullscreen)e.requestFullscreen().catch(()=>leader().v.webkitEnterFullscreen?.());else if(leader().v.webkitEnterFullscreen)leader().v.webkitEnterFullscreen();else msg('Use landscape mode for a larger view.')};
 $('share').onclick=async()=>{
  const p=new URLSearchParams({a:decks[0].f.id,b:decks[1].f.id,active:leader().key,mode:split?'split':'solo',af:decks[0].n,bf:decks[1].n,link:linked?1:0});
+ p.set('mix',mix.current);
  const link=new URL('?'+p,location.href).href;history.replaceState(null,'',link);
  try{await navigator.clipboard.writeText(link);msg('Copied the link to these cuts and positions.')}catch{msg('The address bar now links to these cuts and positions.')}
 };
@@ -230,6 +241,6 @@ document.addEventListener('keydown',e=>{
  else if(e.key.toLowerCase()==='a')choose(0);else if(e.key.toLowerCase()==='b')choose(1);else return;e.preventDefault()
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)toggle()});
-$('take').onclick=()=>location.href='./?source='+leader().f.id+'&f='+leader().n;
+$('take').onclick=()=>location.href='./?source='+leader().f.id+'&f='+leader().n+'&mix='+mix.current;
 if(location.search)coverOff();
 details();layout();tick();

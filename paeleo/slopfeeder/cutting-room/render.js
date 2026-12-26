@@ -43,7 +43,7 @@ function reader(signal) {
  })
 }
 let installed=false;
-export async function render(list,lookup,signal,report,voice,ratio,quick=false){
+export async function render(list,lookup,signal,report,voice,ratio,quick=false,original=null){
  const [w,h]=ratio==='portrait'?[720,1280]:ratio==='wide'?[1280,720]:[1152,480];
  const width=quick?Math.floor(w/4)*2:w, height=quick?Math.floor(h/4)*2:h;
  const total=list.reduce((n,c)=>n+c.end-c.start,0);
@@ -70,7 +70,8 @@ export async function render(list,lookup,signal,report,voice,ratio,quick=false){
     if(!await vTrack.canDecode())throw Error('Video decoding unavailable on this device.');
    }
    const v=new CanvasSink(vTrack,{width,height,fit:clip.fill?'cover':'contain',poolSize:2});
-   const a=aTrack&&clip.gain?new AudioBufferSink(aTrack):null;
+   const alt=clip.id==='passenger'&&clip.gain&&original;
+   const a=!alt&&aTrack&&clip.gain?new AudioBufferSink(aTrack):null;
    if(a&&!await aTrack.canDecode())throw Error('This browser cannot decode AAC. Open the project in a browser with AAC decoding.');
    const dub=clip.voice?await voice(clip.voice,clip.voOffset):null;
    const count=clip.end-clip.start,st=clip.start/24;
@@ -91,6 +92,11 @@ export async function render(list,lookup,signal,report,voice,ratio,quick=false){
       const end=i*2000,start=(i-(i%6||6))*2000;
       const pcm=new AudioBuffer({length:end-start,numberOfChannels:2,sampleRate:48000});
       const channels=[pcm.getChannelData(0),pcm.getChannelData(1)];
+      if(alt){
+       // Each picture frame spans exactly 2,000 samples at 48 kHz.
+       const base=clip.start*2000;
+       for(let ch=0;ch<2;ch++)channels[ch].set(alt.getChannelData(ch).subarray(base+start,base+end))
+      }
       while(item&&!item.done){
        const {buffer:b,timestamp:ts}=item.value,off=Math.round((ts-st)*48000);
        if(off>=end)break;

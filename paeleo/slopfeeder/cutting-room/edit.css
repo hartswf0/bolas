@@ -18,5 +18,5 @@
 #rail[data-drag=scrub] #cursor{background:#8ce6ff}
 #rail[data-drag=left] #left,#rail[data-drag=right] #right{background:#fff0ae}
 @media(max-height:720px){#rail{height:74px}}
-#stage:has(#big:not([hidden])):before{content:'';position:absolute;inset:0;background:#080808 url(wake.jpg) center/contain no-repeat;z-index:1;pointer-events:none}
+#stage:has(#big:not([hidden])):before{content:'';position:absolute;inset:0;background:#080808 url(passenger.jpg) center/contain no-repeat;z-index:1;pointer-events:none}
 #big,#load{z-index:2}

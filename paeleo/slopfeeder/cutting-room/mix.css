@@ -1,0 +1,8 @@
+#mixbar{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:5px;margin:8px 0 0;background:#17191c;border:1px solid #36383c;padding:3px;border-radius:9px}
+#mixbar[hidden]{display:none}
+#mixbar span{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#bfc0c5;padding-inline:10px}
+#mixbar button{border:1px solid transparent;min-height:44px;padding:0 6px;font:650 14px/1.25 system-ui;letter-spacing:-.01em;border-radius:6px;color:#e4e5e6;background:#26282c;touch-action:manipulation}
+#mixbar button[aria-pressed=true]{background:#ffcf3e;color:#121314}
+#mixbar button[aria-pressed=true]:before{content:"";display:inline-block;width:13px;height:12px;margin-right:6px;vertical-align:-1px;background:currentColor;clip-path:polygon(0 33%,17% 33%,17% 75%,0 75%,0 33%,32% 33%,32% 0,49% 0,49% 100%,32% 100%,32% 33%,65% 33%,65% 15%,82% 15%,82% 83%,65% 83%,65% 33%,100% 33%,100% 68%,94% 68%,94% 33%)}
+@media(max-width:450px){#mixbar{margin-top:6px}#mixbar span{font-size:10px;padding-inline:6px}#mixbar button{font-size:13px}}
+.recording #mixbar{pointer-events:none;opacity:.55}

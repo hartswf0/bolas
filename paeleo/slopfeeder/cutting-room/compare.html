@@ -5,13 +5,14 @@
 <title>Slopfeeder · Cutting Room</title>
 <meta name="description" content="Watch Undertow, compare the two cuts and revisit all 69 earlier films and studies.">
 <link rel="stylesheet" href="room.css">
-<script defer src="streams.js?v=3"></script><script defer src="catalog.js"></script><script defer src="signal.js"></script><script defer src="wake.js"></script><script defer src="room.js?v=3"></script></head>
+<link rel="stylesheet" href="mix.css?v=4">
+<script defer src="streams.js?v=4"></script><script defer src="catalog.js"></script><script defer src="signal.js"></script><script defer src="wake.js"></script><script defer src="passenger.js?v=4"></script><script defer src="room.js?v=4"></script></head>
 <body><main>
 <header><h1>SLOPFEEDER <em>CUTTING ROOM</em></h1><nav><a href="./" style="display:block;color:var(--yellow)">Edit film</a><button id="share">Copy link</button></nav></header>
-<div class="top"><b>73 videos</b><span>Wake, Signal, Undertow + 69 earlier versions</span><a href="Slopfeeder-Edit-Maps.zip" download>Editor’s maps ↓</a></div>
+<div class="top"><b>74 videos</b><span>Passenger, Wake, Signal, Undertow + 69 earlier versions</span><a href="Slopfeeder-Edit-Maps.zip" download>Editor’s maps ↓</a></div>
 <div class="decks">
-<div class="bank" id="bank0"><button class="tab" id="tab0" aria-label="Watch A and use its audio">A</button><select aria-label="Film A, all 73 videos" id="film0"></select></div>
-<div class="bank" id="bank1"><button class="tab" id="tab1" aria-label="Watch B and use its audio">B</button><select aria-label="Film B, all 73 videos" id="film1"></select></div>
+<div class="bank" id="bank0"><button class="tab" id="tab0" aria-label="Watch A and use its audio">A</button><select aria-label="Film A, all 74 videos" id="film0"></select></div>
+<div class="bank" id="bank1"><button class="tab" id="tab1" aria-label="Watch B and use its audio">B</button><select aria-label="Film B, all 74 videos" id="film1"></select></div>
 <button id="compare">Side by side</button></div>
 <div class="layout"><section>
 <div id="theater">
@@ -21,6 +22,7 @@
 <img id="cover" src="poster.jpg" alt="Terry looks back from the driver’s seat">
 <button id="big" aria-label="Start film"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M6 3L24 14L6 25Z" fill="currentColor"/></svg></button>
 <div id="caption" hidden></div></div>
+<div id="mixbar" role="group" aria-label="Passenger soundtrack" hidden><span>Soundtrack</span><button data-mix="song" aria-pressed="true">Song mix</button><button data-mix="original" aria-pressed="false">Original</button></div>
 <div class="tracks" id="tracks"></div>
 <div class="controls"><div><button id="play">Play</button><button id="back" aria-label="Back one frame">−1</button><button id="step" aria-label="Forward one frame">+1</button></div>
 <div><button id="loop">Loop</button><button id="cc">CC</button><button id="full" aria-label="Full screen">⛶</button></div></div>
