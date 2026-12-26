@@ -1,5 +1,5 @@
-// Only handle the five virtual MP4s under this directory. The archive itself is untouched.
-importScripts('streams.js');
+// Only handle the six virtual MP4s under this directory. The archive itself is untouched.
+importScripts('streams.js?v=2');
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 const cache=new Map(),chunk=1536*1024;

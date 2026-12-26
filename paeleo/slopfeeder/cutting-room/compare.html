@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101112">
+<title>Slopfeeder · Cutting Room</title>
+<meta name="description" content="Watch Undertow, compare the two cuts and revisit all 69 earlier films and studies.">
+<link rel="stylesheet" href="room.css">
+<script defer src="streams.js?v=2"></script><script defer src="catalog.js"></script><script defer src="signal.js"></script><script defer src="room.js?v=2"></script></head>
+<body><main>
+<header><h1>SLOPFEEDER <em>CUTTING ROOM</em></h1><nav><a href="./" style="display:block;color:var(--yellow)">Edit film</a><button id="share">Copy link</button></nav></header>
+<div class="top"><b>72 videos</b><span>Signal, Undertow + 69 earlier versions</span><a href="Slopfeeder-Edit-Maps.zip" download>Editor’s maps ↓</a></div>
+<div class="decks">
+<div class="bank" id="bank0"><button class="tab" id="tab0" aria-label="Watch A and use its audio">A</button><select aria-label="Film A, all 72 videos" id="film0"></select></div>
+<div class="bank" id="bank1"><button class="tab" id="tab1" aria-label="Watch B and use its audio">B</button><select aria-label="Film B, all 72 videos" id="film1"></select></div>
+<button id="compare">Side by side</button></div>
+<div class="layout"><section>
+<div id="theater">
+<div class="stage" id="stage">
+<div class="view" id="view0"><video playsinline preload="metadata" id="v0" aria-label="Film A"></video><span class="letter">A</span><span class="state" id="state0"></span></div>
+<div class="view" id="view1"><video playsinline preload="metadata" id="v1" aria-label="Film B"></video><span class="letter">B</span><span class="state" id="state1"></span></div>
+<img id="cover" src="poster.jpg" alt="Terry looks back from the driver’s seat">
+<button id="big" aria-label="Start film"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M6 3L24 14L6 25Z" fill="currentColor"/></svg></button>
+<div id="caption" hidden></div></div>
+<div class="tracks" id="tracks"></div>
+<div class="controls"><div><button id="play">Play</button><button id="back" aria-label="Back one frame">−1</button><button id="step" aria-label="Forward one frame">+1</button></div>
+<div><button id="loop">Loop</button><button id="cc">CC</button><button id="full" aria-label="Full screen">⛶</button></div></div>
+</div>
+<div id="message" role="status"></div>
+<div class="modes"><button id="sync">Linked</button><button id="reset">Reset sync</button><span id="syncNote"></span></div>
+<button id="take" style="width:100%;margin:8px auto;background:var(--yellow);color:black">Cut from this frame ↗</button><div class="small">A and B switch picture and audio. Unlink to set two different starting points, then link to play them together. The shorter cut holds its last frame.</div>
+<div class="stamp"><b id="badge"></b><span id="res"></span><span>24 FPS</span></div>
+<div id="strip"></div><div id="readout"></div>
+</section><aside>
+<div id="detail">
+<div class="arrows"><button id="prev" aria-label="Previous patch">‹</button><select id="patch" aria-label="Undertow patch"></select><button id="next" aria-label="Next patch">›</button></div>
+<div id="id" class="mono"></div><h2 id="title"></h2><time id="interval"></time>
+<small>Source action</small><p id="action"></p><small>Light and sound</small><p id="sound"></p>
+<small>Source continuity</small><p id="warning"></p><small>Recut · current shot</small><p id="change"></p>
+<details><summary>Reconstruction cue</summary><p id="cue"></p></details></div>
+<div id="other" hidden><div class="mono" id="category"></div><h2 id="name"></h2><p id="facts"></p><div id="chapter"></div><a id="story">Screening notes ↗</a></div>
+</aside></div>
+<footer><span>Space to play · ← → to step · A / B to switch</span><a href="../#versions">Archive and production history ↗</a></footer>
+</main></body></html>
