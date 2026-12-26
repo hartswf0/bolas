@@ -7,3 +7,16 @@
 #pictures b{display:grid;flex:1;overflow:hidden;position:relative;place-items:center}#pictures b i{display:block;position:absolute;height:100%;aspect-ratio:2;min-width:100%;z-index:-1}#pictures b{border-right:1px solid #1a1b1c}#pictures b.tick{background:repeating-linear-gradient(to right,#1119 0 1px,transparent 1px 20%) bottom/100% 20% no-repeat,#0006}#pictures small{position:absolute;left:0;font:11px var(--mono);background:#111c;color:white;padding:2px}#left,#right{width:21px}#left:after,#right:after{inset:32% 9px}.under button.on{color:var(--gold)}#pictures i{border:0}.under #length{letter-spacing:-.03em}button{font-variant-emoji:text}#left:before,#right:before{content:'';position:absolute;inset:0 -5px}
 @media(max-width:370px){#length{font-size:10px}#source .under button{font-size:10px;padding:0 1px}}
 #big:empty::after,#play:empty::after{content:'';display:block;width:0;height:0;margin:auto;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid #101112}#big:empty::after{border-width:10px 0 10px 17px}#watch{background:var(--gold);color:#111;border-color:var(--gold)}#watch:disabled{background:#232529;color:#ccc;border-color:var(--line)}#stage{isolation:isolate}#pictures b i{z-index:0}#pictures small{z-index:1}
+
+/* Upper track seeks, lower track changes the range. */
+#rail{height:86px;padding-top:31px;margin-inline:14px;-webkit-touch-callout:none}
+#rail::before{content:'';position:absolute;inset:14px 0 auto;background:#51535a;height:2px}
+#span{top:31px}
+#cursor{top:9px;bottom:-3px;z-index:3}
+#cursor:before{width:28px;height:23px;left:50%;top:-6px;transform:translateX(-50%);background:white;clip-path:polygon(0 0,100% 0,100% 64%,50% 100%,0 64%);border-radius:4px}
+#rail[data-drag=scrub] #cursor:before{background:#8ce6ff}
+#rail[data-drag=scrub] #cursor{background:#8ce6ff}
+#rail[data-drag=left] #left,#rail[data-drag=right] #right{background:#fff0ae}
+@media(max-height:720px){#rail{height:74px}}
+#stage:has(#big:not([hidden])):before{content:'';position:absolute;inset:0;background:#080808 url(wake.jpg) center/contain no-repeat;z-index:1;pointer-events:none}
+#big,#load{z-index:2}

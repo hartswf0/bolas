@@ -1,14 +1,14 @@
 'use strict';
 const $=id=>document.getElementById(id), query=new URLSearchParams(location.search);
 const byId=new Map(films.map(x=>[x.id,x]));
-const groups={signal:"Signal",undertow:'Undertow','26':'The Bucket Bet','14':'Ritual of the Ash and Silt','06':'Go Home and Be Free',worlds:'3D films',early:'Early edits',reels:'Studies'};
+const groups={wake:'Wake',signal:"Signal",undertow:'Undertow','26':'The Bucket Bet','14':'Ritual of the Ash and Silt','06':'Go Home and Be Free',worlds:'3D films',early:'Early edits',reels:'Studies'};
 const fps=24, pad=n=>String(n).padStart(2,'0');
 function fmt(f){return ['01',pad(Math.floor(f/1440)),pad(Math.floor(f/24)%60),pad(f%24)].join(':')}
 function fc(s){let [h,m,t,f]=s.split(':').map(Number);return m*1440+t*24+f}
 function duration(f){let s=Math.round(f/24);return Math.floor(s/60)+':'+pad(s%60)}
 const caps=patches.flatMap(p=>p.dialogue_onsets.map(d=>({start:fc(d.on),end:fc(d.off),text:d.text})));
 patches.forEach((p,k)=>{p.i=fc(p.start_time);p.o=fc(p.end_time);$('patch').add(new Option(p.patch_id+' · '+p.name,k))});
-const modes=['signal','26','14','06','early','reels','worlds'];
+const modes=['wake','signal','26','14','06','early','reels','worlds'];
 const decks=[0,1].map(i=>{
  const picker=$('film'+i),v=$('v'+i),key=i?'b':'a',f=byId.get(query.get(key))||films[i];
  for(const group of ['undertow',...modes]){
@@ -107,7 +107,7 @@ function details(){
    for(const [n,title] of links){if(n>=d.f.frames)continue;const btn=document.createElement('button');btn.textContent=title;const s=document.createElement('span');s.textContent=fmt(n);btn.append(s);btn.onclick=()=>seek(n);$('chapter').append(btn)}
   }
   const id=d.f.passname?d.f.group+'&cut='+d.f.passname:d.f.id;
-  $('story').href=d.f.id==='signal'?'./?source=signal':'../?film='+id+'#watch';$('badge').textContent='Archive · '+d.key.toUpperCase();
+  $('story').href=['wake','signal'].includes(d.f.id)?'./?source='+d.f.id:'../?film='+id+'#watch';$('badge').textContent='Archive · '+d.key.toUpperCase();
   $('readout').textContent=d.f.passname?'All 13 passes of this song share a timeline. Choose another pass on the opposite side to compare.':'Choose a second film above to compare at the same time or set separate starting points.';
  }
 }
