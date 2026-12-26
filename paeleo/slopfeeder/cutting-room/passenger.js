@@ -28,7 +28,7 @@ function passengerMixer({context,choose,notify,active}){
   if(cache.has(k))return cache.get(k);
   const entry={};
   entry.promise=(async()=>{
-   const r=await fetch('media/'+(id==='original'?'mix':id)+'-'+i+'.m4a');
+   const r=await fetch('media/'+(id==='original'?'mix':id)+'-'+i+'.m4a?v=7');
    if(!r.ok)throw Error('Soundtrack unavailable');
    decoder??=new OfflineAudioContext(2,1,rate);
    const b=await decoder.decodeAudioData(await r.arrayBuffer());

@@ -610,7 +610,7 @@ async function renderMovie(quick){
   if(unchanged){
    status.textContent='Copying full quality film…';
    mix.release();
-   const engine=await import('./master.js?v=6');
+   const engine=await import('./master.js?v=7');
    blob=await engine.master(parts('passenger'),project.mix,ac.signal,n=>{
     if(!ac.signal.aborted){progress.value=n*3933;status.textContent='Copying film · '+Math.round(n*100)+'%'}
    })

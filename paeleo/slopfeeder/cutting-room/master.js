@@ -23,10 +23,10 @@ export async function master(parts,mix,signal,report){
  const data=[];
  let index,audio,bytes,entry,written=0,base=0;
  if(alternate){
-  index=new DataView(await (await fetchPart(multi?'media/'+mix+'.bin':'score.bin?v=5')).arrayBuffer());
+  index=new DataView(await (await fetchPart(multi?'media/'+mix+'.bin?v=7':'score.bin?v=5')).arrayBuffer());
   if(multi){
    const assets=[];
-   for(let i=0;i<11;i++)assets.push(await (await fetchPart('media/'+mix+'-'+i+'.m4a')).blob());
+   for(let i=0;i<11;i++)assets.push(await (await fetchPart('media/'+mix+'-'+i+'.m4a?v=7')).blob());
    audio=new Uint8Array(await new Blob(assets).arrayBuffer())
   }else audio=new Uint8Array(await (await fetchPart('media/passenger-original.m4a')).arrayBuffer());
   written=index.getUint32(0,true);entry=8+written;
