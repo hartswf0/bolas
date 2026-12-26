@@ -298,7 +298,11 @@ $('rail').onpointerdown=e=>{
  slide(e)
 };
 const audioCtx=()=>ctx||(ctx=new AudioContext({sampleRate:48000}));
-if(['original','song'].includes(params.get('mix'))){
+// Retain existing edits and explicit choices. Fresh sessions open on Ritual.
+project.mix=passengerChoice(project.mix);
+if(!clips().length&&!project.mixVersion)project.mix='ritual';
+project.mixVersion=6;
+if(Object.hasOwn(passengerTracks,params.get('mix'))){
  project.mix=params.get('mix');
  const clean=new URL(location.href);clean.searchParams.delete('mix');history.replaceState(history.state,'',clean)
 }
@@ -366,7 +370,7 @@ async function playFrom(index,kind='cut',ownRange=null){
    const target=monitor.file===current.id?monitor:spare;
    const dub=current.voice?voice(current.voice,current.voOffset):null;
    if(target.file!==current.id||target.readyState<2)$('load').textContent='Loading…';
-   await prepare(target,f,current.start);
+   await Promise.all([prepare(target,f,current.start),f.id==='passenger'&&kind!=='record'&&current.gain?mix.preload(current.start):null]);
    const audio=await dub;
    if(token!==run)return;
    if(target!==monitor){monitor.pause();monitor.hidden=true;spare.hidden=false;[monitor,spare]=[spare,monitor]}
@@ -401,7 +405,7 @@ function playSource(){
  if(monitor.error||!monitor.file){source(film,first,end);return}
  if(film.id==='passenger')mix.unlock();hidePoster();const current=run;mode='source';indicator();cropView(null);
  if(frame>=film.frames-1){frame=0;monitor.wanted=0;if(monitor.readyState)monitor.currentTime=0}
- Promise.resolve(monitor.pending).then(()=>{if(current===run)return monitor.play()}).catch(e=>{if(run===current){stop();message('Playback paused. Tap to retry.')}})
+ Promise.all([monitor.pending,film.id==='passenger'?mix.preload(frame):null]).then(()=>{if(current===run)return monitor.play()}).catch(e=>{if(run===current){stop();message('Playback paused. Tap to retry.')}})
 }
 function tick(){
  mix.sync();
@@ -561,7 +565,7 @@ async function restore(file){
     c.voice=keys.get(c.voice);c.voOffset=clamp(Math.round(+c.voOffset)||0,0,20000)
    }
   }
-  close();keep();project=p;selected=p.clips.length?0:-1;save();paint();if(sel())edit(0)
+  close();keep();p.mix=passengerChoice(p.mix);p.mixVersion=6;project=p;selected=p.clips.length?0:-1;save();paint();if(sel())edit(0)
  }catch{info('Could not read this project. Your current edit is unchanged.')}
 }
 $('file').onclick=()=>{
@@ -586,7 +590,7 @@ $('export').onclick=()=>{
  sheet('Export film');
  if(exportUrl)URL.revokeObjectURL(exportUrl);
  info(clips().length+' clips · '+time(total())+' · 24 FPS');
- if(clips().some(c=>c.id==='passenger'))info('Passenger soundtrack · '+(project.mix==='original'?'Original':'Song mix'));
+ if(clips().some(c=>c.id==='passenger'))info('Passenger soundtrack · '+passengerTracks[project.mix]);
  const aspect=attach(make('select'));aspect.id='format';aspect.setAttribute('aria-label','Export shape');
  for(const [k,t] of [['cinema','Cinema · 1152 × 480'],['wide','Landscape · 1280 × 720'],['portrait','Portrait · 720 × 1280']])aspect.add(new Option(t,k));
  aspect.value=project.ratio;aspect.onchange=()=>{project.ratio=aspect.value;save()};
@@ -606,19 +610,19 @@ async function renderMovie(quick){
   if(unchanged){
    status.textContent='Copying full quality film…';
    mix.release();
-   const engine=await import('./master.js?v=5');
-   blob=await engine.master(parts('passenger'),project.mix==='original',ac.signal,n=>{
+   const engine=await import('./master.js?v=6');
+   blob=await engine.master(parts('passenger'),project.mix,ac.signal,n=>{
     if(!ac.signal.aborted){progress.value=n*3933;status.textContent='Copying film · '+Math.round(n*100)+'%'}
    })
   }else{
   const engine=await import('./engine.js?v=5');
-  const original=project.mix==='original'&&clips().some(c=>c.id==='passenger'&&c.gain)?mix.copy:null;
+  const original=project.mix!=='song'&&clips().some(c=>c.id==='passenger'&&c.gain)?mix.copy:null;
   blob=await engine.render(clips(),parts,ac.signal,(n,max,j)=>{
    if(!ac.signal.aborted){progress.value=n;status.textContent=n===max?'Finishing file…':'Clip '+(j+1)+' of '+clips().length+' · '+Math.floor(n*100/max)+'%'}
   },voice,project.ratio,quick,original);
   }
   ac.signal.throwIfAborted();$('content').replaceChildren();
-  const ext=blob.type==='video/mp4'?'mp4':'webm',name=filename()+(quick?'-draft':'')+'.'+ext;
+  const ext=blob.type==='video/mp4'?'mp4':'webm',name=filename()+(unchanged?'-'+project.mix:'')+(quick?'-draft':'')+'.'+ext;
   const url=exportUrl=URL.createObjectURL(blob);
   $('heading').textContent='Your film is ready';
   const video=attach(make('video'));video.controls=true;video.playsInline=true;video.preload='none';video.src=url;

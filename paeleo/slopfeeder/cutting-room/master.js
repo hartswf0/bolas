@@ -1,14 +1,16 @@
 // Unmodified 17-scene timeline. Copy compressed samples in small batches.
 // The index contains the MP4 header and (offset, signed length) entries.
 // Positive = original video bytes, negative = alternate AAC bytes.
-export async function master(parts,alternate,signal,report){
+export async function master(parts,mix,signal,report){
+ const alternate=mix!=='song',multi=alternate&&mix!=='original';
+ if(multi&&!['ritual','home','bet','company'].includes(mix))throw Error('Unknown mix');
  async function fetchPart(url){
   const r=await fetch(url,{signal});
   if(!r.ok)throw Error('Cannot read movie data');
   return r
  }
  // Stream through the same range reader as the monitor where available.
- if(navigator.serviceWorker?.controller){
+ if(!multi&&navigator.serviceWorker?.controller){
   const path=alternate?'watch/original5.mp4':'watch/passenger5.mp4';
   try{
    const response=await fetch(path,{signal});
@@ -21,8 +23,12 @@ export async function master(parts,alternate,signal,report){
  const data=[];
  let index,audio,bytes,entry,written=0,base=0;
  if(alternate){
-  index=new DataView(await (await fetchPart('score.bin?v=5')).arrayBuffer());
-  audio=new Uint8Array(await (await fetchPart('media/passenger-original.m4a')).arrayBuffer());
+  index=new DataView(await (await fetchPart(multi?'media/'+mix+'.bin':'score.bin?v=5')).arrayBuffer());
+  if(multi){
+   const assets=[];
+   for(let i=0;i<11;i++)assets.push(await (await fetchPart('media/'+mix+'-'+i+'.m4a')).blob());
+   audio=new Uint8Array(await new Blob(assets).arrayBuffer())
+  }else audio=new Uint8Array(await (await fetchPart('media/passenger-original.m4a')).arrayBuffer());
   written=index.getUint32(0,true);entry=8+written;
   data.push(index.buffer.slice(8,entry))
  }

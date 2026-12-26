@@ -5,8 +5,8 @@
 <title>Slopfeeder · Cutting Room</title>
 <meta name="description" content="Watch Undertow, compare the two cuts and revisit all 69 earlier films and studies.">
 <link rel="stylesheet" href="room.css">
-<link rel="stylesheet" href="mix.css?v=5">
-<script defer src="streams.js?v=5"></script><script defer src="catalog.js"></script><script defer src="signal.js"></script><script defer src="wake.js"></script><script defer src="passenger.js?v=5"></script><script defer src="room.js?v=5"></script></head>
+<link rel="stylesheet" href="mix.css?v=6">
+<script defer src="streams.js?v=5"></script><script defer src="catalog.js"></script><script defer src="signal.js"></script><script defer src="wake.js"></script><script defer src="passenger.js?v=6"></script><script defer src="room.js?v=6"></script></head>
 <body><main>
 <header><h1>SLOPFEEDER <em>CUTTING ROOM</em></h1><nav><a href="./" style="display:block;color:var(--yellow)">Edit film</a><button id="share">Copy link</button></nav></header>
 <div class="top"><b>74 videos</b><span>Passenger, Wake, Signal, Undertow + 69 earlier versions</span><a href="Slopfeeder-Edit-Maps.zip" download>Editor’s maps ↓</a></div>
@@ -22,7 +22,13 @@
 <img id="cover" src="poster.jpg" alt="Terry looks back from the driver’s seat">
 <button id="big" aria-label="Start film"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M6 3L24 14L6 25Z" fill="currentColor"/></svg></button>
 <div id="caption" hidden></div></div>
-<div id="mixbar" role="group" aria-label="Passenger soundtrack" hidden><span>Soundtrack</span><button data-mix="song" aria-pressed="true">Song mix</button><button data-mix="original" aria-pressed="false">Original</button></div>
+<div id="mixbar" role="group" aria-label="Passenger soundtrack" hidden>
+<button data-mix="ritual" aria-pressed="true" aria-label="Ritual of the Ash and Silt">Ritual</button>
+<button data-mix="home" aria-pressed="false" aria-label="Go Home and Be Free">Go Home</button>
+<button data-mix="bet" aria-pressed="false" aria-label="The Bucket Bet">Bet</button>
+<button data-mix="company" aria-pressed="false" aria-label="Company">Company</button>
+<label title="Earlier mixes"><b aria-hidden="true">•••</b><select aria-label="Earlier mixes"><option disabled value="">Earlier mixes</option><option value="song">Song mix</option><option value="original">Original</option></select></label>
+</div>
 <div class="tracks" id="tracks"></div>
 <div class="controls"><div><button id="play">Play</button><button id="back" aria-label="Back one frame">−1</button><button id="step" aria-label="Forward one frame">+1</button></div>
 <div><button id="loop">Loop</button><button id="cc">CC</button><button id="full" aria-label="Full screen">⛶</button></div></div>
