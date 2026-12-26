@@ -21,7 +21,7 @@ function reader(signal) {
       return b
      }catch(e){if(k===2||signal.aborted)throw e;await new Promise(res=>setTimeout(res,400*(k+1)))}
     }
-   })();cache.set(id,p);if(cache.size>14)cache.delete(cache.keys().next().value)
+   })();cache.set(id,p);if(cache.size>6)cache.delete(cache.keys().next().value)
   }
   return cache.get(id)
  }
@@ -95,7 +95,7 @@ export async function render(list,lookup,signal,report,voice,ratio,quick=false,o
       if(alt){
        // Each picture frame spans exactly 2,000 samples at 48 kHz.
        const base=clip.start*2000;
-       for(let ch=0;ch<2;ch++)channels[ch].set(alt.getChannelData(ch).subarray(base+start,base+end))
+       await alt(channels,base+start)
       }
       while(item&&!item.done){
        const {buffer:b,timestamp:ts}=item.value,off=Math.round((ts-st)*48000);

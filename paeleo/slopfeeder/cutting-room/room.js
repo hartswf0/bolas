@@ -70,14 +70,14 @@ async function load(d,asFile=false){
  try{
   if(parts){
    const useSW=!asFile&&await ready;if(id!==d.ticket)return;
-   if(useSW)src='watch/'+x.id+'.mp4';
+   if(useSW)src='watch/'+(x.id==='passenger'?'passenger5':x.id)+'.mp4';
    else{
     let bytes=0;
-    const blocks=await Promise.all(parts.map(async ([path,size])=>{
+    const blocks=[];for(const [path,size] of parts){
      const r=await fetch(path,{signal});if(!r.ok)throw Error();
-     const buf=await r.arrayBuffer();if(buf.byteLength!==size)throw Error();
-     bytes+=size;if(id===d.ticket)d.state.textContent='Loading '+Math.round(bytes/x.bytes*100)+'%';return buf;
-    }));
+     const buf=await r.blob();if(buf.size!==size)throw Error();
+     bytes+=size;if(id===d.ticket)d.state.textContent='Loading '+Math.round(bytes/x.bytes*100)+'%';blocks.push(buf);
+    }
     if(id!==d.ticket)return;
     src=d.blob=URL.createObjectURL(new Blob(blocks,{type:'video/mp4'}));
    }

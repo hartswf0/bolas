@@ -6,23 +6,25 @@
 <meta name="theme-color" content="#111213">
 <title>Slopfeeder · Cutting Room</title>
 <script>if(new URLSearchParams(location.search).has('a')||new URLSearchParams(location.search).has('b'))location.replace('compare.html'+location.search+location.hash)</script>
-<link rel="stylesheet" href="edit.css?v=4">
-<link rel="stylesheet" href="mix.css?v=4">
-<script defer src="streams.js?v=4"></script><script defer src="catalog.js"></script><script defer src="signal.js"></script><script defer src="wake.js"></script><script defer src="passenger.js?v=4"></script><script defer src="edit.js?v=4"></script>
+<link rel="stylesheet" href="edit.css?v=5">
+<link rel="stylesheet" href="mix.css?v=5">
+<script defer src="streams.js?v=5"></script><script defer src="catalog.js"></script><script defer src="signal.js"></script><script defer src="wake.js"></script><script defer src="passenger.js?v=5"></script><script defer src="waves.js?v=5"></script><script defer src="edit.js?v=5"></script>
 </head>
 <body><main>
 <header><a class="brand" href="../" title="Screening room"><svg viewBox="0 0 52 44" width="43" height="38" aria-hidden="true"><path d="M0 40V25a25 25 0 1 1 50 0v15" fill="#ffcf3e"/><g fill="#101112"><ellipse cx="16" cy="24" rx="6" ry="9"/><ellipse cx="34" cy="24" rx="6" ry="9"/></g></svg><strong>SLOPFEEDER <em>CUTTING ROOM</em></strong></a>
 <nav><a id="compare" href="compare.html">Compare</a><button id="file">Project</button><button id="export" class="gold">Export</button></nav></header>
 <div class="work">
 <section id="source">
-<div id="sources"><label for="select">Source</label><select id="select" aria-label="Source film, 74 videos"></select><button id="moments">Scenes</button></div>
+<div id="sources"><label for="select">Source</label><select id="select" aria-label="Source film, 74 videos"></select><button id="moments">Scenes</button>
+<button id="expand" title="Watch full screen" aria-label="Watch full screen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10V4h6m6 0h6v6m0 4v6h-6m-6 0H3v-6"/></svg></button></div>
+<div id="cinemaTop"><strong id="sceneInfo"></strong><button id="backEdit">Back to edit</button></div>
 <div id="stage">
-<video id="monitor" preload="metadata" playsinline poster="passenger.jpg"></video><video id="spare" hidden playsinline preload="auto"></video>
+<video id="monitor" preload="metadata" playsinline poster="cover.jpg"></video><video id="spare" hidden playsinline preload="auto"></video>
 <button id="big" aria-label="Play source"></button><span id="load" role="status"></span>
 <span id="flag" hidden></span></div>
 <div id="mixbar" role="group" aria-label="Passenger soundtrack" hidden><span>Soundtrack</span><button data-mix="song" aria-pressed="true">Song mix</button><button data-mix="original" aria-pressed="false">Original</button></div>
-<div id="transport"><button id="play" aria-label="Play or pause"></button><button id="prev" aria-label="Back one frame">−1</button><button id="next" aria-label="Next frame">+1</button><output id="tc"></output><button id="audition">Play range</button></div>
-<div id="rail" tabindex="0" role="slider" aria-label="Film position"><div id="pictures"></div><div id="span"><i id="left"></i><i id="right"></i></div><div id="cursor"></div></div>
+<div id="transport"><button id="play" aria-label="Play or pause"></button><button id="before" aria-label="Previous scene">❮</button><button id="after" aria-label="Next scene">❯</button><button id="prev" aria-label="Back one frame">−1</button><button id="next" aria-label="Next frame">+1</button><output id="tc"></output><span id="finishTime"></span><button id="audition">Play range</button></div>
+<div id="rail" tabindex="0" role="slider" aria-label="Film position"><canvas id="wave" aria-hidden="true"></canvas><div id="pictures"></div><div id="span"><i id="left"></i><i id="right"></i></div><div id="cursor"></div></div>
 <div class="markbar"><button id="in">In <small id="tin"></small></button><button id="out">Out <small id="tout"></small></button><button id="add" class="gold">+ Add clip</button></div>
 <div class="under"><span id="length"></span><button id="zoom">Zoom in</button><button id="reset">Full</button><button id="jumpIn">Go to in</button><button id="jumpOut">Go to out</button></div>
 <div id="hint">Drag the white tab to scrub. Drag the yellow ends to trim.</div>
